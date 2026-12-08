@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261009T000502Z-m022",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research provides a coherent, well-sourced case for the home ranking. Evidence quality is consistent: the Elo gap (evidence-0, ~156 points) is a strong, quantified strength signal; recent form (evidence-1, evidence-2) compares symmetrically across both teams (8W-2L with +15 GD vs 3W-5L with 18 conceded) from the same source type and recency window; home-form dominance (evidence-3) with three consecutive 3+ goal-margin home wins directly supports the home outcome. Contrarian evidence (evidence-4, evidence-5) is acknowledged and weighted with appropriate discounting — the 5-1 Villarreal result is nearly five months stale and flagged as a non-sustained outlier, while the Madrid loss to Atlético is a single recent data point placed in context of the broader 8W-2L form. Reasoning is adequate: the ranking (home > draw > away) follows logically from the evidence, the 72/18/10 allocation is roughly proportionate to the strength signals, and limitations (no injury/lineup data, Elo staleness of ~26 days) are explicitly disclosed rather than hidden. Market consistency is stated as aligned with no veto reasons. No source reliability red flags: internal computed sources are consistently noted with update timestamps, and no unsupported claims or temporal leakage beyond the cutoff are present. Confidence is capped slightly below maximum due to the disclosed absence of lineup/injury data and mild staleness of the Elo snapshot, but neither rises to WATCH-level concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9a954cae-500d-410a-9b08-ecad0ba5eca2",
+    "run_id": "9a954cae-500d-410a-9b08-ecad0ba5eca2",
+    "model": "glm-5.2"
+  }
+}

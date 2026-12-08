@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20261009T000502Z-m019",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is well-grounded for a low-uncertainty matchup: two independent H2H sources (Tips.GG, AiScore) corroborate heavy PSG dominance, a reliable niche source (Get French Football News) confirms Le Mans' newly-promoted status, and current form/team news from three additional outlets (Football Whispers, Sports Mole, Sportskeeda) consistently support the home-side lean. The evidence is internally consistent, all claims fall before the cutoff, and no source is egregiously unreliable. Reasoning adequately handles contrary signals (PSG's patchy domestic form, Le Mans' unbeaten run) in a coherent contrary_case and limitations section, including honest disclosure that structured fixture data was unavailable. Two minor weaknesses keep this from maximal confidence: (1) a small H2H discrepancy (10 wins per Tips.GG vs 11 per AiScore out of 16 meetings) is unacknowledged; (2) 78/15/7 probability split is partly derived from 'model consensus' not fully evidenced in the packet, and all evidence is qualitative secondary-source material with no primary/structured data due to the fixture build failure. Neither weakness undermines the core thesis or reveals hindsight contamination. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2bc15a8f-e903-423c-96cc-dad29448a47d",
+    "run_id": "2bc15a8f-e903-423c-96cc-dad29448a47d",
+    "model": "glm-5.2"
+  }
+}

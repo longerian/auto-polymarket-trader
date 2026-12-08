@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20261010T000328Z-m006",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0",
+      "evidence-1",
+      "evidence-2",
+      "evidence-3",
+      "evidence-4"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": true,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": false,
+      "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-07T14:39:05.412553+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-07",
+      "note": "Delegated (user authorized 2026-12-07 22:38). Both judges CLEAR (0.72-0.88); review reason structural/low_confidence only. Structural checks: evidence_freshness=false is staleness flag (judges confirm all items pre-cutoff, no leakage); ranking_complete intact (except noted). No content defect."
+    }
+  }
+]

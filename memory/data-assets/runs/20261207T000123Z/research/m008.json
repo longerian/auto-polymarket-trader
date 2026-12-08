@@ -1,0 +1,49 @@
+{
+  "market_id": "7431429",
+  "researched_at": "2026-12-08T00:05:03.940213Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury data not available at decision time (no_injuries_observation_visible_at_decision_at); absences not factored in.",
+    "Lineups not published at decision time; team news unknown.",
+    "Evidence is limited to the point-in-time feature snapshot (FootballFeatureSnapshotV1); no external news or market data used per market-blind contract.",
+    "League-phase European fixture between sides in different domestic leagues — cross-league strength comparison relies on computed Elo only."
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig computed Elo of 1669.32 materially exceeds Manchester United's 1545.31, implying Leipzig is the stronger side on a neutral basis.",
+      "source_url": "fx-ucl-2026-27-man-united-vs-rb-leipzig-league-phase#feature_snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-07T01:35:15+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester United are winless in their last 10 matches (0W, 4D, 6L), scoring only 8 and conceding 23; recent results include 0-4 losses to Liverpool and Brentford and a 0-4 home loss to Bournemouth.",
+      "source_url": "fx-eng-1-2026-27-man-united-vs-brentford-league#recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (man-united recent_form)",
+      "published_at": "2026-11-28T17:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "RB Leipzig have won 6 of their last 10 (6W, 1D, 3L) with 31 goals for and 16 against, including 5-1 at Union Berlin and 5-2 vs Augsburg.",
+      "source_url": "fx-ger-1-2026-27-union-berlin-vs-rb-leipzig-league#recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (rb-leipzig recent_form)",
+      "published_at": "2026-11-21T15:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester United drew 4 of their last 10 matches and Old Trafford home advantage tempers Leipzig's edge; a draw is the most likely single non-away outcome.",
+      "source_url": "fx-eng-1-2026-27-man-united-vs-aston-villa-league#recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (man-united recent_form)",
+      "published_at": "2026-11-08T18:30:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Manchester United's slump may partly reflect a brutal Premier League schedule (Liverpool, Chelsea, Newcastle, City, Tottenham) that flatters RB Leipzig's comparatively softer Bundesliga run; the two heavy 6-1/6-0 blowouts for Leipzig came against the league's weakest defenses. United's four draws in ten show a low ceiling but some resilience, home advantage at Old Trafford is real, and if United's elite-level individual talent reverts toward its underlying quality a win or draw is well within range — supporting the elevated draw probability and non-trivial home chance.",
+  "summary": "Market-blind T-24 assessment for Man United vs RB Leipzig (UCL league phase, 2026-12-08). Leipzig are clearly the stronger side on snapshot evidence: +124 Elo, 6 wins in 10 vs United's 0 wins in 10, and a +15 vs -15 goal differential over the form window. United are winless with defensive fragility (23 conceded in 10). Away win is the modal outcome at 0.58, with draw 0.24 (United's four draws and Old Trafford factor) and home win 0.18. Confidence: medium — injury/lineup data unavailable at decision time, and cross-league Elo comparison carries some uncertainty."
+}

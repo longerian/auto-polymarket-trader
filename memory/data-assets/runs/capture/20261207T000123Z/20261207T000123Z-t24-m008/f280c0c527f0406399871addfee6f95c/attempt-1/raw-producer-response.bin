@@ -1,0 +1,13 @@
+Research assessment complete and written to the staging path.
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m008.json`
+
+**Key findings (market-blind, from the point-in-time feature snapshot only):**
+- **Forecast:** away (RB Leipzig) **0.58** / draw **0.24** / home (Man United) **0.18** — sums to 1.0
+- Leipzig hold a clear edge: +124 Elo (1669 vs 1545) and 6W-1D-3L form vs United's 0W-4D-6L winless slump
+- United have defensive fragility (23 conceded in 10, 0-4 losses to Liverpool, Brentford, Bournemouth)
+- Draw probability kept elevated (0.24) due to United's four draws and Old Trafford home factor
+- **Confidence:** medium — injury and lineup data were unavailable at decision time (reported honestly as null per schema, not zero-filled)
+- Contrary case covers schedule-strength bias and home advantage; no vetoes; no market price fields anywhere in input or output
+
+The run used no external sources beyond the `input_refs` snapshot, honored the market-blind contract, and respected the staging-only write boundary (the forbidden authoritative path was not touched).

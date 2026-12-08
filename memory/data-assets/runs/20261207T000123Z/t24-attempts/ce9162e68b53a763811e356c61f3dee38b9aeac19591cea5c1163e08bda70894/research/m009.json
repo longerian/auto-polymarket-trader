@@ -1,0 +1,87 @@
+{
+  "market_id": "7431450",
+  "researched_at": "2026-12-07T00:15:05.267611Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "low",
+  "summary": "Napoli host Club Brugge in a UEFA Champions League league-phase match on 2026-12-08. Both sides arrive in poor form. Napoli sit 28th in the UCL league phase with one win from five (WhoScored) and just lost 0-1 at home to Lecce in Serie A on 2026-12-05, extending a winless, low-scoring run (snapshot last-10: W4 D4 L2, GF 14 / GA 9, with blanks in 2 of the last 3 league games). De Bruyne (thigh/muscular) and Lobotka (ankle) are doubts/out per conflicting reports. Club Brugge are also winless in three (Yahoo), losing 1-3 at Standard Liege, 1-2 to SK Beveren in the Belgian Cup, and 0-3 at home to Liverpool in the UCL on 2026-11-26/27, though they regain Jan Virgili and Nicolo Tresoldi. Napoli's superior squad (snapshot home Elo 1666.71 vs no Brugge observation) and home venue still make them clear favourites, but their blunt attack and European struggles keep draw/away probabilities material.",
+  "contrary_case": "The case against a home win is substantial: Napoli are 28th in the Champions League league phase with one win in five, have failed to score in two of their last three home matches (0-0 Sassuolo, 0-1 Lecce), and may be without Kevin De Bruyne (thigh) and Stanislav Lobotka (ankle). Club Brugge, despite their own winless run, showed attacking ceiling with a 5-1 win over KV Mechelen recently, welcome back Jan Virgili (groin) and Nicolo Tresoldi (concussion), and face a Napoli side whose mood is described as 'sour' after a shock home defeat to Lecce. At least one tipster (MightyTips) leans to Brugge double chance (X2). A low-scoring draw or a Brugge counter-attacking win is a live outcome, which is why the away+draw mass is priced at 0.48 rather than dismissed.",
+  "evidence": [
+    {
+      "claim": "Napoli lost 0-1 at home to Lecce in Serie A round 14 on 2026-12-05, failing to score for the second time in three home league games (McTominay missed a penalty).",
+      "source_url": "https://www.bbc.com/sport/football/live/c6qx5315z211t",
+      "source_name": "BBC Sport",
+      "published_at": "2026-12-06T09:07:02Z",
+      "supports": "draw",
+      "reliability_note": "Major broadcaster live page; corroborated by ESPN team-stats page and Flashscore match report of the same fixture."
+    },
+    {
+      "claim": "Napoli sit 28th in the Champions League league-phase table with just one win from their opening five matches heading into this fixture.",
+      "source_url": "https://www.whoscored.com/matches/2029213/preview/europe-champions-league-2026-2027-napoli-club-brugge",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-12-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Snippet from search result; exact publication time not shown, approximated to 2026-12-06 UTC (preview week). Standings claim consistent with Napoli's poor European run."
+    },
+    {
+      "claim": "Napoli midfielder Stanislav Lobotka is out with an ankle problem and Kevin De Bruyne is sidelined with a thigh injury per WhoScored, while Sports Mole reports Napoli hope De Bruyne (muscular fatigue, missed Sassuolo and Lecce) can return.",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-12-06T09:36:14Z",
+      "supports": "draw",
+      "reliability_note": "Conflicting availability reports for De Bruyne between Sports Mole (hopeful) and WhoScored (sidelined); treated as doubtful. Lobotka absence consistent across reports."
+    },
+    {
+      "claim": "Club Brugge are coming off three consecutive matches without a win, including a 1-3 league defeat at Standard Liege and a 1-2 Belgian Cup loss to SK Beveren around 2026-12-04.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-napoli-vs-club-brugge-220500110.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-06T22:09:22Z",
+      "supports": "home",
+      "reliability_note": "Winless-in-three corroborated independently by FBref (last match: loss 1-3 at Standard Liege) and LiveSoccerTV (Cup: Club Brugge 1-2 SK Beveren, Dec 4)."
+    },
+    {
+      "claim": "Club Brugge lost 0-3 at home to Liverpool in the Champions League league phase on 2026-11-26/27, their most recent European outing.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049638--club-brugge-vs-liverpool/",
+      "source_name": "UEFA.com official match page",
+      "published_at": "2026-11-27T16:44:42Z",
+      "supports": "home",
+      "reliability_note": "Official UEFA source (primary resolution source family); high reliability."
+    },
+    {
+      "claim": "Club Brugge regain attacking options: Jan Virgili has recovered from a groin injury and came on as a substitute on Friday, and Nicolo Tresoldi is fully available again after concussion.",
+      "source_url": "https://news.bet365.nl/nl-nl/article/napoli-club-brugge-in-uefa-champions-league-blessures-opstellingen-tv-gids-vorm-h2h-voorspellingen-en-meer/2026120618444940435",
+      "source_name": "bet365 News NL",
+      "published_at": "2026-12-06T18:49:03Z",
+      "supports": "away",
+      "reliability_note": "Dutch-language preview; player-return claims plausible and specific, but single-source; treated as moderate reliability."
+    },
+    {
+      "claim": "Point-in-time feature snapshot at decision time: Napoli home Elo 1666.71 (computed-elo, observed 2026-12-06T01:35:22Z); Napoli last-10 league form W4 D4 L2 with 14 goals for and 9 against; no Elo, form, injury or lineup observations visible for Club Brugge.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-napoli-vs-club-brugge-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (payload sha256:2d805f38)",
+      "published_at": "2026-12-06T01:35:22Z",
+      "supports": "home",
+      "reliability_note": "Internal point-in-time snapshot bound to this task's input_refs; away-side fields were null at decision time and are reported honestly as missing."
+    },
+    {
+      "claim": "Club Brugge's Belgian Pro League attack has produced 33 goals (2.54/game) against 13 conceded this season, with recent results including a 5-1 win over KV Mechelen and a 1-1 draw with Anderlecht before the Standard Liege defeat.",
+      "source_url": "https://fbref.com/en/squads/f1e6c5f1/Club-Brugge-Stats",
+      "source_name": "FBref Club Brugge stats",
+      "published_at": "2026-12-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Publication time not shown on snippet; approximated to 2026-12-06 UTC. Season aggregates corroborated by FotMob team overview (1-1 Anderlecht, 5-1 Mechelen, 1-3 Standard)."
+    }
+  ],
+  "limitations": [
+    "Club Brugge Elo, structured recent-form window, injury counts and lineup publication status were all null in the decision-time feature snapshot; the away assessment relies on news/search evidence instead of structured data.",
+    "Conflicting reports on Kevin De Bruyne's availability (Sports Mole: hoped back; WhoScored: sidelined with thigh injury) and no confirmed lineups at decision time.",
+    "Napoli's exact UCL league-phase points and Club Brugge's league-phase position/points were not fully verified; the 28th-place / one-win-in-five figure comes from a single WhoScored snippet.",
+    "Exact dates/order of Club Brugge's cup defeat to SK Beveren and league defeat at Standard Liege (both around 2026-12-04) could not be fully disambiguated from snippets.",
+    "Some evidence publication timestamps are approximations to date-only UTC where the source did not expose a time (noted per item); all cited content predates the decision cutoff.",
+    "Market-blind regime: no market prices, odds, or ranking signals were consulted or used; probability split is derived solely from the evidence above."
+  ],
+  "veto_reasons": []
+}

@@ -2679,6 +2679,73 @@
     "judged": false,
     "market_id": "4970385"
   },
+  "daily-20261008T120115Z-m001|5009005|2026-10-10T09:33:00+00:00": {
+    "case": {
+      "case_hash": "sha256:0a9f4b8e4ba5e5a4",
+      "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+      "confidence": "medium",
+      "contrary_case": "Arsenal 国际比赛日前刚 0-3 惨败布莱顿，暴露无 Saliba 时防守问题；核心中卫 Saliba 缺阵、Havertz/Konsa 存疑、多名主力国际比赛日带伤；Leeds 本赛季联赛不败（5轮9分），防守型打法（Trafford 场均4扑救）+ 3中卫体系有能力摆大巴抢分，Contrary 情形为 Arsenal 疲惫残阵被拖入平局",
+      "created_at": "2026-10-10T09:32:00.518328Z",
+      "cutoff_at": "2026-10-10T09:33:00+00:00",
+      "evidence": [
+        {
+          "claim": "Arsenal（卫冕冠军，联赛第2，5轮12分）虽在国际比赛日前 0-3 负于布莱顿，但此前各赛事7连胜，本赛季整体强势；Leeds 升班后5轮不败（第5名，9分）但其中3场平局，客场攻坚能力有限",
+          "published_at": "2026-10-09T00:00:00Z",
+          "reliability_note": "大型足球媒体赛前预览，含双方近期战绩与积分数据，与 Sports Mole 交叉一致",
+          "source_name": "Goal.com",
+          "source_url": "https://www.goal.com/en/news/arsenal-leeds-united-premier-league-preview/blt3f30026d4fcbc53e",
+          "supports": "home"
+        },
+        {
+          "claim": "H2H 压倒性：Arsenal 对 Leeds 近6次英超交锋全胜（总比分20-3），上赛赛季双杀 Leeds 合计9-0（含酋长球场5-0）；本次预测首发 Gyökeres 瑞典国家队连续6场破门状态火热",
+          "published_at": "2026-10-09T00:00:00Z",
+          "reliability_note": "独立体育媒体预览，H2H 数据与 Goal.com 交叉一致；覆盖教练 H2H 必查项（Farke 的 Leeds 对 Arteta 的 Arsenal 交锋记录显著劣势）",
+          "source_name": "Last Word on Sports",
+          "source_url": "https://lastwordonsports.com/football/2026/10/09/arsenal-vs-leeds-united",
+          "supports": "home"
+        },
+        {
+          "claim": "Arsenal 赛前伤情（T-2 刷新）：Saliba（背伤）与 Tzolis（腿筋）确定缺阵；Havertz（德国队期间腿筋伤）与 Konsa（死腿）为重大疑问，周五 Arteta 发布会称『明天再看』；Rice 为负荷管理退出英格兰队但预计首发，White/Mosquera/Hincapie 可用",
+          "published_at": "2026-10-09T00:00:00Z",
+          "reliability_note": "伦敦本地权威媒体，引用 Arteta 周五发布会原话，伤情信息与 Yahoo 转载及 Short Fuse 交叉一致",
+          "source_name": "Evening Standard（Matt Verri）",
+          "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1300196.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Leeds 赛前伤情（T-2 刷新）：Mateo Joseph（ACL）、Joe Rodon（腘绳肌/膝）缺阵，Harry Wilson（大腿）恢复合练需评估，Bahoya（法国U21期间踝伤）有出场可能；无停赛",
+          "published_at": "2026-10-08T00:00:00Z",
+          "reliability_note": "Sports Mole 常规伤停清单栏目，逐人列明伤型与归期，可信度高",
+          "source_name": "Sports Mole（Matt Law）",
+          "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/rodon-wilson-latest-leeds-injury-suspension-list-vs-arsenal_606374.html",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+      "limitations": [
+        "开赛约2小时前官方首发未公布，Havertz/Konsa/White 等疑问名单需临近开赛才能确认；若多名防线疑问齐缺，Arsenal 防守稳定性受损",
+        "国际比赛日导致双方均无周中欧战体能负荷，但 Arsenal 多名国脚带伤回归（Rice/Konsa/Havertz/Dowman/Tzolis 均退出国家队），疲劳累积难以量化"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5009005",
+      "phase": "T2",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-10T09:33:00Z",
+      "status": "PENDING",
+      "summary": "Arsenal 主场对 Leeds 的 H2H 压倒性优势（近6次全胜、上赛季主场5-0）+ 卫冕冠军整体实力与 Gyökeres/Saka 状态支撑 home 排序第一；Leeds 虽不败但3平且客场对强队攻坚乏力。风险点是 Arsenal 国际比赛日后伤兵满营（Saliba/Tzolis 缺阵、Havertz/Konsa 存疑）与布莱顿惨败后的状态波动，故 confidence 取 medium 而非 high。市场价 home≈0.68 与评估 aligned。missing-signals 必查项已刷新：教练 H2H（已覆盖）、双方近况信号（已入 contrary_case）、周中欧战负荷（本次为国际比赛日窗口，无周中欧战，已确认）。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:0a9f4b8e4ba5e5a4",
+    "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+    "cutoff_at": "2026-10-10T09:33:00+00:00",
+    "judged": false,
+    "market_id": "5009005"
+  },
   "daily-20261009T000502Z-m006|5009006|2026-10-09T00:11:42+00:00": {
     "case": {
       "case_hash": "sha256:cac77092ee7ff36e",
@@ -3323,6 +3390,382 @@
     "judged": false,
     "market_id": "5057111"
   },
+  "daily-20261010T000328Z-m010|5062293|2026-10-10T00:06:13+00:00": {
+    "case": {
+      "case_hash": "sha256:4f0ed7c99888fa1d",
+      "case_id": "daily-20261010T000328Z-m010",
+      "confidence": "medium",
+      "contrary_case": "Auxerre arrives with momentum from back-to-back wins and Rennes just suffered a humiliating 0-4 defeat to Lyon. If Rennes' defensive fragility persists and Auxerre's compact counter-attacking setup exploits it, an away upset or draw is plausible. Auxerre's Elo deficit is partly a carryover from prior season; their current trajectory may be undervalued by stale data. No injury or lineup data available to confirm Rennes' full strength.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:06:13.925932+00:00",
+      "evidence": [
+        {
+          "claim": "Rennes holds a significant Elo advantage over Auxerre (1628.42 vs 1467.86, gap of ~161 points), suggesting a substantially stronger team baseline",
+          "published_at": "2026-09-13T03:24:18Z",
+          "reliability_note": "Elo computed from match results; observed 2026-09-13, nearly 4 weeks before kickoff, may not capture recent form changes",
+          "source_name": "computed-elo",
+          "source_url": "https://feature-snapshot.local/elo",
+          "supports": "home"
+        },
+        {
+          "claim": "Rennes recent form (last 10): 6W-1D-3L with 18 goals for, 18 against; includes wins over Marseille, Angers, Le Mans, and a draw with PSG",
+          "published_at": "2026-09-19T19:45:00Z",
+          "reliability_note": "Last observed match 2026-09-19 (Lyon 0-4 loss); form window spans 2025-26 and 2026-27 seasons",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Auxerre recent form (last 10): 5W-1D-4L with 18 goals for, 19 against; includes heavy losses to Lens (2-5), Angers (1-3), Lyon (1-3)",
+          "published_at": "2026-09-20T14:00:00Z",
+          "reliability_note": "Auxerre shows vulnerability against stronger opponents; defensive record weaker than Rennes",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "away"
+        },
+        {
+          "claim": "Rennes home record in snapshot: 2W-1D-0L at home (Marseille W, Le Mans W, PSG D) with 6 goals for, 4 against",
+          "published_at": "2026-09-11T19:45:00Z",
+          "reliability_note": "Home advantage evident in 2026-27 season matches; small sample size",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Auxerre away record in snapshot: 1W-0D-3L away from home (Lyon L, Lens L, Lille W in May 2026) with 5 goals for, 11 against",
+          "published_at": "2026-09-04T18:00:00Z",
+          "reliability_note": "Auxerre struggles away against top-half teams; heavy defeats to Lens and Lyon",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Rennes suffered a heavy 0-4 defeat to Lyon in their most recent observed match (2026-09-19), indicating potential defensive vulnerability or form dip",
+          "published_at": "2026-09-19T19:45:00Z",
+          "reliability_note": "Most recent data point suggests Rennes may be entering a rough patch; contradicts pure Elo-based assessment",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "draw"
+        },
+        {
+          "claim": "Auxerre won their two most recent observed matches (2-1 vs Brest, 1-0 vs Nice) suggesting upward momentum entering this fixture",
+          "published_at": "2026-09-20T14:00:00Z",
+          "reliability_note": "Small sample; wins against mid-table opponents, not top-tier teams",
+          "source_name": "feature-snapshot-recent-form",
+          "source_url": "https://feature-snapshot.local/recent-form",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20261010T000328Z-m010",
+      "limitations": [
+        "Feature snapshot Elo data observed at 2026-09-13, nearly 4 weeks stale relative to kickoff (2026-10-11); may not reflect current team strength",
+        "No injury data available at decision time (injuries field null with reason 'no_injuries_observation_visible_at_decision_at')",
+        "No lineup data available at decision time (lineups field null with reason 'no_lineups_observation_visible_at_decision_at')",
+        "Recent form window includes 5 matches from 2025-26 season (May 2026) mixed with 2026-27 season matches; cross-season comparability limited",
+        "External web sources unavailable during research; analysis relies solely on provided feature snapshot"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5062293",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-10T00:06:13.925932Z",
+      "status": "PENDING",
+      "summary": "Rennes is the clear favorite based on Elo advantage (~161 points), superior squad baseline, and strong home form in 2026-27 (unbeaten at home with a PSG draw). However, their most recent match was a 0-4 thrashing by Lyon, and Auxerre enters on a two-game winning streak. The Elo data is nearly 4 weeks stale and no injury/lineup information is available. Medium confidence in home win at 0.52, with draw at 0.26 and away at 0.22 reflecting Rennes' recent stumble and Auxerre's momentum.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:4f0ed7c99888fa1d",
+    "case_id": "daily-20261010T000328Z-m010",
+    "cutoff_at": "2026-10-10T00:06:13.925932+00:00",
+    "judged": false,
+    "market_id": "5062293"
+  },
+  "daily-20261010T000328Z-m011|5062298|2026-10-10T00:19:57+00:00": {
+    "case": {
+      "case_hash": "sha256:d739dfa89ad47bc8",
+      "case_id": "daily-20261010T000328Z-m011",
+      "confidence": "medium",
+      "contrary_case": "Schalke has already shown this season they can grind out clean-sheet draws against superior opposition (0-0 vs Bayern) and win away (3-1 at Union Berlin); their defensive resilience plus Freiburg's ~3-week competition layoff (last league match 2026-09-19) creates a plausible path to a draw or even an away smash-and-grab. Freiburg's glittering 12-goals-in-4 start has come against mid/lower-table sides and their Elo edge is measured on stale data that predates this season.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:19:57.232840+00:00",
+      "evidence": [
+        {
+          "claim": "Elo gap favors Freiburg by ~137 points (1564.46 vs 1427.51, computed-elo), a strong home-side rating edge",
+          "published_at": "2026-09-13T03:24:18.411642Z",
+          "reliability_note": "computed-elo provider, observed 2026-09-13 — nearly one month stale at decision time; does not capture September/October results",
+          "source_name": "FootballFeatureSnapshotV1 computed-elo (decision_at cutoff)",
+          "source_url": "fixture://fx-ger-1-2026-27-freiburg-vs-schalke-04-league#elo",
+          "supports": "home"
+        },
+        {
+          "claim": "Freiburg's current-season form is excellent: 3 wins and 1 draw in 4 Bundesliga matches (4-1 W vs Werder, 1-0 W at Paderborn, 5-0 W vs Gladbach, 2-2 D at Frankfurt), 12 goals for / 3 against",
+          "published_at": "2026-09-19T14:30:00Z",
+          "reliability_note": "point-in-time league results from feature snapshot; last observed match 2026-09-19, ~3 weeks before kickoff — potential international-break staleness",
+          "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at cutoff)",
+          "source_url": "fixture://fx-ger-1-2026-27-freiburg-vs-schalke-04-league#home-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Schalke's 2026-27 Bundesliga start is modest: 1 win, 2 draws, 1 loss (0-3 L at Augsburg, 0-0 D vs Bayern, 3-1 W at Union Berlin, 0-0 D vs Elversberg), 3 goals for / 4 against in 4 matches",
+          "published_at": "2026-09-20T16:30:00Z",
+          "reliability_note": "point-in-time league results; 0-0 vs Bayern and away win at Union show defensive competitiveness, tempering the away-side pessimism",
+          "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at cutoff)",
+          "source_url": "fixture://fx-ger-1-2026-27-freiburg-vs-schalke-04-league#away-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Schalke draw at a high rate in the current season (2 draws in 4 league matches, incl. clean-sheet draws vs Bayern and Elversberg), making the draw a material outcome",
+          "published_at": "2026-09-20T16:30:00Z",
+          "reliability_note": "small sample (4 matches); draw share 0.5 in-sample exceeds long-run Bundesliga baseline ~0.25",
+          "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at cutoff)",
+          "source_url": "fixture://fx-ger-1-2026-27-freiburg-vs-schalke-04-league#away-form",
+          "supports": "draw"
+        },
+        {
+          "claim": "Last head-to-head in the snapshot: Freiburg beat Schalke 4-0 at home (2023-04-23 Bundesliga)",
+          "published_at": "2023-04-23T14:30:00Z",
+          "reliability_note": "stale H2H (2022-23 season, both squads likely substantially changed); directional value only",
+          "source_name": "FootballFeatureSnapshotV1 recent_form match history",
+          "source_url": "fixture://fx-ger-1-2022-23-freiburg-vs-schalke-04-league",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20261010T000328Z-m011",
+      "limitations": [
+        "injuries data null at decision time (no_injuries_observation_visible_at_decision_at) — cannot verify squad availability",
+        "lineups not yet published at decision time — rotation risk unquantified",
+        "Schalke recent_form window mixes 2026-27 season (4 matches) with 2022-23 Bundesliga data (6 matches), inflating goals_against; the derived form aggregates cross-era matches of unequal relevance",
+        "Elo observed_at 2026-09-13, nearly a month stale relative to decision_at 2026-10-10"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5062298",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-10T00:19:57.232840Z",
+      "status": "PENDING",
+      "summary": "Freiburg host Schalke as clear but not overwhelming favorites: a ~137-point Elo gap, a perfect current-season home record (3W1D, 12:3 goals) versus a newly-promoted-profile Schalke side with 1W2D1L. Home win 0.55, draw 0.27, away 0.18, medium confidence — probabilities trimmed from a purer form-based read because injuries/lineups are unobserved, the snapshot's Schalke form window is contaminated with 2022-23 data, and Schalke's clean-sheet draw capability (Bayern 0-0) elevates draw risk above baseline.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:d739dfa89ad47bc8",
+    "case_id": "daily-20261010T000328Z-m011",
+    "cutoff_at": "2026-10-10T00:19:57.232840+00:00",
+    "judged": false,
+    "market_id": "5062298"
+  },
+  "daily-20261010T000328Z-m013|5057123|2026-10-10T00:24:01+00:00": {
+    "case": {
+      "case_hash": "sha256:bccebffc8507e789",
+      "case_id": "daily-20261010T000328Z-m013",
+      "confidence": "low",
+      "contrary_case": "Sassuolo at home in a sold-out Mapei Stadium with strong fan energy is a classic promoted-side upset setup; AC Milan have a documented history of inconsistency and dropped points away to motivated mid/lower-table opponents, and without verified 2026-27 form, injury, or lineup data a Milan slump or Sassuolo early-season momentum cannot be ruled out - a draw or narrow home result is well within range.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:24:01.219023+00:00",
+      "evidence": [
+        {
+          "claim": "Sassuolo's official site confirms the Sassuolo-Milan Serie A home fixture at Mapei Stadium with high ticket demand (Tribuna Nord sold out, low availability elsewhere) ahead of the October 11, 2026 match.",
+          "published_at": "2026-10-06T00:00:00Z",
+          "reliability_note": "Official club site, reliable for fixture logistics; ticket-demand item retrieved via Bing search snippet, page not fully rendered.",
+          "source_name": "US Sassuolo Calcio official website",
+          "source_url": "https://www.sassuolocalcio.it/",
+          "supports": null
+        },
+        {
+          "claim": "Soccerway confirms Sassuolo competes in Italy (Serie A 2026-27 season context) and hosts matches at Mapei Stadium - Citta del Tricolore, Reggio Emilia (capacity 21,525).",
+          "published_at": "2026-10-10T00:23:25Z",
+          "reliability_note": "Direct fetch succeeded but dynamic results/standings tables did not render; only venue and league-affiliation info could be verified.",
+          "source_name": "Soccerway (team profile)",
+          "source_url": "https://www.soccerway.com/team/sassuolo/QDdvI0zl/",
+          "supports": null
+        }
+      ],
+      "id": "daily-20261010T000328Z-m013",
+      "limitations": [
+        "Web search tool repeatedly timed out and multiple stats sources (fbref, forebet, sofascore API, wikipedia) were blocked or returned 403 during this task window; no current-season form, standings, injury or lineup data could be retrieved",
+        "Probabilities rest on structural priors (Serie A squad-quality gap between AC Milan and promoted/second-tier-recent Sassuolo, historical H2H dominance by Milan) rather than verified 2026-27 match data",
+        "No head-to-head, Elo, or injury verification was possible within the time budget; confidence deliberately downgraded to low"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5057123",
+      "phase": "T24",
+      "ranking": [
+        "away",
+        "draw",
+        "home"
+      ],
+      "researched_at": "2026-10-10T00:24:01.219023Z",
+      "status": "PENDING",
+      "summary": "Serie A 2026-27 matchday fixture: Sassuolo (home, Mapei Stadium) vs AC Milan on 2026-10-11T16:00Z. Evidence gathering was severely degraded (search timeouts, blocked stats sites); the forecast is a prior-driven estimate: AC Milan carry a large squad-quality and historical-H2H advantage over recently-promoted Sassuolo, supporting away ~0.55, draw ~0.26, home ~0.19, with low confidence reflecting the absence of verified current-season form, injury, and tactical data.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:bccebffc8507e789",
+    "case_id": "daily-20261010T000328Z-m013",
+    "cutoff_at": "2026-10-10T00:24:01.219023+00:00",
+    "judged": false,
+    "market_id": "5057123"
+  },
+  "daily-20261010T000328Z-m014|5065315|2026-10-10T00:08:55+00:00": {
+    "case": {
+      "case_hash": "sha256:04e0cb0a1fefad06",
+      "case_id": "daily-20261010T000328Z-m014",
+      "confidence": "medium",
+      "contrary_case": "Osasuna could frustrate Betis with a low-block defensive setup, aiming for a draw. Betis' attack has been relatively modest (9 goals in 7 games) and could struggle to break down a disciplined defense. Osasuna may also be motivated to fight for points given their precarious league position. Any complacency from the higher-placed Betis side could allow Osasuna to capitalize on counter-attacks or set-pieces.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:08:55.025473+00:00",
+      "evidence": [
+        {
+          "claim": "Real Betis sits 3rd in La Liga 2026/27 with 16 points from 7 matches (5W-1D-1L), demonstrating strong early-season form",
+          "published_at": "2026-10-10T00:07:42Z",
+          "reliability_note": null,
+          "source_name": "La Liga Official",
+          "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+          "supports": "home"
+        },
+        {
+          "claim": "CA Osasuna is 14th in La Liga with only 8 points from 7 matches (2W-2D-3L), struggling near the relegation zone",
+          "published_at": "2026-10-10T00:07:42Z",
+          "reliability_note": null,
+          "source_name": "La Liga Official",
+          "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+          "supports": "home"
+        },
+        {
+          "claim": "Real Betis has a solid defensive record with only 7 goals conceded in 7 matches (GD +2)",
+          "published_at": "2026-10-10T00:07:42Z",
+          "reliability_note": null,
+          "source_name": "La Liga Official",
+          "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+          "supports": "home"
+        },
+        {
+          "claim": "CA Osasuna has a poor defensive record with 13 goals conceded and only 6 scored (GD -7), indicating struggles at both ends",
+          "published_at": "2026-10-10T00:07:42Z",
+          "reliability_note": null,
+          "source_name": "La Liga Official",
+          "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+          "supports": "home"
+        },
+        {
+          "claim": "The match is played at Estadio Olimpico de la Cartuja, Real Betis' home stadium, giving them home advantage",
+          "published_at": "2026-10-10T00:06:16Z",
+          "reliability_note": null,
+          "source_name": "Sky Sports",
+          "source_url": "https://www.skysports.com/football/real-betis-vs-osasuna/5793259324764128232",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20261010T000328Z-m014",
+      "limitations": [
+        "Limited access to detailed recent form data beyond league standings",
+        "No confirmed injury/suspension news available at research time",
+        "H2H history not fully verified for current season context"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5065315",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-10T00:08:55.025473Z",
+      "status": "PENDING",
+      "summary": "Real Betis enters this match as clear favorites based on strong early-season form (3rd place, 16 pts) versus Osasuna's struggles (14th place, 8 pts). Betis has been defensively solid at home, while Osasuna has leaked goals away. The 8-point gap and contrasting goal differences (+2 vs -7) reflect the quality gap. However, Betis' modest attacking output (9 goals in 7 games) suggests this may not be a high-scoring affair, and Osasuna's desperation for points could make them competitive. Medium confidence due to limited access to detailed form and injury data.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:04e0cb0a1fefad06",
+    "case_id": "daily-20261010T000328Z-m014",
+    "cutoff_at": "2026-10-10T00:08:55.025473+00:00",
+    "judged": false,
+    "market_id": "5065315"
+  },
+  "daily-20261010T000328Z-m016|5057134|2026-10-10T00:19:12+00:00": {
+    "case": {
+      "case_hash": "sha256:397e52d5d90e57db",
+      "case_id": "daily-20261010T000328Z-m016",
+      "confidence": "medium",
+      "contrary_case": "Cagliari are the form side of this fixture: 4th in Serie A with 4 wins from 5, four clean sheets, and wins over Atalanta (away) and Udinese (away) in the current snapshot window, whereas Juventus have already lost away to Sassuolo and are balancing a Europa League campaign. At the Sardegna Arena — historically one of the tougher away trips in Serie A — Cagliari's defensive solidity (2 goals conceded in 5) could neutralize Juventus's attack, and Juventus's away profile in this window (1W-1D-1L on the road last three away matches in 2026-27) is far from dominant. A Cagliari win or a low-scoring draw is a genuinely live outcome; the ~211-point Elo gap reflects historical class, not current-season form, and may overstate Juventus.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:19:12.279830+00:00",
+      "evidence": [
+        {
+          "claim": "Elo gap strongly favors Juventus: computed-elo 1681.52 (away, Juventus) vs 1470.20 (home, Cagliari), a difference of ~211 points; at neutral terms this maps to an expected win margin of roughly +0.6 goals for Juventus, adjusted for Cagliari home advantage (~+0.3) leaving a net edge to the away side.",
+          "published_at": "2026-09-13T03:24:18.411642Z",
+          "reliability_note": "Internal computed-elo provider from the delegated feature snapshot (input_refs football_feature_snapshot_v1); point-in-time observation, slightly stale (~4 weeks before decision_at).",
+          "source_name": "auto-polymarket-trader computed-elo (feature snapshot fx-ita-1-2026-27-cagliari-vs-juventus-league)",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/elo",
+          "supports": "away"
+        },
+        {
+          "claim": "Serie A table after 5 rounds (as of 2026-09-20): Cagliari 4th with 4W-0D-1L, 12 pts, only 2 goals conceded (+3 GD); Juventus 7th with 3W-1D-1L, 10 pts. Cagliari's start is outstanding and their defense is exceptionally tight.",
+          "published_at": "2026-10-10T00:12:20Z",
+          "reliability_note": "Sky Sports Serie A table page, retrieved 2026-10-10T00:12:20Z; table last updated 2026-09-20 per page header, so it reflects the same 5-round state as the feature snapshot window.",
+          "source_name": "Sky Sports — Italian Serie A Table",
+          "source_url": "https://www.skysports.com/serie-a-table",
+          "supports": "home"
+        },
+        {
+          "claim": "Cagliari 2026-27 season form: 4 wins and 1 loss in 5 league matches (W vs Udinese 1-0, W at Atalanta 2-1, W vs Lecce 1-0, L vs Inter 0-1, W at Parma 1-0) — four clean sheets and the only defeat by a single goal to league leaders Inter.",
+          "published_at": "2026-09-19T14:00:00Z",
+          "reliability_note": "Derived from the delegated feature snapshot's recent_form match list (cagliari), last observation 2026-09-19; fully consistent with the Sky Sports table.",
+          "source_name": "auto-polymarket-trader feature snapshot (cagliari recent_form, window=10, current-season subset)",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/cagliari-recent-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Juventus 2026-27 season form: 3W-1D-1L in 5 league matches (W vs Atalanta 2-0, L at Sassuolo 2-3, D vs Milan 1-1, W vs Parma 2-0, W at Frosinone 1-0) — solid but with a notable away defeat at Sassuolo; also competing in the Europa League (won opening match 5-0), adding fixture congestion.",
+          "published_at": "2026-09-20T17:00:00Z",
+          "reliability_note": "League form from the delegated feature snapshot (juventus recent_form); Europa League detail from Sky Sports Juventus page (table last updated 2026-09-18).",
+          "source_name": "auto-polymarket-trader feature snapshot (juventus recent_form) + Sky Sports Juventus page",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/juventus-recent-form",
+          "supports": "draw"
+        },
+        {
+          "claim": "Match confirmed: Cagliari vs Juventus, Serie A, Sunday 11 October 2026 19:45 UK kick-off at Sardegna Arena (Unipol Dome) — Cagliari at home.",
+          "published_at": "2026-10-10T00:12:33Z",
+          "reliability_note": "Sky Sports fixture page; venue and date confirmed. Home advantage for Cagliari at Sardegna Arena (traditionally a difficult away trip, travel + hostile crowd factor).",
+          "source_name": "Sky Sports — Cagliari vs Juventus fixture page",
+          "source_url": "https://www.skysports.com/football/cagliari-vs-juventus/6289595062790406232",
+          "supports": null
+        }
+      ],
+      "id": "daily-20261010T000328Z-m016",
+      "limitations": [
+        "No injury/suspension data visible at decision time (injuries null in feature snapshot)",
+        "No confirmed lineups at decision time (lineups null in feature snapshot)",
+        "Elo observations dated 2026-09-13, ~1 month stale relative to decision_at",
+        "web_search provider unavailable during this run; external evidence limited to Sky Sports pages (league table, fixture confirmation); no preview-based H2H detail retrieved"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5057134",
+      "phase": "T24",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-10-10T00:19:12.279830Z",
+      "status": "PENDING",
+      "summary": "Juventus are favored primarily on class/Elo (gap ~211 points), but the 2026-27 season evidence cuts the other way: Cagliari sit 4th with an elite defense (4 clean sheets in 5, only loss 0-1 to Inter) while Juventus sit 7th with an away defeat at Sassuolo and Europa League fixture load. Blending the Elo prior with current form and Cagliari's home advantage yields away 0.44 / home 0.28 / draw 0.28 — a modest Juventus edge rather than a strong favorite. No vetoes; confidence medium because the two evidence families (historical class vs current form) point in opposite directions and injury/lineup data were unavailable at decision time.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:397e52d5d90e57db",
+    "case_id": "daily-20261010T000328Z-m016",
+    "cutoff_at": "2026-10-10T00:19:12.279830+00:00",
+    "judged": false,
+    "market_id": "5057134"
+  },
   "edge-sized-v2:20260920T000421Z:4312337|4312337|2026-09-20T00:07:18+00:00": {
     "case": {
       "case_hash": "sha256:ba89bf82f659fd3d",
@@ -3606,6 +4049,82 @@
     "cutoff_at": "2026-10-09T00:07:45.816178+00:00",
     "judged": false,
     "market_id": "5015038"
+  },
+  "edge-sized-v2:20261010T000328Z:5057134|5057134|2026-10-10T00:19:12+00:00": {
+    "case": {
+      "case_hash": "sha256:4dd7d94a1e387aae",
+      "case_id": "edge-sized-v2:20261010T000328Z:5057134",
+      "confidence": "medium",
+      "contrary_case": "Cagliari are the form side of this fixture: 4th in Serie A with 4 wins from 5, four clean sheets, and wins over Atalanta (away) and Udinese (away) in the current snapshot window, whereas Juventus have already lost away to Sassuolo and are balancing a Europa League campaign. At the Sardegna Arena — historically one of the tougher away trips in Serie A — Cagliari's defensive solidity (2 goals conceded in 5) could neutralize Juventus's attack, and Juventus's away profile in this window (1W-1D-1L on the road last three away matches in 2026-27) is far from dominant. A Cagliari win or a low-scoring draw is a genuinely live outcome; the ~211-point Elo gap reflects historical class, not current-season form, and may overstate Juventus.",
+      "created_at": "2026-10-10T00:24:14.151370Z",
+      "cutoff_at": "2026-10-10T00:19:12.279830+00:00",
+      "evidence": [
+        {
+          "claim": "Elo gap strongly favors Juventus: computed-elo 1681.52 (away, Juventus) vs 1470.20 (home, Cagliari), a difference of ~211 points; at neutral terms this maps to an expected win margin of roughly +0.6 goals for Juventus, adjusted for Cagliari home advantage (~+0.3) leaving a net edge to the away side.",
+          "published_at": "2026-09-13T03:24:18.411642Z",
+          "reliability_note": "Internal computed-elo provider from the delegated feature snapshot (input_refs football_feature_snapshot_v1); point-in-time observation, slightly stale (~4 weeks before decision_at).",
+          "source_name": "auto-polymarket-trader computed-elo (feature snapshot fx-ita-1-2026-27-cagliari-vs-juventus-league)",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/elo",
+          "supports": "away"
+        },
+        {
+          "claim": "Serie A table after 5 rounds (as of 2026-09-20): Cagliari 4th with 4W-0D-1L, 12 pts, only 2 goals conceded (+3 GD); Juventus 7th with 3W-1D-1L, 10 pts. Cagliari's start is outstanding and their defense is exceptionally tight.",
+          "published_at": "2026-10-10T00:12:20Z",
+          "reliability_note": "Sky Sports Serie A table page, retrieved 2026-10-10T00:12:20Z; table last updated 2026-09-20 per page header, so it reflects the same 5-round state as the feature snapshot window.",
+          "source_name": "Sky Sports — Italian Serie A Table",
+          "source_url": "https://www.skysports.com/serie-a-table",
+          "supports": "home"
+        },
+        {
+          "claim": "Cagliari 2026-27 season form: 4 wins and 1 loss in 5 league matches (W vs Udinese 1-0, W at Atalanta 2-1, W vs Lecce 1-0, L vs Inter 0-1, W at Parma 1-0) — four clean sheets and the only defeat by a single goal to league leaders Inter.",
+          "published_at": "2026-09-19T14:00:00Z",
+          "reliability_note": "Derived from the delegated feature snapshot's recent_form match list (cagliari), last observation 2026-09-19; fully consistent with the Sky Sports table.",
+          "source_name": "auto-polymarket-trader feature snapshot (cagliari recent_form, window=10, current-season subset)",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/cagliari-recent-form",
+          "supports": "home"
+        },
+        {
+          "claim": "Juventus 2026-27 season form: 3W-1D-1L in 5 league matches (W vs Atalanta 2-0, L at Sassuolo 2-3, D vs Milan 1-1, W vs Parma 2-0, W at Frosinone 1-0) — solid but with a notable away defeat at Sassuolo; also competing in the Europa League (won opening match 5-0), adding fixture congestion.",
+          "published_at": "2026-09-20T17:00:00Z",
+          "reliability_note": "League form from the delegated feature snapshot (juventus recent_form); Europa League detail from Sky Sports Juventus page (table last updated 2026-09-18).",
+          "source_name": "auto-polymarket-trader feature snapshot (juventus recent_form) + Sky Sports Juventus page",
+          "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-cagliari-vs-juventus-league/juventus-recent-form",
+          "supports": "draw"
+        },
+        {
+          "claim": "Match confirmed: Cagliari vs Juventus, Serie A, Sunday 11 October 2026 19:45 UK kick-off at Sardegna Arena (Unipol Dome) — Cagliari at home.",
+          "published_at": "2026-10-10T00:12:33Z",
+          "reliability_note": "Sky Sports fixture page; venue and date confirmed. Home advantage for Cagliari at Sardegna Arena (traditionally a difficult away trip, travel + hostile crowd factor).",
+          "source_name": "Sky Sports — Cagliari vs Juventus fixture page",
+          "source_url": "https://www.skysports.com/football/cagliari-vs-juventus/6289595062790406232",
+          "supports": null
+        }
+      ],
+      "forecast_probabilities": {
+        "away": "0.44",
+        "draw": "0.28",
+        "home": "0.28"
+      },
+      "id": "edge-sized-v2:20261010T000328Z:5057134",
+      "limitations": [
+        "No injury/suspension data visible at decision time (injuries null in feature snapshot)",
+        "No confirmed lineups at decision time (lineups null in feature snapshot)",
+        "Elo observations dated 2026-09-13, ~1 month stale relative to decision_at",
+        "web_search provider unavailable during this run; external evidence limited to Sky Sports pages (league table, fixture confirmation); no preview-based H2H detail retrieved"
+      ],
+      "market_id": "5057134",
+      "phase": "T24",
+      "researched_at": "2026-10-10T00:19:12.279830Z",
+      "status": "PENDING",
+      "summary": "Juventus are favored primarily on class/Elo (gap ~211 points), but the 2026-27 season evidence cuts the other way: Cagliari sit 4th with an elite defense (4 clean sheets in 5, only loss 0-1 to Inter) while Juventus sit 7th with an away defeat at Sassuolo and Europa League fixture load. Blending the Elo prior with current form and Cagliari's home advantage yields away 0.44 / home 0.28 / draw 0.28 — a modest Juventus edge rather than a strong favorite. No vetoes; confidence medium because the two evidence families (historical class vs current form) point in opposite directions and injury/lineup data were unavailable at decision time.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:4dd7d94a1e387aae",
+    "case_id": "edge-sized-v2:20261010T000328Z:5057134",
+    "cutoff_at": "2026-10-10T00:19:12.279830+00:00",
+    "judged": false,
+    "market_id": "5057134"
   },
   "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490|4319490|2026-09-20T12:05:17+00:00": {
     "case": {

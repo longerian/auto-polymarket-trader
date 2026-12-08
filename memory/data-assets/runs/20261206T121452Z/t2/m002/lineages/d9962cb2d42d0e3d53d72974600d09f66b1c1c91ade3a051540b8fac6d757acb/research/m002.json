@@ -1,0 +1,73 @@
+{
+  "market_id": "7458422",
+  "researched_at": "2026-12-07T17:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fiorentina miss three defenders (Pongračić, Viery, Parisi) through injury; no suspensions; De Gea recovered from the knock sustained at Udinese and starts. Cagliari miss Kofler (right-knee overload, did not travel), Mina, Felici (ACL) and Liteta; no suspensions. Official squad list issued by Pisacane on 2026-12-06.",
+      "source_url": "https://www.direttafanta.com/fiorentina-cagliari-le-probabili-formazioni-de-gea-in-dubbio-vanoli-punta-su-mastantuono-e-pellegrino/",
+      "source_name": "DirettaFanta",
+      "published_at": "2026-12-07T08:39:53Z",
+      "supports": "home",
+      "reliability_note": "Italian fantasy-football news portal aggregating official squad lists; cross-confirmed by Gazzetta dello Sport probabili formazioni page (2026-12-05) and Cagliari club-press report on cagliaricalcio-news.it (2026-12-06T18:46:24Z) listing the same absentees"
+    },
+    {
+      "claim": "Latest probable lineups (published matchday morning): Fiorentina 4-2-3-1 De Gea; Jimenez, Dragusin, Ranieri, Joao Mario; Ndour, Oulai; Mastantuono, P. Gonçalves, Njie; Pellegrino. Cagliari 4-4-2 Caprile; Zè Pedro, Deiola, Rodriguez, Obert; Adopo, Winks, Romano, Fadera; Maldini, Mendy. No late lineup shocks; both sides field their strongest available elevens.",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-fiorentina-cagliari-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/blt8c7b842d9675fdb2",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-12-07T16:52:28Z",
+      "supports": "home",
+      "reliability_note": "Goal.com Italy matchday lineup feed, consistent with Tuttosport, La Nazione and Sportal probable XIs published 2026-12-07; independent publisher cross-check"
+    },
+    {
+      "claim": "Serie A table after 13 rounds: Fiorentina 16th with 9 points (2W 3D 8L, 17:29); Cagliari 12th with 16 points (5W 1D 7L, 10:18). Cagliari sit 7 points clear of Fiorentina but arrive in deep form slump: 3 points from their last seven league games (six defeats), including a 0-1 home loss to Milan on 2026-11-30.",
+      "source_url": "https://sport.sky.it/calcio/serie-a/classifica-serie-a-2026-2027",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-12-06T21:34:50Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport official standings page; Cagliari slump cross-confirmed by La Nuova Sardegna (2026-12-01, six defeats in last seven) and calciocasteddu.it (2026-12-01)"
+    },
+    {
+      "claim": "Fiorentina's home record is dire: zero wins in nine straight Franchi league games (last home win 2026-04-13 vs Lazio); this season 3 draws + 3 defeats at home, only 7 goals in 6 home games. The market's home favouritism rests on squad quality and Cagliari's collapse, not home form.",
+      "source_url": "https://www.violanews.com/statistiche/nazione-fiorentina-in-casa-il-rullino-di-marcia-e-preoccupante-tutti-i-numeri/",
+      "source_name": "Viola News (La Nazione network)",
+      "published_at": "2026-12-07T10:15:36Z",
+      "supports": "draw",
+      "reliability_note": "Fiorentina-focused local outlet with detailed home-form stats; cross-confirmed by bet365 IT match preview (2026-12-04) and La Nazione/LaViola 238-days-without-home-win pieces"
+    },
+    {
+      "claim": "Head-to-head: last five Serie A meetings Fiorentina 2W 2D 1L; Cagliari won the most recent Franchi meeting 2-1 on 2026-01-24 and drew 1-1 in Cagliari 2025-08-24 — Cagliari are unbeaten in the last two H2H games.",
+      "source_url": "https://news.bet365.it/it-it/article/cp-fiorentina-cagliari-data-orario-probabili-formazioni-statistiche-precedenti-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026120414372200995",
+      "source_name": "bet365 Italia match preview",
+      "published_at": "2026-12-04T14:48:25Z",
+      "supports": "away",
+      "reliability_note": "Bookmaker preview with dated H2H list, matching AiScore and footlive H2H databases; used only for factual H2H record, not for its betting opinion"
+    },
+    {
+      "claim": "Bookmakers price Fiorentina around 1.70 for the home win (Agipronews 2026-12-06), consistent with the market's 0.57/0.58 yes-ask for home, 0.24/0.25 draw, 0.18/0.19 away; Polymarket pricing matches the Italian book consensus, no exploitable divergence.",
+      "source_url": "https://www.agipronews.it/scommesse/serie-a-lunedi-di-salvezza-la-fiorentina-170-contro-il-cagliari-puo-sfatare-il-tabu-franchi-in-quota-venezia-in-pole-su-un-sassuolo-in-crisi",
+      "source_name": "Agipronews (ENI betting news)",
+      "published_at": "2026-12-06T13:08:30Z",
+      "supports": "home",
+      "reliability_note": "Italian odds-aggregation news wire; used only as market-consistency cross-check"
+    },
+    {
+      "claim": "Vanoli's job is reportedly on the line for this match (Gazzetta sack-odds piece: decisive game vs Cagliari), Fiorentina only 4 points from 18th place — must-win motivation with home crowd; both teams rested since Nov 30/Dec 1, no midweek European travel, clear evening in Florence (about 8°C at kickoff, no precipitation, light wind) — no material weather or travel effect.",
+      "source_url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/01-12-2026/quote-fiorentina-esonero-vanoli-decisivo-il-cagliari-82496.shtml",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-12-01T09:23:54Z",
+      "supports": "home",
+      "reliability_note": "Italy's leading sports daily; weather cross-checked with 3B Meteo/ilMeteo Florence forecasts for 2026-12-07 evening (clear, no rain)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting lineups are confirmed only about 1h before kickoff; probable XIs used here are the most recent matchday-morning versions from three independent outlets but a late change (De Gea was flagged as doubtful earlier in the week before being cleared) cannot be fully excluded",
+    "No independent xG data source retrievable (legaseriea.it and whoscored.com not fetchable from this environment); form assessment relies on standings, results lists and local reporting",
+    "Cagliari's away-only split form was not separately retrievable; their overall 7-game slump (3 points) is used as proxy"
+  ],
+  "contrary_case": "Fiorentina have not won any of their last nine home league games (0W 3D 3L at the Franchi this season, only 7 home goals), Cagliari won the last head-to-head at this exact stadium 2-1 in January 2026 and are unbeaten in the last two H2H meetings, and Cagliari sit 7 points above Fiorentina in the table. A draw — priced 0.24/0.25 — would extend both the Franchi taboo and Cagliari's own winless streak, and the must-win pressure can cut both ways for a side that has repeatedly failed to convert home territory into results.",
+  "summary": "Fiorentina are clear market favourites (about 0.57 home, in line with bookmaker 1.70) on the strength of a much deeper available squad, Cagliari's severe form collapse (3 points from the last 7 games, six defeats) and a genuine must-win context under threat of Vanoli's dismissal. T-2 refresh confirms no suspensions on either side; Fiorentina miss only peripheral defenders (Pongračić, Viery, Parisi) with De Gea fit to start, while Cagliari travel without Kofler, Mina, Felici and Liteta. Weather and travel are non-material. However Fiorentina's own nine-game home winless run and Cagliari's unbeaten last-two H2H (including a 2-1 win at the Franchi) are material counter-signals, so confidence is capped at medium: ranking home > draw > away, market_consistency aligned."
+}

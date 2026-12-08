@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m019",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is well-grounded for a high-confidence home (PSG) forecast. Multiple independent sources corroborate the heavily PSG-dominant H2H (Tips.GG: 10 wins in 16; AiScore: 11 wins in 16 — a minor discrepancy in win count but same directional conclusion), and the attacking-volume gap (81 shots vs 23) plus Le Mans' key absences (top scorer Bourabaa injured, Sidibé suspended) and PSG's modest injury situation provide coherent, mutually reinforcing support. The contrary case is acknowledged honestly in the limitations (PSG's patchy domestic form, Le Mans' unbeaten run, 2-point table gap) and reflected in a reasonable ~15% draw / ~7% away allocation rather than an extreme forecast. Cited limitations are transparent, including the fixture_snapshot build failure forcing reliance on qualitative evidence. Weaknesses: minor internal H2H discrepancy (10 vs 11 wins) left unreconciled; several sources are low-to-mid-tier betting preview outlets with no reliability notes; and the 'most model consensus converges on 3-0' claim is not backed by any cited evidence. None of these rise to a WATCH-level concern — they affect precision, not the directional soundness of the ranking (home > draw > away), which the evidence amply supports. No fabricated, self-contradictory, or market-inconsistent elements detected; no veto triggers present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3b1f3aac-73ae-4fd8-8b93-125fec5b5968",
+    "run_id": "3b1f3aac-73ae-4fd8-8b93-125fec5b5968",
+    "model": "glm-5.2"
+  }
+}

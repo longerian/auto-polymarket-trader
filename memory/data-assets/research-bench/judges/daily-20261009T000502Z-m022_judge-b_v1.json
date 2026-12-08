@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m022",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-2",
+    "evidence-5"
+  ],
+  "rationale": "The research is coherent and well-supported by pre-cutoff evidence. The home-win conclusion rests primarily on a ~156-point Elo gap (evidence-0), strong overall form 8W-0D-2L (evidence-1), and dominant recent home results by 3+ goal margins (evidence-3), all internally consistent and sourced from computed/recent-form data with stated publication times before the cutoff. The ranking (home > draw > away) and 72/18/10 forecast are consistent with the stated evidence weight, and the packet acknowledges contrary signals: Villarreal's poor form (evidence-2), their high-ceiling 5-1 result (evidence-4), and Madrid's most recent loss to Atlético (evidence-5), with an explicit contrary case section. Limitations (no injury/lineup data, Elo staleness) are disclosed rather than hidden, and confidence 'high' is mildly aggressive given missing lineup data and reliance on a slightly stale Elo snapshot, but the reasoning is adequate and market-consistent. No hindsight leakage or schema violations detected. Minor deductions: all evidence derives from internal computed/form sources with no independent corroboration, and the draw/away probability split is under-justified, but these do not warrant WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:fcb74b72-b4b7-4a04-8441-64e7a375a07f",
+    "run_id": "fcb74b72-b4b7-4a04-8441-64e7a375a07f",
+    "model": "glm-5.2"
+  }
+}

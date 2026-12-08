@@ -1,0 +1,24 @@
+{
+  "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c95c9173a63876f1f3c1787431742d75315fc5b932c20104f3f0ae0aa3410930",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research packet is well-constructed and internally consistent. Core claims (Barcelona's perfect 8-match start with 36 goals, 19W-4D-0L home H2H vs Getafe in 23 meetings, Getafe's 11th-place 2W-2D-3L form with 0.7 goals/game away, ~358 Elo gap) are drawn from reputable, corroborated sources (ESPN, The Athletic, Sports Mole) with reliability notes and cross-source confirmation. Reasoning is sound: form, H2H, Elo, and squad quality all point the same direction, and the probability estimate (78/15/7) is roughly consistent with the cited Elo-implied 85-90% home win probability, slightly discounted for injuries — a defensible, conservative adjustment. Contrary factors are honestly surfaced: Barcelona's injury list (Raphinha, De Jong, Joan García, Christensen, Bardghji; Eric García suspended), Getafe's low-block under Bordalás, and post-international-break timing are all acknowledged and weighed rather than dismissed. Limitations are explicit and material (stale Elo snapshot from 2026-09-13, unresolved lineup/availability uncertainty), but none overturn the directional conclusion; they marginally increase variance. No unsupported leaps, no outcome-relevant information leakage past the cutoff, and veto_reasons is empty with no basis to add one. Only minor deduction: SoccerPunter (evidence-6) is a lower-tier source and the injury picture is provisional, preventing full confidence. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5af62dd4-aa69-4bc7-96f4-7756577fd9c9",
+    "run_id": "5af62dd4-aa69-4bc7-96f4-7756577fd9c9",
+    "model": "glm-5.2"
+  }
+}

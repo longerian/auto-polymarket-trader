@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261009T000502Z-m021",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is internally coherent and market-blind compliant. The home-side conclusion rests on convergent, independent evidence: a ~229-point Elo gap plus home advantage (evidence-0), an xG-based 100k-run simulation at ~61/20/18 closely matching the point estimate (evidence-4), and dominant historical H2H (evidence-5). Importantly, the reasoning does not ignore the contrary case: Frosinone's table position and form (evidence-2), Napoli's injury crisis (evidence-1), and poor shot conversion (evidence-3) were explicitly weighed, resulting in a tempered medium confidence rather than an overconfident Elo-only prior. Limitations are candidly disclosed (stale Elo dated 2026-09-13, injury status reconstructed from pre-kickoff news snippets with blocked direct fetches, null lineup fields in the feature snapshot), and these are flagged rather than hidden. The evidence set covers both sides of the proposition, sources are plausible and cross-attested where possible (standings consistent across OneFootball/Yahoo/forebet), and the 0.60/0.22/0.18 ranking is defensible given the inputs. Weaknesses are real (snippet-level reliance on fotmob/whoscored/oddalerts, one-month-old Elo, tipster-grade conversion stat) but they are disclosed and do not undermine the reasoning's adequacy. No veto grounds present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:64bafb27-630e-4b7f-99fa-7d84cbd3f3f9",
+    "run_id": "64bafb27-630e-4b7f-99fa-7d84cbd3f3f9",
+    "model": "glm-5.2"
+  }
+}

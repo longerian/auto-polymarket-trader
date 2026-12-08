@@ -1,0 +1,24 @@
+{
+  "case_id": "daily-20261009T000502Z-m016",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:7468f5651f975cfc0c62487aabf72f3befb239035c85c551dc26e1e36d8e0abd",
+  "label": "CLEAR",
+  "confidence": 0.86,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Eight evidence items span multiple independent, credible sources (ESPN, The Athletic, Sports Mole, statistical aggregators, an Elo snapshot), with corroboration notes where claims overlap. The core reasoning chain — Barcelona's perfect 8-match start, a 19W-4D-0L home H2H record across 23 meetings, a ~358-point Elo gap, and Getafe's weak away attack (0.7 goals/game) — robustly supports the home-first ranking. Contrary-case material (evidence-5 injuries, evidence-6 low-block tactical analysis) is present and honestly assessed rather than suppressed, and the limitations section candidly flags stale Elo data, null injury data in the feature snapshot, unpublished lineups, and increased variance from Getafe's defensive style. The probability estimate (78/15/7) is reasonably calibrated against the stated evidence, though the 78% figure is somewhat conservative relative to the 85-90% Elo-implied figure — an acceptable, even cautious, divergence given the injury cluster. No source circularity, no unsupported claims, no market-inconsistency signals, and no hindsight contamination is apparent. Minor deductions: reliance on a ~1-month-stale Elo snapshot and speculative lineup assumptions, and evidence-6 comes from a lower-tier betting-analysis source. These are limitations, not defects warranting WATCH. Materiality: evidence-0 and evidence-1 (record starts and H2H) are the load-bearing pillars; evidence-4 quantifies the strength gap; evidence-5 and evidence-6 bound the downside risk; the remaining items corroborate. All eight items materially inform the ranking or its uncertainty, so all are listed.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:908f2845-bfe0-4b0e-82c4-e75a0e0dd604",
+    "run_id": "908f2845-bfe0-4b0e-82c4-e75a0e0dd604",
+    "model": "glm-5.2"
+  }
+}

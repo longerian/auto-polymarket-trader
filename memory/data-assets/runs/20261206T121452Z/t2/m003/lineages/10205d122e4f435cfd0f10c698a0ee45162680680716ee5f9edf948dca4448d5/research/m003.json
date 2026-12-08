@@ -1,0 +1,68 @@
+{
+  "market_id": "7458069",
+  "researched_at": "2026-12-07T18:05:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sevilla es 5º con 22 puntos (6W4D4L) tras ganar 2-4 en Anoeta a la Real Sociedad (29 nov), mientras Málaga es colista (20º) con 5 puntos, sin victorias en 14 jornadas de liga y 18 partidos de LaLiga sin ganar",
+      "source_url": "https://scores24.live/es/soccer/m-05-12-2026-sevilla-malaga-cf-prediction",
+      "source_name": "Scores24 (agregador con tabla oficial LaLiga)",
+      "published_at": "2026-12-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Tabla de clasificación y forma coherentes con múltiples fuentes independientes (futbol24, oddschecker)"
+    },
+    {
+      "claim": "Málaga presenta al menos cuatro bajas confirmadas: Julen Lobete (ACL), Aarón Ochoa (meniscos), Rafa Garrido (isquiotibiales) y Dotor (lesionado en Copa, no viajó a Sevilla); Moussa Diarra también lesionado muscular. Funes citó a 24 jugadores con 21 del primer equipo",
+      "source_url": "https://www.diariosur.es/malagacf/convocatoria-malaga-partido-frente-sevilla-20261207103701-nt.html",
+      "source_name": "Diario Sur (medio local Málaga, convocatoria oficial)",
+      "published_at": "2026-12-07T09:37:01Z",
+      "supports": "home",
+      "reliability_note": "Medio local con seguimiento del Málaga CF; confirma convocatoria real del día del partido"
+    },
+    {
+      "claim": "Sevilla recupera a Fofana, Guridi, Vargas y Castrín (descansados en Copa); únicas ausencias son lesionados de larga duración: Alfon González (ACL, temporada), Carmona (temporada), Marcão y Miguel Sierra (recuperación, esperado enero). Once probable: Vlachodimos; Juan Iglesias, Castrín, Kike Salas, Suazo; Agoumé, Fofana, Guridi; Vargas, Correia, Stassin",
+      "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-sevilla-malaga-laliga-sports-20262027-onces-20261206215316-nts.html",
+      "source_name": "ABC Sevilla (Orgullo de Nervión, medio local)",
+      "published_at": "2026-12-06T20:53:16Z",
+      "supports": "home",
+      "reliability_note": "Medio local sevillista con convocatoria y prensa previa; coherente con Estadio Deportivo y bet365"
+    },
+    {
+      "claim": "Sevilla solo ha dejado portería a cero en 3 de sus últimos 5 partidos de liga en casa, y Málaga ha marcado en 3 de sus últimos 4 partidos (3-4 vs Athletic el 28 nov); Málaga ha caído por un solo gol en cada uno de sus 4 compromisos más recientes de LaLiga",
+      "source_url": "https://www.scores24.live/es/soccer/m-05-12-2026-sevilla-malaga-cf-prediction",
+      "source_name": "Scores24",
+      "supports": "draw",
+      "reliability_note": "Estadísticas de forma verificables: perfil de Málaga competitivo pero sin ganar, reduce margen pero no invierte el ranking",
+      "published_at": "2026-12-07T00:00:00Z"
+    },
+    {
+      "claim": "Sevilla tiene 3W-2D-2L en casa esta temporada (balance no dominante); sufrió derrota 1-3 ante Getafe en casa el 1 nov y solo 8 goles en 7 partidos como local",
+      "source_url": "https://www.futbol24.com/es/pronosticos-deportivos/previa/07-12-2026-sevilla-fc-malaga-cf-pronostico",
+      "source_name": "Futbol24",
+      "published_at": "2026-12-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Datos verificables de resultados locales; tempora moderadamente positivo para draw"
+    },
+    {
+      "claim": "Cuotas del mercado: favoritismo claro local ~55% (1.47-1.58), empate ~24% (4.8-4.93), victoria Málaga ~20% (7.5-8)",
+      "source_url": "https://www.wincomparator.com/es-es/pronosticos/sevilla-malaga-8586562",
+      "source_name": "Wincomparator (agregador de cuotas)",
+      "supports": "home",
+      "reliability_note": "Cuotas consistentes con mercado Polymarket 0.68/0.20/0.11; mercado alineado con evidencia"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No se pudo verificar el once inicial confirmado oficialmente (alineaciones oficiales se publican ~1h antes del kickoff); se usaron alineaciones probables de múltiples medios españoles del mismo día",
+    "Weather check: Sevilla 17-20°C con DANA/lluvia moderada en Andalucía (yellow alert), winds 13mph: condiciones jugables, sin efecto material direccional confirmado",
+    "No hay reportes de illness/virus en ninguno de los dos vestuarios según fuentes locales actuales"
+  ],
+  "contrary_case": "Sevilla no es un fortín local este año (3W-2D-2L, derrotas ante Getafe 1-3 en casa, 8 goles en 7 partidos como local); Stassin sufre sequía goleadora; Málaga, aunque colista sin victorias, ha perdido sus últimos 4 partidos por un solo gol y marcó 3 goles al Athletic — perfil de equipo competitivo que mantiene los partidos cerrados, lo que da un piso real al empate/resultado ajustado",
+  "summary": "Sevilla (5º, 22 pts) recibe al colista Málaga (5 pts, sin victorias, 4+ bajas: Lobete/Ochoa/Garrido/Dotor/Diarra y lineup de emergencia con recuperados Copa) con once titular descansado tras rotación copera. Ranking home > draw > away alineado con mercado (0.68/0.20/0.11) y cuotas (55/24/20). Confidence medium (no high): balance local de Sevilla no dominante (3W-2D-2L, xG local moderado) y Málaga pierde ajustado (últimos 4 por 1 gol) mantiene riesgo de draw; sin signals de illness/rotación severa que cambien el cuadro. Weather (DANA, lluvia moderada) jugable sin efecto material confirmado."
+}

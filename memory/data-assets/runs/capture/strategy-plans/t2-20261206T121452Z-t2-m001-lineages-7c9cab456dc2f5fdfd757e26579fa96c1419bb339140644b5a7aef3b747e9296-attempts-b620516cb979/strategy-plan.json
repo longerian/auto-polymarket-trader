@@ -1,0 +1,106 @@
+{
+  "run_id": "20261206T121452Z",
+  "created_at": "2026-12-07T15:37:00.985004Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7455106",
+      "match": "Venezia FC vs US Sassuolo Calcio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7455106",
+        "researched_at": "2026-12-07T15:36:57Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Venezia call-up list for matchday 14 (published 12/6) includes 28 players with all likely starters available; only long-term absentees are defenders Sverko (hip surgery, back mid-December) and Franjic (groin surgery, end of December) — both squad depth, not first-XI losses.",
+            "source_url": "https://www.veneziafc.it/news/i-convocati-per-venezia-fc-sassuolo",
+            "source_name": "Venezia FC official site (Italian)",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club announcement in local language; body text contains a copy-paste error referencing Bologna, but the squad list matches the Sassuolo matchday and the predicted XI; corroborated by Nicola's 12/6 press conference on the same site."
+          },
+          {
+            "claim": "Venezia in an improving run: per coach Davide Nicola's pre-match press conference (12/6), the team has been competitive across the last seven league matches, earning points and staying in games; last round (11/27) they held high-flying Bologna (8th, 22 pts) to 0-0 creating many chances. Venezia's last match was 11/27, giving ~10 days rest.",
+            "source_url": "https://www.veneziafc.it/news/la-conferenza-stampa-di-davide-nicola-x6571",
+            "source_name": "Venezia FC official press conference (Davide Nicola)",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source; post-match report of the 0-0 vs Bologna (27/11) on the same official site corroborates the result and performance description."
+          },
+          {
+            "claim": "Sassuolo missing five players for the trip to Venice: GK Turati (forced off in Thursday's Coppa Italia tie vs Juventus, confirmed absent Monday), midfielder Boloca (knee), midfielder Konè I. (tibia/fibula fracture), midfielder Adzic (season-ending knee surgery 11/26), defender Feyens/Leyens F. (ACL). Venezia by contrast has only the two long-term defensive absentees.",
+            "source_url": "https://www.fantacalcio.it/infortunati-serie-a",
+            "source_name": "Fantacalcio injury/suspension tracker (Italian)",
+            "published_at": "2026-12-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent Serie A injury tracker updated for matchday 14; player statuses cross-consistent with Venezia's official squad list and Nicola's remarks about Sassuolo's Coppa Italia rotation."
+          },
+          {
+            "claim": "Sassuolo played a Coppa Italia match on Thursday 12/3 (vs Juventus, with Turati injured in it), i.e. only ~3 days rest before Monday's game, while Venezia last played 11/27 (~10 days rest). Nicola also noted Sassuolo rested eight starters in that cup tie yet played well, indicating squad depth.",
+            "source_url": "https://www.veneziafc.it/news/la-conferenza-stampa-di-davide-nicola-x6571",
+            "source_name": "Venezia FC official press conference + Sassuolo Calcio official news",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Rest/travel asymmetry derived from published schedule: Sassuolo's own site lists the D'Aversa press conference after a Sunday morning training at MFC; cup match on 12/3 confirmed via Turati injury report."
+          },
+          {
+            "claim": "Probable lineups (Gazzetta, updated 7 Dec 09:09 local): Venezia 3-5-2 full-strength — Stankovic; Halhal, Moreno, Juan Jesus, Hainaut, Kike Pérez, Sohm, Busio, Mazzocchi; Adams, Yeboah. Sassuolo 4-3-3 — Muric; Walukiewicz, Caleta-Car, Idzes, Doig; Thorstvedt, Matic, Bajrami/Bakola; Berardi, Esposito, Laurienté. Berardi starts for Sassuolo.",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/",
+            "source_name": "La Gazzetta dello Sport probabili formazioni",
+            "published_at": "2026-12-07T08:09:00Z",
+            "supports": "home",
+            "reliability_note": "Major national sports daily, refreshed morning of matchday; lineups are probable, not official (official XIs due ~1h before kickoff)."
+          },
+          {
+            "claim": "Serie A standings after 13 rounds: Sassuolo 17th with 9 points, Venezia 20th (last) with 7 points — both deep in the relegation zone with only a 2-point gap; matchday 14 results so far keep both in the bottom three.",
+            "source_url": "https://www.fantacalcio.it/convocati-serie-a",
+            "source_name": "Fantacalcio Serie A standings/convocati",
+            "published_at": "2026-12-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent stats site; current-season form signal (contrary direction: Sassuolo marginally more points) recorded for balance."
+          },
+          {
+            "claim": "Head-to-head: the only previous Serie A meeting between the sides (2021/22, at Venezia) ended 1-4 in Sassuolo's favour; Sassuolo club's official pre-match stats also note they rank 6th in balls recovered this season.",
+            "source_url": "https://www.sassuolocalcio.it/prima-squadra/serie-a-enilive-venezia-sassuolo-statistiche-e-curiosita/",
+            "source_name": "US Sassuolo Calcio official pre-match statistics (Italian)",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official club pre-match stats page, published 5 Dec 2026; historical H2H is old (different squads/eras) and weighted accordingly."
+          },
+          {
+            "claim": "Venue weather at Venice (Penzo) for Monday evening kickoff (18:30 local): ~6°C, dry (0.0 mm precipitation all day), light wind ~5-7 km/h — no material weather impact expected.",
+            "source_url": "https://api.open-meteo.com/v1/forecast?latitude=45.4372&longitude=12.3344&hourly=temperature_2m,precipitation,wind_speed_10m&start_date=2026-12-07&end_date=2026-12-07",
+            "source_name": "Open-Meteo forecast for Venice",
+            "published_at": "2026-12-07T15:30:00Z",
+            "supports": "draw",
+            "reliability_note": "Open forecast data for the stadium coordinates; benign conditions, neutral for all outcomes."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Home/away points split for both clubs could not be retrieved from primary sources (search engines blocked for this session); total standings used instead.",
+          "Betting-aggregator previews could not be consulted due to search-engine bot blocks; contrarian price cross-check missing.",
+          "Lineups are Gazzetta 'probabili' published morning-of-match, not official club XIs; late changes possible but no same-day injury news found.",
+          "Venezia's official convocati article body contains an editorial error (mentions Bologna) while the title/squad list clearly refer to matchday 14 vs Sassuolo."
+        ],
+        "contrary_case": "Sassuolo hold 2 more points (9 vs 7), the only prior Serie A H2H at Venezia was a 4-1 Sassuolo win (2021/22), D'Aversa has installed compactness per Nicola himself, Berardi/Espo­sito/Laurienté offer proven Serie A attacking quality, and Venezia's coach openly admits his side still struggles to convert chances (recent 0-0s) — a draw or an away win is fully live, and 0.40 for the last-placed home side looks a touch rich.",
+        "summary": "Bottom-table relegation six-pointer. Home side is fresher (10 vs 3 days rest), close to full strength with only two depth defenders out, improving (competitive in last 7, 0-0 vs Bologna), while Sassuolo travel with 5 absentees incl. GK Turati and cup-match fatigue, though they have marginally better points, the historical H2H edge and Berardi fit. Market leans home 0.40/0.29/0.31; evidence supports a home-first ranking with draw as live alternative; medium confidence, consistent with market but with thinner-than-usual edge — no strong conviction that home is mispriced."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

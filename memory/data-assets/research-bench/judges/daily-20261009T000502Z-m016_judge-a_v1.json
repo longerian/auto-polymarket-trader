@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m016",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:7468f5651f975cfc0c62487aabf72f3befb239035c85c551dc26e1e36d8e0abd",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is well-constructed for a strong home favorite case. Material evidence: evidence-0 (ESPN, corroborated club-record 8/8 start with 36 goals), evidence-1 (19W-4D-0L home H2H record over 23 meetings, cross-checked with FotMob), evidence-3 (Getafe 11th, 2W-2D-3L, 0.7 goals/game away, multi-source consistent), evidence-4 (358-point Elo gap implying 85-90% home win probability, from an internal feature snapshot, acknowledged as ~1 month stale which is a conservative caveat), and evidence-5 (injury report from Sports Mole, supports 'draw', showing the research engaged with contrary factors rather than only confirmatory ones). evidence-2 and evidence-7 are corroborative/tactical color and not decisive on their own; evidence-8 overlaps evidence-0. Reasoning adequacy is strong: a genuine contrary_case is articulated (low-block, injuries, post-break timing), limitations honestly flag null injury data in the snapshot, speculative lineups, and Elo staleness, and the 78/15/7 estimate is a sensible conservative adjustment from the raw Elo 85-90%. Source reliability is good overall (ESPN, The Athletic, Sports Mole, cross-corroborated stat sites); the internal feature-snapshot Elo is the weakest source but is flagged as such and its use is conservative. Ranking [home, draw, away] is coherent with the evidence. No hindsight contamination, no market-blindness violation, market_id binding consistent. Minor weakness: Elo snapshot staleness and unconfirmed lineups slightly raise variance, but these are disclosed and do not rise to WATCH level.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e6a9a125-04e4-4076-a7aa-c526ebc05999",
+    "run_id": "e6a9a125-04e4-4076-a7aa-c526ebc05999",
+    "model": "glm-5.2"
+  }
+}

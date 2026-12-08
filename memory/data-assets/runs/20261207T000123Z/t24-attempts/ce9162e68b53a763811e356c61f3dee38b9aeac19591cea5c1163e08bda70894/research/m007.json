@@ -1,0 +1,62 @@
+{
+  "market_id": "7431432",
+  "researched_at": "2026-12-07T00:12:20.751737Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "contrary_case": "Bayern are in the middle of a significant injury crisis: Harry Kane (ankle), Jamal Musiala (thigh), Serge Gnabry (hamstring), Alphonso Davies and Manuel Neuer (foot) are all reported out, and their last-10 league run is draw-heavy (5 draws, including 0-0 vs Hamburg and Schalke). A depleted Bayern attack against a defensively organized Slavia side — itself missing striker Tomas Chory (suspended) — could produce a low-scoring stalemate or, in a pinch, a narrow away upset. With no confirmed lineups at T-24 and Bayern's returnees (Urbig, Upamecano) only 'hopeful', the draw and away tails are fatter than a naive Elo read implies.",
+  "summary": "Bayern Munchen host SK Slavia Praha in the UCL league phase at the Allianz Arena. Bayern's computed Elo is 1867 (observed 2026-12-06) and they are unbeaten in their last 10 Bundesliga matches (5W 5D 0L, 25:9), but that run includes 5 draws and coincides with a severe injury crisis (Kane, Musiala, Gnabry, Davies, Neuer out per Dec-6 reports; Urbig/Upamecano only hopeful). Slavia arrive without suspended striker Tomas Chory plus injuries to Chaloupek and Ouanda and Ogbu ineligible. No Slavia Elo/form exists in the snapshot, so the away side is assessed from general knowledge: a solid Czech champion, clearly below Bayern's level but capable of defending deep. Home advantage plus a large quality gap keeps Bayern clear favorites, tempered by the injury-depleted attack and Bayern's recent draw tendency. Forecast: home 0.68 / draw 0.20 / away 0.12.",
+  "veto_reasons": [],
+  "limitations": [
+    "Away (Slavia) Elo and recent form are null in the feature snapshot ('no_elo_observation_visible_at_decision_at', 'no_completed_match_visible_at_decision_at'); Slavia's strength is estimated from general knowledge only.",
+    "No lineup or injury observations in the snapshot at decision time; injury/availability facts come from media reports dated 2026-12-06 and are not confirmed by official lineups.",
+    "Bayern's injury situation is fluid at T-24: Urbig and Upamecano were only back in training and 'hopeful' to be fit; final availability unknown.",
+    "Evidence published_at values are taken from publisher metadata; some sources did not expose an explicit UTC offset and were treated as UTC (all are before the 2026-12-07T00:03:48Z decision cutoff either way).",
+    "Market-blind contract: no prices/odds consulted; probabilities are derived from Elo, form, home advantage and reported availability only."
+  ],
+  "evidence": [
+    {
+      "claim": "Feature snapshot: Bayern Munchen computed Elo 1867.27, observed 2026-12-06T01:35:22Z, indicating a strong favorite baseline at home.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo provider)",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-bayern-munich-vs-slavia-prague-league-phase",
+      "published_at": "2026-12-06T01:35:22+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time internal snapshot (payload sha256:04d5c1ea...), decision_at cutoff 2026-12-07T00:03:48Z."
+    },
+    {
+      "claim": "Feature snapshot: Bayern unbeaten in last 10 Bundesliga matches (5W 5D 0L, 25 goals for, 9 against); most recent observed 2026-11-28 (0-0 at Hamburg).",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-bayern-munich-vs-slavia-prague-league-phase",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Unbeaten run supports home, but 5 draws in 10 (three of them 0-0/1-1 low-scoring) also elevates draw risk."
+    },
+    {
+      "claim": "Bayern injury list for this tie: Harry Kane (ankle) the standout absentee, also without Manuel Neuer (foot) and Alphonso Davies; Vincent Kompany dealing with an extensive injury list including Musiala (thigh) and Gnabry (hamstring).",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+      "published_at": "2026-12-06T21:07:43+00:00",
+      "supports": null,
+      "reliability_note": "Publisher timestamp lacked explicit offset; treated as UTC (any plausible European offset still precedes the decision cutoff). Corroborated by WhoScored statistical preview."
+    },
+    {
+      "claim": "Bayern hope keeper Jonas Urbig and defender Dayot Upamecano are fit for Tuesday's Champions League home game vs Slavia Prague; both back in training as the injury crisis eases slightly.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/bayern-hope-urbig-upamecano-fit-154838457.html",
+      "published_at": "2026-12-06T15:48:38+00:00",
+      "supports": "home",
+      "reliability_note": "Syndicated report; 'hopeful' only — availability not confirmed at T-24."
+    },
+    {
+      "claim": "Slavia Praha team news: Tomas Chory suspended; Stepan Chaloupek (muscle injury) and Brian Ouanda (unknown injury) out; Igoh Ogbu not eligible.",
+      "source_name": "OneFootball preview",
+      "source_url": "https://onefootball.com/en/news/preview-bayern-muenchen-vs-slavia-praha-team-news-lineups-predictions-champions-league-0812-43911735",
+      "published_at": "2026-12-06T23:20:01+00:00",
+      "supports": "home",
+      "reliability_note": "Publisher timestamp lacked explicit offset; treated as UTC (even at UTC+1 it precedes the 2026-12-07T00:03:48Z cutoff). Loss of first-choice striker Chory weakens Slavia's away threat."
+    }
+  ]
+}

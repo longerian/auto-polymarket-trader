@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20261009T000502Z-m021",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is well-constructed and honest about its weaknesses. Reasoning is coherent: a clear prior (Elo gap ~229 + home advantage, dominant H2H, xG simulation at ~61/20/18) establishes Napoli as favorite, while contrary factors (injury crisis, 9th-place standing vs Frosinone's 10 points and five-match unbeaten run, 6% shot conversion) are explicitly identified and sensibly folded into a medium-confidence home-first ranking (0.60/0.22/0.18) with widened draw/away tails. Evidence quality is adequate: the Elo/form snapshot is an internal point-in-time feature store; standings are corroborated across multiple previews; the simulation is independent and roughly matches the point estimate. Source reliability concerns are disclosed rather than hidden (Elo one month stale, injury reports from search-snippet excerpts of blocked pages, doubtful rather than confirmed statuses, small partly-stale H2H sample). Limitations are candid, the contrary case is substantive, and no evidence appears fabricated or post-hoc. The probability spread reasonably discounts pure Elo given the injury crisis — a defensible calibration, not an obvious error. Residual risks (pre-kickoff lineup shifts, snippet-based injury data) are noted but do not rise to WATCH level because they are disclosed and hedged in the confidence level. Label: CLEAR.",
+  "packet_digest_echo": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:eabaf3dd-70cf-48e8-b931-7075fb64c859",
+    "run_id": "eabaf3dd-70cf-48e8-b931-7075fb64c859",
+    "model": "glm-5.2"
+  }
+}

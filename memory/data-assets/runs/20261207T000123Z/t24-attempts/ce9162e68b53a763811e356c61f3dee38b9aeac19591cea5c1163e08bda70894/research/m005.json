@@ -1,0 +1,63 @@
+{
+  "market_id": "7431438",
+  "researched_at": "2026-12-07T00:16:31.830093Z",
+  "forecast_probabilities": {
+    "home": 0.19,
+    "draw": 0.21,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Computed Elo gap strongly favors PSG: away 1823.58 vs home 1607.29 (+216.29). After a standard ~65-point home-field adjustment, PSG retains a ~150-point net edge, implying an away expected score of roughly 0.70 on a win/draw/loss scale.",
+      "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (provider: computed-elo)",
+      "published_at": "2026-12-06T01:35:22+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time computed Elo from the task feature snapshot (payload sha256:50cf0444...); no source breakpoints recorded; single-provider estimate not cross-validated."
+    },
+    {
+      "claim": "PSG recent form over the last 10: 9 wins, 0 draws, 1 loss, 23 goals for / 8 against (+15 GD), including wins over Marseille, Lyon and Monaco's rivals; the only defeat was 1-2 vs Monaco on 2026-09-04.",
+      "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, away)",
+      "published_at": "2026-11-28T20:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "All ten sampled fixtures are Ligue 1 league matches; no UCL fixtures appear in the window, so continental translation is assumed rather than observed."
+    },
+    {
+      "claim": "Aston Villa recent form over the last 10: 4 wins, 5 draws, 1 loss, 18 goals for / 15 against; a draw-heavy profile with 50% of matches level after 90 minutes.",
+      "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, home)",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "All ten sampled fixtures are Premier League matches; draw rate (0.50) is well above typical base rates and informs an elevated draw branch."
+    },
+    {
+      "claim": "Villa have been hard to beat at home in the window: home wins over Manchester City (2-1, 2026-10-24) and Everton (2-1, 2026-12-02), plus an away win at Newcastle (1-0); only one defeat in ten (1-2 vs Nottingham Forest).",
+      "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, home)",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Supports a non-trivial home-win branch despite the Elo gap; sample is domestic only."
+    },
+    {
+      "claim": "No injury or lineup observations were visible at decision time: injuries home_count/away_count are null (reason: no_injuries_observation_visible_at_decision_at) and lineups home_published/away_published are null (reason: no_lineups_observation_visible_at_decision_at).",
+      "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (injuries, lineups)",
+      "published_at": "2026-12-07T00:03:48+00:00",
+      "supports": null,
+      "reliability_note": "Null fields reported honestly per snapshot note; absence of data is not evidence of full availability."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No injuries observation visible at decision_at; squad availability unknown for both teams.",
+    "No lineup observations visible at decision_at (expected at T-24; lineups typically publish ~1h pre-kickoff).",
+    "Form windows are single-competition: PSG sample is entirely Ligue 1, Villa sample entirely Premier League; neither contains UCL fixtures, so cross-competition strength translation is modelled, not observed.",
+    "Elo is a single computed-elo provider estimate with no source breakpoints; market-blind/minimal-context contract forbids external cross-checks.",
+    "Snapshot decision_at is ~44h before kickoff; late team news, rotation or travel factors cannot be reflected.",
+    "90-minute result only per market rules; extra time / penalties are out of scope."
+  ],
+  "contrary_case": "The case against the away-leaning forecast rests on Villa's home resilience and PSG's untested continental translation. Villa have lost only once in ten (4W-5D-1L), beat Manchester City 2-1 at home and Newcastle away, and their 50% draw rate materially inflates the draw branch beyond what the raw Elo gap implies. PSG's glittering 9-0-1 run is built entirely on Ligue 1 opposition and includes a home defeat to Monaco, showing they are beatable when the opponent raises intensity; a UCL away night at Villa Park is a different environment from anything in their sample. Additionally, with injuries and lineups unobserved at the cutoff, a PSG rotation or key absentee list (or Villa fielding a near-full-strength side) could shift the true distribution several points toward home/draw. Finally, draw-inflated teams like Villa compress favorite win probabilities in practice, so the away 0.60 point estimate should be read with wide error bars.",
+  "summary": "Market-blind T-24 assessment built solely from the point-in-time FootballFeatureSnapshotV1 (decision_at 2026-12-07T00:03:48Z, payload sha256:50cf0444...). PSG hold a large computed-Elo advantage (1823.58 vs 1607.29, +216) and elite recent form (9W-0D-1L, +15 GD); Aston Villa are competitive but draw-prone (4W-5D-1L, +3 GD, five draws). Mapping the Elo gap with a standard ~65-point home adjustment gives an away expected score near 0.70; blending with Villa's elevated draw rate yields home 0.19 / draw 0.21 / away 0.60 (sums to 1.000). Confidence is medium: Elo and form agree on the away favorite, but injuries and lineups are unobserved at the cutoff and neither side's form window contains UCL fixtures, limiting translation certainty."
+}

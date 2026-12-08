@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261010T000328Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:b00350128d4f412b5ccdf3bcdf9607748996779d50bc50fa754dea9af08cc88e",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research reasoning is well-grounded in the provided evidence. All five evidence items are internally consistent and drawn from a single delegated feature snapshot; the ranking (home > draw > away) follows coherently from the ~284-point Elo gap (evidence-0), Lazio's unbeaten 5-match form with only 3 goals conceded (evidence-1), and Monza's weak form with a pattern of multi-goal concessions to stronger opponents (evidence-2, evidence-3). Probability calibration (0.68/0.19/0.13) appropriately tempers the raw Elo-implied 0.85 share downward, and the contrary case plus limitations sections honestly disclose the material gaps: no injury/lineup data, no external news verification, cross-season staleness in the 10-match aggregates, and no H2H-specific data. Given the snapshot-only evidence base and unverified availability inputs, a residual draw/away tail is acknowledged rather than dismissed. No veto triggers: no internal contradictions, no unsupported claims beyond the snapshot, market_consistency is aligned, and confidence labeling is proportionate. Slightly below 0.8 confidence only because all evidence is single-source (one provider, no cross-check) and the cross-season aggregate staleness (evidence-4 is the weakest item and not material) is disclosed but not quantified.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:e438762b-6d4a-43df-ba2f-e1d51f5f8000",
+    "run_id": "e438762b-6d4a-43df-ba2f-e1d51f5f8000",
+    "model": "glm-5.2"
+  }
+}

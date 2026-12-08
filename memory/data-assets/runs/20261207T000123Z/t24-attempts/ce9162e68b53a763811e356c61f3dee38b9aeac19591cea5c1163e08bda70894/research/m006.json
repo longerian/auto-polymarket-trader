@@ -1,0 +1,54 @@
+{
+  "market_id": "7431444",
+  "researched_at": "2026-12-07T00:17:25.811170Z",
+  "forecast_probabilities": {
+    "home": 0.63,
+    "draw": 0.22,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury data unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at); unavailability of key players could shift probabilities materially.",
+    "Lineups not published at decision time (reason: no_lineups_observation_visible_at_decision_at); rotation risk in a UCL league-phase fixture is unquantified.",
+    "Recent-form window contains only domestic league fixtures (ESP/ENG); no UCL-specific form, no head-to-head, and no home/away split beyond what match results imply.",
+    "Evidence base is restricted to the single point-in-time feature snapshot per the minimal-context mandate; no external corroboration was sought.",
+    "Elo provider is 'computed-elo' with no source breakpoints; cross-league calibration uncertainty applies."
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona Elo 1878.64 vs Manchester City 1757.39 (gap +121.25 before home advantage), observed 2026-12-06; a ~120-point Elo edge plus home advantage implies a home expected score near 0.74.",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#elo",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-06T01:35:22.001948+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from the delegated snapshot; no source breakpoints disclosed."
+    },
+    {
+      "claim": "Barcelona last-10 form: 9W-0D-1L, 37 goals for / 13 against, including wins over Ath Madrid (twice), Villarreal, and 6-1 vs Alaves; only defeat 1-2 vs Real Madrid.",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#home-recent-form",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-12-02T21:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Domestic league results only; all observed before decision_at 2026-12-07T00:03:48Z."
+    },
+    {
+      "claim": "Manchester City last-10 form: 5W-2D-3L, 19 for / 14 against, with away defeats at Nott'm Forest (1-3) and Aston Villa (1-2) and a home loss to Brighton (0-1), indicating vulnerability against organized sides.",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#away-recent-form",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-12-02T21:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Domestic league results only; all observed before decision_at."
+    },
+    {
+      "claim": "Manchester City has won high-profile away fixtures this season (3-0 at Liverpool, 1-0 at Manchester United) and drew 2-2 at Arsenal, demonstrating capacity to compete away against elite opposition.",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#away-recent-form",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-11-29T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Contrary indicator within the same form window; City remain an elite-Elo side (1757)."
+    }
+  ],
+  "contrary_case": "Manchester City remain an elite team (Elo 1757.39) and have already won away at Liverpool (3-0) and Manchester United (1-0) this season while drawing at Arsenal, so they are demonstrably capable of taking points in hostile away environments. Barcelona's aggressive high-line style produced 13 goals conceded across the last 10 despite the 9-0-1 record, and their only defeat in the window came against top-tier opposition (Real Madrid). City goal threat (19 in 10) against that line, combined with possible UCL rotation on both sides and unknown injury/lineup states, makes the combined draw-or-City-win outcome (~0.37) a live possibility rather than a tail risk.",
+  "summary": "Market-blind 1X2 assessment for FC Barcelona vs Manchester City FC (UCL league phase, 2026-12-08T20:00Z, Camp Nou). Barcelona hold a +121 Elo edge (1878.64 vs 1757.39) before home advantage, are in outstanding form (9W-0D-1L, 37:13 across the last 10), and face a City side that is good but inconsistent (5W-2D-3L, 19:14) with recent away defeats to Forest and Villa. Elo-plus-home expected score (~0.74) mapped through a standard 1X2 conversion, nudged by form differential, yields home 0.63 / draw 0.22 / away 0.15. Confidence is medium: injuries and lineups were unobservable at decision time, the form window is domestic-league only, and City retain proven big-away-game capability (wins at Liverpool and Old Trafford), which anchors a meaningful contrary case."
+}

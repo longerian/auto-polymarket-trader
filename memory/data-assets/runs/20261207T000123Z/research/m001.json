@@ -1,0 +1,101 @@
+{
+  "market_id": "7427111",
+  "researched_at": "2026-12-08T00:04:33.936119Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Point-in-time feature snapshot (decision_at 2026-12-08T00:01:36Z) is empty: no Elo, recent form, injury, or lineup observations were visible to the pipeline; probabilities rest on public media reporting and official results only.",
+    "Previews report conflicting/incomplete items (e.g., some aggregators mislabel Viking's 25 Nov fixture); confirmed lineups were not yet published at research time.",
+    "December conditions in Stavanger (cold, artificial surface at SR-Bank Arena) are a real but unquantified home advantage factor.",
+    "Feyenoord's underlying squad quality is materially higher than Viking's; media form narratives can overcorrect for a short winless run."
+  ],
+  "evidence": [
+    {
+      "claim": "Feyenoord are on a run of nine consecutive matches without a win across all competitions, while Viking have scored in three consecutive home matches.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-viking-vs-feyenoord-team-031500776.html",
+      "published_at": "2026-12-07T03:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Matchday preview aggregating recent form; consistent with multiple independent result sources."
+    },
+    {
+      "claim": "Feyenoord's form crisis deepened with a 1-0 defeat at Willem II on 5 Dec 2026, dropping them to sixth in the Eredivisie.",
+      "source_name": "DutchNews.nl",
+      "source_url": "https://www.dutchnews.nl/2026/12/feyenoord-slump-to-sixth-with-defeat-at-willem-ii-psv-stride-on/",
+      "published_at": "2026-12-07T08:27:40+00:00",
+      "supports": "home",
+      "reliability_note": "Dutch national news outlet reporting domestic league result."
+    },
+    {
+      "claim": "Feyenoord's Champions League league-phase results include a 5-1 loss at Barcelona, a 1-0 loss at Real Betis, a 0-3 home loss to Inter, and a 0-1 home loss to Porto.",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "published_at": "2026-11-29T21:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official governing-body fixture/results listing; authoritative for UCL outcomes."
+    },
+    {
+      "claim": "Feyenoord carry an extensive injury list: Anis Hadj Moussa (ruled out, replacement needed), plus Gjivai Zechiel, Tijme Wessels, Jerry St. Juste, Bart Nieuwkoop, Jakub Moder and Jordan Bos.",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-08-09-2026-viking-feyenoord-rotterdam-prediction",
+      "published_at": "2026-12-07T07:15:39+00:00",
+      "supports": "home",
+      "reliability_note": "Preview compilation of team news; partially corroborated by Goal.com and playmakerstats reports of the same absences."
+    },
+    {
+      "claim": "Feyenoord absentees include Jordan Bos (knee surgery), Thomas Beelen (no eligibility / long-term), Tijme Wessels (knee surgery) and Jivayno Zinhagel (hamstring).",
+      "source_name": "Playmakerstats",
+      "source_url": "https://www.playmakerstats.com/news/preview-viking-vs-feyenoord-team-news-lineups-predictions-champions-league-08-12/1280792",
+      "published_at": "2026-12-07T04:18:01+00:00",
+      "supports": "home",
+      "reliability_note": "Team-news preview mirroring Yahoo Sports list; multiple sources converge on a long Feyenoord absentee list."
+    },
+    {
+      "claim": "Viking are without injured Nick D'Agostino, Sondre Bjorshol and Martin Ove Roseth (all knee injuries) for this match.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-feyenoord-prediction-team-news-lineups_610641.html",
+      "published_at": "2026-12-06T22:03:26+00:00",
+      "supports": "away",
+      "reliability_note": "Established UK match-preview outlet; notes three defensive/depth absences for the home side."
+    },
+    {
+      "claim": "Viking defender Henrik Falchener is suspended for this match after a red card, adding pressure on Viking's defensive rotation.",
+      "source_name": "7M Sport",
+      "source_url": "https://news.7msport.com/news/newsdata/20261207/277260.shtml",
+      "published_at": "2026-12-07T08:39:41+00:00",
+      "supports": "away",
+      "reliability_note": "Asian sports news preview; suspension also flagged by Tips.gg predicted-lineup coverage."
+    },
+    {
+      "claim": "Viking's only recent UCL setback came away from home: a 2-0 defeat at Atletico Madrid on 25 Nov 2026.",
+      "source_name": "Transfermarkt",
+      "source_url": "https://www.transfermarkt.com/betting/tips/viking-fk-vs-feyenoord-rotterdam-prediction-08-12-2026/",
+      "published_at": "2026-12-05T22:03:26+00:00",
+      "supports": "away",
+      "reliability_note": "Used only for fixture/result facts; Viking's UCL away record contrasts with their home results."
+    },
+    {
+      "claim": "Viking beat Sabah FK 4-1 at home on Matchday 4 for their first league-phase win, and earlier held Bayern Munich to a 3-3 draw with a 90th-minute equaliser on 13 Oct 2026.",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049624--viking-vs-sabah/",
+      "published_at": "2026-11-11T18:18:52+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA match report; shows Viking are competitive at home against stronger opposition."
+    },
+    {
+      "claim": "Viking closed the Norwegian season in strong attacking form: 5-1 vs KFUM, 7-2 vs Valerenga (29 Nov) and a 5-3 win at Molde (4 Dec).",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/8478/overview/viking",
+      "published_at": "2026-11-22T08:33:55+00:00",
+      "supports": "home",
+      "reliability_note": "Live-score data provider; goal totals corroborated by Futbol24 and Transfermarkt recaps."
+    }
+  ],
+  "contrary_case": "Feyenoord's squad is individually far stronger than Viking's and their nine-match winless run has come against elite or awkward opposition (Inter, PSV, Ajax, Porto, Betis, Barcelona); a trip to a Norwegian side missing key defenders (Falchener suspended; D'Agostino, Bjorshol, Roseth injured) could be the soft landing where quality finally tells. Viking have lost both UCL away games this phase (3-1 at Aston Villa, 2-0 at Atletico), showing a gulf against organised top-league sides, and Feyenoord's low-scoring defeats (0-1, 0-3, 0-1 in Europe) suggest a single-goal bounce-back win is entirely plausible, especially as several published model previews lean toward a draw rather than a Viking win.",
+  "summary": "Viking FK (home) are in strong late-season form (5-1, 7-2, 5-3 wins) and have been competitive at home in Europe (4-1 vs Sabah, 3-3 vs Bayern). Feyenoord arrive in a deep crisis: winless in nine, six in the Eredivisie, winless in the UCL league phase (heavy losses to Barcelona, Inter, Porto, Betis) and carrying an extensive injury list including Hadj Moussa, Bos, Wessels, St. Juste and Moder. Viking have their own absences (Falchener suspended; D'Agostino, Bjorshol, Roseth injured), and Feyenoord's raw talent plus weak UCL opposition profile keeps the away case alive. Market-blind estimate: home 0.48 / draw 0.28 / away 0.24, medium confidence."
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261010T000328Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b00350128d4f412b5ccdf3bcdf9607748996779d50bc50fa754dea9af08cc88e",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research assessment is internally consistent and evidence-adequate for a CLEAR judgment. (1) Reasoning quality: the home-win conclusion is grounded in two independent, convergent signals — a large Elo gap (~284 points, evidence-0) and a stark current-season form asymmetry (Lazio 4W-1D unbeaten with 3 GA in 5 vs Monza 1W-1D-3L with 12 GA in 5; evidence-1, evidence-2), further corroborated by 10-match aggregates showing Monza's pattern of multi-goal concessions to top sides (evidence-3, evidence-4). (2) Calibrated probability: the stated home 0.68 / draw 0.19 / away 0.13 is appropriately more conservative than the raw ~0.85 Elo expected-score share, showing the producer correctly applied draw-share adjustment and did not over-extrapolate. (3) Honest limitations: the producer transparently flags missing injury/lineup data, absence of H2H specifics, cross-season staleness in the 10-match windows, and snapshot-only sourcing (no external verification) — these are disclosed rather than hidden, and none is severe enough to invalidate the directional call. (4) Contrary case is genuine (not strawmanned): Monza's attacking uptick and possible Lazio rotation are acknowledged, keeping the ranking's draw-ahead-of-away ordering plausible. (5) Contract compliance: ranking is a total order, market_id bound (5057111), market_consistency aligned, veto_reasons empty, and all five evidence items support the stated conclusion with coherent reliability notes. Minor deduction from confidence: single-source provenance (feature snapshot only, unverified externally) and the internal minor inconsistency of an Elo expected-share (~0.85) notably higher than the final 0.68 home probability — acceptable after draw adjustment, but the mapping is not shown explicitly; and the May 2026 loss timestamps suggest some window mixing. None rises to WATCH-level concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c1e06e3d-102a-42e5-a184-fcaa3b942075",
+    "run_id": "c1e06e3d-102a-42e5-a184-fcaa3b942075",
+    "model": "glm-5.2"
+  }
+}
