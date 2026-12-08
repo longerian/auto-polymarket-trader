@@ -1,0 +1,12 @@
+Task complete. The T-24 market-blind research JSON for m007 has been produced and staged.
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m007.json` (staging path only; the forbidden authoritative path was not touched)
+
+**Contract compliance:**
+- `market_id`: "7458440" (exact match to `expected_market_id`)
+- `forecast_probabilities`: home 0.52 / draw 0.25 / away 0.23 (sums to 1.000, within tolerance)
+- `researched_at` + all 4 evidence `published_at` values are timezone-aware ISO-8601
+- Required fields present (`confidence: low`, non-empty `contrary_case`, `summary`); no `market_consistency` or other out-of-schema keys
+- Market-blind honored: no price/odds data received, inferred, or emitted; only the envelope's `input_refs` feature snapshot was used
+
+**Assessment basis:** Liverpool's computed Elo 1664.82 + home advantage + 6W-1D-3L last-10 (15/11 GD) make them clear favorites, tempered by three scoreless defeats to elite sides (Chelsea 0-3, Arsenal 0-1, Man City 0-3) in the window. FC Porto has no visible Elo/form/injury/lineup data at decision time — all nulls reported honestly as limitations, and the away distribution rests on competition-level priors. This one-sided data coverage is why confidence is low and the contrary case (combined draw+away = 0.48) is material.

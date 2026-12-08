@@ -1,0 +1,22 @@
+The output file is valid and schema-compliant. Task complete.
+
+## Result
+
+**Deliverable written:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m008.json` (staging path only; forbidden authoritative path untouched). `market_id` = **7458443** ✓, probabilities sum = 1.000 ✓, 8 evidence items with timezone-aware timestamps ✓, no market data used anywhere (market-blind contract honored).
+
+**Forecast (PSV vs Atlético Madrid, UCL MD6, 2026-12-09):**
+| Outcome | Probability |
+|---|---|
+| Home (PSV) | 0.31 |
+| Draw | 0.26 |
+| Away (Atlético) | **0.43** |
+
+Confidence: **medium** · Veto reasons: none
+
+**Key findings:**
+- **Ratings**: ClubElo 2026-12-07 — Atlético 1909 (#9) vs PSV 1792 (#47); ~117-pt gap, largely offset by ~70-75 home edge → modest Atlético edge. (Snapshot's internal computed-elo for Atlético: 1688.51; PSV data entirely missing from snapshot — reported honestly in limitations.)
+- **UCL form**: PSV 4 pts (W1 D1 L3, winless at home: 1-1 Shakhtar, 1-2 Club Brugge); Atlético 7 pts (W2 D1 L2, winless away: 1-2 Liverpool, 1-1 Stuttgart).
+- **H2H**: PSV never beaten Atlético in 7 meetings (5 Atlético wins, 2 draws), incl. 3-2 Atlético win at this venue almost exactly a year ago (Dec 9, 2025).
+- **Team news**: Atlético without Romero (personal), Sørloth (muscular), Lookman (knee), and conceded 8 in their last two (1-2 Barça, 5-6 Betis); PSV missing six (Pléa, Schouten, Mijnans, Nagalo, Ouaissa, Mauro Júnior) but on a 4-wins-in-5 run with a nine-match home scoring streak.
+
+Net: Atlético moderate favorites, far from safe — the away lean rests on ratings/H2H/PSV's UCL home record, while the contrary case (Atlético's absences, defensive collapse, 0 away UCL wins) keeps home+draw at a combined ~57%.

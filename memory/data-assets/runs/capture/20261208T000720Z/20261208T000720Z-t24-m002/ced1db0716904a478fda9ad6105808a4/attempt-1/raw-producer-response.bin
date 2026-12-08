@@ -1,0 +1,25 @@
+Task complete. The research output has been written to the staging path and verified.
+
+## Result — m002 T-24 market-blind research
+
+**Output written:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m002.json` (8,316 bytes, schema-valid)
+
+**Fixture:** ŠK Slovan Bratislava vs FK Shakhtar Donetsk (UCL league phase, 2026-12-09 17:45 UTC) — market_id `7456520`
+
+**Forecast (market-blind, own derivation):**
+- Home (Slovan): **0.19**
+- Draw: **0.29**
+- Away (Shakhtar): **0.52** (sum = 1.000)
+- Confidence: **medium** | Vetoes: none
+
+**Key evidence found (8 items cited with tz-aware timestamps):**
+- Slovan: 0 pts, −18 GD, 1 goal in 5 UCL games (bottom, 36th); but 2nd domestically (W-W-D-W-W), defending champions — UEFA.com/Goal.com
+- Shakhtar: 4 pts (1-1-3), scoreless in last 3 UCL (0-1 Inter/Sporting/Fenerbahçe); winless in 6 across comps since Oct 30 (worst since 2007) — UEFA.com/112.ua
+- Team news: reports of 7 Shakhtar absentees (Pedrinho, Kauã Elias, Eguinaldo injured; 4 suspended) vs conflicting "no fresh concerns" claims — flagged as unverified in limitations
+- First-ever H2H meeting; previews converge on a tight, low-scoring away win (Sports Mole, Squawka, etc.)
+
+**Compliance notes:**
+- Market-blind preserved: no odds/price queries or fields; probabilities derived solely from sporting evidence
+- Feature snapshot was entirely null at decision_at — reported honestly in limitations; estimates built from independent web research
+- Direct page fetches were network-blocked; research relied on search snippets (noted in limitations)
+- Contrary case covers Shakhtar's crisis + Slovan's home/domestic form and elevated draw risk

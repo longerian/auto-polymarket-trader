@@ -1,16 +1,7 @@
 {
-  "fetched_at": "2026-12-07T01:40:19.375806+00:00",
-  "generated_at": "2026-12-07T01:42:06.571834+00:00",
+  "fetched_at": "2026-12-08T01:40:25.800747+00:00",
+  "generated_at": "2026-12-08T01:42:11.473572+00:00",
   "outcomes": [
-    {
-      "error": null,
-      "fixtures_written": 10,
-      "observations_recorded": 0,
-      "provider": "football-data-fixtures",
-      "source": "fixtures.csv/2026-27",
-      "status": "fresh",
-      "teams_written": 1
-    },
     {
       "error": "ProviderFetchError: understat source is DOWN (maintenance placeholder \"We will come back soon\" served for every league URL; confirmed site-wide since 2026-11-02) \u2014 not a parser issue, not a render race; refusing to poll/retry (EPL/2026)",
       "fixtures_written": 0,
@@ -54,15 +45,6 @@
       "provider": "understat",
       "source": "Ligue_1/2026-27",
       "status": "fetch_failed",
-      "teams_written": 0
-    },
-    {
-      "error": null,
-      "fixtures_written": 0,
-      "observations_recorded": 0,
-      "provider": "bigballs-data",
-      "source": "epl/2026-12-04",
-      "status": "fresh",
       "teams_written": 0
     },
     {
@@ -130,10 +112,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 3,
+      "fixtures_written": 4,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "laliga/2026-12-04",
+      "source": "epl/2026-12-12",
       "status": "fresh",
       "teams_written": 0
     },
@@ -158,7 +140,7 @@
     {
       "error": null,
       "fixtures_written": 1,
-      "observations_recorded": 0,
+      "observations_recorded": 3,
       "provider": "bigballs-data",
       "source": "laliga/2026-12-07",
       "status": "fresh",
@@ -202,10 +184,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 3,
+      "fixtures_written": 4,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "seriea/2026-12-04",
+      "source": "laliga/2026-12-12",
       "status": "fresh",
       "teams_written": 0
     },
@@ -230,7 +212,7 @@
     {
       "error": null,
       "fixtures_written": 2,
-      "observations_recorded": 0,
+      "observations_recorded": 6,
       "provider": "bigballs-data",
       "source": "seriea/2026-12-07",
       "status": "fresh",
@@ -274,10 +256,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 3,
+      "fixtures_written": 3,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "bundesliga/2026-12-04",
+      "source": "seriea/2026-12-12",
       "status": "fresh",
       "teams_written": 0
     },
@@ -346,10 +328,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 3,
+      "fixtures_written": 5,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "ligue1/2026-12-04",
+      "source": "bundesliga/2026-12-12",
       "status": "fresh",
       "teams_written": 0
     },
@@ -413,6 +395,15 @@
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "ligue1/2026-12-11",
+      "status": "fresh",
+      "teams_written": 0
+    },
+    {
+      "error": null,
+      "fixtures_written": 5,
+      "observations_recorded": 0,
+      "provider": "bigballs-data",
+      "source": "ligue1/2026-12-12",
       "status": "fresh",
       "teams_written": 0
     }

@@ -1,0 +1,8 @@
+任务完成。市场盲研 v2 JSON 已写入 `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m006.json`（非受限的权威路径）。
+
+**结果摘要（市场 7458431, LASK Linz vs Fenerbahçe, 2026-12-09 20:00 UTC）：**
+- **forecast_probabilities**：主胜 0.28 / 平局 0.26 / 客胜 0.46（总和为 1，符合模式）
+- **信心指数**：低 — 无 Elo，无历史交锋（H2H），快照决策时点（decision_at）处的数据为空，阵容未公布
+- **证据**：9 条时区感知（timezone-aware）条目（UEFA.com、Sports Mole、Yahoo/PA、Scores24、Futbol24 等），覆盖联赛阶段记录（LASK 2W-0D-3L, 6 pts; Fenerbahçe 2W-2D-1L, 8 pts, 六场不败）、伤病（LASK：Andrade, Harakate, Bogarde 禁赛, GK Jungwirth 存疑；Fenerbahçe：Asensio, Oosterwolde 缺席, Diouf/Mert Hakan 存疑），以及赛程确认
+- **相反情况**：LASK 的主场威胁（4-0 战胜 Slovan，最近 5 场比赛赢下 3 场）加上 Fenerbahçe 的客场脆弱性（客场 0-6 不敌 Villa）及进攻端人员缺阵，使得主胜/平局具有实质合理性
+- **无否决理由**；局限性已如实列出；未接触任何市场数据

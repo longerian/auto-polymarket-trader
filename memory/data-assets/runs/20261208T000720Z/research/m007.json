@@ -1,0 +1,54 @@
+{
+  "market_id": "7458440",
+  "researched_at": "2026-12-08T12:03:25.449329Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "low",
+  "contrary_case": "Against the home-leaning forecast: Liverpool have lost 3 of their last 10 league matches and failed to score in all three (0-3 at Chelsea on 2026-12-05, 0-1 vs Arsenal on 2026-11-01, 0-3 vs Man City on 2026-10-11), and their home record inside the window is only 3W 1D 2L. FC Porto have no visible Elo, form, injury, or lineup data in the snapshot, so the away side could be a typical strong Portuguese/European contender and the true gap may be far smaller than Liverpool's 1664.82 Elo implies; a draw or Porto win (combined 0.48) is very much live. Missing injury/lineup observations could also conceal key absences that would materially shift the distribution.",
+  "summary": "Market-blind 1X2 assessment for Liverpool FC vs FC Porto (UCL league phase, kickoff 2026-12-09T20:00:00Z). Liverpool's computed Elo of 1664.82, home advantage, and a 6W-1D-3L last-10 (15 GF / 11 GA) make them clear favorites, but three goalless defeats to elite opposition in the window and a complete absence of Porto-side data cap conviction. Estimated distribution: home 0.52, draw 0.25, away 0.23. Confidence low due to the one-sided data coverage.",
+  "evidence": [
+    {
+      "claim": "Liverpool's computed Elo is 1664.82 (observed 2026-12-08T01:35:20Z), a strong rating; combined with standard home advantage in UEFA competition it makes the home win the single most likely outcome.",
+      "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "published_at": "2026-12-08T01:35:20.961698+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from the delegated snapshot; Porto Elo is null, so the Elo gap cannot be quantified directly."
+    },
+    {
+      "claim": "Liverpool last-10 league form is 6W 1D 3L with 15 goals for and 11 against, including 4-0 vs Man United, 2-1 vs Sunderland, 3-1 away at Crystal Palace, 2-1 away at Brentford, 2-0 vs Brighton, and 1-0 away at Bournemouth.",
+      "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "published_at": "2026-12-08T12:00:53.833398+00:00",
+      "supports": "home",
+      "reliability_note": "Window covers league fixtures only; no UCL-specific form available at decision time."
+    },
+    {
+      "claim": "Liverpool's three defeats in the window were 0-3 away at Chelsea (2026-12-05), 0-1 vs Arsenal (2026-11-01), and 0-3 vs Man City (2026-10-11) - scoreless in all three - showing vulnerability against top-tier opposition.",
+      "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "published_at": "2026-12-08T12:00:53.833398+00:00",
+      "supports": "away",
+      "reliability_note": "All three losses came against elite sides; Porto quality is unknown from the snapshot, so transferability is uncertain."
+    },
+    {
+      "claim": "No FC Porto Elo, recent form, injury, or lineup observation was visible at decision_at (all null with machine-readable reasons); the away team's strength cannot be evidenced from the provided materials.",
+      "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+      "source_name": "football_feature_snapshot_v1 (missing-data report)",
+      "published_at": "2026-12-08T12:00:53.833398+00:00",
+      "supports": null,
+      "reliability_note": "Data gap reported honestly per contract; away-side probabilities rest on competition-level priors rather than team evidence."
+    }
+  ],
+  "limitations": [
+    "FC Porto Elo and recent form are null at decision_at; away strength is estimated from competition-level priors, not team-specific evidence.",
+    "No injuries or lineup observations were visible at decision time; late team news could materially shift the distribution.",
+    "The form window contains league fixtures only, with no UCL-specific matches for either side.",
+    "Market-blind contract: no decision-time price, bid/ask, or leader was available or used; probabilities are pure evidence-based estimates.",
+    "Analysis is restricted to the envelope's input_refs (single feature snapshot); no external sources were consulted."
+  ],
+  "veto_reasons": []
+}

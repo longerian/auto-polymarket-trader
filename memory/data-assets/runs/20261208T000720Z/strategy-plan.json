@@ -1,0 +1,993 @@
+{
+  "run_id": "20261208T000720Z",
+  "created_at": "2026-12-08T12:22:45.482416Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7456526",
+      "match": "Real Betis Balompié vs Como 1907",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "7456520",
+      "match": "ŠK Slovan Bratislava vs FK Shakhtar Donetsk",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7456520",
+        "researched_at": "2026-12-08T12:05:13.492634Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Slovan Bratislava have lost all five Champions League league-phase matches (1-6 at PSG, 0-3 vs Stuttgart, 0-4 at Roma, 0-2 vs Betis, plus a fifth defeat), sitting bottom with 0 points, roughly a -18 goal difference and only one goal scored.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+            "source_name": "UEFA.com - Champions League league phase fixtures and results by team",
+            "published_at": "2026-12-07T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official UEFA source; high reliability for results."
+          },
+          {
+            "claim": "Shakhtar Donetsk's last three UCL league-phase matches were all 1-0 defeats without scoring (Inter 1-0 Shakhtar on 21/10, Shakhtar 0-1 Sporting CP on 03/11, Shakhtar 0-1 Fenerbahce on 25/11), leaving them on 1 win, 1 draw, 3 losses (4 pts, -1 GD).",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+            "source_name": "UEFA.com - 2026/27 Champions League league phase fixtures and results",
+            "published_at": "2026-12-08T09:57:36Z",
+            "supports": "draw",
+            "reliability_note": "Official UEFA source; high reliability for results."
+          },
+          {
+            "claim": "Shakhtar are winless in six consecutive matches across the Ukrainian Premier League and Champions League amid scoring woes; their last win came on 30 October (2-0 vs Obolon), and they drew 0-0 with Kryvbas on 4 December.",
+            "source_url": "https://112.ua/en/sahtar-ne-moze-vigrati-6-matciv-pospil-u-upl-i-lizi-cempioniv-rezultati-15-turu-202610",
+            "source_name": "112.ua (Ukrainian news)",
+            "published_at": "2026-12-04T19:42:25Z",
+            "supports": "draw",
+            "reliability_note": "Established Ukrainian outlet; consistent with Shakhtar official site reporting a 0-0 vs Kryvbas."
+          },
+          {
+            "claim": "Shakhtar have seven players unavailable for this fixture: Eguinaldo, Kaua Elias and Pedrinho out injured, plus four others suspended.",
+            "source_url": "https://tips.gg/article/slovan-bratislava-vs-fc-shakhtar-donetsk-predicted-lineups-team-news-2026/",
+            "source_name": "Tips.GG predicted lineups / team news",
+            "published_at": "2026-12-07T11:52:11Z",
+            "supports": "draw",
+            "reliability_note": "Secondary preview aggregator; partially corroborated by Yahoo/OneFootball (Pedrinho foot surgery, Kaua Elias lower-leg fracture) but contradicted by Squawka/Sportsgambler claiming no fresh concerns - treat as unverified."
+          },
+          {
+            "claim": "Slovan Bratislava are 2nd in the 2026-27 Slovak First League (10 wins, 4 draws, 2 losses, 36:15, 34 pts from 16) with form W-W-D-W-W, and entered the season as defending champions for an eighth consecutive title.",
+            "source_url": "https://www.goal.com/en/team/slovan-bratislava/table/cmj1019uptq8i042n5y16itbd",
+            "source_name": "Goal.com - Slovan Bratislava table 2026/2027",
+            "published_at": "2026-11-16T13:33:02Z",
+            "supports": "home",
+            "reliability_note": "Established football data outlet; strong domestic form does not translate to UCL level but indicates squad stability and confidence."
+          },
+          {
+            "claim": "Statistical previews describe this as a tight, low-scoring affair in Bratislava, noting Slovan's 0 points and -18 goal difference from five games and no fresh injury or suspension concerns on either side.",
+            "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-slovan-bratislava-vs-shakhtar-donetsk-09-12-26-champions-league/",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-12-03T12:41:45Z",
+            "supports": "draw",
+            "reliability_note": "Data-driven preview outlet; its 'no fresh concerns' claim conflicts with other team-news reports."
+          },
+          {
+            "claim": "Sports Mole's preview, while noting Slovan could claim their first league-phase point, ultimately expects Shakhtar to secure all three points; other previews converge on a low-scoring away win (0-2 / 1-0).",
+            "source_url": "https://www.sportsmole.co.uk/football/shakhtar-donetsk/champions-league/preview/slovan-bratislava-vs-shakhtar-prediction-team-news-lineups_610694.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-12-07T12:11:16Z",
+            "supports": "away",
+            "reliability_note": "Editorial prediction, not data; consistent with the broader preview consensus."
+          },
+          {
+            "claim": "Slovan Bratislava and Shakhtar Donetsk have never met before in European competition, so there is no head-to-head signal; Slovan are also seeking to avoid a record-tying 14th consecutive European Cup defeat.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-slovan-bratislava-vs-shakhtar-165000011.html",
+            "source_name": "Yahoo Sports preview",
+            "published_at": "2026-12-07T17:13:02Z",
+            "supports": null,
+            "reliability_note": "Syndicated preview; H2H absence is easily verifiable and consistent across sources."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "The point-in-time feature snapshot contained no usable inputs (Elo, recent form, injuries, lineups all null at decision_at), so the estimate rests entirely on manual web research conducted within the time budget.",
+          "Conflicting team-news reports: Tips.GG/scores24 list up to seven Shakhtar absentees (Pedrinho, Kaua Elias, Eguinaldo, Fesiun, Mendoza injured; four suspended) while Squawka and Sportsgambler report no fresh concerns; official lineups were not yet published and direct page fetches were blocked in this environment, so only search snippets could be used.",
+          "Shakhtar's complete UCL scorelines (their single win and draw, vs AEK and PSV) and Slovan's fifth league-phase defeat could not be fully confirmed from available snippets.",
+          "No head-to-head history exists (first-ever meeting), and Shakhtar's underlying strength is unusually uncertain given their first winless streak of this length since 2007.",
+          "Kickoff is ~30 hours after research time; late fitness tests, rotation (Slovan's domestic title race vs a lost UCL campaign; Shakhtar's must-win playoff-race pressure) and weather could shift the true probabilities."
+        ],
+        "contrary_case": "The case against an away win is real: Shakhtar arrive winless in six matches across the UPL and Champions League (last win 30 Oct vs Obolon), have failed to score in their last three UCL outings (0-1 Inter, 0-1 Sporting CP, 0-1 Fenerbahce), and are missing multiple attackers (Pedrinho - foot surgery, Kaua Elias - lower-leg fracture, Eguinaldo injured/doubtful) plus four suspended players per preview reports. Slovan, despite being bottom of the league phase with 0 points and a -18 goal difference, are in excellent domestic form (2nd in the Nike Liga, W-W-D-W-W, defending champions) and their home UCL defeats (0-3 Stuttgart, 0-2 Betis) were against strong sides. A low-scoring game is widely expected, so a goalless or 1-1 draw - Slovan's first league-phase point, which Sports Mole explicitly raised as a possibility - is a substantial alternative outcome, and an organized home performance plus Shakhtar's finishing crisis could even produce a surprise home win.",
+        "summary": "UCL league-phase round 6: bottom side Slovan Bratislava (0 pts, -18 GD, one goal scored in five) host Shakhtar Donetsk (4 pts, 1-1-3). Shakhtar are the clearly stronger club - UPL leaders with a +17 domestic goal difference - and previews overwhelmingly lean to an away win, but they travel amid their worst winless run since 2007, a scoring drought, and heavy attacking absentees (Pedrinho, Kaua Elias, Eguinaldo injured; four suspended per preview reports), while Slovan are flying domestically. Net assessment: away win most likely but tempered by Shakhtar's crisis; elevated draw probability in an expected low-scoring game; home win the least likely of the three. Estimated distribution: home 0.19, draw 0.29, away 0.52."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "46957897781718681283119192897103458687032387947517906332834541958557118972143",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "6.08731814400",
+          "target_size": "9.94",
+          "max_loss": "6.083280",
+          "profit_if_hit": "3.856720",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.4164",
+          "cash_reserve": "24.333120"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m002-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "46957897781718681283119192897103458687032387947517906332834541958557118972143",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m002-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5014977",
+      "match": "Rayo Vallecano de Madrid vs Athletic Club",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5014977",
+        "researched_at": "2026-12-08T12:22:37.117163Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Head-to-head record heavily favors Athletic Club: 14 wins for Athletic vs 3 for Rayo with 5 draws, and Athletic are unbeaten in the last nine H2H meetings.",
+            "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-athletic-bilbao-prediction-09-12-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-12-08T10:23:24Z",
+            "supports": "away",
+            "reliability_note": "H2H tally from live stats page (FotMob/Football Whispers); aggregate all-era record, may overweight old seasons."
+          },
+          {
+            "claim": "Athletic are plagued by injuries: Dani Vivian (calf), Gorka Guruzeta (ACL), Unai Eguiluz (ACL) and Maroan Sannadi (hamstring) all out; Sports Mole confirms the same four miss the contest despite Iñaki Williams returning to fitness.",
+            "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-athletic-bilbao-prediction-09-12-2026/",
+            "source_name": "Football Whispers / Sports Mole",
+            "published_at": "2026-12-08T10:23:24Z",
+            "supports": "home",
+            "reliability_note": "Two independent previews (Football Whispers, Sports Mole) list the same absentees; severity assessments are editorial."
+          },
+          {
+            "claim": "Rayo Vallecano have won four of their last six home games and have not drawn any of their last six at home; they arrive off consecutive wins over Levante (2-1) and at Betis (1-0).",
+            "source_url": "https://www.sportskeeda.com/football/rayo-vallecano-vs-athletic-bilbao-prediction-betting-tips-december-9th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-12-07T20:18:41Z",
+            "supports": "home",
+            "reliability_note": "Form figures corroborated by the feature snapshot recent_form (W vs Levante 2026-12-05, W at Betis 2026-11-28)."
+          },
+          {
+            "claim": "Rayo are missing Augusto Batalla and Luiz Felipe (injury), with Mujaid Sadick doubtful after missing the Levante game; Sergio Camello is expected back.",
+            "source_url": "https://www.sportskeeda.com/football/rayo-vallecano-vs-athletic-bilbao-prediction-betting-tips-december-9th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-12-07T20:18:41Z",
+            "supports": "away",
+            "reliability_note": "RotoWire lists Batalla and Luiz Felipe OUT and Sadick QUES, consistent with Sportskeeda."
+          },
+          {
+            "claim": "La Liga table context: Rayo sit 14th with 4W 3D 6L, 15 points, GD -6 (as of early December).",
+            "source_url": "https://legionreport.com/rayo-vallecano-vs-athletic-club/",
+            "source_name": "Legion Report",
+            "published_at": "2026-12-02T09:02:18Z",
+            "supports": "away",
+            "reliability_note": "Snapshot dated Dec 2; Rayo's Dec 5 win over Levante is not included, so current position is slightly better."
+          },
+          {
+            "claim": "Computed Elo at decision time: Athletic 1533.68 vs Rayo 1524.78 — a ~9-point gap that typical La Liga home advantage (~60-80 Elo) more than offsets.",
+            "source_url": "urn:fixture:fx-esp-1-2026-27-vallecano-vs-ath-bilbao-league",
+            "source_name": "feature_snapshot (computed-elo)",
+            "published_at": "2026-12-08T01:35:20Z",
+            "supports": "home",
+            "reliability_note": "From the delegated feature snapshot (computed-elo, decision_at cutoff); no independent verification."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injuries/lineups observation in the feature snapshot (null at decision_at); injury picture reconstructed from pre-match press previews only, and official lineups are not yet published.",
+          "H2H sample spans many seasons and may not reflect current squads or coaching staffs (Terzić at Athletic, San José at Rayo).",
+          "League standings for Athletic at decision time were not directly confirmed; only Rayo's Dec-2 table snapshot plus both teams' 10-match form windows were available.",
+          "Preview-page odds text encountered during research was deliberately ignored per the market-blind contract; probability estimate derived solely from H2H, form, Elo and team news.",
+          "Kickoff date discrepancy in market rules text (Oct 10 vs scheduled Dec 9, 2026; the Oct 10 meeting was abandoned after 24 minutes) — assumed the Dec 9 fixture is the live event."
+        ],
+        "contrary_case": "Rayo enter with back-to-back league wins (2-1 vs Levante, 1-0 at Betis) and have won four of their last six at Vallecas with no draws in that span, while Athletic arrive decimated by injuries (Vivian calf, Guruzeta ACL, Eguiluz ACL, Sannadi hamstring) that blunt their attack. The Elo gap is only ~9 points, which a typical home advantage more than offsets, so a home win — or at least a draw — is entirely plausible.",
+        "summary": "Near-even contest tilted slightly to Athletic. The all-time H2H is lopsided (14-5-3, Athletic unbeaten in the last nine meetings) and their 10-match form is solid (3W 5D 2L, unbeaten in 5), but they travel to Vallecas with four significant absences (Vivian, Guruzeta, Eguiluz, Sannadi). Rayo have only a ~9 Elo deficit and strong recent home form (4 wins in last 6 at Vallecas, back-to-back league wins). Blending Elo+home advantage (slight home edge) against H2H dominance and Rayo's lower table standing (slight away edge) yields a tight distribution: home 0.33, draw 0.30, away 0.37, confidence medium."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m003-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "69983812871438379658776347656195488575171100778752859476451169640554345203547",
+          "limit_price": "0.42",
+          "current_ask": "0.43",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.160900",
+          "risk_budget": "3.04365907200",
+          "target_size": "7.04",
+          "max_loss": "3.042548",
+          "profit_if_hit": "3.997452",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.21274",
+          "cash_reserve": "12.170192"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m003-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "7458434",
+      "match": "Arsenal FC vs Real Madrid CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7458434",
+        "researched_at": "2026-12-08T12:16:04.493823Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Computed Elo ratings are effectively level — Arsenal 1795.5 vs Real Madrid 1794.83 (delta 0.67) — so neither side holds a meaningful strength edge before home-venue adjustment.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (computed-elo)",
+            "published_at": "2026-12-08T01:35:20.961698Z",
+            "supports": null,
+            "reliability_note": "Model-computed Elo observed 2026-12-08T01:35:20Z; single provider, no breakpoints."
+          },
+          {
+            "claim": "Arsenal last-10 league form: 6W 3D 1L with 14 goals for and 9 against, unbeaten in nine, including home wins over Everton (2-0), Leeds (2-1) and Hull (1-0) plus a 2-2 home draw with Manchester City.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+            "published_at": "2026-12-02T22:15:00Z",
+            "supports": "home",
+            "reliability_note": "All matches are Premier League fixtures; solid defensive record (5 clean sheets in 10)."
+          },
+          {
+            "claim": "Real Madrid last-10 league form: 7W 1D 2L with 22 goals for and 8 against, including away wins at Barcelona (2-1), Real Sociedad (4-0) and Valencia (3-0); the most productive attack in the window at 2.2 goals per game.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+            "published_at": "2026-12-06T16:15:00Z",
+            "supports": "away",
+            "reliability_note": "All matches are La Liga fixtures; away record in window is 5W 1D 1L."
+          },
+          {
+            "claim": "Arsenal's last three league matches were all draws (1-1 at Brentford, 2-2 vs Manchester City, 2-2 at Newcastle), a recent edge/finishing stall that raises the draw probability in a level-Elo fixture.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+            "published_at": "2026-12-02T22:15:00Z",
+            "supports": "draw",
+            "reliability_note": "Three-match draw streak immediately precedes this fixture."
+          },
+          {
+            "claim": "Real Madrid dropped points in their two most recent league matches — a 1-2 home loss to Alaves (2026-11-28) and a 1-1 draw at Athletic Bilbao (2026-12-06) — a minor form wobble entering the fixture.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+            "published_at": "2026-12-06T16:15:00Z",
+            "supports": "home",
+            "reliability_note": "Both results observed before the decision_at cutoff of 2026-12-08T12:00:53Z."
+          },
+          {
+            "claim": "No injury or lineup observations were visible at decision time (snapshot fields null with reasons no_injuries_observation_visible_at_decision_at and no_lineups_observation_visible_at_decision_at), leaving team-news uncertainty unresolved for both sides.",
+            "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+            "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (injuries/lineups)",
+            "published_at": "2026-12-08T01:35:20.961698Z",
+            "supports": null,
+            "reliability_note": "Missing-data fields reported honestly as null per snapshot contract; no values inferred."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury observations were visible at decision time (snapshot reason: no_injuries_observation_visible_at_decision_at); team-news uncertainty is unresolved.",
+          "No lineup observations were visible at decision time (snapshot reason: no_lineups_observation_visible_at_decision_at).",
+          "Elo values come from a computed-elo provider with no source breakpoints reported; treated as a single model estimate.",
+          "Recent-form window contains only domestic league fixtures (Premier League / La Liga); no UEFA Champions League matches are in either side's 10-match window, so continental form vs comparable opposition is unobserved.",
+          "Market-blind regime: no decision-time market price was visible or used, so the forecast could not be cross-checked against market consensus."
+        ],
+        "contrary_case": "The case against the home lean: the Elo gap is negligible (0.67 points), so Arsenal's edge rests almost entirely on venue. Real Madrid own the best attack in the window (22 goals in 10, 2.2 per game vs Arsenal's 1.4) and an excellent away record (5W 1D 1L, including wins at Barcelona, Real Sociedad 4-0 and Valencia 3-0). Arsenal, meanwhile, have drawn three consecutive league matches (Brentford, Manchester City, Newcastle) and scored only 14 in 10 — if that finishing stall persists against Madrid's firepower and Champions League pedigree, the away win (assessed at 0.31) or the draw (0.27) are live outcomes, and together non-home results carry a 0.58 probability mass.",
+        "summary": "Evenly matched UEFA Champions League league-phase fixture at the Emirates: computed Elo is essentially level (Arsenal 1795.5, Real Madrid 1794.83), so the forecast leans on home advantage and form texture. Arsenal are unbeaten in nine (6W 3D 1L, 14/9 GF/GA) with a strong defensive base but three straight draws; Real Madrid are 7W 1D 2L with the window's best attack (22 goals) and a proven away record, though they wobbled in their last two (loss to Alaves, draw at Bilbao). Market-blind 1X2 estimate: home 0.42, draw 0.27, away 0.31. Confidence is medium: the sides are near-identical on Elo and form, and no injury or lineup data was visible at decision time."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "7458428",
+      "match": "BV Borussia 09 Dortmund vs FC Internazionale Milano",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "7458431",
+      "match": "LASK Linz vs Fenerbahçe SK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7458431",
+        "researched_at": "2026-12-08T12:19:09.037657Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fenerbahce sit 16th in the 2026/27 UCL league phase with 8 points from a 2W-2D-1L record (7:11 goals) after five matchdays",
+            "source_url": "https://scores24.live/en/soccer/m-08-09-2026-lask-fenerbahce-istanbul-prediction",
+            "source_name": "Scores24",
+            "published_at": "2026-12-07T22:57:00Z",
+            "supports": "away",
+            "reliability_note": "Match preview aggregator citing league-phase table; consistent with UEFA results snippets"
+          },
+          {
+            "claim": "LASK sit 21st in the 2026/27 UCL league phase with 6 points from 2W-0D-3L (form LWWLL)",
+            "source_url": "https://dailystar.com.lb/team/lask-linz",
+            "source_name": "The Daily Star Lebanon (LASK Linz team page)",
+            "published_at": "2026-12-03T06:40:22Z",
+            "supports": "away",
+            "reliability_note": "Secondary stats page; league-phase record corroborated by UEFA-derived results"
+          },
+          {
+            "claim": "Fenerbahce league-phase results include 1-1 vs Roma, a 0-6 defeat at Aston Villa, 2-2 vs Slavia Praha and a 3-2 win on matchday 4",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+            "source_name": "UEFA.com (league phase fixtures and results by team)",
+            "published_at": "2026-12-07T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official competition results; primary-grade source for fixtures/results"
+          },
+          {
+            "claim": "LASK league-phase results include a 4-0 home win over Slovan Bratislava, a 3-6 home loss to Liverpool and a 0-1 loss at Bodo/Glimt",
+            "source_url": "https://www.myfootballfacts.com/uefa/champions-league/seasons-champions-league/2026-27-uefa-champions-league-results-scores-and-fixtures/",
+            "source_name": "My Football Facts (2026-27 UCL results)",
+            "published_at": "2026-10-20T13:01:57Z",
+            "supports": null,
+            "reliability_note": "Results database; individual results corroborated by UEFA.com fixtures article snippets"
+          },
+          {
+            "claim": "Fenerbahce are on a run of six consecutive matches without defeat across competitions",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-lask-linz-vs-fenerbah-192500885.html",
+            "source_name": "Yahoo Sports / PA Media preview",
+            "published_at": "2026-12-07T19:25:00Z",
+            "supports": "away",
+            "reliability_note": "Syndicated preview; form claim consistent with turkishleague.net report of 3W-2D in last five"
+          },
+          {
+            "claim": "LASK league form is mixed: last five W-L-L-D-L, sitting 3rd in the Austrian Bundesliga; recent results include 1-1 vs Salzburg and a 1-0 win at Rapid Wien (5 Dec 2026)",
+            "source_url": "https://www.futbol24.com/team/Austria/LASK-Linz",
+            "source_name": "Futbol24 / Statz (LASK recent results)",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Score aggregators; dates and results appear consistent across snippets"
+          },
+          {
+            "claim": "LASK missing players: Andres Andrade (ankle), Ramiz Harakate (cruciate), Melayro Bogarde (suspension), Cheikne Kebe (ineligible); goalkeeper Lukas Jungwirth doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-fenerbahce-prediction-team-news-lineups_610724.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-07T19:47:33Z",
+            "supports": "away",
+            "reliability_note": "Reputable preview; injury statuses may shift before kickoff"
+          },
+          {
+            "claim": "Fenerbahce missing Jayden Oosterwolde and Marco Asensio (injured), with Mert Hakan Yandas, Abdou Aziz Fall and Amara Diouf doubtful",
+            "source_url": "https://tips.gg/article/lask-linz-vs-fenerbahce-2026-12-09-lineups/",
+            "source_name": "Tips.GG predicted line-ups",
+            "published_at": "2026-12-08T11:18:37Z",
+            "supports": "home",
+            "reliability_note": "Predicted lineups page; unconfirmed by club medical bulletins"
+          },
+          {
+            "claim": "The fixture LASK vs Fenerbahce takes place Wednesday 9 December 2026, 20:00 UTC at Raiffeisen Arena, Linz (matchday 6 of the league phase)",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+            "source_name": "UEFA.com (2026/27 league phase fixtures and results)",
+            "published_at": "2026-12-08T09:57:36Z",
+            "supports": null,
+            "reliability_note": "Official source for fixture scheduling"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot had no Elo, form, injury or lineup data at decision_at; all quantitative inputs came from post-decision public web sources",
+          "No published head-to-head history between these clubs was found; probability estimate relies on league-phase standings, form and squad news only",
+          "Lineups not officially published at research time; injury reports from previews may be incomplete or outdated",
+          "Elo ratings unavailable; team strength inferred from competition records and coefficient-level reasoning"
+        ],
+        "contrary_case": "LASK have genuine home-threat credentials in this competition: they beat Slovan Bratislava 4-0 at the Raiffeisen Arena this season and have won 3 of their last 5 overall, including a 1-0 away win at Rapid Wien on 5 December. They are at home with rest, while Fenerbahce carry away-day fragility in this league phase (0-6 at Aston Villa, 2-2 at Slavia only by virtue of home games) and significant attacking absences: Asensio and Oosterwolde out injured, Diouf and Mert Hakan Yandas doubtful, blunting their scoring edge. Fenerbahce also conceded 11 goals in five league-phase matches, so a porous defense meeting a motivated home side chasing a top-24 spot makes a LASK win or a draw entirely plausible; the away edge is modest, not decisive.",
+        "summary": "UCL 2026/27 league phase matchday 6, LASK Linz (21st, 6 pts, 2W-0D-3L) hosting Fenerbahce (16th, 8 pts, 2W-2D-1L). Fenerbahce are the stronger side on competition record and overall squad depth, and arrive on a six-match unbeaten run, while LASK's league-phase results show home blowouts in both directions (4-0 win vs Slovan, 3-6 loss vs Liverpool) and mixed domestic form. Both teams carry injuries: LASK without Andrade, Harakate, Bogarde and possibly GK Jungwirth; Fenerbahce without Oosterwolde and Asensio with three more doubts. Market-blind estimate: away 0.46, home 0.28, draw 0.26. Confidence is low due to missing Elo/H2H data, unpublished lineups, and Fenerbahce's poor away record in this competition."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.0804"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "7458440",
+      "match": "Liverpool FC vs FC Porto",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7458440",
+        "researched_at": "2026-12-08T12:03:25.449329Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Liverpool's computed Elo is 1664.82 (observed 2026-12-08T01:35:20Z), a strong rating; combined with standard home advantage in UEFA competition it makes the home win the single most likely outcome.",
+            "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+            "source_name": "football_feature_snapshot_v1 (computed-elo)",
+            "published_at": "2026-12-08T01:35:20.961698Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time computed Elo from the delegated snapshot; Porto Elo is null, so the Elo gap cannot be quantified directly."
+          },
+          {
+            "claim": "Liverpool last-10 league form is 6W 1D 3L with 15 goals for and 11 against, including 4-0 vs Man United, 2-1 vs Sunderland, 3-1 away at Crystal Palace, 2-1 away at Brentford, 2-0 vs Brighton, and 1-0 away at Bournemouth.",
+            "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+            "source_name": "football_feature_snapshot_v1 (recent_form)",
+            "published_at": "2026-12-08T12:00:53.833398Z",
+            "supports": "home",
+            "reliability_note": "Window covers league fixtures only; no UCL-specific form available at decision time."
+          },
+          {
+            "claim": "Liverpool's three defeats in the window were 0-3 away at Chelsea (2026-12-05), 0-1 vs Arsenal (2026-11-01), and 0-3 vs Man City (2026-10-11) - scoreless in all three - showing vulnerability against top-tier opposition.",
+            "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+            "source_name": "football_feature_snapshot_v1 (recent_form)",
+            "published_at": "2026-12-08T12:00:53.833398Z",
+            "supports": "away",
+            "reliability_note": "All three losses came against elite sides; Porto quality is unknown from the snapshot, so transferability is uncertain."
+          },
+          {
+            "claim": "No FC Porto Elo, recent form, injury, or lineup observation was visible at decision_at (all null with machine-readable reasons); the away team's strength cannot be evidenced from the provided materials.",
+            "source_url": "openclaw://runs/20261208T000720Z/feature-snapshot/fx-ucl-2026-27-liverpool-vs-fc-porto-league-phase",
+            "source_name": "football_feature_snapshot_v1 (missing-data report)",
+            "published_at": "2026-12-08T12:00:53.833398Z",
+            "supports": null,
+            "reliability_note": "Data gap reported honestly per contract; away-side probabilities rest on competition-level priors rather than team evidence."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "FC Porto Elo and recent form are null at decision_at; away strength is estimated from competition-level priors, not team-specific evidence.",
+          "No injuries or lineup observations were visible at decision time; late team news could materially shift the distribution.",
+          "The form window contains league fixtures only, with no UCL-specific matches for either side.",
+          "Market-blind contract: no decision-time price, bid/ask, or leader was available or used; probabilities are pure evidence-based estimates.",
+          "Analysis is restricted to the envelope's input_refs (single feature snapshot); no external sources were consulted."
+        ],
+        "contrary_case": "Against the home-leaning forecast: Liverpool have lost 3 of their last 10 league matches and failed to score in all three (0-3 at Chelsea on 2026-12-05, 0-1 vs Arsenal on 2026-11-01, 0-3 vs Man City on 2026-10-11), and their home record inside the window is only 3W 1D 2L. FC Porto have no visible Elo, form, injury, or lineup data in the snapshot, so the away side could be a typical strong Portuguese/European contender and the true gap may be far smaller than Liverpool's 1664.82 Elo implies; a draw or Porto win (combined 0.48) is very much live. Missing injury/lineup observations could also conceal key absences that would materially shift the distribution.",
+        "summary": "Market-blind 1X2 assessment for Liverpool FC vs FC Porto (UCL league phase, kickoff 2026-12-09T20:00:00Z). Liverpool's computed Elo of 1664.82, home advantage, and a 6W-1D-3L last-10 (15 GF / 11 GA) make them clear favorites, but three goalless defeats to elite opposition in the window and a complete absence of Porto-side data cap conviction. Estimated distribution: home 0.52, draw 0.25, away 0.23. Confidence low due to the one-sided data coverage."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "7458443",
+      "match": "PSV vs Club Atlético de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7458443",
+        "researched_at": "2026-12-08T12:14:20.056568Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "ClubElo ratings (page created 2026-12-07): Atlético Madrid Elo 1909 (world #9, Golo 1.49) vs PSV Eindhoven Elo 1792 (#47, Golo 2.22) — a ~117-point gap in Atlético's favor before home-field adjustment; a typical UEFA-competition home edge (~70-75 Elo points) still leaves Atlético roughly 40+ points stronger on the night.",
+            "source_url": "https://clubelo.com/atletico",
+            "source_name": "ClubElo",
+            "published_at": "2026-12-07T21:14:52Z",
+            "supports": "away",
+            "reliability_note": "Established results-based Elo provider updated after every match; cross-checked against PSV page (clubelo.com/PSV) fetched 2026-12-08; independent providers (worldclubratings 1827 on 2026-12-01, beyondelo 1910) corroborate Atlético as a top-15 side."
+          },
+          {
+            "claim": "PSV's 2026-27 Champions League league-phase form is weak: 4 points from 5 (1-1 Shakhtar H, 0-1 RB Leipzig A, 1-0 Porto A, 1-2 Club Brugge H, 1-5 Real Madrid A), winless at home in the competition (GF 2, GA 3 at home).",
+            "source_url": "https://clubelo.com/PSV",
+            "source_name": "ClubElo match log",
+            "published_at": "2026-12-07T21:14:52Z",
+            "supports": "away",
+            "reliability_note": "Match-by-match log cross-checked against ESPN, 365Scores and FotMob search snippets (same scores and dates)."
+          },
+          {
+            "claim": "Atlético are winless away in this season's Champions League (1-2 at Liverpool on 9 Sep, 1-1 at Stuttgart on 20 Oct) but hold 7 points from 5 overall (W2 D1 L2, GF 6 GA 5, ~18th), including home wins over Manchester United 2-0 and Viking 2-0.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+            "source_name": "UEFA.com league-phase fixtures and results",
+            "published_at": "2026-12-08T09:57:36Z",
+            "supports": "home",
+            "reliability_note": "Official UEFA fixture article (dated snippet; full page blocked at fetch time); points tally and W2 D1 L2 record corroborated by Wikipedia league-phase table and sportnewsafrica/guriball standings snippets dated 2026-12-04."
+          },
+          {
+            "claim": "Head-to-head: PSV have never beaten Atlético Madrid — across 7 recorded meetings Atlético won 5 and 2 were drawn.",
+            "source_url": "https://tips.gg/article/psv-eindhoven-vs-atletico-madrid-2026-12-09-head-to-head/",
+            "source_name": "Tips.gg H2H record",
+            "published_at": "2026-12-08T11:32:26Z",
+            "supports": "away",
+            "reliability_note": "H2H aggregator; the same 5-2-0 split appears in worldfootball.net and UEFA.com H2H snippets, and the underlying 2008/2016/2025 results are independently documented."
+          },
+          {
+            "claim": "The most recent meeting, almost exactly a year ago (9 Dec 2025, 2025-26 league phase), ended PSV 2-3 Atlético at the Philips Stadion, with Atlético coming from behind to win.",
+            "source_url": "https://www.reuters.com/sports/soccer/atletico-shoot-up-champions-league-standings-with-win-psv-2025-12-09/",
+            "source_name": "Reuters",
+            "published_at": "2025-12-09T21:58:57Z",
+            "supports": "away",
+            "reliability_note": "Wire report; score corroborated by ESPN (gameId 757750), BBC Sport and Sportstar."
+          },
+          {
+            "claim": "PSV injury list is heavy: Sven Mijnans (calf, hurt vs AZ, out for the rest of 2026), Alassane Pléa, Jerdy Schouten, Adamo Nagalo, Sami Ouaissa and Mauro Júnior (groin) are all out; UEFA's predicted XI is Kovář; Dest, Geertruida, Obispo, Kostić; Sano, Til, Wanner; Perišić, Pepi, Van Bommel.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+            "source_name": "UEFA.com Matchday 6 predicted line-ups / team news",
+            "published_at": "2026-12-08T07:48:00Z",
+            "supports": "away",
+            "reliability_note": "Official UEFA team-news roundup (dated snippet; page blocked at fetch time); injury list independently confirmed by tips.gg lineups article, khelnow and Yahoo Sports."
+          },
+          {
+            "claim": "Atlético travel without Alexander Sørloth (muscular), Ademola Lookman (knee) and Cristian 'Cuti' Romero (personal reasons, club-permitted absence); a 21-man squad was named, with Oblak, Griezmann, Álvarez, Baena, Cardoso and Giuliano Simeone available.",
+            "source_url": "https://www.rotowire.com/soccer/headlines/cristian-romero-news-absent-for-personal-reasons-552161",
+            "source_name": "RotoWire",
+            "published_at": "2026-12-08T09:26:41Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by UEFA.com MD6 news (Out: Lookman knee, Romero personal, Sørloth muscular), EFE via Yahoo Sports, Mundo Deportivo and SportsNewsReport; Atlético's official traveling squad list."
+          },
+          {
+            "claim": "Atlético's defense has wobbled badly — 1-2 at Barcelona (2 Dec) then 5-6 at home vs Betis (6 Dec), eight goals conceded in two games — while PSV have won 4 of their last 5 in all competitions (2-1 at AZ, 4-0 Go Ahead, 4-1 at NEC, 5-2 at Cambuur; only loss 1-5 at Real Madrid) and are on a nine-match home scoring streak.",
+            "source_url": "https://onefootball.com/en/news/preview-psv-vs-atletico-de-madrid-team-news-lineups-predictions-champions-league-0912-43917444",
+            "source_name": "OneFootball match preview",
+            "published_at": "2026-12-07T20:39:25Z",
+            "supports": "home",
+            "reliability_note": "ClubElo match logs for both clubs (fetched 2026-12-08) verify every cited scoreline; OneFootball provides the home scoring-streak context."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot contained no PSV data at all (no Elo, no recent form, no injuries, no lineups; all null with machine-readable reasons), so the home-side assessment relies entirely on external web sources rather than the point-in-time snapshot.",
+          "The snapshot's internal computed-elo for Atlético (1688.51, observed 2026-12-08T01:35Z) is on a different scale from the external ClubElo ratings used for the cross-team comparison (ClubElo: Atlético 1909, PSV 1792 as of 2026-12-07); the two scales were not mixed, and the internal value could not be obtained for PSV.",
+          "Predicted lineups and the 21-man Atlético squad list are not official starting XIs; late fitness decisions or rotation (3 days after Atlético's 5-6 vs Betis, 4 after PSV's 2-1 at AZ) could shift the balance.",
+          "Several preview/team-news domains (sportsmole, onefootball, sportskeeda, dazn, khelnow, uefa.com, wikipedia) were blocked at fetch time; those claims were taken from dated search-result snippets and corroborated across multiple independent outlets rather than full-page reads.",
+          "No market prices, odds, or betting lines were consulted at any point (market-blind contract); ClubElo's statistical match model was treated as an analytical reference only, and the forecast above is derived independently from ratings, form, H2H and team news.",
+          "Football match outcomes are high-variance; both teams carry significant absences, which widens the error bars around any point estimate."
+        ],
+        "contrary_case": "The case against the Atlético lean (i.e., for PSV or the draw): Atlético arrive in Eindhoven without Romero (starting CB), Sørloth and Lookman (both attacking options), having conceded 8 goals in their last two league games (1-2 at Barcelona, 5-6 at home to Betis) and with zero away wins in this season's Champions League (1-2 Liverpool, 1-1 Stuttgart) on only three days' rest. PSV, by contrast, have won four of their last five, are scoring at home for the ninth straight match, and pushed Atlético all the way in last year's 2-3 home defeat; the underlying ClubElo gap of ~117 points is largely erased by a ~70-75 point home-field adjustment, leaving only a modest on-paper edge. PSV's own six-man injury list (Pléa, Schouten, Mijnans, Nagalo, Ouaissa, Mauro Júnior) is the main reason the forecast still leans away rather than toward the hosts, and if Pepi, Perišić, Wanner and Til convert their home chances, a PSV win or a draw is a very live outcome (~57% combined in this forecast).",
+        "summary": "UEFA Champions League league-phase matchday 6 at the Philips Stadion: PSV (4 pts, W1 D1 L3, winless at home in the UCL) host Atlético Madrid (7 pts, W2 D1 L2, winless away in the UCL). Ratings strongly favor Atlético (ClubElo 1909 vs 1792; snapshot's internal computed-elo also rates Atlético a strong 1688.51), and the H2H is one-sided (PSV 0 wins in 7, incl. 2-3 here last December), but the gap narrows sharply after home advantage and current circumstances: Atlético missing Romero, Sørloth and Lookman and conceding freely (8 in the last two), PSV on a 4-wins-in-5 run with a long home scoring streak, though PSV themselves are missing six players (Pléa, Schouten, Mijnans, Nagalo, Ouaissa, Mauro Júnior). Net assessment: Atlético are moderate favorites but far from safe — forecast home 0.31 / draw 0.26 / away 0.43. Confidence medium given solid multi-source data tempered by heavy absences on both sides, an entirely missing home-team feature snapshot, and normal football variance. No market data was used at any point (market-blind contract honored)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m008-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41842827920144355188384084209257880317391438501357828657472177817840401633760",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.04365907200",
+          "target_size": "5.93",
+          "max_loss": "3.039125",
+          "profit_if_hit": "2.890875",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.195625",
+          "cash_reserve": "12.156500"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m008-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41842827920144355188384084209257880317391438501357828657472177817840401633760",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m008-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "7458437",
+      "match": "Racing Club de Lens vs FK Bodø/Glimt",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7458437",
+        "researched_at": "2026-12-08T12:20:16.932494Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Bodø/Glimt won 1-0 vs LASK in the Champions League league phase on 24 Nov 2026",
+            "source_url": "https://www.uefa.com/uefachampionsleague/clubs/59333--bodo-glimt/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-24T23:17:54Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Bodø/Glimt are on a strong domestic run: 6-0 vs KFUM (28 Nov), 4-1 win at Aalesund (5 Dec), and 4-2 win at Molde (20 Nov), moving close to the Eliteserien title",
+            "source_url": "https://m.dongqiudi.com/en/news/344186",
+            "source_name": "Dongqiudi / Sofascore / ESPN",
+            "published_at": "2026-12-05T18:34:25Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens were beaten 1-9 at home by Como in the Champions League league phase on 4 Nov 2026",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049623--lens-vs-como/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-11T03:33:02Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens lost 0-2 at home to Sporting CP in the Champions League on 13 Oct 2026; aggregate league-phase record roughly 1 win, 1 draw, 4 losses with 5 goals for and 19 against",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+            "source_name": "UEFA.com / thefishy.net",
+            "published_at": "2026-12-08T09:57:36Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens lost 0-1 at home to Le Havre in Ligue 1 on 5 Dec 2026, showing poor current domestic form (4W 2D 4L in last 10 per feature snapshot)",
+            "source_url": "urn:fixture:fx-fra-1-2026-27-lens-vs-le-havre-league",
+            "source_name": "Feature snapshot (fx-fra-1-2026-27-lens-vs-le-havre-league)",
+            "published_at": "2026-12-05T20:45:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Bodø/Glimt have injury concerns: Joshua Kitolano and Hakon Evjen (knee), August Mikkelsen questionable",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-bodoglimt-prediction-team-news-lineups_610701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-07T14:18:01Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens are without Odsonne Édouard (adductor) and Maik Nawrocki (cruciate ligament)",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-lens-vs-bodo-glimt-192000908.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-07T19:49:22Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens's computed Elo is 1624.21 (home), with no away Elo observation available",
+            "source_url": "urn:feature:fx-ucl-2026-27-lens-vs-bodo-glimt-league-phase:home:elo",
+            "source_name": "Feature snapshot (computed-elo)",
+            "published_at": "2026-12-08T01:35:20Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot had no away-team Elo, recent form, or H2H data at decision_at; away assessment relies on post-cutoff web evidence (search snippets from UEFA, Wikipedia, ESPN, Sofascore)",
+          "No verified Bodø/Glimt Elo value; probability distribution derived from qualitative form and Lens's documented defensive collapse rather than a quantitative model",
+          "Lineups not published at research time; injury lists taken from secondary previews (Sports Mole, tips.gg, WhoScored) which partially conflict"
+        ],
+        "contrary_case": "Lens play at home (Stade Bollaert-Delelis), which historically gives a material boost, and Bodø/Glimt face a long winter trip from northern Norway with three injury concerns (Kitolano, Evjen, Mikkelsen). Nordic sides often underperform away in western Europe in December. Lens's 5-2 away win at Angers (28 Nov) shows attacking capability on their day, and Bodø/Glimt's 1-0 wins have often been narrow, late results, leaving room for a home draw or upset if Lens's front line converts.",
+        "summary": "T-24 market-blind assessment for Lens (home) vs Bodø/Glimt (away), UCL league phase, 9 Dec 2026. Lens are in poor form: a historic 1-9 home loss to Como, 0-2 home loss to Sporting, 19 goals conceded in 6 UCL matches, and a 0-1 home league loss to Le Havre three days before kickoff. Bodø/Glimt arrive with strong momentum — a 1-0 UCL win over LASK plus a 6-0, 4-2, 4-1 scoring run in Eliteserien as they close on the title. Weighted toward the away side: home 0.25 / draw 0.27 / away 0.48, medium confidence given missing away Elo/form in the point-in-time snapshot and reliance on post-cutoff web evidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.4171, gap=0.0704"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "7458424",
+      "match": "VfB Stuttgart vs Lille OSC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7458424",
+        "researched_at": "2026-12-08T12:08:41.881807Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA's official match page lists Stuttgart 17th on 7 points and Lille 29th on 4 points in the 2026/27 Champions League league phase ahead of matchday 6.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049658/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-27T19:29:35Z",
+            "supports": "home",
+            "reliability_note": "Official competition organizer; standings after matchday 5."
+          },
+          {
+            "claim": "Stuttgart lost 2-0 away to Inter Milan on Champions League matchday 5 (25 Nov 2026), while Lille beat Bayern Munich 2-1 in the same round.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-08T09:57:36Z",
+            "supports": null,
+            "reliability_note": "Official UEFA results listing."
+          },
+          {
+            "claim": "Lille came from behind to beat Bayern Munich 2-1 at home on 25 Nov 2026, their first win of the league phase, lifting them to four points.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401915377/bayern-munich-lille",
+            "source_name": "ESPN",
+            "published_at": "2026-11-25T22:33:27Z",
+            "supports": "away",
+            "reliability_note": "Major-outlet match report; corroborated by BBC and UEFA."
+          },
+          {
+            "claim": "Stuttgart were beaten 5-2 at promoted SV Elversberg in the Bundesliga on 6 Dec 2026, three days before this fixture, with defensive errors proving costly.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401884710/vfb-stuttgart-sv-elversberg",
+            "source_name": "ESPN",
+            "published_at": "2026-12-07T18:04:24Z",
+            "supports": "away",
+            "reliability_note": "Final score corroborated by BBC, Flashscore and Archysport."
+          },
+          {
+            "claim": "Stuttgart defenders Jeff Chabot (thigh, ruled out for the remainder of 2026) and Yanik Spalt (hip) are sidelined for the Lille match, and Finn Jeltsch is unlikely with a muscle complaint.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/stuttgart-vs-lille-prediction-team-news-lineups_610704.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T10:43:50Z",
+            "supports": "away",
+            "reliability_note": "Editorial preview consistent with club confirmation reported by Yahoo Sports and Bulinews."
+          },
+          {
+            "claim": "UEFA's matchday-6 predicted line-ups: Stuttgart — Seimen; Vagnoman, Jaquez, Hendriks, Assignon; Prömel, Stiller; Leweling, El Khannouss, Führich; Demirović (Chabot out). Lille — Berke Özer; Goffi, Ngoy, Alexsandro, Verdonk; Mukau, Bentaleb, André; Mbappé, Ueda, Haraldsson (Nianzou, Tiago Santos out).",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-08T07:48:00Z",
+            "supports": null,
+            "reliability_note": "Official predicted XIs, not confirmed line-ups; published T-1."
+          },
+          {
+            "claim": "Lille are without long-term injury absentees Tiago Santos and Hamza Igamane, though the squad is otherwise relatively healthy.",
+            "source_url": "https://khelnow.com/football/lille-vs-bayern-munich-preview-champions-league-202611",
+            "source_name": "Khel Now",
+            "published_at": "2026-11-25T09:07:07Z",
+            "supports": "home",
+            "reliability_note": "Preview report; consistent with UEFA matchday-6 team news listing both as out."
+          },
+          {
+            "claim": "Lille are winless in three Ligue 1 matches after a 1-1 home draw with Auxerre on 5 Dec 2026, in which Ayase Ueda's penalty rescued a point despite 32 shots.",
+            "source_url": "https://www.flashscore.com/news/soccer-ligue-1-lille-auxerre-report-december-5th-2026/jRKvhCXO/",
+            "source_name": "Flashscore",
+            "published_at": "2026-12-05T18:22:45Z",
+            "supports": "home",
+            "reliability_note": "Match report; score corroborated by ESPN and Sofascore."
+          },
+          {
+            "claim": "The clubs' only previous meetings were the 2002 UEFA Intertoto Cup final, won 2-1 on aggregate by Stuttgart (one leg won by each side).",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-stuttgart-vs-lille-team-193000545.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-07T19:30:00Z",
+            "supports": null,
+            "reliability_note": "Ancient history; negligible predictive value for this fixture."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official line-ups and club injury reports were not yet published at research time (T-24h); UEFA predicted XIs and press team news were used, with one unresolved conflict (Angelo Stiller listed as a groin-injury doubt by starting11.com but named in UEFA's and The Stats Zone's predicted XIs).",
+          "The point-in-time feature snapshot's injuries and lineups fields were null (no observation at decision time); web-sourced team news was substituted and may differ in completeness or timing.",
+          "Lille's away record in this league phase (0 points from 2 away matches) comes from a single undated standings snippet and could not be cross-verified against a dated official source.",
+          "Elo values (Stuttgart 1616.47, Lille 1636.57) come from an internal computed-elo provider whose methodology and scale were not independently verified.",
+          "Rotation risk is uncertain: both clubs have domestic league fixtures the following weekend, and Lille's near-elimination could prompt either rotation or a freedom-to-play response.",
+          "Market-blind regime: no market prices, odds or betting lines were consulted; probabilities derive solely from Elo, recent form, standings, head-to-head and team news."
+        ],
+        "contrary_case": "The home-lean is fragile. Stuttgart's back line is depleted: Jeff Chabot is ruled out for the rest of 2026, Yanik Spalt is out, Finn Jeltsch is unlikely and Maximilian Mittelstädt is also carrying a muscle injury, and the makeshift defence just collapsed 5-2 at promoted Elversberg (individual errors by Al-Dakhil and Seimen) only three days before kickoff. Stuttgart are winless in three domestic matches (D-D-L) and lost matchday 5 0-2 at Inter. Lille's computed Elo (1636.57) actually edges Stuttgart's (1616.47), their last-10 form (4-3-3, GD +2) is better than Stuttgart's (3-2-5, GD -2), they beat Bayern Munich 2-1 in their last European outing with a near-full-strength squad, and Ayase Ueda is in scoring form. Lille's winless domestic run and pointless UCL away record are the main counterweights. Taken together, draw + away win is the more probable combined outcome (~0.59) than a Stuttgart win.",
+        "summary": "UEFA Champions League 2026/27 league-phase matchday 6 at the MHP Arena. Stuttgart (17th, 7 pts) are fighting for a knockout play-off spot and have home advantage, but arrive in poor shape: a 5-2 collapse at Elversberg on 6 Dec, a 0-2 loss at Inter on MD5, and a defensive injury list (Chabot out for the year, Spalt out, Jeltsch doubtful, Mittelstädt injured). Lille (29th, 4 pts) are close to elimination yet come off a 2-1 home win over Bayern, are nearly at full strength (only long-term absentees Tiago Santos, Igamane and Nianzou out), and own a slightly higher Elo and better last-10 record. Baseline Elo expectancy with home advantage gives Stuttgart ~0.56 expected score; adjusting for Stuttgart's defensive absences, short rest and shaky form yields a narrow home lean: home 0.41 / draw 0.27 / away 0.32."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m010-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "53014916711074753337052451894867298252571715272597768248303706646570479116718",
+          "limit_price": "0.53",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.712275",
+          "risk_budget": "3.04365907200",
+          "target_size": "5.61",
+          "max_loss": "3.043173",
+          "profit_if_hit": "2.566827",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.215865",
+          "cash_reserve": "12.172692"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m010-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "53014916711074753337052451894867298252571715272597768248303706646570479116718",
+          "limit_price": "0.53",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m010-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

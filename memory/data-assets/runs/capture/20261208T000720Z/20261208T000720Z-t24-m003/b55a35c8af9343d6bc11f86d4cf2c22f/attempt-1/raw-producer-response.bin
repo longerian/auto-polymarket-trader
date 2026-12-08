@@ -1,0 +1,11 @@
+Task complete. Wrote the T-24 market-blind research assessment for subject m003.
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m003.json` (staging only, not the forbidden authoritative path)
+
+**Result**:
+- `market_id`: "5014977" (matches expected binding)
+- `forecast_probabilities`: home 0.33 / draw 0.30 / away 0.37 (sums to 1.0), confidence **medium**, no vetoes
+- Reasoning: near-even matchup — Athletic edge from H2H dominance (14-5-3, unbeaten in last 9 meetings) and solid 10-match form (3W 5D 2L); Rayo edge from ~9-point Elo deficit fully offset by home advantage, strong recent home form (4 wins in last 6 at Vallecas), and four confirmed Athletic absences (Vivian, Guruzeta, Eguiluz, Sannadi) reported by Sports Mole and Football Whispers previews.
+- Evidence: 6 items with timezone-aware `published_at`, sources (Football Whispers, Sportskeeda, Legion Report, feature-snapshot Elo), `supports` field, and contrary case articulating the pro-Rayo view.
+- Limitations noted: no injuries/lineups in the snapshot, unconfirmed Athletic table position, all-era H2H staleness, and the market rules Oct-10-vs-Dec-9 date discrepancy (Dec 9 fixture is the live event; the Oct 10 meeting was abandoned after 24 minutes).
+- Market-blind honored: preview-page odds text surfaced in search results was explicitly ignored and excluded from the estimate.

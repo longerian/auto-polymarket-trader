@@ -1,0 +1,25 @@
+T-24 research complete. Contract-validated output staged at the designated path.
+
+## Result
+
+**Deliverable written:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261208T000720Z/research/.staging/m004.json` (staging path only; forbidden authoritative path untouched)
+
+**Fixture:** Arsenal FC vs Real Madrid CF — UCL league phase, 2026-12-09T20:00Z (market_id `7458434`)
+
+**Market-blind 1X2 forecast:** home **0.42** / draw **0.27** / away **0.31** (sum = 1.000 ✓) — confidence **medium**
+
+**Basis (snapshot-only, per market-blind contract):**
+- Elo effectively level: Arsenal 1795.5 vs Real Madrid 1794.83 (Δ=0.67) → forecast rests on home advantage + form texture
+- Arsenal: 6W 3D 1L last 10 (14/9 GF/GA), unbeaten in 9, solid defense — but three straight draws (Brentford, Man City, Newcastle)
+- Real Madrid: 7W 1D 2L (22/8), best attack in window (2.2 g/g), strong away record (won at Barcelona, 4-0 at Sociedad) — but winless in last two (Alavés home loss, Bilbao draw)
+- Contrary case (documented): negligible Elo gap + Madrid firepower → non-home outcomes carry 0.58 combined mass
+
+**Contract compliance check:**
+- `market_id` = expected `7458434` ✓
+- `researched_at` timezone-aware, before deadline ✓
+- 6 evidence items, all with timezone-aware `published_at` ≤ decision_at cutoff ✓
+- Non-empty `contrary_case`, `summary`; `veto_reasons: []`; 5 honest `limitations` (no injuries/lineups at decision time, league-only form window, single-provider Elo) ✓
+- No `market_consistency`, no extra properties, no null-fill invention ✓
+- Zero market data sought or used; inputs restricted to envelope `input_refs` ✓
+
+No blockers. Ready for collector pickup via run id `20261208T000720Z-t24-v2-m004`.

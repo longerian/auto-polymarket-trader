@@ -1,0 +1,76 @@
+{
+  "market_id": "7458437",
+  "researched_at": "2026-12-08T12:20:16.932494Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.27,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot had no away-team Elo, recent form, or H2H data at decision_at; away assessment relies on post-cutoff web evidence (search snippets from UEFA, Wikipedia, ESPN, Sofascore)",
+    "No verified Bodø/Glimt Elo value; probability distribution derived from qualitative form and Lens's documented defensive collapse rather than a quantitative model",
+    "Lineups not published at research time; injury lists taken from secondary previews (Sports Mole, tips.gg, WhoScored) which partially conflict"
+  ],
+  "evidence": [
+    {
+      "claim": "Bodø/Glimt won 1-0 vs LASK in the Champions League league phase on 24 Nov 2026",
+      "published_at": "2026-11-24T23:17:54Z",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefachampionsleague/clubs/59333--bodo-glimt/",
+      "supports": "away"
+    },
+    {
+      "claim": "Bodø/Glimt are on a strong domestic run: 6-0 vs KFUM (28 Nov), 4-1 win at Aalesund (5 Dec), and 4-2 win at Molde (20 Nov), moving close to the Eliteserien title",
+      "published_at": "2026-12-05T18:34:25Z",
+      "source_name": "Dongqiudi / Sofascore / ESPN",
+      "source_url": "https://m.dongqiudi.com/en/news/344186",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens were beaten 1-9 at home by Como in the Champions League league phase on 4 Nov 2026",
+      "published_at": "2026-11-11T03:33:02Z",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049623--lens-vs-como/",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens lost 0-2 at home to Sporting CP in the Champions League on 13 Oct 2026; aggregate league-phase record roughly 1 win, 1 draw, 4 losses with 5 goals for and 19 against",
+      "published_at": "2026-12-08T09:57:36Z",
+      "source_name": "UEFA.com / thefishy.net",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens lost 0-1 at home to Le Havre in Ligue 1 on 5 Dec 2026, showing poor current domestic form (4W 2D 4L in last 10 per feature snapshot)",
+      "published_at": "2026-12-05T20:45:00Z",
+      "source_name": "Feature snapshot (fx-fra-1-2026-27-lens-vs-le-havre-league)",
+      "source_url": "urn:fixture:fx-fra-1-2026-27-lens-vs-le-havre-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Bodø/Glimt have injury concerns: Joshua Kitolano and Hakon Evjen (knee), August Mikkelsen questionable",
+      "published_at": "2026-12-07T14:18:01Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-bodoglimt-prediction-team-news-lineups_610701.html",
+      "supports": null
+    },
+    {
+      "claim": "Lens are without Odsonne Édouard (adductor) and Maik Nawrocki (cruciate ligament)",
+      "published_at": "2026-12-07T19:49:22Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-lens-vs-bodo-glimt-192000908.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens's computed Elo is 1624.21 (home), with no away Elo observation available",
+      "published_at": "2026-12-08T01:35:20Z",
+      "source_name": "Feature snapshot (computed-elo)",
+      "source_url": "urn:feature:fx-ucl-2026-27-lens-vs-bodo-glimt-league-phase:home:elo",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Lens play at home (Stade Bollaert-Delelis), which historically gives a material boost, and Bodø/Glimt face a long winter trip from northern Norway with three injury concerns (Kitolano, Evjen, Mikkelsen). Nordic sides often underperform away in western Europe in December. Lens's 5-2 away win at Angers (28 Nov) shows attacking capability on their day, and Bodø/Glimt's 1-0 wins have often been narrow, late results, leaving room for a home draw or upset if Lens's front line converts.",
+  "summary": "T-24 market-blind assessment for Lens (home) vs Bodø/Glimt (away), UCL league phase, 9 Dec 2026. Lens are in poor form: a historic 1-9 home loss to Como, 0-2 home loss to Sporting, 19 goals conceded in 6 UCL matches, and a 0-1 home league loss to Le Havre three days before kickoff. Bodø/Glimt arrive with strong momentum — a 1-0 UCL win over LASK plus a 6-0, 4-2, 4-1 scoring run in Eliteserien as they close on the title. Weighted toward the away side: home 0.25 / draw 0.27 / away 0.48, medium confidence given missing away Elo/form in the point-in-time snapshot and reliance on post-cutoff web evidence."
+}

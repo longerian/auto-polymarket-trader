@@ -1,0 +1,70 @@
+{
+  "market_id": "7458434",
+  "researched_at": "2026-12-08T12:16:04.493823Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury observations were visible at decision time (snapshot reason: no_injuries_observation_visible_at_decision_at); team-news uncertainty is unresolved.",
+    "No lineup observations were visible at decision time (snapshot reason: no_lineups_observation_visible_at_decision_at).",
+    "Elo values come from a computed-elo provider with no source breakpoints reported; treated as a single model estimate.",
+    "Recent-form window contains only domestic league fixtures (Premier League / La Liga); no UEFA Champions League matches are in either side's 10-match window, so continental form vs comparable opposition is unobserved.",
+    "Market-blind regime: no decision-time market price was visible or used, so the forecast could not be cross-checked against market consensus."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo ratings are effectively level — Arsenal 1795.5 vs Real Madrid 1794.83 (delta 0.67) — so neither side holds a meaningful strength edge before home-venue adjustment.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (computed-elo)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-08T01:35:20.961698+00:00",
+      "supports": null,
+      "reliability_note": "Model-computed Elo observed 2026-12-08T01:35:20Z; single provider, no breakpoints."
+    },
+    {
+      "claim": "Arsenal last-10 league form: 6W 3D 1L with 14 goals for and 9 against, unbeaten in nine, including home wins over Everton (2-0), Leeds (2-1) and Hull (1-0) plus a 2-2 home draw with Manchester City.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "All matches are Premier League fixtures; solid defensive record (5 clean sheets in 10)."
+    },
+    {
+      "claim": "Real Madrid last-10 league form: 7W 1D 2L with 22 goals for and 8 against, including away wins at Barcelona (2-1), Real Sociedad (4-0) and Valencia (3-0); the most productive attack in the window at 2.2 goals per game.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-06T16:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "All matches are La Liga fixtures; away record in window is 5W 1D 1L."
+    },
+    {
+      "claim": "Arsenal's last three league matches were all draws (1-1 at Brentford, 2-2 vs Manchester City, 2-2 at Newcastle), a recent edge/finishing stall that raises the draw probability in a level-Elo fixture.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Three-match draw streak immediately precedes this fixture."
+    },
+    {
+      "claim": "Real Madrid dropped points in their two most recent league matches — a 1-2 home loss to Alaves (2026-11-28) and a 1-1 draw at Athletic Bilbao (2026-12-06) — a minor form wobble entering the fixture.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (recent_form, window 10)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-06T16:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Both results observed before the decision_at cutoff of 2026-12-08T12:00:53Z."
+    },
+    {
+      "claim": "No injury or lineup observations were visible at decision time (snapshot fields null with reasons no_injuries_observation_visible_at_decision_at and no_lineups_observation_visible_at_decision_at), leaving team-news uncertainty unresolved for both sides.",
+      "source_name": "FootballFeatureSnapshotV1 fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase (injuries/lineups)",
+      "source_url": "openclaw:feature-snapshot:fx-ucl-2026-27-arsenal-vs-real-madrid-league-phase#sha256:3f3726a947e0113edea69550d7dc659eb431d4f528cdb34e151dbac423ca6109",
+      "published_at": "2026-12-08T01:35:20.961698+00:00",
+      "supports": null,
+      "reliability_note": "Missing-data fields reported honestly as null per snapshot contract; no values inferred."
+    }
+  ],
+  "contrary_case": "The case against the home lean: the Elo gap is negligible (0.67 points), so Arsenal's edge rests almost entirely on venue. Real Madrid own the best attack in the window (22 goals in 10, 2.2 per game vs Arsenal's 1.4) and an excellent away record (5W 1D 1L, including wins at Barcelona, Real Sociedad 4-0 and Valencia 3-0). Arsenal, meanwhile, have drawn three consecutive league matches (Brentford, Manchester City, Newcastle) and scored only 14 in 10 — if that finishing stall persists against Madrid's firepower and Champions League pedigree, the away win (assessed at 0.31) or the draw (0.27) are live outcomes, and together non-home results carry a 0.58 probability mass.",
+  "summary": "Evenly matched UEFA Champions League league-phase fixture at the Emirates: computed Elo is essentially level (Arsenal 1795.5, Real Madrid 1794.83), so the forecast leans on home advantage and form texture. Arsenal are unbeaten in nine (6W 3D 1L, 14/9 GF/GA) with a strong defensive base but three straight draws; Real Madrid are 7W 1D 2L with the window's best attack (22 goals) and a proven away record, though they wobbled in their last two (loss to Alaves, draw at Bilbao). Market-blind 1X2 estimate: home 0.42, draw 0.27, away 0.31. Confidence is medium: the sides are near-identical on Elo and form, and no injury or lineup data was visible at decision time."
+}
