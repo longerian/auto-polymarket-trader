@@ -156,8 +156,11 @@ def fetch_match_detail(path: str, *, api_key: str, fetch=None):
     import httpx
 
     url = f"{API_BASE}{path}"
+    headers = _auth_headers(api_key)
+    if fetch is not None:
+        return fetch(url, headers)
     try:
-        response = httpx.get(url, timeout=20.0, headers=_auth_headers(api_key))
+        response = httpx.get(url, timeout=20.0, headers=headers)
         response.raise_for_status()
     except httpx.HTTPError as exc:
         raise ProviderFetchError(f"GET {url} failed: {exc}") from exc
@@ -307,11 +310,22 @@ def ingest_bigballs_day(
         if ev["score"] is None:
             continue  # unplayed: schedule identity only, never fabricated
 
-        # finished: enrich with team stats + lineups (best-effort, isolated)
+        # finished: enrich with team stats + lineups (best-effort, isolated).
+        # i603 merge rule: when the pre-match lineups window (#603,
+        # scripts/bigballs_lineups_window.py) already captured a fresh
+        # lineups observation for this fixture, the post-match fetch is
+        # SKIPPED — same evidence, one request saved, no duplicate row.
+        # The window is the primary path; this enrichment is the
+        # backstop for fixtures the window missed (cron gap / provider
+        # late publication), not a mandatory second copy.
         stats_home, stats_away = _fetch_stats(
             ev["match_id"], api_key=api_key, fetch=fetch
         )
-        lineups = _fetch_lineups(ev["match_id"], api_key=api_key, fetch=fetch)
+        lineups = (
+            None
+            if _has_fresh_lineups(warehouse, fixture_id)
+            else _fetch_lineups(ev["match_id"], api_key=api_key, fetch=fetch)
+        )
         kickoff_dt = datetime.fromisoformat(ev["kickoff_utc"])
         observed_utc = canonical_utc(
             (kickoff_dt + timedelta(hours=_FULL_TIME_OFFSET_HOURS)).isoformat()
@@ -377,6 +391,25 @@ def ingest_bigballs_day(
             )
             outcome.observations_recorded += 1
     return outcome
+
+
+def _has_fresh_lineups(warehouse, fixture_id: str) -> bool:
+    """True when ANY fresh lineups observation exists for the fixture.
+
+    i603 merge rule: the pre-match window writes PIT-honest
+    (observed_at=fetched_at) lineups; once present, the post-match
+    enrichment need not spend a second request on the same evidence.
+    """
+    row = warehouse.conn.execute(
+        """
+        SELECT 1 FROM feature_observations
+        WHERE entity_type = 'fixture' AND entity_id = ?
+          AND feature_key = 'lineups' AND source_status = 'fresh'
+        LIMIT 1
+        """,
+        (fixture_id,),
+    ).fetchone()
+    return row is not None
 
 
 def _team_alias_key(match_id: str, name: str) -> str:
