@@ -777,6 +777,38 @@ def _confirm(delta: Mapping[str, Any]) -> LiveGateDecision:
     )
 
 
+def system_failure_decision(
+    target: LiveGateTarget,
+    *,
+    now_utc: str,
+    reason: str,
+) -> LiveGateDecision:
+    """The honest abstain for a decision-system failure (#658).
+
+    Used when ``assemble_delta`` itself failed (PIT violation /
+    malformed payloads): there is no assembled delta to decide on, so
+    the bundle carries the target identity, the failure reason, and
+    the abstain action — the only legitimate abstain ground. The
+    ledger row exists so the shadow comparison sees the missed final
+    call instead of a silently absent one.
+    """
+    decided_at = canonical_utc(now_utc)
+    return LiveGateDecision(
+        fixture_id=target.fixture_id,
+        decided_at=decided_at,
+        kickoff_at=canonical_utc(target.kickoff_at),
+        competition_id=target.competition_id,
+        baseline_at="",
+        action="abstain",
+        reason=f"decision-system failure: {reason}",
+        data_gaps=(),
+        confidence_delta=str(_CONFIDENCE_DELTA_ABSTAIN),
+        executed_price_hint=None,
+        triggered_conditions=(),
+        source=RULE_ENGINE_SOURCE,
+    )
+
+
 def _price_hint(delta: Mapping[str, Any]) -> str | None:
     """Phase-1 price hint: carry the T-2 revision's selected-outcome
     ask verbatim when the caller bound one — never fabricated, never
@@ -1208,4 +1240,5 @@ __all__ = [
     "record_live_gate_decision",
     "run_micro_decision",
     "select_targets",
+    "system_failure_decision",
 ]

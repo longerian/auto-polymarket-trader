@@ -33,8 +33,12 @@ from trader.football.providers.base import ProviderFetchError  # noqa: E402
 from trader.football.timeutil import canonical_utc  # noqa: E402
 from trader.football.warehouse import FootballWarehouse  # noqa: E402
 
+#: #658 scope expansion: big-five + ucl, aligned with
+#: bigballs_lineups_window.py (open-meteo is league-agnostic; the ucl
+#: venue set is whatever TEAM_CITY_HINTS resolves, the rest honestly
+#: skips as no-city). UEL stays out (same ruling as lineups window).
 BIG_FIVE_COMPETITIONS = frozenset(
-    {"eng.1", "ger.1", "esp.1", "ita.1", "fra.1"}
+    {"eng.1", "ger.1", "esp.1", "ita.1", "fra.1", "ucl"}
 )
 
 WINDOW_MINUTES = 90.0
