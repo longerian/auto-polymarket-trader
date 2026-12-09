@@ -1,0 +1,78 @@
+{
+  "market_id": "7456526",
+  "researched_at": "2026-12-09T00:12:04.728503Z",
+  "forecast_probabilities": {
+    "home": 0.39,
+    "draw": 0.27,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury observations at decision time (reason: no_injuries_observation_visible_at_decision_at); availability uncertainty is material for a UCL fixture.",
+    "No lineup observations at decision time (reason: no_lineups_observation_visible_at_decision_at); European midweek rotation risk is unquantified for both sides.",
+    "Cross-league Elo comparison (La Liga vs Serie A) from a computed provider with no source breakpoints; strength-of-schedule differences are unadjusted.",
+    "No head-to-head history between Real Betis and Como in the snapshot; these clubs have no meaningful prior meeting record in the provided data.",
+    "Market-blind contract: no decision-time market price was visible or used; calibration against betting consensus is unavailable by design."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo rates Como (1685.66) 52 points above Real Betis (1633.6) on a neutral basis, making Como the nominally stronger side before home advantage.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-08T01:35:20.961698+00:00",
+      "reliability_note": "Computed provider with empty source_breakpoints; cross-league calibration unverified.",
+      "supports": "away"
+    },
+    {
+      "claim": "Applying a standard ~65-point home-advantage adjustment nearly cancels Como's Elo edge (net ~+13 Betis), implying a near-even match with only a slight home nudge.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, derived)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-08T01:35:20.961698+00:00",
+      "reliability_note": "Derived from snapshot Elo using a generic home-advantage constant, not a fixture-specific estimate.",
+      "supports": "home"
+    },
+    {
+      "claim": "Como's listed away record is weak: 2 wins and 3 losses (0-2 at Monza, 0-2 at Inter, 3-1 at Torino, 3-1 at Fiorentina, 0-2 at Frosinone) with 8 goals conceded in 5 away matches.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, away matches)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-05T15:00:00+00:00",
+      "reliability_note": "Point-in-time snapshot of last-10 form; away subset is small (5 matches).",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis's listed home record is solid but volatile: 3 wins and 2 losses (0-1 vs Vallecano, 2-1 vs Malaga, 2-5 vs Barcelona, 5-2 vs Osasuna, 1-0 vs Getafe), scoring 10 and conceding 11.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, home matches)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-06T21:00:00+00:00",
+      "reliability_note": "Small 5-match home subset; includes a 6-5 away win at Atletico Madrid indicating extreme recent variance.",
+      "supports": "home"
+    },
+    {
+      "claim": "Como's overall last-10 form is the stronger defensive profile: 6W 1D 3L with only 8 goals conceded, including a 3-0 win over Juventus, though they lost their most recent match 0-2 at Monza.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-05T15:00:00+00:00",
+      "reliability_note": "Point-in-time snapshot at decision_at cutoff; most recent result is a heavy away defeat.",
+      "supports": "away"
+    },
+    {
+      "claim": "Betis's last-10 form reads 5W 3D 2L with 20 scored and 16 conceded, a high-event profile (6-5 win at Atletico Madrid, 2-5 home loss to Barcelona) that raises both home-win and away-win tails.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-06T21:00:00+00:00",
+      "reliability_note": "High variance in recent results reduces the reliability of any single-point estimate.",
+      "supports": null
+    },
+    {
+      "claim": "Injury and lineup data were not observed at decision time for either club, leaving team-news uncertainty unresolved for this fixture.",
+      "source_name": "FootballFeatureSnapshotV1 (injuries, lineups)",
+      "source_url": "internal://fx-ucl-2026-27-betis-vs-como-league-phase/feature-snapshot",
+      "published_at": "2026-12-09T00:02:22.205460+00:00",
+      "reliability_note": "Fields are null with machine-readable reasons; reported honestly as missing, not zero-filled.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The case against leaning home: Como is the better-rated side by 52 Elo points and owns the far stronger defensive record (8 conceded in 10 vs Betis's 16). Betis's home slate in the snapshot includes a 0-1 loss to Rayo Vallecano and a 2-5 home loss to Barcelona, so 'home advantage' is not a safe anchor for this team. Como's poor away record could be small-sample variance against a tough away slate (Inter, Monza), and if their underlying Elo quality shows up, an away win is at least as likely as the home win my distribution favors. Additionally, with lineups and injuries unobserved, a rotated Betis side in a congested European week could easily underperform the form numbers.",
+  "summary": "Near-even UEFA Champions League league-phase fixture with a slight home lean. Como's computed Elo (1685.66) sits 52 points above Betis (1633.6), but a standard home-advantage adjustment roughly neutralizes that gap. Betis show a 3W-2L home record with attacking punch but defensive leaks (11 conceded in 5 home), while Como's strong overall defensive form (8 conceded in 10) contrasts with a poor 2W-3L away record. Balancing Elo, home advantage, and venue-specific form yields home 0.39 / draw 0.27 / away 0.34. Confidence is low: injuries and lineups were unobserved at decision time, UCL rotation risk is unquantified, and the cross-league Elo comparison is unadjusted for schedule strength. Betis's extreme recent variance (6-5 and 2-5 scorelines) widens the tails in both directions."
+}

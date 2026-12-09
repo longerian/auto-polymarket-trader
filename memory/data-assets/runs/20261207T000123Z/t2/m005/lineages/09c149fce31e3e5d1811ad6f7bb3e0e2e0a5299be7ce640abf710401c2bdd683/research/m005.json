@@ -1,0 +1,68 @@
+{
+  "market_id": "7431438",
+  "researched_at": "2026-12-08T18:24:00Z",
+  "ranking": ["away", "draw", "home"],
+  "forecast_probabilities": {"home": 0.22, "draw": 0.24, "away": 0.54},
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG will be without both first-choice wide forwards Khvicha Kvaratskhelia and Désiré Doué (both ACL, long-term: Kvaratskhelia injured 2026-10-21 vs Barcelona, Doué 2026-11-21 vs Nice); backup goalkeeper Alessandro Longoni is also sidelined and midfielder Fabián Ruiz is doubtful with a thigh problem. Predicted PSG XI: Safonov; Hakimi, Zabarnyi, Pacho, Mendes; Neves, Vitinha, Zaire-Emery; Akliouche, Dembele, Mayulu.",
+      "source_url": "https://businessupturn.com/sports/football/aston-villa-vs-psg-ucl-team-news-predicted-xis-and-match-prediction/",
+      "source_name": "Business Upturn (preview, 8 Dec 2026)",
+      "published_at": "2026-12-08T03:46:23Z",
+      "supports": "draw",
+      "reliability_note": "Independent preview aggregating pre-match team news; consistent with L'Équipe-era French reporting via Google News RSS and dongqiudi's Chinese-language confirmation of Kvaratskhelia/Doué absences (2026-12-08T13:35Z). Missing-signal register 2026-12-01 UCL/PSG entry (ACL injuries not checked at T-24) refreshed here."
+    },
+    {
+      "claim": "Aston Villa will be without Matteo Ruggeri (hamstring) and Amadou Onana (ACL); Tyrone Mings is doubtful with a hamstring issue. Teenage forward Brian Madjo — who scored the winner vs Everton and inspired the 3-3 Crystal Palace comeback — is ineligible because he was left out of Villa's Champions League squad list, removing a bench weapon that troubled PSG in August's Super Cup. Predicted Villa XI: Suzuki; Cash, Lindelof, Torres, Maatsen; Kamara, Gomes; Alisson(!), McGinn, Manzambi; Jackson.",
+      "source_url": "https://www.skysports.com/football/news/13621154/champions-league-talking-points-man-citys-rodri-reunion-antonio-nusas-audition-and-aston-villas-brian-madjo-misses-out-vs-psg",
+      "source_name": "Sky Sports (Champions League talking points)",
+      "published_at": "2026-12-08T10:35:04Z",
+      "supports": "away",
+      "reliability_note": "Major UK broadcaster editorial; Madjo squad-list exclusion directly stated ('Unai Emery might just be regretting the decision to leave Brian Madjo out of his Champions League squad')."
+    },
+    {
+      "claim": "UEFA Champions League league-phase standings after matchday 5: Paris Saint-Germain 2nd with 13 points (4W-1D-0L, 22 goals for), Aston Villa on 9 points (3W-0D-2L, 12 for), one point off the top-eight places; Emery called the fixture key to Villa's top-eight hopes while Luis Enrique warned of the difficulty of facing Emery teams.",
+      "source_url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+      "source_name": "ESPN standings API (official UCL data)",
+      "published_at": "2026-12-08T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary competition data feed; corroborates PSG's stronger continental campaign (13/15) vs Villa's mixed one."
+    },
+    {
+      "claim": "Villa have won just one of their last nine matches in all competitions (the comeback 3-3 draw vs Crystal Palace on Dec 5 and a 2-1 win vs Everton being recent outputs), while PSG arrived in Birmingham on Monday having collected 13 points from five Champions League matches; PSG under Luis Enrique are unbeaten against Premier League opposition in this fixture cycle per French/Chinese pre-match reporting.",
+      "source_url": "https://m.dongqiudi.com/articles/",
+      "source_name": "懂球帝 (Chinese-language pre-match coverage, cross-referencing French media)",
+      "published_at": "2026-12-08T13:35:00Z",
+      "supports": "away",
+      "reliability_note": "Local-language (Chinese) aggregation of French pre-match coverage ('法媒赛前造势施压', '巴黎抵达伯明翰', '克瓦拉茨赫利亚和杜埃缺阵'); used as supplementary confirmation, not sole basis."
+    },
+    {
+      "claim": "PSG head coach Luis Enrique praised Emery's sides as 'always difficult' requiring 90-minute focus, and confirmed the loss of Ibrahim Mbaye to Villa this summer ('a pity'); Villa's £47m signing Mbaye scored his first Villa goal in the 3-3 Palace draw and Emery has opened the door to starting him against his former club, adding a direct-attacking option on the right.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50715425/psg-aston-villa-ibrahim-mbaye-luis-enrique",
+      "source_name": "ESPN (Luis Enrique press conference)",
+      "published_at": "2026-12-07T18:23:44Z",
+      "supports": "home",
+      "reliability_note": "Direct quotes from the PSG manager's pre-match press conference; primary source for coach framing."
+    },
+    {
+      "claim": "Venue weather at kickoff (Villa Park, Birmingham): approximately 9°C with patchy light rain nearby and light wind (~12 km/h); no material weather effect expected. Both teams had standard schedules with PSG traveling to Birmingham the day before (Monday), so no unusual travel/rest asymmetry.",
+      "source_url": "https://wttr.in/Birmingham",
+      "source_name": "wttr.in forecast for Birmingham",
+      "published_at": "2026-12-08T18:15:00Z",
+      "supports": null,
+      "reliability_note": "Forecast data checked per T-2 template requirement; reported as non-material."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting lineups were not yet published at research time (~T-105min before kickoff; lineups typically drop ~60min before); predicted XIs from previews used instead.",
+    "Tyrone Mings (Villa) and Fabián Ruiz (PSG) are doubtful rather than confirmed out; final fitness calls unknown.",
+    "Missing-signal register refresh performed: the 2026-12-01 UCL/PSG entry (Kvaratskhelia and Doué ACL injuries not checked at T-24) is now covered by current evidence — both remain out; the 2026-11-07 UEL entry on lineup-observation gaps still applies until official lineups publish.",
+    "PSG's strong league-phase numbers were accumulated partly with Kvaratskhelia/Doué available; their absence is priced into our probability haircut but translation uncertainty remains.",
+    "90-minute result only per market rules."
+  ],
+  "contrary_case": "The strongest case against an away forecast is Villa Park on a big European night under Emery, whose teams Luis Enrique himself calls perpetually dangerous for 90 minutes. Villa beat Manchester City 2-1 at home earlier this season and famously beat Bayern here in this competition; PSG are without both first-choice wide forwards (Kvaratskhelia, Doué), a doubtful Fabián Ruiz, and have already shown they can drop points when rotated. Villa's draw-prone profile (5 draws in 10) and Mbaye's motivational reunion against his boyhood club add real home/draw branches, and Emery has explicitly framed the match as their key top-eight chance, maximizing intensity.",
+  "summary": "T-2 refresh of the T-24 market-blind assessment. The register's PSG injury gap (Kvaratskhelia/Doué ACL, missed at T-24) is confirmed and refreshed: PSG remain without both wide starters plus a doubtful Ruiz, which shaves the away estimate from 0.60 to ~0.54. Villa's absences (Ruggeri, Onana, Madjo ineligible, Mings doubtful) and poor run (1 win in 9, though rallying vs Palace 3-3) temper the home branch to ~0.22, with the draw at ~0.24 reflecting Villa's draw-heavy profile and PSG's attacking absences. Ranking away > draw > home, medium confidence: Elo gap and PSG's 13/15-point league-phase form still dominate, but lineups are unconfirmed at T-105 and two key PSG absences introduce real translation uncertainty. Weather and travel are non-material."
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261010T000328Z-m011",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:b6a3b29f590524dc24e9743ceba18871cefd7dde6f0540da598cab87de6cc8b7",
+  "label": "CLEAR",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The assessment demonstrates adequate reasoning within a medium-confidence, market-aligned frame. Strengths: (a) the probability allocation (0.55/0.27/0.18) is explicitly tempered from a pure form-based read, with the draw weight lifted above baseline in direct response to Schalke's clean-sheet draws vs Bayern and Elversberg (evidence-2, evidence-3) — a coherent, well-reasoned adjustment; (b) probabilities were trimmed for unobserved injuries/lineups and for the known contamination of Schalke's form window with 2022-23 data, showing appropriate uncertainty handling; (c) limitations are candid and specific, and contrary_case articulates a genuine counter-scenario (defensive resilience, Freiburg's ~3-week layoff, weak strength-of-schedule) rather than a strawman. Weaknesses noted but not disqualifying: Elo snapshot (evidence-0) is ~4 weeks stale and recent form (evidence-1, evidence-2) ~3 weeks stale spanning an international break, injuries data is null, and the H2H evidence (evidence-4, 2023) is so stale as to be directional only — I exclude it from material evidence. No reasoning errors, source confusions, unsupported claims, or market inconsistencies are present; no veto grounds exist. Overall: sound evidence-weighted reasoning with acknowledged staleness and medium confidence, warranting CLEAR at moderate confidence in the judgment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e3f119c4-6aea-42af-9fc2-da50104b7fba",
+    "run_id": "e3f119c4-6aea-42af-9fc2-da50104b7fba",
+    "model": "glm-5.2"
+  }
+}

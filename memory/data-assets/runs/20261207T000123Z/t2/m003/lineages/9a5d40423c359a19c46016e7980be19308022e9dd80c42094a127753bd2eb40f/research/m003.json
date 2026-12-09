@@ -1,0 +1,69 @@
+{
+  "market_id": "7431435",
+  "researched_at": "2026-12-08T18:05:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Galatasaray form: 9 points from 5 league-phase games (beat Lille, Stuttgart, Aston Villa in succession), unbeaten in last 10 across all competitions (W9 D1), on the verge of a club-record 4th consecutive main-draw UCL win; 14th in table.",
+      "source_url": "https://www.sportsmole.co.uk/football/aek-athens/champions-league/preview/aek-athens-vs-galatasaray-prediction-team-news-lineups_610658.html",
+      "source_name": "Sports Mole (updated 08 Dec 2026 10:39)",
+      "published_at": "2026-12-08T10:39:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet; preview last-updated same day, within T-2 window"
+    },
+    {
+      "claim": "AEK league-phase form W L L L L, 3 points from 5, 31st of 36, goal difference -7; lost 0-1 at Como MD5. Domestic form healthy (3rd in Super League, 3-2 over PAOK, 1-0 cup win) but European level clearly below opponent.",
+      "source_url": "https://www.sportsmole.co.uk/football/aek-athens/champions-league/preview/aek-athens-vs-galatasaray-prediction-team-news-lineups_610658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:39:00Z",
+      "supports": "away",
+      "reliability_note": "Same-day-updated preview with matchday results"
+    },
+    {
+      "claim": "AEK availability: Koita suspended (second match of red-card ban vs Real Madrid); Arriaga and Zubkov long-term injured; Varga a doubt; attack options limited around lone striker Jovic.",
+      "source_url": "https://www.sportsmole.co.uk/football/aek-athens/champions-league/preview/aek-athens-vs-galatasaray-prediction-team-news-lineups_610658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:39:00Z",
+      "supports": "away",
+      "reliability_note": "Team-news section refreshed on matchday"
+    },
+    {
+      "claim": "Galatasaray availability: Osimhen out (knee surgery, not returned to team training), Leao out (hamstring), goalkeeper Gunay Guvenc reportedly injured; Sallai back from bench role Friday, Batrakov not carrying injury. Two named absences in announced squad.",
+      "source_url": "https://news.google.com/rss/search?q=%22Galatasaray%22+squad+Osimhen+OR+Leao+when:2d&hl=tr-TR",
+      "source_name": "Haberler.com (Turkish: 'Galatasaray's squad for the AEK match has been announced: 2 important absences') / Hürriyet (club doctor Osimhen-Leao statement)",
+      "published_at": "2026-12-08T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Turkish local beat via Google News RSS, matchday squad announcement reporting; exact per-article timestamps approximate"
+    },
+    {
+      "claim": "Galatasaray travel/rest context: played Friday (3-2 over Caykur Rizespor, Buruk demanding more seriousness after conceding late), three days' rest, arrived in Athens with squad announced; AEK's Saturday Olympiacos league trip was postponed, giving extra preparation.",
+      "source_url": "https://www.sportsmole.co.uk/football/aek-athens/champions-league/preview/aek-athens-vs-galatasaray-prediction-team-news-lineups_610658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:39:00Z",
+      "supports": "neutral",
+      "reliability_note": "Schedule facts verifiable from league fixtures; rest advantage roughly balanced"
+    },
+    {
+      "claim": "Venue weather Athens kickoff 20:00-22:00 local: ~3°C, 0% precipitation probability, wind 6-7 km/h — cold, dry, calm; no material weather effect.",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=37.95&longitude=23.83&hourly=temperature_2m&timezone=Europe%2FAthens",
+      "source_name": "Open-Meteo forecast (OPAP/Allwyn Arena coordinates)",
+      "published_at": "2026-12-08T18:05:00Z",
+      "supports": "neutral",
+      "reliability_note": "Hourly forecast API, kickoff hours only"
+    },
+    {
+      "claim": "Sports Mole prediction 1-2 Galatasaray; market prices home 0.38/draw 0.27/away 0.33 — slight home favourite on matchday with away close behind, consistent with a close contest and away momentum.",
+      "source_url": "https://www.sportsmole.co.uk/football/aek-athens/champions-league/preview/aek-athens-vs-galatasaray-prediction-team-news-lineups_610658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:39:00Z",
+      "supports": "away",
+      "reliability_note": "Independent editorial prediction aligned with observed momentum"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Direct retrieval of UEFA.com and club official pages blocked in this environment; official-lineup confirmation is not captured. Turkish squad-announcement and Greek absence coverage captured via Google News RSS headlines only; per-article exact publication timestamps and full squad lists were not read. No T-24 artifact existed for this candidate.", "Market prices suggest a near-even three-way; medium confidence reflects ranking tension between away quality/trajectory and home venue need."],
+  "contrary_case": "Galatasaray are without Osimhen and Leao, are defensively leaky in Europe (9 conceded in 5), nearly let a 3-1 lead slip Friday, have lost 5 of their last 6 away main-draw UCL games (1 win), and AEK are fresher (postponed weekend league game), desperate for points at home with a strong domestic baseline — the home win at 0.38 is a fully live outcome.",
+  "summary": "Galatasaray's three-match UCL winning run, unbeaten 10-game streak, and AEK's league-phase collapse (W L L L L, 31st) outweigh the away side's Osimhen/Leao absences and poor away UCL record; AEK's own attacking absences (Koita suspended, Varga doubtful) cut their counterweight. Lean away, but Osimhen-less attack against a motivated home side keeps this close — medium confidence."
+}

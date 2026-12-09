@@ -1,0 +1,134 @@
+{
+  "run_id": "20261207T000123Z",
+  "created_at": "2026-12-08T18:03:54.456682Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "7431441",
+      "match": "AS Roma vs Sporting CP",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7431441",
+        "researched_at": "2026-12-08T18:03:50.760000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AS Roma official squad list for matchday 6 (published 2026-12-08T12:30Z) confirms Wesley, Pellegrini and Rensch out injured, while Kone and Hermoso return; Dybala, Soulé, Malen all in squad",
+            "source_url": "https://www.asroma.com/en/news/76345/the-giallorossi-squad-for-roma-v-sporting-cp",
+            "source_name": "AS Roma official site",
+            "published_at": "2026-12-08T12:30:49Z",
+            "supports": "home",
+            "reliability_note": "Official club primary source; late T-2 squad refresh, authoritative for availability"
+          },
+          {
+            "claim": "Sports Mole T-2 preview (updated 2026-12-08T13:45Z): Roma sit 25th in elimination zone with a 5-point gap to Sporting (9th, 10 pts, playoff position); Sporting have won both UCL away fixtures without conceding (2-0 Lens, 1-0 Shakhtar) but have never won in Italy (0 wins in 20, 14 losses incl. 2007 loss to Roma)",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-sporting-lisbon-prediction-team-news-lineups_610628.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T13:45:42Z",
+            "supports": "home",
+            "reliability_note": "Reliable specialist preview updated within hours of kickoff; independent of club channels"
+          },
+          {
+            "claim": "Sports Mole predicted lineups and verdict: Roma (Svilar; Balerdi, Ndicka, Hermoso; Lulli, De Roon, Cristante, Molina; Soulé, Mora; Malen) with Malen scoring 5 goals in his last 4 UCL games; prediction Roma 3-2; Malen returns from minor heel problem, Dybala short of goals (1 in 1500+ mins)",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-sporting-lisbon-prediction-team-news-lineups_610628.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T13:45:42Z",
+            "supports": "home",
+            "reliability_note": "Late lineup projections consistent with official squad list; corroborates attack options"
+          },
+          {
+            "claim": "Sporting under returning coach Paulo Fonseca (3rd game) drew 2-2 vs Man United last time out with Suarez scoring a brace (now UCL joint-top scorer, 6 goals); Sporting recent form W-W-W-D-L-W but lost to Porto domestically; Ioannidis out injured, Nuno Santos back in full training",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-sporting-lisbon-prediction-team-news-lineups_610628.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T13:45:42Z",
+            "supports": "away",
+            "reliability_note": "Reliable specialist preview; covers opponent injury/availability refresh at T-2"
+          },
+          {
+            "claim": "Venue weather at Stadio Olimpico on matchday: dry, sunny, light wind, no precipitation expected — no material weather effect on play style",
+            "source_url": "https://wttr.in/Rome?format=j1",
+            "source_name": "wttr.in forecast data",
+            "published_at": "2026-12-08T18:05:00Z",
+            "supports": "home",
+            "reliability_note": "Forecast API verification; non-material, recorded per T-2 checklist"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Search engines (Google/Bing/DuckDuckGo) blocked from this environment; relied on direct fetches of Sports Mole and AS Roma official site, so no Italian/Portuguese local beat press could be sampled",
+          "Sporting CP official site unreachable (redirect only); opponent lineup relies on Sports Mole projection rather than club-confirmed squad list",
+          "Medium confidence: T-2 refresh covered injuries/suspensions/squad/lineups/weather, but fewer than the usual breadth of independent local publishers"
+        ],
+        "contrary_case": "Sporting hold a 100% away record in this season's UCL league phase (2-0 at Lens, 1-0 at Shakhtar) without conceding, sit 9th with 10 points while Roma languish 25th in the elimination zone after squandering leads vs Real Madrid and Man United, and Suarez is the competition's joint-top scorer (6). Roma also just suffered their first domestic defeat in six months (0-1 at Bologna) and Dybala has 1 goal in 1500+ minutes — a draw or narrow away result is live.",
+        "summary": "Roma are strong at home (last-40 European home games never goalless), get Kone and Hermoso back, have Malen in prolific UCL form, and face a Sporting side coached by newly-arrived Fonseca that has never won in Italy (0/20). Market prices home ~0.63; evidence supports home first with draw second. Confidence medium given limited source breadth at T-2."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m004-t2-656ca9c20cf3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83044714305711442971891611263790510895150448836307338444880720533055896991456",
+          "limit_price": "0.64",
+          "current_ask": "0.64",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.257600",
+          "risk_budget": "6.08731814400",
+          "target_size": "9.34",
+          "max_loss": "6.085197",
+          "profit_if_hit": "3.254803",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.425985",
+          "cash_reserve": "24.340788"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m004-t2-656ca9c20cf3-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83044714305711442971891611263790510895150448836307338444880720533055896991456",
+          "limit_price": "0.64",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m004-t2-656ca9c20cf3-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

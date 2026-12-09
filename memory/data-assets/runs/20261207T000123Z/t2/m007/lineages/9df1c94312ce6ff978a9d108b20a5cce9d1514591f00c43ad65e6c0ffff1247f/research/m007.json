@@ -1,0 +1,61 @@
+{
+  "market_id": "7431432",
+  "researched_at": "2026-12-08T18:05:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA官方MD6首发预测：拜仁预计 Ulreich; Stanišić, Tah, Minjae Kim, Brown; Kimmich, Pavlović; Olise, Karl, Luis Díaz; Codjo-Evora；Gnabry(大腿)、Laimer 等伤缺，Kane 踝伤缺阵至春季，Luis Díaz 领衔锋线（临时锋线）",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+      "source_name": "UEFA.com (official competition)",
+      "published_at": "2026-12-08T07:48:00Z",
+      "supports": "home",
+      "reliability_note": "欧足联官方赛程/首发预测页面，最高权威度；T-2 时点（开赛前约12小时）刷新"
+    },
+    {
+      "claim": "拜仁官方预览：Slavia 近12场欧冠仅2场曾取得领先；拜仁即使多人伤停仍在欧冠持续进球",
+      "source_url": "https://fcbayern.com/en/news/matchpreviews/2026/12/preview-fc-bayern-vs.-slavia-prague-cl-md-6",
+      "source_name": "FC Bayern München official site",
+      "published_at": "2026-12-07T19:18:27Z",
+      "supports": "home",
+      "reliability_note": "主队官网官方赛前预览，一手来源"
+    },
+    {
+      "claim": "Sports Mole 预测首发：Ulreich; Boey, Kim, Tah, Stanisic; Kimmich, Pavlovic; Olise, Bischof, Brown; Karl；Slavia 方面 Sturm 伤缺需自行寻找进攻方案；预测拜仁胜",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:40:03Z",
+      "supports": "home",
+      "reliability_note": "可靠主流体育媒体赛前预览，含双方阵容细节，T-2 内发布"
+    },
+    {
+      "claim": "Slavia 伤停名单：Chóry 停赛、Chaloupek 肌肉伤、Ouanda 伤、Ogbu 无参赛资格；近5轮欧战仅1分",
+      "source_url": "https://onefootball.com/en/news/preview-bayern-muenchen-vs-slavia-praha-team-news-lineups-predictions-champions-league-0812-43911735",
+      "source_name": "OneFootball (aggregating team news)",
+      "published_at": "2026-12-06T22:53:02Z",
+      "supports": "home",
+      "reliability_note": "汇总类但有具体伤停名单；与 bulinews/Sports Mole 相互印证"
+    },
+    {
+      "claim": "博彩与市场定价一致看主胜：Smarkets 拜仁 84.7%、draw 10.2%、Slavia 5.7%；美盘 -600/+650/+1400；Polymarket 主胜 83¢",
+      "source_url": "https://thefootballfaithful.com/fc-bayern-munchen-vs-slavia-praha-prediction-odds-08-12-2026/",
+      "source_name": "The Football Faithful (Smarkets odds table)",
+      "published_at": "2026-12-06T20:01:35Z",
+      "supports": "home",
+      "reliability_note": "独立赔率聚合，与 Polymarket 定价交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "拜仁伤停危机（Kane/Gnabry/Laimer/Musiala/Neuer/Alphonso Davies 出场成疑/Urbig 头部伤，替补门将 Ulreich 首发）削弱主队上限，与 2026-12-03 Lille-Bayern 案例同场景，已按 must-check 刷新伤停名单并纳入 contrary_case",
+    "weather/travel 无法直接抓取页面（web_fetch 受限），无公开证据表明慕尼黑12月夜间天气构成实质影响；无海外行程因素（双方均为常规行程）",
+    "T-2 已刷新伤停/停赛/预计首发；官方确认首发通常开赛前约1小时公布，本预测基于最近可靠来源"
+  ],
+  "contrary_case": "拜仁处于严重伤停危机（Kane 踝伤缺阵至春季、Gnabry 大腿、Laimer 踝、Musiala 大腿、Neuer 脚伤、Urbig 头部伤），锋线由 Luis Díaz/Karl/Brown 等临时拼凑；11-25 客场 Lille 2-1 爆冷失利证明残阵拜仁可以被击败。若 Slavia（Chóry 停赛、Sturm 伤缺）摆低位防守并利用定位球，存在小比分/爆冷平局空间——但 Slavia 近12场欧冠仅2场领先、本季仅1分，实力差距过大，不足以翻转主胜判断",
+  "summary": "拜仁（主）0.82/0.83 与外部赔率（Smarkets 84.7%、-600）高度一致（aligned）。虽有多人伤停（已按 missing-signals 欧冠伤停 must-check 刷新），但 UEFA 官方预测首发仍显示强于 Slavia 的阵容，Slavia 本季欧冠近5轮仅1分且主力前锋停赛/伤缺，客场攻陷安联缺乏任何可靠证据支撑。主胜为高置信方向；市场无错价，无交易价值（0.83 买入无 edge）。"
+}

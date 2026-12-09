@@ -1,0 +1,70 @@
+{
+  "market_id": "5014977",
+  "researched_at": "2026-12-08T12:22:37.117163Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.3,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "contrary_case": "Rayo enter with back-to-back league wins (2-1 vs Levante, 1-0 at Betis) and have won four of their last six at Vallecas with no draws in that span, while Athletic arrive decimated by injuries (Vivian calf, Guruzeta ACL, Eguiluz ACL, Sannadi hamstring) that blunt their attack. The Elo gap is only ~9 points, which a typical home advantage more than offsets, so a home win — or at least a draw — is entirely plausible.",
+  "evidence": [
+    {
+      "claim": "Head-to-head record heavily favors Athletic Club: 14 wins for Athletic vs 3 for Rayo with 5 draws, and Athletic are unbeaten in the last nine H2H meetings.",
+      "published_at": "2026-12-08T10:23:24Z",
+      "reliability_note": "H2H tally from live stats page (FotMob/Football Whispers); aggregate all-era record, may overweight old seasons.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-athletic-bilbao-prediction-09-12-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic are plagued by injuries: Dani Vivian (calf), Gorka Guruzeta (ACL), Unai Eguiluz (ACL) and Maroan Sannadi (hamstring) all out; Sports Mole confirms the same four miss the contest despite Iñaki Williams returning to fitness.",
+      "published_at": "2026-12-08T10:23:24Z",
+      "reliability_note": "Two independent previews (Football Whispers, Sports Mole) list the same absentees; severity assessments are editorial.",
+      "source_name": "Football Whispers / Sports Mole",
+      "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-athletic-bilbao-prediction-09-12-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo Vallecano have won four of their last six home games and have not drawn any of their last six at home; they arrive off consecutive wins over Levante (2-1) and at Betis (1-0).",
+      "published_at": "2026-12-07T20:18:41Z",
+      "reliability_note": "Form figures corroborated by the feature snapshot recent_form (W vs Levante 2026-12-05, W at Betis 2026-11-28).",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/rayo-vallecano-vs-athletic-bilbao-prediction-betting-tips-december-9th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo are missing Augusto Batalla and Luiz Felipe (injury), with Mujaid Sadick doubtful after missing the Levante game; Sergio Camello is expected back.",
+      "published_at": "2026-12-07T20:18:41Z",
+      "reliability_note": "RotoWire lists Batalla and Luiz Felipe OUT and Sadick QUES, consistent with Sportskeeda.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/rayo-vallecano-vs-athletic-bilbao-prediction-betting-tips-december-9th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "La Liga table context: Rayo sit 14th with 4W 3D 6L, 15 points, GD -6 (as of early December).",
+      "published_at": "2026-12-02T09:02:18Z",
+      "reliability_note": "Snapshot dated Dec 2; Rayo's Dec 5 win over Levante is not included, so current position is slightly better.",
+      "source_name": "Legion Report",
+      "source_url": "https://legionreport.com/rayo-vallecano-vs-athletic-club/",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo at decision time: Athletic 1533.68 vs Rayo 1524.78 — a ~9-point gap that typical La Liga home advantage (~60-80 Elo) more than offsets.",
+      "published_at": "2026-12-08T01:35:20Z",
+      "reliability_note": "From the delegated feature snapshot (computed-elo, decision_at cutoff); no independent verification.",
+      "source_name": "feature_snapshot (computed-elo)",
+      "source_url": "urn:fixture:fx-esp-1-2026-27-vallecano-vs-ath-bilbao-league",
+      "supports": "home"
+    }
+  ],
+  "limitations": [
+    "No injuries/lineups observation in the feature snapshot (null at decision_at); injury picture reconstructed from pre-match press previews only, and official lineups are not yet published.",
+    "H2H sample spans many seasons and may not reflect current squads or coaching staffs (Terzić at Athletic, San José at Rayo).",
+    "League standings for Athletic at decision time were not directly confirmed; only Rayo's Dec-2 table snapshot plus both teams' 10-match form windows were available.",
+    "Preview-page odds text encountered during research was deliberately ignored per the market-blind contract; probability estimate derived solely from H2H, form, Elo and team news.",
+    "Kickoff date discrepancy in market rules text (Oct 10 vs scheduled Dec 9, 2026; the Oct 10 meeting was abandoned after 24 minutes) — assumed the Dec 9 fixture is the live event."
+  ],
+  "veto_reasons": [],
+  "summary": "Near-even contest tilted slightly to Athletic. The all-time H2H is lopsided (14-5-3, Athletic unbeaten in the last nine meetings) and their 10-match form is solid (3W 5D 2L, unbeaten in 5), but they travel to Vallecas with four significant absences (Vivian, Guruzeta, Eguiluz, Sannadi). Rayo have only a ~9 Elo deficit and strong recent home form (4 wins in last 6 at Vallecas, back-to-back league wins). Blending Elo+home advantage (slight home edge) against H2H dominance and Rayo's lower table standing (slight away edge) yields a tight distribution: home 0.33, draw 0.30, away 0.37, confidence medium."
+}

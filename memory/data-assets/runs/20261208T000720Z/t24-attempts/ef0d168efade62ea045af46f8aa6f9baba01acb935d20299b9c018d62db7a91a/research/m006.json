@@ -1,0 +1,93 @@
+{
+  "market_id": "7458431",
+  "researched_at": "2026-12-08T12:19:09.037657Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.26,
+    "away": 0.46
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot had no Elo, form, injury or lineup data at decision_at; all quantitative inputs came from post-decision public web sources",
+    "No published head-to-head history between these clubs was found; probability estimate relies on league-phase standings, form and squad news only",
+    "Lineups not officially published at research time; injury reports from previews may be incomplete or outdated",
+    "Elo ratings unavailable; team strength inferred from competition records and coefficient-level reasoning"
+  ],
+  "evidence": [
+    {
+      "claim": "Fenerbahce sit 16th in the 2026/27 UCL league phase with 8 points from a 2W-2D-1L record (7:11 goals) after five matchdays",
+      "source_url": "https://scores24.live/en/soccer/m-08-09-2026-lask-fenerbahce-istanbul-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-12-07T22:57:00Z",
+      "supports": "away",
+      "reliability_note": "Match preview aggregator citing league-phase table; consistent with UEFA results snippets"
+    },
+    {
+      "claim": "LASK sit 21st in the 2026/27 UCL league phase with 6 points from 2W-0D-3L (form LWWLL)",
+      "source_url": "https://dailystar.com.lb/team/lask-linz",
+      "source_name": "The Daily Star Lebanon (LASK Linz team page)",
+      "published_at": "2026-12-03T06:40:22Z",
+      "supports": "away",
+      "reliability_note": "Secondary stats page; league-phase record corroborated by UEFA-derived results"
+    },
+    {
+      "claim": "Fenerbahce league-phase results include 1-1 vs Roma, a 0-6 defeat at Aston Villa, 2-2 vs Slavia Praha and a 3-2 win on matchday 4",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com (league phase fixtures and results by team)",
+      "published_at": "2026-12-07T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official competition results; primary-grade source for fixtures/results"
+    },
+    {
+      "claim": "LASK league-phase results include a 4-0 home win over Slovan Bratislava, a 3-6 home loss to Liverpool and a 0-1 loss at Bodo/Glimt",
+      "source_url": "https://www.myfootballfacts.com/uefa/champions-league/seasons-champions-league/2026-27-uefa-champions-league-results-scores-and-fixtures/",
+      "source_name": "My Football Facts (2026-27 UCL results)",
+      "published_at": "2026-10-20T13:01:57Z",
+      "supports": null,
+      "reliability_note": "Results database; individual results corroborated by UEFA.com fixtures article snippets"
+    },
+    {
+      "claim": "Fenerbahce are on a run of six consecutive matches without defeat across competitions",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-lask-linz-vs-fenerbah-192500885.html",
+      "source_name": "Yahoo Sports / PA Media preview",
+      "published_at": "2026-12-07T19:25:00Z",
+      "supports": "away",
+      "reliability_note": "Syndicated preview; form claim consistent with turkishleague.net report of 3W-2D in last five"
+    },
+    {
+      "claim": "LASK league form is mixed: last five W-L-L-D-L, sitting 3rd in the Austrian Bundesliga; recent results include 1-1 vs Salzburg and a 1-0 win at Rapid Wien (5 Dec 2026)",
+      "source_url": "https://www.futbol24.com/team/Austria/LASK-Linz",
+      "source_name": "Futbol24 / Statz (LASK recent results)",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Score aggregators; dates and results appear consistent across snippets"
+    },
+    {
+      "claim": "LASK missing players: Andres Andrade (ankle), Ramiz Harakate (cruciate), Melayro Bogarde (suspension), Cheikne Kebe (ineligible); goalkeeper Lukas Jungwirth doubtful",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-fenerbahce-prediction-team-news-lineups_610724.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-07T19:47:33Z",
+      "supports": "away",
+      "reliability_note": "Reputable preview; injury statuses may shift before kickoff"
+    },
+    {
+      "claim": "Fenerbahce missing Jayden Oosterwolde and Marco Asensio (injured), with Mert Hakan Yandas, Abdou Aziz Fall and Amara Diouf doubtful",
+      "source_url": "https://tips.gg/article/lask-linz-vs-fenerbahce-2026-12-09-lineups/",
+      "source_name": "Tips.GG predicted line-ups",
+      "published_at": "2026-12-08T11:18:37Z",
+      "supports": "home",
+      "reliability_note": "Predicted lineups page; unconfirmed by club medical bulletins"
+    },
+    {
+      "claim": "The fixture LASK vs Fenerbahce takes place Wednesday 9 December 2026, 20:00 UTC at Raiffeisen Arena, Linz (matchday 6 of the league phase)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com (2026/27 league phase fixtures and results)",
+      "published_at": "2026-12-08T09:57:36Z",
+      "supports": null,
+      "reliability_note": "Official source for fixture scheduling"
+    }
+  ],
+  "contrary_case": "LASK have genuine home-threat credentials in this competition: they beat Slovan Bratislava 4-0 at the Raiffeisen Arena this season and have won 3 of their last 5 overall, including a 1-0 away win at Rapid Wien on 5 December. They are at home with rest, while Fenerbahce carry away-day fragility in this league phase (0-6 at Aston Villa, 2-2 at Slavia only by virtue of home games) and significant attacking absences: Asensio and Oosterwolde out injured, Diouf and Mert Hakan Yandas doubtful, blunting their scoring edge. Fenerbahce also conceded 11 goals in five league-phase matches, so a porous defense meeting a motivated home side chasing a top-24 spot makes a LASK win or a draw entirely plausible; the away edge is modest, not decisive.",
+  "summary": "UCL 2026/27 league phase matchday 6, LASK Linz (21st, 6 pts, 2W-0D-3L) hosting Fenerbahce (16th, 8 pts, 2W-2D-1L). Fenerbahce are the stronger side on competition record and overall squad depth, and arrive on a six-match unbeaten run, while LASK's league-phase results show home blowouts in both directions (4-0 win vs Slovan, 3-6 loss vs Liverpool) and mixed domestic form. Both teams carry injuries: LASK without Andrade, Harakate, Bogarde and possibly GK Jungwirth; Fenerbahce without Oosterwolde and Asensio with three more doubts. Market-blind estimate: away 0.46, home 0.28, draw 0.26. Confidence is low due to missing Elo/H2H data, unpublished lineups, and Fenerbahce's poor away record in this competition."
+}

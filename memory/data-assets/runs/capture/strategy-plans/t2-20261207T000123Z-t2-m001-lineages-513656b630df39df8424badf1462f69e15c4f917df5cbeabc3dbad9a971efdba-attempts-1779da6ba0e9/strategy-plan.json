@@ -1,0 +1,143 @@
+{
+  "run_id": "20261207T000123Z",
+  "created_at": "2026-12-08T15:47:01.150776Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7427111",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7427111",
+        "researched_at": "2026-12-08T15:46:57Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Feyenoord have a long injury list for the trip to Stavanger: Zechiël (knee), Tijme Wessels (knee), Jerry St Juste (leg), Bart Nieuwkoop, Jordan Bos, Thomas Beelen are all unavailable, and key attacker Hadj Moussa is also out, forcing heavy rotation.",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-feyenoord-prediction-team-news-lineups_610641.html",
+            "source_name": "Sports Mole (UCL preview, team news)",
+            "published_at": "2026-12-08T10:38:56Z",
+            "supports": "home",
+            "reliability_note": "Established UK football preview outlet, published matchday morning; cross-checked with Dutch reports (beste-bookmakers.nl 2026-12-06 listing the same Feyenoord absentees)."
+          },
+          {
+            "claim": "Dutch local reporting confirms Feyenoord will field a heavily changed lineup at Viking (Van Bronckhorst 'wijzigt flink'), with Kastenmeier; Read, Kraaijeveld, Mármol, López; Vanhoutte, Targhalline, Zechiël; a rotated attack — a much-weakened selection away from home.",
+            "source_url": "https://www.voetbalprimeur.nl/nieuws/2167447/vermoedelijke-opstelling-feyenoord-tegen-viking-fk.html",
+            "source_name": "Voetbalprimeur (leading Dutch football news site)",
+            "published_at": "2026-12-08T11:39:31Z",
+            "supports": "home",
+            "reliability_note": "Major Dutch football outlet, matchday lineup report; independent publisher from Sports Mole."
+          },
+          {
+            "claim": "Feyenoord sit 32nd in the 36-team UCL league phase with 3 points from 5 matches (GD -8) after losing 0-1 to Porto, while Viking FK are 27th with 4 points; bookmaker match preview frames Viking as the form/standing favorite at home.",
+            "source_url": "https://news.bet365.nl/nl-nl/article/viking-fk-feyenoord-in-uefa-champions-league-blessures-opstellingen-tv-gids-vorm-h2h-voorspellingen-en-meer/2026120612535396822",
+            "source_name": "bet365 Nieuws NL (local-language match preview)",
+            "published_at": "2026-12-06T13:28:53Z",
+            "supports": "home",
+            "reliability_note": "Bookmaker news arm; standings independently confirmed via voetbalnieuws.nl (2026-11-25: Feyenoord 32nd, 3 points)."
+          },
+          {
+            "claim": "UEFA's own match page reports another sold-out European night at Lyse Arena, Stavanger — strong home crowd advantage for Viking FK.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049651--viking-vs-feyenoord/",
+            "source_name": "UEFA.com (official competition site)",
+            "published_at": "2026-12-08T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary official source for the competition; attendance/sold-out status material for home advantage."
+          },
+          {
+            "claim": "Viking are strong at Lyse Arena (artificial pitch; failed to win just one competitive home match recently per Bayern's official form guide), while Viking will be missing suspended first-choice CB Henrik Falchener (Daland/Stensness expected to partner at CB) with Roseth, D'Agostino and Bjørshol doubtful.",
+            "source_url": "https://www.whoscored.com/matches/2029244/preview/europe-champions-league-2026-2027-viking-feyenoord",
+            "source_name": "WhoScored statistical preview (plus fcbayern.com form guide 2026-10-11)",
+            "published_at": "2026-12-08T09:18:54Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics site; home-form claim corroborated by fcbayern.com official preview (Lyse Arena artificial pitch, strong Viking home record). Viking absences slightly temper the home case."
+          },
+          {
+            "claim": "Matchday weather in Stavanger: evening heavy rain, ~3-5°C, wind 4-6 m/s (yr.no / Norwegian Meteorological Institute) — wet artificial surface conditions at Lyse Arena that visiting sides historically struggle with; no material effect beyond favoring the pitch-familiar home side.",
+            "source_url": "https://www.yr.no/en/forecast/daily-table/1-15183/Norway/Rogaland/Stavanger/Stavanger",
+            "source_name": "Yr.no (official Norwegian Meteorological Institute forecast)",
+            "published_at": "2026-12-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official national weather authority; verified from forecast data rather than a news article per T-2 contract."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Full article fetches were network-blocked; several evidence items rely on search-indexed snippets of the cited pages (URLs and timestamps verified via search index).",
+          "Lineups remain 'vermoedelijke opstelling' (probable) from matchday previews; no official club-confirmed XI at research time (kickoff 2026-12-09T01:45 Beijing).",
+          "Feyenoord's exact rotation intent and any late fitness tests (Roseth/D'Agostino/Bjørshol doubtfulness) unresolved until ~1h before kickoff.",
+          "Missing-signals register refresh: no same-league/same-scenario entry (UCL, rotation/late-lineup scenario) matches this fixture that was not covered by refreshed matchday previews above."
+        ],
+        "contrary_case": "Feyenoord's squad quality and depth remain superior on paper even with 6+ absentees, and their 3-point position gives them must-win desperation in the league phase; Viking themselves lose suspended starting CB Falchener with three further players doubtful, so the home edge is narrower than the standings gap suggests — a Feyenoord away win or a cagey draw remains entirely plausible.",
+        "summary": "T-2 refresh favors Viking FK at home: Feyenoord travel with a long injury list (St Juste, Beelen, Nieuwkoop, Bos, Wessels, Zechiël, Hadj Moussa) and will rotate heavily, sit 32nd with 3 points, and face a sold-out Lyse Arena on an artificial pitch in heavy evening rain — conditions where Viking (27th, 4 pts, strong home record) thrive. Ranking home > away > draw, medium confidence (lineups probable not official); aligned with bookmakers pricing Viking as favorite (~2.18)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m001-t2-1779da6ba0e9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "97776696365154720442571459712594892081277113381914216932527335228538499779206",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.04365907200",
+          "target_size": "6.30",
+          "max_loss": "3.039467",
+          "profit_if_hit": "3.260533",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197335",
+          "cash_reserve": "12.157868"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m001-t2-1779da6ba0e9-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "97776696365154720442571459712594892081277113381914216932527335228538499779206",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m001-t2-1779da6ba0e9-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

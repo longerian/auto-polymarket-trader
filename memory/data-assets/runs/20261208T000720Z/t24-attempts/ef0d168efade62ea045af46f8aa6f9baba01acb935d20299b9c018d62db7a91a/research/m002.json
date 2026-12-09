@@ -1,0 +1,86 @@
+{
+  "market_id": "7456520",
+  "researched_at": "2026-12-08T12:05:13.492634Z",
+  "forecast_probabilities": {
+    "home": 0.19,
+    "draw": 0.29,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "contrary_case": "The case against an away win is real: Shakhtar arrive winless in six matches across the UPL and Champions League (last win 30 Oct vs Obolon), have failed to score in their last three UCL outings (0-1 Inter, 0-1 Sporting CP, 0-1 Fenerbahce), and are missing multiple attackers (Pedrinho - foot surgery, Kaua Elias - lower-leg fracture, Eguinaldo injured/doubtful) plus four suspended players per preview reports. Slovan, despite being bottom of the league phase with 0 points and a -18 goal difference, are in excellent domestic form (2nd in the Nike Liga, W-W-D-W-W, defending champions) and their home UCL defeats (0-3 Stuttgart, 0-2 Betis) were against strong sides. A low-scoring game is widely expected, so a goalless or 1-1 draw - Slovan's first league-phase point, which Sports Mole explicitly raised as a possibility - is a substantial alternative outcome, and an organized home performance plus Shakhtar's finishing crisis could even produce a surprise home win.",
+  "summary": "UCL league-phase round 6: bottom side Slovan Bratislava (0 pts, -18 GD, one goal scored in five) host Shakhtar Donetsk (4 pts, 1-1-3). Shakhtar are the clearly stronger club - UPL leaders with a +17 domestic goal difference - and previews overwhelmingly lean to an away win, but they travel amid their worst winless run since 2007, a scoring drought, and heavy attacking absentees (Pedrinho, Kaua Elias, Eguinaldo injured; four suspended per preview reports), while Slovan are flying domestically. Net assessment: away win most likely but tempered by Shakhtar's crisis; elevated draw probability in an expected low-scoring game; home win the least likely of the three. Estimated distribution: home 0.19, draw 0.29, away 0.52.",
+  "evidence": [
+    {
+      "claim": "Slovan Bratislava have lost all five Champions League league-phase matches (1-6 at PSG, 0-3 vs Stuttgart, 0-4 at Roma, 0-2 vs Betis, plus a fifth defeat), sitting bottom with 0 points, roughly a -18 goal difference and only one goal scored.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com - Champions League league phase fixtures and results by team",
+      "published_at": "2026-12-07T05:00:00Z",
+      "reliability_note": "Official UEFA source; high reliability for results.",
+      "supports": "away"
+    },
+    {
+      "claim": "Shakhtar Donetsk's last three UCL league-phase matches were all 1-0 defeats without scoring (Inter 1-0 Shakhtar on 21/10, Shakhtar 0-1 Sporting CP on 03/11, Shakhtar 0-1 Fenerbahce on 25/11), leaving them on 1 win, 1 draw, 3 losses (4 pts, -1 GD).",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com - 2026/27 Champions League league phase fixtures and results",
+      "published_at": "2026-12-08T09:57:36Z",
+      "reliability_note": "Official UEFA source; high reliability for results.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Shakhtar are winless in six consecutive matches across the Ukrainian Premier League and Champions League amid scoring woes; their last win came on 30 October (2-0 vs Obolon), and they drew 0-0 with Kryvbas on 4 December.",
+      "source_url": "https://112.ua/en/sahtar-ne-moze-vigrati-6-matciv-pospil-u-upl-i-lizi-cempioniv-rezultati-15-turu-202610",
+      "source_name": "112.ua (Ukrainian news)",
+      "published_at": "2026-12-04T19:42:25Z",
+      "reliability_note": "Established Ukrainian outlet; consistent with Shakhtar official site reporting a 0-0 vs Kryvbas.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Shakhtar have seven players unavailable for this fixture: Eguinaldo, Kaua Elias and Pedrinho out injured, plus four others suspended.",
+      "source_url": "https://tips.gg/article/slovan-bratislava-vs-fc-shakhtar-donetsk-predicted-lineups-team-news-2026/",
+      "source_name": "Tips.GG predicted lineups / team news",
+      "published_at": "2026-12-07T11:52:11Z",
+      "reliability_note": "Secondary preview aggregator; partially corroborated by Yahoo/OneFootball (Pedrinho foot surgery, Kaua Elias lower-leg fracture) but contradicted by Squawka/Sportsgambler claiming no fresh concerns - treat as unverified.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Slovan Bratislava are 2nd in the 2026-27 Slovak First League (10 wins, 4 draws, 2 losses, 36:15, 34 pts from 16) with form W-W-D-W-W, and entered the season as defending champions for an eighth consecutive title.",
+      "source_url": "https://www.goal.com/en/team/slovan-bratislava/table/cmj1019uptq8i042n5y16itbd",
+      "source_name": "Goal.com - Slovan Bratislava table 2026/2027",
+      "published_at": "2026-11-16T13:33:02Z",
+      "reliability_note": "Established football data outlet; strong domestic form does not translate to UCL level but indicates squad stability and confidence.",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical previews describe this as a tight, low-scoring affair in Bratislava, noting Slovan's 0 points and -18 goal difference from five games and no fresh injury or suspension concerns on either side.",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-slovan-bratislava-vs-shakhtar-donetsk-09-12-26-champions-league/",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-12-03T12:41:45Z",
+      "reliability_note": "Data-driven preview outlet; its 'no fresh concerns' claim conflicts with other team-news reports.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Sports Mole's preview, while noting Slovan could claim their first league-phase point, ultimately expects Shakhtar to secure all three points; other previews converge on a low-scoring away win (0-2 / 1-0).",
+      "source_url": "https://www.sportsmole.co.uk/football/shakhtar-donetsk/champions-league/preview/slovan-bratislava-vs-shakhtar-prediction-team-news-lineups_610694.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-12-07T12:11:16Z",
+      "reliability_note": "Editorial prediction, not data; consistent with the broader preview consensus.",
+      "supports": "away"
+    },
+    {
+      "claim": "Slovan Bratislava and Shakhtar Donetsk have never met before in European competition, so there is no head-to-head signal; Slovan are also seeking to avoid a record-tying 14th consecutive European Cup defeat.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-slovan-bratislava-vs-shakhtar-165000011.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-07T17:13:02Z",
+      "reliability_note": "Syndicated preview; H2H absence is easily verifiable and consistent across sources.",
+      "supports": null
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "The point-in-time feature snapshot contained no usable inputs (Elo, recent form, injuries, lineups all null at decision_at), so the estimate rests entirely on manual web research conducted within the time budget.",
+    "Conflicting team-news reports: Tips.GG/scores24 list up to seven Shakhtar absentees (Pedrinho, Kaua Elias, Eguinaldo, Fesiun, Mendoza injured; four suspended) while Squawka and Sportsgambler report no fresh concerns; official lineups were not yet published and direct page fetches were blocked in this environment, so only search snippets could be used.",
+    "Shakhtar's complete UCL scorelines (their single win and draw, vs AEK and PSV) and Slovan's fifth league-phase defeat could not be fully confirmed from available snippets.",
+    "No head-to-head history exists (first-ever meeting), and Shakhtar's underlying strength is unusually uncertain given their first winless streak of this length since 2007.",
+    "Kickoff is ~30 hours after research time; late fitness tests, rotation (Slovan's domestic title race vs a lost UCL campaign; Shakhtar's must-win playoff-race pressure) and weather could shift the true probabilities."
+  ]
+}

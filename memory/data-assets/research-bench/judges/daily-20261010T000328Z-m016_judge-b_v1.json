@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261010T000328Z-m016",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is internally consistent and adequately reasoned. Evidence quality: the Elo gap claim (evidence-0) is internally sourced and explicitly flagged as ~4 weeks stale, which the researcher correctly discounted in blending. Current-season form evidence (evidence-1, evidence-2, evidence-3) comes from a reputable public source (Sky Sports) and an internal feature snapshot, and the two corroborate each other — a good redundancy pattern. Fixture confirmation (evidence-4) binds venue/date/home advantage. Reasoning adequacy: the researcher blended a class/Elo prior against current-season form, articulated a genuine contrary case (Cagliari's defensive record vs Juventus's away wobble and Europa League load), and assigned a modest away edge (0.44/0.28/0.28) with 'medium' confidence rather than overclaiming — appropriate epistemic calibration given the conflicting evidence families. Limitations are honestly disclosed: no injury/lineup data, stale Elo, and web_search unavailability constraining external corroboration. No vetoes, market consistency 'aligned', ranking matches the probability ordering. The main weaknesses are the small 5-match form sample and missing lineup/injury information, but these were disclosed and do not rise to a WATCH-level concern; they justify the medium confidence, not a downgrade of the research process itself.",
+  "packet_digest": "sha256:ed69cfec655f26ac4ad66739c00c9d629514dd182ba0892162db2cdb95c8186b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ba82084d-d649-4f60-a446-c12ea6afe122",
+    "run_id": "ba82084d-d649-4f60-a446-c12ea6afe122",
+    "model": "glm-5.2"
+  }
+}

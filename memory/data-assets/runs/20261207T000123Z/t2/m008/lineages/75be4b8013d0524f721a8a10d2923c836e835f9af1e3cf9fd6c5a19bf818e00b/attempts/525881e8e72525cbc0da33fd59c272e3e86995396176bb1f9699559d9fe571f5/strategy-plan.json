@@ -1,0 +1,128 @@
+{
+  "run_id": "20261207T000123Z",
+  "created_at": "2026-12-08T18:16:46.356502Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "7431429",
+      "match": "Manchester United FC vs RB Leipzig",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7431429",
+        "researched_at": "2026-12-08T18:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "曼联赛前官方确认伤停：Ugarte、Sesko、Baleba、Yoro、Martinez 伤缺，Tielemans 欧冠停赛；Maguire/Rashford/Mainoo 赛前存疑。确认首发（4-2-3-1）：Lammens; Dalot, De Ligt, Maguire, Shaw; Santos, Mount; Amad, Fernandes, Cunha; Mbeumo",
+            "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-rb-leipzig-predicted-lineup-confirmed-team-news-injury-latest-champions-league-today-b1308031.html",
+            "source_name": "The Standard",
+            "published_at": "2026-12-08T07:39:23Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报赛前首发/伤停确认稿，含 VAVEL 与 Athlon 交叉印证（17:33/17:56 同款首发）"
+          },
+          {
+            "claim": "莱比锡官方与 Sky Germany 确认 Seiwald 因小腿伤赛季 2026 年报销，Estève（面部伤）缺席曼联客场，Guiu（肌肉）与 Ouedraogo（肩伤）持续缺阵；客队中后场四名轮换/主力级球员缺阵",
+            "source_url": "https://sports.yahoo.com/soccer/articles/leipzig-rule-seiwald-2026-while-201400425.html",
+            "source_name": "Yahoo Sports (Sky Germany/RB Leipzig 官方信息)",
+            "published_at": "2026-12-07T20:28:03Z",
+            "supports": "home",
+            "reliability_note": "Sky Germany 与俱乐部官方确认，Sports Mole/FotMob/RotoWire 交叉印证缺阵名单"
+          },
+          {
+            "claim": "莱比锡近 6 场 UCL 战绩 W-L-L-W-L（6 分），欧冠 36 队第 25 位（附加赛区之外，晋级存亡战）；11-26 才 3-1 胜 Lens，德甲仅列第 7",
+            "source_url": "https://standingstoday.com/champions-league/",
+            "source_name": "Standings Today",
+            "published_at": "2026-12-08T18:05:10Z",
+            "supports": "home",
+            "reliability_note": "聚合积分数据，与 UEFA 官方榜单及 Goal.com 表格（23 位、6 分、8:12）一致；RBL 官方俱乐部页印证 23→25 位区间"
+          },
+          {
+            "claim": "曼联博彩市场 -102/-105 略占优，平局 +310、客胜 +190；Polymarket home 0.48/0.49 vs away 0.29/0.30、draw 0.22/0.23，赔率结构一致",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/manchester-united-vs-rb-leipzig-prediction-lineups-odds-2026-12-08/",
+            "source_name": "SportsGambler (BetMGM 赔率)",
+            "published_at": "2026-12-08T10:48:21Z",
+            "supports": "home",
+            "reliability_note": "赔率数据与 RotoWire/Toffeeweb 报价一致，仅作市场一致性印证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "欧战积分榜第 25 位（晋级附加赛区之外）与 3-1 胜 Lens 的反弹迹象表明莱比锡有强晋级动机，双方都需赢球，存在开放大战/双向风险",
+          "曼联核心首发（B费、Cunha、Mbeumo、Mount）与赛前确认首发一致，无轮换降级证据，伤停影响主要是替补深度而非核心结构",
+          "天气/行程因素未从公开报道确认具体细节，无极端天气预警证据；12 月曼彻斯特主场常规气候，视为无实质影响",
+          "赛前最后一小时无新增伤病/阵容变化报道；确认首发发布于开赛前约 2 小时",
+          "本场未见 missing-signals 登记表中欧冠相关场景（伤停、illness、轮换、H2H）的未覆盖缺口：双方伤停名单已由官方/主流媒体交叉确认"
+        ],
+        "contrary_case": "莱比锡 UCL 末轮必须赢球才有晋级附加赛希望，战意最大化；若全力对攻而曼联后防轮换深度不足（5 伤 1 停），高方差比分（2-2/1-2）可能性存在，Sporting 2-2 逼平曼联一役已暴露曼联欧战防守问题（Tielemans 被罚下的那场）",
+        "summary": "曼联主场对莱比锡：双方均有强战意（曼联第 19、需要赛季翻身；莱比锡 UCL 第 25 位需 3 分保晋级）。曼联英超联赛表现差（第 19 位、14 轮 11 分）但 UCL 水平明显更强，欧战 2-2 平竞技队（11 人作战阶段）后主场对状态不稳的莱比锡。莱比锡中后场 4 人缺阵（Seiwald 报销、Estève 缺席、Guiu/Ouedraogo 长期伤缺），6 场 UCL 仅 6 分、近 5 场德甲联赛 W-L-L-W-L 波动。市场 home 0.48 vs away 0.29，对主队小优势定价合理。曼联伤停虽多但核心首发结构完整（B费/Cunha/Mbeumo），主场 12 月无恶劣天气因素。整体支持 home 第一，但双方战意+曼联防守端方差使平局/客胜不可忽视，confidence low，按既有反先验规则作保守估计（home 第一，与市场一致性 aligned）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m008-t2-525881e8e725-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113174139076482798303910919234944263751796289729732578225511052173691109697864",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.04358707200",
+          "target_size": "6.05",
+          "max_loss": "3.040095",
+          "profit_if_hit": "3.009905",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.200475",
+          "cash_reserve": "12.160380"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m008-t2-525881e8e725-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113174139076482798303910919234944263751796289729732578225511052173691109697864",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m008-t2-525881e8e725-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

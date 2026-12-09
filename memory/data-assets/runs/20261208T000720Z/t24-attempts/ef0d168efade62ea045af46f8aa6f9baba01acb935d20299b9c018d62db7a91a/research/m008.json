@@ -1,0 +1,87 @@
+{
+  "market_id": "7458443",
+  "researched_at": "2026-12-08T12:14:20.056568Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.26,
+    "away": 0.43
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot contained no PSV data at all (no Elo, no recent form, no injuries, no lineups; all null with machine-readable reasons), so the home-side assessment relies entirely on external web sources rather than the point-in-time snapshot.",
+    "The snapshot's internal computed-elo for Atlético (1688.51, observed 2026-12-08T01:35Z) is on a different scale from the external ClubElo ratings used for the cross-team comparison (ClubElo: Atlético 1909, PSV 1792 as of 2026-12-07); the two scales were not mixed, and the internal value could not be obtained for PSV.",
+    "Predicted lineups and the 21-man Atlético squad list are not official starting XIs; late fitness decisions or rotation (3 days after Atlético's 5-6 vs Betis, 4 after PSV's 2-1 at AZ) could shift the balance.",
+    "Several preview/team-news domains (sportsmole, onefootball, sportskeeda, dazn, khelnow, uefa.com, wikipedia) were blocked at fetch time; those claims were taken from dated search-result snippets and corroborated across multiple independent outlets rather than full-page reads.",
+    "No market prices, odds, or betting lines were consulted at any point (market-blind contract); ClubElo's statistical match model was treated as an analytical reference only, and the forecast above is derived independently from ratings, form, H2H and team news.",
+    "Football match outcomes are high-variance; both teams carry significant absences, which widens the error bars around any point estimate."
+  ],
+  "evidence": [
+    {
+      "claim": "ClubElo ratings (page created 2026-12-07): Atlético Madrid Elo 1909 (world #9, Golo 1.49) vs PSV Eindhoven Elo 1792 (#47, Golo 2.22) — a ~117-point gap in Atlético's favor before home-field adjustment; a typical UEFA-competition home edge (~70-75 Elo points) still leaves Atlético roughly 40+ points stronger on the night.",
+      "source_url": "https://clubelo.com/atletico",
+      "source_name": "ClubElo",
+      "published_at": "2026-12-07T21:14:52Z",
+      "supports": "away",
+      "reliability_note": "Established results-based Elo provider updated after every match; cross-checked against PSV page (clubelo.com/PSV) fetched 2026-12-08; independent providers (worldclubratings 1827 on 2026-12-01, beyondelo 1910) corroborate Atlético as a top-15 side."
+    },
+    {
+      "claim": "PSV's 2026-27 Champions League league-phase form is weak: 4 points from 5 (1-1 Shakhtar H, 0-1 RB Leipzig A, 1-0 Porto A, 1-2 Club Brugge H, 1-5 Real Madrid A), winless at home in the competition (GF 2, GA 3 at home).",
+      "source_url": "https://clubelo.com/PSV",
+      "source_name": "ClubElo match log",
+      "published_at": "2026-12-07T21:14:52Z",
+      "supports": "away",
+      "reliability_note": "Match-by-match log cross-checked against ESPN, 365Scores and FotMob search snippets (same scores and dates)."
+    },
+    {
+      "claim": "Atlético are winless away in this season's Champions League (1-2 at Liverpool on 9 Sep, 1-1 at Stuttgart on 20 Oct) but hold 7 points from 5 overall (W2 D1 L2, GF 6 GA 5, ~18th), including home wins over Manchester United 2-0 and Viking 2-0.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com league-phase fixtures and results",
+      "published_at": "2026-12-08T09:57:36Z",
+      "supports": "home",
+      "reliability_note": "Official UEFA fixture article (dated snippet; full page blocked at fetch time); points tally and W2 D1 L2 record corroborated by Wikipedia league-phase table and sportnewsafrica/guriball standings snippets dated 2026-12-04."
+    },
+    {
+      "claim": "Head-to-head: PSV have never beaten Atlético Madrid — across 7 recorded meetings Atlético won 5 and 2 were drawn.",
+      "source_url": "https://tips.gg/article/psv-eindhoven-vs-atletico-madrid-2026-12-09-head-to-head/",
+      "source_name": "Tips.gg H2H record",
+      "published_at": "2026-12-08T11:32:26Z",
+      "supports": "away",
+      "reliability_note": "H2H aggregator; the same 5-2-0 split appears in worldfootball.net and UEFA.com H2H snippets, and the underlying 2008/2016/2025 results are independently documented."
+    },
+    {
+      "claim": "The most recent meeting, almost exactly a year ago (9 Dec 2025, 2025-26 league phase), ended PSV 2-3 Atlético at the Philips Stadion, with Atlético coming from behind to win.",
+      "source_url": "https://www.reuters.com/sports/soccer/atletico-shoot-up-champions-league-standings-with-win-psv-2025-12-09/",
+      "source_name": "Reuters",
+      "published_at": "2025-12-09T21:58:57Z",
+      "supports": "away",
+      "reliability_note": "Wire report; score corroborated by ESPN (gameId 757750), BBC Sport and Sportstar."
+    },
+    {
+      "claim": "PSV injury list is heavy: Sven Mijnans (calf, hurt vs AZ, out for the rest of 2026), Alassane Pléa, Jerdy Schouten, Adamo Nagalo, Sami Ouaissa and Mauro Júnior (groin) are all out; UEFA's predicted XI is Kovář; Dest, Geertruida, Obispo, Kostić; Sano, Til, Wanner; Perišić, Pepi, Van Bommel.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+      "source_name": "UEFA.com Matchday 6 predicted line-ups / team news",
+      "published_at": "2026-12-08T07:48:00Z",
+      "supports": "away",
+      "reliability_note": "Official UEFA team-news roundup (dated snippet; page blocked at fetch time); injury list independently confirmed by tips.gg lineups article, khelnow and Yahoo Sports."
+    },
+    {
+      "claim": "Atlético travel without Alexander Sørloth (muscular), Ademola Lookman (knee) and Cristian 'Cuti' Romero (personal reasons, club-permitted absence); a 21-man squad was named, with Oblak, Griezmann, Álvarez, Baena, Cardoso and Giuliano Simeone available.",
+      "source_url": "https://www.rotowire.com/soccer/headlines/cristian-romero-news-absent-for-personal-reasons-552161",
+      "source_name": "RotoWire",
+      "published_at": "2026-12-08T09:26:41Z",
+      "supports": "home",
+      "reliability_note": "Corroborated by UEFA.com MD6 news (Out: Lookman knee, Romero personal, Sørloth muscular), EFE via Yahoo Sports, Mundo Deportivo and SportsNewsReport; Atlético's official traveling squad list."
+    },
+    {
+      "claim": "Atlético's defense has wobbled badly — 1-2 at Barcelona (2 Dec) then 5-6 at home vs Betis (6 Dec), eight goals conceded in two games — while PSV have won 4 of their last 5 in all competitions (2-1 at AZ, 4-0 Go Ahead, 4-1 at NEC, 5-2 at Cambuur; only loss 1-5 at Real Madrid) and are on a nine-match home scoring streak.",
+      "source_url": "https://onefootball.com/en/news/preview-psv-vs-atletico-de-madrid-team-news-lineups-predictions-champions-league-0912-43917444",
+      "source_name": "OneFootball match preview",
+      "published_at": "2026-12-07T20:39:25Z",
+      "supports": "home",
+      "reliability_note": "ClubElo match logs for both clubs (fetched 2026-12-08) verify every cited scoreline; OneFootball provides the home scoring-streak context."
+    }
+  ],
+  "contrary_case": "The case against the Atlético lean (i.e., for PSV or the draw): Atlético arrive in Eindhoven without Romero (starting CB), Sørloth and Lookman (both attacking options), having conceded 8 goals in their last two league games (1-2 at Barcelona, 5-6 at home to Betis) and with zero away wins in this season's Champions League (1-2 Liverpool, 1-1 Stuttgart) on only three days' rest. PSV, by contrast, have won four of their last five, are scoring at home for the ninth straight match, and pushed Atlético all the way in last year's 2-3 home defeat; the underlying ClubElo gap of ~117 points is largely erased by a ~70-75 point home-field adjustment, leaving only a modest on-paper edge. PSV's own six-man injury list (Pléa, Schouten, Mijnans, Nagalo, Ouaissa, Mauro Júnior) is the main reason the forecast still leans away rather than toward the hosts, and if Pepi, Perišić, Wanner and Til convert their home chances, a PSV win or a draw is a very live outcome (~57% combined in this forecast).",
+  "summary": "UEFA Champions League league-phase matchday 6 at the Philips Stadion: PSV (4 pts, W1 D1 L3, winless at home in the UCL) host Atlético Madrid (7 pts, W2 D1 L2, winless away in the UCL). Ratings strongly favor Atlético (ClubElo 1909 vs 1792; snapshot's internal computed-elo also rates Atlético a strong 1688.51), and the H2H is one-sided (PSV 0 wins in 7, incl. 2-3 here last December), but the gap narrows sharply after home advantage and current circumstances: Atlético missing Romero, Sørloth and Lookman and conceding freely (8 in the last two), PSV on a 4-wins-in-5 run with a long home scoring streak, though PSV themselves are missing six players (Pléa, Schouten, Mijnans, Nagalo, Ouaissa, Mauro Júnior). Net assessment: Atlético are moderate favorites but far from safe — forecast home 0.31 / draw 0.26 / away 0.43. Confidence medium given solid multi-source data tempered by heavy absences on both sides, an entirely missing home-team feature snapshot, and normal football variance. No market data was used at any point (market-blind contract honored)."
+}

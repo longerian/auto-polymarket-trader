@@ -1,0 +1,77 @@
+{
+  "market_id": "7431444",
+  "researched_at": "2026-12-08T18:25:00Z",
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "巴塞罗那官方公布本场 23 人大名单：Joan García、Cancelo（伤愈复出入选）、Balde、Cubarsí、Gavi、Fermín 等在列；此前 Lamine Yamal（腘绳肌，预计圣诞后才复出）、Frenkie de Jong（小腿）、Pedri（大腿）伤缺，Christensen 出战成疑",
+      "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4620134/squad-to-face-manchester-city",
+      "source_name": "FC Barcelona 官网（Squad to face Manchester City）",
+      "published_at": "2026-12-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手信息，T-2 当日发布，直接确认阵容可用性"
+    },
+    {
+      "claim": "曼城官方公布出征巴塞罗那的客场大名单，Haaland、Doku、Fernández、Ndiaye、Kovačić、Cherki 均随队出征；但 Cherki 因病毒感染单独训练、Kovačić 缺席合练，两人赛前均为 major doubts（Goal/LiveScore 转引 El Partidazo 报道）",
+      "source_url": "https://www.mancity.com/news/mens/man-city-travelling-squad-barcelona-63932161",
+      "source_name": "Manchester City 官网（City confirm travelling squad for Barcelona clash）",
+      "published_at": "2026-12-07T16:33:56Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手名单；伤情疑点由 Goal.com/LiveScore 交叉印证，均为当日赛前可靠报道"
+    },
+    {
+      "claim": "FotMob 赛前预测首发（T-2 当日更新）：巴塞罗那 Joan García；Koundé、Cubarsí、E. García、Balde；Rodri、Gavi；Adeyemi、Olmo、Gordon；Raphinha。曼城 Donnarumma；Nunes、Guéhi、Gvardiol、O'Reilly；Anderson、Bouaddi；Semenyo、Fernández、Doku；Haaland。核心主力双方均在阵，但巴萨阵容深度因伤受损更重（无 Yamal/Pedri/de Jong）",
+      "source_url": "https://www.fotmob.com/matches/manchester-city-vs-barcelona/2eydul",
+      "source_name": "FotMob（独立数据/阵容网站，当日更新）",
+      "published_at": "2026-12-08T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站点赛前最新预测首发，与多家媒体预测一致（Standard、Yahoo、RotoWire），交叉一致"
+    },
+    {
+      "claim": "Opta 超级计算机将巴塞罗那本场评为 favourites，并给出平局概率 22.4%，与 Polymarket 当前盘口（home 0.48-0.49、draw 0.22-0.23、away 0.29-0.30）一致，但并非压倒性优势",
+      "source_url": "https://www.aljazeera.com/sports/2026/12/7/barcelona-vs-man-city-champions-league-preview-team-news-predictions",
+      "source_name": "Al Jazeera Sport（欧冠预览，转引 Opta 数据）",
+      "published_at": "2026-12-07T14:47:23Z",
+      "supports": "home",
+      "reliability_note": "大型新闻机构的赛事预览，Opta 模型数据可交叉验证，可信"
+    },
+    {
+      "claim": "曼城近期状态低迷：近 10 场各项赛事仅 2 胜（2-5-3，30 分拿 11 分），周末联赛 1-1 被布伦特福德 88 分钟绝平；BBC 指出 Maresca 治下球队存在明显脆弱性。而巴萨各项赛事七连胜（近两轮联赛 4-1 Celta、2-1 Atlético）",
+      "source_url": "recent form",
+      "source_name": "BBC Sport / 365Scores / The Athletic（近况报道交叉）",
+      "published_at": "2026-12-08T11:38:04Z",
+      "supports": "home",
+      "reliability_note": "多家独立媒体对两队近期战绩的数据报道，一致可验证"
+    },
+    {
+      "claim": "欧战 H2H 结构性优势：双方此前 6 次欧冠交锋巴萨 5 胜 1 负（含上次 2017 年小组赛主场 4-0 胜），Camp Nou 对曼城的历史压制明显；两队最近一次交锋为 2026 夏季友谊赛 2-2",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/head-to-head/barcelona-vs-man-city-head-to-head-record-and-past-meetings_610633.html",
+      "source_name": "Sports Mole（H2H 记录）",
+      "published_at": "2026-12-06T14:42:38Z",
+      "supports": "home",
+      "reliability_note": "专业媒体历史数据，与 UEFA.com 官方 H2H 一致"
+    },
+    {
+      "claim": "Camp Nou 当晚天气无碍：晴/少云，降雨概率 0%，风速约 9 km/h（La Vanguardia 当日巴塞罗那预报），对比赛无实质影响",
+      "source_url": "https://www.lavanguardia.com/eltiempo/barcelona",
+      "source_name": "La Vanguardia（巴塞罗那本地权威天气）",
+      "published_at": "2026-12-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地主流媒体天气预报，用于场地天气核验，无实质天气风险"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前官方首发（预计 18:55-19:40 GMT 公布）尚未发布，首发推断基于多家媒体一致的预测 XI；无官方确认首发",
+    "web_fetch 直接抓取站点受限（全部解析失败），仅能依赖搜索引擎摘要/片段，个别来源无法读取全文核验",
+    "曼城方面无法完全确认 Cherki/Kovačić 最终出场状态；巴萨 Christensen 伤疑未最终确认"
+  ],
+  "contrary_case": "曼城账面阵容完整度显著高于巴萨（巴萨缺 Yamal/Pedri/de Jong 三大创造力核心），Haaland 领衔的锋线对巴萨轮换中卫线有直接威胁；Opta 也将曼城不败概率（约 50%+）放在显著位置。若巴萨伤停影响大于预期或曼城触底反弹，客队拿分乃至获胜路径存在。",
+  "summary": "巴萨主场作战、近期状态（七连胜）与 H2H 结构性优势明确更强，但伤停名单（Yamal/Pedri/de Jong）显著削弱其上限，而曼城近 10 场仅 2 胜的低迷与 Cherki/Kovačić 赛前病毒/伤疑叠加，双方均有明确缺陷。综合判断 home 排第一，但为对齐市场的 medium confidence：0.48-0.49 的盘口反映的是「优势明确但非压倒性」的格局，与证据支持方向一致（aligned）。平局 0.22/客胜 0.29 的市场定价对应 H2H 无平局历史与曼城低迷，亦无明显错估。"
+}

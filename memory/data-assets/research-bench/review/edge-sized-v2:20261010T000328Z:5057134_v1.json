@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "edge-sized-v2:20261010T000328Z:5057134",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-08T14:56:45.181774+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-08",
+      "note": "Delegated (user authorized 2026-12-08 22:56). Both judges CLEAR (0.62-0.78); review reason low_confidence only. Evidence chain adequate (Elo prior + form triangulation, honest limitation disclosure). No content defect."
+    }
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Lazio came back from 2-0 down to draw 2-2, holding on with 10 men after Fisayo Dele-Bashiru was sent off (74', high boot on Bellanova, upgraded from yellow after VAR). Atalanta converted both big chances despite only 37% first-half possession (Kessié pen 20', Krstović 27'); Zaccagni equalized 46' with a back-heel flick. Mandas made three second-half saves. Lazio stay unbeaten league leaders on 36 points.",
+      "post_match_source_url": "https://www.sofascore.com/news/lazio-2-2-atalanta-zaccagni-leads-comeback-as-10-men-hold-on",
+      "post_match_source_name": "Sofascore News (match analysis)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-12-06T19:30:00Z",
+      "reliability_note": "Independent data-backed analysis from major stats provider; written by named author day-of-match. Published time approximate (day-of publication, exact minute unverified).",
+      "observed_match_fact": "Final 2-2; goals Kessié 20' (pen), Krstović 27', Floriani Mussolini 35', Zaccagni 46'; red card Dele-Bashiru 74'."
+    },
+    {
+      "post_match_claim": "Serie A leaders Lazio recovered from two goals down to draw 2-2 with Atalanta on Sunday, holding on with 10 men to move three points clear at the top; Gattuso's side set a club-record 14 games unbeaten since the start of the season.",
+      "post_match_source_url": "https://www.thestar.com.my/sport/football/2026/12/07/soccer-lazio-fight-back-to-draw-with-atalanta-and-extend-serie-a-lead",
+      "post_match_source_name": "Reuters (via The Star)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T17:00:00Z",
+      "reliability_note": "Wire-service report from international news agency; high reliability for facts. Published time approximate (dated 6-7 Dec).",
+      "observed_match_fact": "Lazio unbeaten on 36 points, three clear of Roma/Inter/Milan; penalty won after Mandas brought down Krstović following Zalewski's saved shot."
+    },
+    {
+      "post_match_claim": "Match data: xG Lazio ~1.10-1.17 vs Atalanta ~1.98-2.03; possession 57-43; shots 15 (5 on target) vs 14 (8 on target). Atalanta's attack overperformed pre-match projection (+0.69 xG), while Lazio underperformed (−0.63); the pre-match model gave Lazio 47% / draw 28% / Atalanta 26%.",
+      "post_match_source_url": "https://xg-edge.com/serie-a/lazio-vs-atalanta-2026-12-06",
+      "post_match_source_name": "xgEdge",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "Structured xG data; provisional at read time (read 7 Dec 05:30, revised figures noted vs shot-level sums). Published time approximate.",
+      "observed_match_fact": "Both Lazio goals came from low-xG chances (0.05, 0.26); Atalanta's penalty alone 0.82 xG."
+    },
+    {
+      "post_match_claim": "Live Italian-language report: referee Juan Luca Sacchi initially booked Dele-Bashiru for hitting Bellanova in the face with a high boot, then showed a straight red after reviewing the incident ('grave fallo di gioco'); Atalanta keeper coach was also sent from the bench. Zaccagni equalized less than a minute after the restart with a back-heel on Noslin's low cross.",
+      "post_match_source_url": "https://www.gazzetta.it/Calcio/Serie-A/Lazio/06-12-2026/lazio-atalanta-live-risultato-e-gol-in-diretta-serie-a.shtml",
+      "post_match_source_name": "La Gazzetta dello Sport (live match report)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-06T16:10:00Z",
+      "reliability_note": "Top Italian sports daily, local language, courtside live coverage; high reliability. Published time approximate (full-time ~16:00 UTC).",
+      "observed_match_fact": "Atalanta led 2-1 at half-time; Lazio finished with 10 men; referee Sacchi also dismissed Atalanta's goalkeeper coach."
+    },
+    {
+      "post_match_claim": "Lazio maintained their unbeaten record and came back from 2-0 down for a 2-2 draw thanks to Zaccagni's back-heel flick, with Dele-Bashiru seeing red for a high boot; Christos Mandas (standing in for the injured Carnesecchi) made key saves including the initial stop that led to the Krstović-penalty foul.",
+      "post_match_source_url": "https://sports.yahoo.com/soccer/articles/serie-lazio-2-2-atalanta-155500233.html",
+      "post_match_source_name": "Football Italia (via Yahoo Sports)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T16:30:00Z",
+      "reliability_note": "Italian football specialist outlet syndicated on major platform; detailed narrative consistent with Gazzetta and Reuters. Published time approximate.",
+      "observed_match_fact": "Mandas in goal for Lazio; Isaksen, Noslin, Frattesi, De Ketelaere, Zalewski all featured; Dele-Bashiru suspended for the Roma derby."
+    }
+  ],
+  "summary": "The settled draw (2-2) was a risk the pre-match research had explicitly identified, not one it missed: the artifact's contrary case named the fixture's draw-heavy recent H2H (4 draws in last 10, 1-1 and 2-2 in the latest meetings) and Lazio's five defensive/wide absences (Taylor, Marusic, Sutalo, Tavares, Furlanetto) as the reason 'a draw is entirely plausible', yet the probability derivation still weighted Lazio's form and ~75-point Elo edge to home 0.48 vs draw 0.27 — underweighting a documented draw pattern. On the night, exactly the identified mechanisms materialized: Atalanta scored twice early against the depleted Lazio defense (Kessié penalty after backup keeper Mandas's rebound foul; Krstović header — Atalanta converting both big chances from 37% first-half possession, ~1.98 xG vs 1.10 for Lazio), Lazio pulled level via two low-xG moments (Floriani Mussolini 35', Zaccagni back-heel 46'), and the match then froze at 2-2, with the Dele-Bashiru red card (74', post-equalizer) only affecting Lazio's ability to chase a winner. The 0.27 draw probability materializing is not an extreme tail event; the prediction direction (Lazio as slight favorite) was defensible, and the pre-match model itself had draw as second-most-likely at 28%. Attribution: execution_of_known_risk — the draw risk was identified, priced, and realized; secondary variance element is Atalanta's clinical finishing (2 goals from 2 big chances, +0.69 xG over projection) and Lazio's two low-probability goals, which is ordinary match noise. No missing pre-match signal was verifiable at the decision cutoff (2026-12-06T12:05:08Z); injuries, H2H draw pattern, and Atalanta's high-ceiling attack were all in the artifact.",
+  "market_id": "7421667"
+}

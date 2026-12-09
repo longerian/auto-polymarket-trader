@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20261010T000328Z-m016",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:ed69cfec655f26ac4ad66739c00c9d629514dd182ba0892162db2cdb95c8186b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is a well-constructed, hindsight-free blend of two opposing evidence families: (1) the Elo prior (evidence-0) favoring Juventus, and (2) current-season form (evidence-1, evidence-2, evidence-3) favoring Cagliari, with fixture/venue context (evidence-4) supporting home advantage. Source quality is adequate: the feature snapshot is internal but point-in-time and internally consistent with the Sky Sports table; the fixture is independently confirmed. Key strengths: the packet explicitly acknowledges the tension between historical class and current form, quantifies the Elo gap and its home-advantage adjustment, provides a genuine contrary_case rather than one-sided narrative, lists material limitations (no injury/lineup data, stale Elo from 2026-09-13, restricted web_search), and calibrates confidence to medium accordingly — softening a strong Elo favorite to a modest 0.44/0.28/0.28 split is a defensible, disciplined adjustment. No contradictions between evidence items, market_consistency is aligned, ranking is coherent with the summary, and no veto triggers exist. The main weaknesses (missing lineup/injury data, one-month-stale Elo, thin external sourcing) are disclosed rather than hidden and are common to pre-match research at this cutoff; none rise to the level of WATCH. Judged solely on evidence quality, source reliability, and reasoning adequacy, this case is CLEAR.",
+  "packet_digest_check": "sha256:ed69cfec655f26ac4ad66739c00c9d629514dd182ba0892162db2cdb95c8186b",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:70e0f84b-aa7e-4c58-890f-b57a8b0d8751",
+    "run_id": "70e0f84b-aa7e-4c58-890f-b57a8b0d8751",
+    "model": "glm-5.2"
+  }
+}

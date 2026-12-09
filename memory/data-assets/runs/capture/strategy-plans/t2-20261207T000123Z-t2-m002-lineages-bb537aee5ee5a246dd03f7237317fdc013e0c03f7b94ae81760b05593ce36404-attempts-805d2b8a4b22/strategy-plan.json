@@ -1,0 +1,134 @@
+{
+  "run_id": "20261207T000123Z",
+  "created_at": "2026-12-08T15:46:51.658019Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "7427108",
+      "match": "Villarreal CF vs Sabah FK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7427108",
+        "researched_at": "2026-12-08T16:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA官方预测首发及伤停：Villarreal 缺 Renato Veiga（膝伤）、Alassane Diatta（肌肉）、Nathan-Dylan Saliba（踝）、Juan Foyth、Ilias Akhomach 五人，但预测首发（Luiz Júnior; Freeman, Mouriño, Logan Costa, Cardona; Macià, Gueye, Moleiro; Buchanan, Mikautadze 等）仍为完整主力框架，深度影响有限",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+            "source_name": "UEFA.com（欧冠官方 Matchday 6 预测首发）",
+            "published_at": "2026-12-08T07:48:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方权威页面，T-2 当日刷新，含两队伤停与预测首发"
+          },
+          {
+            "claim": "西语本地跟队报道：Marcelino 赛前确认可召回 Juan Foyth 与 Ilias Akhomach（此前被列伤停），Villarreal 自欧冠主场 1-4 负 Barcelona 后取得三连胜（联赛客场 1-2 Celta、主场 3-1 Real Sociedad、杯赛晋级），本场争进欧冠 top 24/前 8，动机强烈",
+            "source_url": "https://www.elperiodicomediterraneo.com/villarreal-cf/2026/12/08/previa-villarreal-busca-asaltar-top-24-champions-league-imberbe-sabah-137270470.html",
+            "source_name": "El Periódico Mediterráneo（Villarreal 本地主流日报）",
+            "published_at": "2026-12-08T05:01:17Z",
+            "supports": "home",
+            "reliability_note": "主队本地权威媒体赛前发布会信息，T-2 当日发布，覆盖最新阵容与近况"
+          },
+          {
+            "claim": "Sabah FK 伤停/停赛：主力中卫 Aden McCarthy 停赛，由 Júnior Almeida 与 Steve Solvet 搭档中卫；Khayal Aliyev 伤愈复出进名单；Alexéi Isáyev 手伤但随队出征。Sabah 本季欧冠 5 场仅 1 胜 3 分（第 31 位），上一场主场 1-4 负 Barcelona",
+            "source_url": "https://www.oddschecker.com/tips/football/champions-league/cng101-20261208-villarreal-vs-fc-sabah-predictions-bet-builder-tips-lineups-odds",
+            "source_name": "Oddschecker 赛前预览（聚合 Sports Mole/OneFootball 等队闻）",
+            "published_at": "2026-12-08T14:55:39Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日刷新的队闻聚合，Sabah 停赛信息与 Sports Mole、foot-africa.com 交叉一致"
+          },
+          {
+            "claim": "Sabah FK 2026-12-04 联赛（vs Zira）及 11-25 欧冠 1-4 负 Barcelona 的近期阵容与状态：近 5 场各项赛事 1 胜，欧冠 5 轮失球多、排名 31/36，为队史首次参加欧冠正赛的新军",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401915378/barcelona-sabah-fk",
+            "source_name": "ESPN 官方赛果（Sabah 1-4 Barcelona）",
+            "published_at": "2026-11-25T17:42:39Z",
+            "supports": "home",
+            "reliability_note": "官方比分来源，用于确认 Sabah 当季欧战竞争力基线"
+          },
+          {
+            "claim": "Villarreal 12-05 主场 3-1 击败 Real Sociedad（联赛），近期攻击状态良好；西班牙语多源（FútbolFantasy、Infobae/EFE、Eurosport）预测首发一致：Mouriño/Logan Costa 中卫轴、Gueye/Macià 双后腰、Mikautadze/Buchanan/Moleiro 锋线，轮换幅度小且伤员多为轮换球员",
+            "source_url": "https://www.futbolfantasy.com/champions/noticias/156733-posibles-alineaciones-y-previa-fantasy-del-villarreal-sabah",
+            "source_name": "FútbolFantasy（西班牙本地阵容预览）",
+            "published_at": "2026-12-07T20:35:19Z",
+            "supports": "home",
+            "reliability_note": "西语本地阵容专站，与 UEFA/Infobae 预测首发交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_fetch 直连被环境网络策略阻断（private-IP 过滤），证据通过 web_search 快照摘要获得，未能逐页全文核读",
+          "西班牙比利亚雷亚尔 12 月 8 日晚间为典型地中海冬季温和天气，未获取逐小时预报数据；无极端天气报告，视为无实质影响",
+          "Sabah 为巴库远征（约 5 小时飞行时差-3h），但阿塞拜疆媒体未报行程异常，视为常规欧战远征"
+        ],
+        "contrary_case": "Villarreal 五名伤员（Foyth、Diatta、Saliba、Veiga、Akhomach）理论上削弱轮换深度；Sabah 若摆低位防守并依靠 Nwachukwu/Queiroz 反击，主场在已有欧冠出线压力下若久攻不下，平局风险存在于 0.10–0.12 的市场定价中；此外 Marcelino 可能在锁定优势后轮换（本场为争 top 24 关键战，轮换动机低）",
+        "summary": "Villarreal 近三连胜、争欧冠 top 24 动机强、主场作战，伤员均为可替代轮换级（且 Foyth/Akhomach 已可征召）；Sabah 为欧冠新军、5 轮 1 胜 3 分、主力中卫 McCarthy 停赛、上轮 1-4 负巴萨，客场竞争力显著偏弱。多源独立证据（UEFA 官方、西语本地跟队、聚合队闻、官方赛果）均支持主胜，与市场 0.82/0.83 主胜定价一致，未发现 illness/病毒、教练更迭、欧战夹击轮换等 missing-signals 命中项。给 home 高置信，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m002-t2-805d2b8a4b22-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114801816492195511945989443969168762978321451133749908387387022537920214399821",
+          "limit_price": "0.83",
+          "current_ask": "0.83",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.185275",
+          "risk_budget": "6.08731814400",
+          "target_size": "7.27",
+          "max_loss": "6.085390",
+          "profit_if_hit": "1.184610",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42695",
+          "cash_reserve": "24.341560"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m002-t2-805d2b8a4b22-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114801816492195511945989443969168762978321451133749908387387022537920214399821",
+          "limit_price": "0.83",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m002-t2-805d2b8a4b22-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "edge-sized-v2:20261010T000328Z:5057134",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:053dc5debd1bed2d92a8ed35f425e4e765b5e4a75954f61e675ebb0c0cb405db",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is coherent, well-sourced, and adequately hedged. Evidence quality is reasonable for an in-season fixture: standings and form are corroborated by two independent channels (Sky Sports table/page and the internal feature snapshot) that agree with each other; the fixture (venue, date, home team) is directly confirmed. The primary uncertainty driver — the Elo gap (~211 points favoring Juventus) vs. current-season form (Cagliari 4th, 4 clean sheets, only loss to Inter; Juventus 7th with an away defeat and Europa League load) — is explicitly acknowledged, and the conclusion (modest away edge, 0.44/0.28/0.28) is a defensible blend rather than an overconfident single-factor read. Limitations are honestly disclosed: no injury/lineup data, ~4-week-stale Elo, web_search unavailable so external corroboration is limited. The contrary_case is substantive and fairly represents the home-side risk. No vetoes, and confidence is self-reported as medium, which is appropriate given the contradictory evidence families. Weaknesses keep this from full confidence: the Elo observation is dated 2026-09-13 (about a month stale), evidence breadth is thin (essentially one external outlet plus internal snapshots), and the 0.44/0.28/0.28 blend is stated without an explicit quantitative method. None of these rise to a WATCH-level integrity or reasoning concern; they are properly caveated. Verdict: CLEAR, with all five items material to the reasoned conclusion.",
+  "packet_digest_backstop_note": "verbatim digest echoed below per contract",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:db35aa88-6079-4f9a-8c31-ef7614a23904",
+    "run_id": "db35aa88-6079-4f9a-8c31-ef7614a23904",
+    "model": "glm-5.2"
+  }
+}
