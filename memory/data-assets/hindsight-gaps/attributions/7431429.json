@@ -1,0 +1,87 @@
+{
+  "market_id": "7431429",
+  "fixture": "Manchester United FC vs RB Leipzig (UEFA Champions League league phase, 2026-12-08, Old Trafford)",
+  "pick": {
+    "outcome": "away",
+    "probability": 0.58,
+    "research_forecast": {
+      "home": 0.18,
+      "draw": 0.24,
+      "away": 0.58
+    },
+    "confidence": "medium"
+  },
+  "winning_outcome": "draw",
+  "settled_score": "1-1",
+  "settled_at": "2026-12-08T22:06:52Z",
+  "decision_cutoff_at": "2026-12-08T00:05:03Z",
+  "input_refs": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/m008.json",
+    "researched_at": "2026-12-08T00:05:03.940213Z",
+    "run_id": "20261207T000123Z",
+    "candidate_key": "m008",
+    "selection_rule": "db research_id lineage (exact)",
+    "resolution": "exact"
+  },
+  "input_refs_reason": "Research artifact for market 7431429 located via exact research_id lineage from run 20261207T000123Z, candidate m008; researched_at 2026-12-08T00:05:03Z is the decision cutoff (T-2 artifact covering the decision).",
+  "research_artifact_available": true,
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The pre-match research read (Leipzig stronger side, away 0.58, draw 0.24) was directionally validated by the match itself: Leipzig dominated for long periods at Old Trafford (28 total shots, 7 on target per Sky; Nusa and Gruda hit the crossbar; Bruno Fernandes late woodwork at the other end). The draw resulted from single-match conversion variance, not a misread: United scored first against the run of play via Mason Mount (33'), Baku equalized (63'), and late United misses (Cunha 67', Maguire 88' and 90+2', Heaven 90+2') plus Senne Lammens' saves kept the score at 1-1 despite Leipzig's sustained threat. No post-match source identifies a pre-match-available signal (injury, lineup, motivation, coach change effect) that the market-blind research could have searched and would have materially raised the draw probability above away; the research's own limitations noted injuries/lineups were unavailable at decision time, and its contrary case explicitly flagged draw elevation (0.24) via United's four draws and Old Trafford home advantage. The outcome fell in the non-modal tail of a distribution whose modal pick's underlying logic (Leipzig dominance) was actually confirmed in-play; the 1-1 scoreline turned on woodwork misses and finishing in both boxes — classic match variance.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Mason Mount scored his first Champions League goal in close to five years to put United ahead in the 33rd minute, capping a well-worked team move after Zirkzee fed him; Ridle Baku equalized just past the hour mark, as Leipzig dominated for much of the first half with Antonio Nusa and Brajan Gruda both hitting the crossbar.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915371",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T22:27:38Z",
+      "reliability_note": "ESPN match report citing PA and ESPN Research; corroborates goal times, scorers, and Leipzig's first-half dominance independently of Sky and BBC.",
+      "observed_match_fact": "Mount 33' opener, Baku 63' equalizer; Nusa and Gruda hit the crossbar; final score Manchester United 1-1 RB Leipzig."
+    },
+    {
+      "post_match_claim": "United conceded a total of 28 shots - seven on target - but somehow managed to limit Leipzig to only one goal; an equaliser felt inevitable given Leipzig's sustained threat and Leipzig will feel their dominance merited more, while United's late chances (Maguire header, Heaven miss) fell to central defenders.",
+      "post_match_source_url": "https://www.skysports.com/football/manchester-united-vs-rb-leipzig/report/577691",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T23:59:55Z",
+      "reliability_note": "Sky Sports Football Features Writer match report with minute-by-minute key events; attendance 73,357 at Old Trafford. Direct evidence that shot dominance (Leipzig) did not convert into a win — core match-variance fact.",
+      "observed_match_fact": "28 Leipzig shots, 7 on target, only 1 goal; United's late misses by Cunha (67'), Maguire (88', 90+2') and Heaven (90+2')."
+    },
+    {
+      "post_match_claim": "Manchester United failed to hold onto a lead for the second game running and were held 1-1, stumbling on Champions League duty once more; United arrived at Old Trafford more than three hours before kickoff after the drama of the Coventry win.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cm36g8z0reg1t",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-09T00:13:04Z",
+      "reliability_note": "BBC Sport live report page including full league-phase table context (United 19th, 7 pts; Leipzig 23rd, 6 pts before the match) and both sides' recent form lines.",
+      "observed_match_fact": "United conceded having led for the second consecutive game; pre-match UCL standings: Man Utd 19th (7 pts), RB Leipzig 23rd (6 pts)."
+    },
+    {
+      "post_match_claim": "Ayden Heaven rued a late miss as Manchester United showed renewed spirit in holding RB Leipzig, with Ridle Baku's second-half strike cancelling out Mason Mount's opener.",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/dec/08/manchester-united-rb-leipzig-champions-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-09T05:08:53Z",
+      "reliability_note": "Guardian match report framing the draw as a product of United's renewed spirit and a late missed winner (Heaven), corroborated by Sky's report of the same 90+2' chance.",
+      "observed_match_fact": "United finished the stronger despite Leipzig's overall dominance; Heaven missed a match-winning chance in stoppage time."
+    },
+    {
+      "post_match_claim": "Manchester United had to settle for a point, drawing 1-1 with RB Leipzig at Old Trafford; United's wait for a clean sheet stretched to three months, conceding in each of their last 17 games in all competitions.",
+      "post_match_source_url": "https://www.manutd.com/en/news/match-report-manchester-united-1-rb-leipzig-1",
+      "post_match_source_name": "Manchester United official website (manutd.com)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-09T08:43:03Z",
+      "reliability_note": "Official club match report; club sources emphasize their own positives but confirm the 1-1 scoreline and Baku's equalizer.",
+      "observed_match_fact": "Final score United 1-1 RB Leipzig; United conceded in a 17th consecutive match."
+    },
+    {
+      "post_match_claim": "RB Leipzig drew 1-1 away at Manchester United on matchday 6, making a bright start at Old Trafford and creating a number of chances, with Ridle Baku earning RBL a point.",
+      "post_match_source_url": "https://rbleipzig.com/en/match-news/match-report-manchester-united-vs-rb-leipzig-uefa-champions-league-8th-december-2026",
+      "post_match_source_name": "RB Leipzig official website (rbleipzig.com)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-08T21:55:00Z",
+      "reliability_note": "Official visiting-club match report (published at full time); confirms Leipzig's bright start and chance creation without converting — consistent with the wasteful-finishing narrative in the professional media reports.",
+      "observed_match_fact": "Leipzig started brightly, created multiple chances, but took only a 1-1 point."
+    }
+  ],
+  "missing_signal_candidates": []
+}

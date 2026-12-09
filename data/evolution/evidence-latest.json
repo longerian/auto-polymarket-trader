@@ -355,22 +355,22 @@
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 55,
+    "new_samples_since_last": 66,
     "recommendation": "active_shadow_exists_no_new_proposal",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "70d9a7d8a024c4de0d7ef6c44495745988f84ab1cc334c913b27f99a9d729c28",
+    "researchbench_fingerprint": "07b08aed609915721309b8a7e8d94048ee6080bbc2292b3b07ef8949d4bfa254",
     "researchbench_is_new": true,
-    "resolved_sample_count": 739,
+    "resolved_sample_count": 750,
     "sufficient_evidence": false,
     "trigger_reason": [
-      "55 new resolved samples since last similar proposal (need \u226530)"
+      "66 new resolved samples since last similar proposal (need \u226530)"
     ],
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 74,
+    "attribution_count": 77,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
@@ -4450,7 +4450,7 @@
     "pending_content_hash": "e7e1cd7e9ee92ab0",
     "pending_judge_cases": 20,
     "pending_provenance": "data/research-bench/pending-judge-cases.json",
-    "review_count": 143,
+    "review_count": 148,
     "review_items": [
       {
         "content_hash": "0818eba01bf9ccac",
@@ -4941,6 +4941,22 @@
         "id": "daily-20261010T000328Z-m006_v1"
       },
       {
+        "content_hash": "bb3e64590e7c78fb",
+        "id": "daily-20261010T000328Z-m010_v1"
+      },
+      {
+        "content_hash": "908fdb6d050f6ec5",
+        "id": "daily-20261010T000328Z-m011_v1"
+      },
+      {
+        "content_hash": "e8d4254e1d2068ab",
+        "id": "daily-20261010T000328Z-m013_v1"
+      },
+      {
+        "content_hash": "3e96539206a04186",
+        "id": "daily-20261010T000328Z-m016_v1"
+      },
+      {
         "content_hash": "b97bec6e5508730f",
         "id": "edge-sized-v2:20260830T000603Z:3688206_v1"
       },
@@ -5017,6 +5033,10 @@
         "id": "edge-sized-v2:20261009T000502Z:5015038_v1"
       },
       {
+        "content_hash": "61a8ed916c5397ff",
+        "id": "edge-sized-v2:20261010T000328Z:5057134_v1"
+      },
+      {
         "content_hash": "5842386962ce2bea",
         "id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490_v1"
       },
@@ -5026,7 +5046,7 @@
       }
     ],
     "review_provenance": "data/research-bench/review",
-    "silver_count": 147,
+    "silver_count": 148,
     "silver_items": [
       {
         "content_hash": "620ce1480a43ba6a",
@@ -5615,11 +5635,15 @@
       {
         "content_hash": "33ad12e1a71eb0bb",
         "id": "daily-20261009T000502Z-m019_v1"
+      },
+      {
+        "content_hash": "9ff904299ced3087",
+        "id": "daily-20261010T000328Z-m014_v1"
       }
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 739,
+  "resolved_sample_count": 750,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -5657,8 +5681,8 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.607578,
-      "hits": 449,
+      "hit_rate": 0.606667,
+      "hits": 455,
       "league_breakdown": {
         "bra": 28,
         "bun": 79,
@@ -5669,11 +5693,11 @@
         "mex": 19,
         "mls": 34,
         "sea": 103,
-        "ucl": 86,
+        "ucl": 97,
         "uel": 93
       },
       "lifecycle": "live",
-      "samples": 739,
+      "samples": 750,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -5720,18 +5744,18 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.566038,
-      "hits": 30,
+      "hit_rate": 0.5625,
+      "hits": 36,
       "league_breakdown": {
         "bun": 8,
         "epl": 11,
         "fl1": 6,
         "lal": 12,
         "sea": 11,
-        "ucl": 5
+        "ucl": 16
       },
       "lifecycle": "shadow",
-      "samples": 53,
+      "samples": 64,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,

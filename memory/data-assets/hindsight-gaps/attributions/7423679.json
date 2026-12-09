@@ -1,0 +1,79 @@
+{
+  "market_id": "7423679",
+  "fixture": "Athletic Club vs. Real Madrid CF (LaLiga 2026-27, Matchday 15, 2026-12-06, San Mamés)",
+  "pick": "away",
+  "winning_outcome": "draw",
+  "settled_score": "1-1",
+  "settled_at": "2026-12-06T17:34:00.544336Z",
+  "decision_cutoff_at": "2026-12-06T01:06:36Z",
+  "input_refs": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/m007.json",
+    "researched_at": "2026-12-06T01:06:36.082724Z",
+    "researched_at_parse": true,
+    "run_id": "20261205T124527Z",
+    "candidate_key": "m007",
+    "selection_rule": "db research_id lineage (exact)",
+    "resolution": "exact"
+  },
+  "input_refs_reason": "exact",
+  "research_artifact_available": true,
+  "attribution_class": "match_variance",
+  "attribution_rationale": "赛前研究(决策截止2026-12-06T01:06:36Z)基于 Elo 差(约272分)、皇马近10轮8胜(含4-0胜皇家社会)、贝林厄姆解禁复出、H2H优势(近6次交锋5胜)以及毕尔巴鄂大面积伤病(Vivian/Eguiluz/Guruzeta/Sannadi缺阵、Galarreta停赛)给出 away 0.56 / draw 0.24 / home 0.20。事后复盘: 平局由不可赛前预知的赛中事件链直接决定——(1) 第33分钟 Tchouaméni 对 Gerenabarrena 犯规, 裁判 García Verdula 原先出示黄牌, 经 VAR(Raúl Martín González 提示)回看改判红牌, 皇马随后60分钟少打一人, 核心中场被迫改变结构; (2) 第50-51分钟 Berenguer 角球助攻 Laporte 头球破门; (3) 第56分钟 Güler 左路突破传中、门将 Unai Simón 解围不远, 中卫 Huijsen 近距离扳平。红牌本身在研究 contrary_case 中无对应已知风险条目, 属于典型的可预期性极低、后果被放大(直接压缩皇马取胜路径并推高平局概率)的裁判事件; 研究框架的正确方向(皇马更强)与场上事实一致(少一人仍扳平、Athletic 27次犯规 vs 皇马8次, 比赛变为混乱绞杀), 无任何赛前可验证信号能预测 VAR 红牌改判这一决定性节点。归因 match_variance; 非 research_gap, missing_signal_candidates 为空。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Real Madrid earned a point at San Mamés playing over an hour with one player less following Tchouameni's expulsion in the 33rd minute; both goals came in the second half — Laporte put Athletic ahead from a corner header in the 50th minute, and Huijsen equalized six minutes later after a dribble and cross from Arda Güler, capitalizing on a rebound. Athletic committed 27 fouls compared to 8 by Madrid.",
+      "post_match_source_url": "https://www.realmadrid.com/en-US/news/football/first-team/reports/athletic-club-real-madrid-06-12-2026",
+      "post_match_source_name": "Real Madrid official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-06T17:46:32Z",
+      "reliability_note": "Real Madrid 俱乐部官网官方比赛报告, 一手来源; 事件时序(红牌33'、Laporte 50'、Huijsen 56'、犯规对比27-8)高度可靠。",
+      "observed_match_fact": "1-1; Tchouameni red card 33'; Laporte 50' header from Berenguer corner; Huijsen 56' close-range equalizer from Güler cross; Athletic 27 fouls vs Real Madrid 8."
+    },
+    {
+      "post_match_claim": "Dean Huijsen rescued a point for 10-man Real Madrid in a 1-1 draw at Athletic Club. Real suffered a blow just over half-an-hour in when Aurélien Tchouaméni was dismissed after a VAR review for a challenge on Gerenabarrena. Aymeric Laporte put the hosts in front early in the second half (Berenguer corner, header into the top corner), but Huijsen equalised five minutes later after a cross was cleared to him. The result leaves second-placed Real eight points behind leaders Barcelona. Athletic pressed late (Berchiche, Nico Williams, Sancet chances saved/tipped by Courtois) but could not find a winner.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401882785",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-07T04:03:01Z",
+      "reliability_note": "国际专业媒体比赛报告, 中立来源; 佐证VAR红牌改判与双方互有机会但均未再破门的赛况。",
+      "observed_match_fact": "1-1 draw; Tchouaméni sent off 33' after VAR review; Laporte 51' from Berenguer corner; Huijsen 56'; late Athletic pressure (Sancet chance tipped over by Courtois)."
+    },
+    {
+      "post_match_claim": "Ten-man Real Madrid were held to a 1-1 draw by Athletic Club at San Mamés, with Dean Huijsen cancelling out Aymeric Laporte's second-half opener, five minutes apart, while Tchouaméni saw red.",
+      "post_match_source_url": "https://www.101greatgoals.com/match-reports/athletic-club-1-1-real-madrid-report-result-goals/",
+      "post_match_source_name": "101 Great Goals",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T17:33:04Z",
+      "reliability_note": "专业足球媒体即时比赛报道; 佐证比分、红牌与进球时间线。",
+      "observed_match_fact": "1-1; Tchouaméni red card; Laporte then Huijsen five minutes apart."
+    },
+    {
+      "post_match_claim": "VAVEL live coverage: Athletic enter the match already missing Galarreta (suspension), Vivian (soleus, practically ruled out), Guruzeta and Egiluz (cruciate recovery), while Real Madrid are missing Konaté (soleus), Asencio (tibia), Endrick (adductor) and Rodrygo (cruciate), with Bellingham returning from suspension — matching the pre-match research absence list. Real Madrid arrive in second place, six points behind Barcelona.",
+      "post_match_source_url": "https://www.vavel.com/en-us/soccer/2026/12/06/1282423-athletic-club-vs-real-madrid-live-score-laliga.html",
+      "post_match_source_name": "VAVEL",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T15:15:00Z",
+      "reliability_note": "直播覆盖含赛前阵容/伤停背景, 佐证决策时点已知的伤停信息与研究工件一致(无遗漏的赛前关键伤情)。",
+      "observed_match_fact": "Pre-match absences on both sides match research artifact; no undisclosed pre-match lineup signal that research missed."
+    },
+    {
+      "post_match_claim": "FotMob match data: Athletic Club 1-1 Real Madrid, played Sun Dec 6 2026 15:15 UTC at San Mamés; goals Laporte 51', Huijsen 56'; red card Tchouaméni 33'.",
+      "post_match_source_url": "https://www.fotmob.com/matches/athletic-club-vs-real-madrid/2dil23",
+      "post_match_source_name": "FotMob",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T17:30:00Z",
+      "reliability_note": "比赛事件数据源, 进球/红牌分钟数权威。",
+      "observed_match_fact": "Laporte 51', Huijsen 56', Tchouaméni red 33'; final 1-1."
+    },
+    {
+      "post_match_claim": "AS live match summary: Athletic Club and Real Madrid played out a score draw at San Mamés; Athletic sat ninth with a defensive strength (one of the best records in the league) but major absences; Real Madrid bounced back with a 4-0 midweek win at Real Sociedad, second place, six points behind Barcelona. Match ends Athletic Club 1, Real Madrid 1.",
+      "post_match_source_url": "https://en.as.com/soccer/athletic-club-vs-real-madrid-live-online-score-stats-goals-updates-laliga-202627-f202612-n/",
+      "post_match_source_name": "AS USA",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T17:57:37Z",
+      "reliability_note": "西班牙主流体育报英文版现场报道, 佐证赛前态势与研究输入一致。",
+      "observed_match_fact": "Final score 1-1; pre-match form/absences consistent with research artifact."
+    }
+  ],
+  "missing_signal_candidates": []
+}
