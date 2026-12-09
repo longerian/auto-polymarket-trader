@@ -55,6 +55,18 @@ value is never echoed. The module imports nothing outside the standard
 library plus the frozen ``ArtifactRef`` from
 ``trader.agents.contracts``; it deliberately does not import
 ``trader.persistence.serialization``, which is not a pure dependency.
+
+Two public adapters expose that one canonical rendering without ever
+adding a second digest contract: ``canonical_decision_evidence_payload``
+returns the exact canonical bytes one sealed envelope's digest was
+computed over, and ``decode_decision_evidence_payload`` strictly
+decodes persisted canonical bytes back into an envelope at a trust
+boundary. Decoding validates every shape and type, constructs only
+through the exact public constructors, and re-encodes the result to
+compare byte-for-byte against the input, so exactly one rendering is
+accepted and no normalization or coercion happens; it stays pure —
+no file, store, or artifact ref is ever read, written, or
+dereferenced.
 """
 
 import base64
@@ -75,6 +87,12 @@ DECISION_EVIDENCE_CONTRACT_VERSION = 1
 IDENTIFIER_MAX_LENGTH = 256
 
 _HEX_DIGITS = frozenset("0123456789abcdef")
+
+#: Exact JSON key sets the strict canonical payload decoder accepts.
+_PAYLOAD_KEYS = frozenset({"contract_version", "identity", "evidence"})
+_IDENTITY_KEYS = frozenset({"decision_id", "code_revision", "consumed_at"})
+_EVIDENCE_KEYS = frozenset({"role", "observed_at", "artifact", "content_base64"})
+_ARTIFACT_KEYS = frozenset({"ref", "sha256"})
 
 
 class DecisionEvidenceRole(StrEnum):
@@ -250,6 +268,84 @@ def verify_decision_evidence(envelope: DecisionEvidenceEnvelope) -> bool:
     )
 
 
+def canonical_decision_evidence_payload(
+    envelope: DecisionEvidenceEnvelope,
+) -> bytes:
+    """Public reusable exact canonical serializer for one sealed envelope.
+
+    Returns the same deterministic canonical UTF-8 JSON bytes the
+    digest is computed over, so a caller or storage adapter can persist
+    exactly the payload that was sealed — never a second rendering,
+    schema, or digest contract. Pure: writes nothing, reads nothing.
+    """
+
+    if type(envelope) is not DecisionEvidenceEnvelope:
+        _reject("envelope must be a DecisionEvidenceEnvelope")
+    return _canonical_payload(envelope.identity, envelope.items)
+
+
+def decode_decision_evidence_payload(
+    payload: bytes,
+) -> DecisionEvidenceEnvelope:
+    """Strictly decode canonical payload bytes into one sealed envelope.
+
+    Trust-boundary decode for bytes read back from persistence: every
+    JSON shape and type is validated before construction, construction
+    flows only through the exact public constructors (which
+    independently revalidate every rule, including content/artifact
+    digest agreement, the exact-UTC instants, and the no-hindsight
+    cutoff), and the decoded record is re-encoded and compared
+    byte-for-byte against the input, so exactly one canonical
+    rendering is accepted and any ambiguity — reordered keys,
+    whitespace, escapes, duplicate keys, or a semantically equal but
+    differently rendered payload — is rejected. The declared digest is
+    set to the SHA-256 of the input bytes, which the byte comparison
+    proves equals the canonical recomputation. No rejected value is
+    ever echoed; nothing is normalized, coerced, read, or written.
+    """
+
+    if type(payload) is not bytes:
+        _reject("payload must be exact bytes")
+    document = _load_canonical_json(payload)
+    if set(document) != _PAYLOAD_KEYS:
+        _reject("payload keys must be exactly the canonical set")
+    identity = _decode_identity(document["identity"])
+    evidence = document["evidence"]
+    if type(evidence) is not list or not evidence:
+        _reject("evidence must be a non-empty list")
+    items = []
+    for entry in evidence:
+        if type(entry) is not dict:
+            _reject("evidence entries must be objects")
+        if set(entry) != _EVIDENCE_KEYS:
+            _reject("evidence entry keys must be exactly the canonical set")
+        artifact = entry["artifact"]
+        if type(artifact) is not dict:
+            _reject("artifact must be an object")
+        if set(artifact) != _ARTIFACT_KEYS:
+            _reject("artifact keys must be exactly the canonical set")
+        items.append(
+            DecisionEvidenceItem(
+                role=_decode_role(entry["role"]),
+                observed_at=_decode_instant("observed_at", entry["observed_at"]),
+                artifact=ArtifactRef(
+                    ref=_require_exact_str("ref", artifact["ref"]),
+                    sha256=_require_exact_str("sha256", artifact["sha256"]),
+                ),
+                content=_decode_base64(entry["content_base64"]),
+            )
+        )
+    envelope = DecisionEvidenceEnvelope(
+        contract_version=document["contract_version"],
+        identity=identity,
+        items=tuple(items),
+        digest=hashlib.sha256(payload).hexdigest(),
+    )
+    if _canonical_payload(envelope.identity, envelope.items) != payload:
+        _reject("payload must be the exact canonical rendering")
+    return envelope
+
+
 def _canonical_payload(
     identity: DecisionIdentity, items: tuple[DecisionEvidenceItem, ...]
 ) -> bytes:
@@ -361,3 +457,73 @@ def _require_tuple_of(name: str, value: tuple, item_type: type) -> None:
     for item in value:
         if type(item) is not item_type:
             _reject(f"{name} items must be {item_type.__name__} values")
+
+
+def _load_canonical_json(payload: bytes) -> dict:
+    """Parse payload bytes as one JSON object, fail-closed on any error.
+
+    Pathological input — malformed bytes or nesting deep enough to
+    break the JSON parser's own recursion — is rejected the same way,
+    so the trust boundary never leaks an interpreter crash.
+    """
+
+    try:
+        parsed = json.loads(payload)
+    except (ValueError, RecursionError):
+        _reject("payload must be canonical JSON")
+    if type(parsed) is not dict:
+        _reject("payload must be a JSON object")
+    return parsed
+
+
+def _require_exact_str(name: str, value: object) -> str:
+    """Require one exact ``str`` from parsed JSON before construction."""
+
+    if type(value) is not str:
+        _reject(f"{name} must be a string")
+    return value  # type: ignore[return-value]
+
+
+def _decode_identity(value: object) -> DecisionIdentity:
+    """Build one exact identity from its parsed canonical JSON object."""
+
+    if type(value) is not dict or set(value) != _IDENTITY_KEYS:
+        _reject("identity keys must be exactly the canonical set")
+    return DecisionIdentity(
+        decision_id=_require_exact_str("decision_id", value["decision_id"]),
+        code_revision=_require_exact_str("code_revision", value["code_revision"]),
+        consumed_at=_decode_instant("consumed_at", value["consumed_at"]),
+    )
+
+
+def _decode_instant(name: str, value: object) -> datetime:
+    """Parse one ISO instant string; zone exactness stays the constructor's."""
+
+    if type(value) is not str:
+        _reject(f"{name} must be an ISO instant string")
+    try:
+        return datetime.fromisoformat(value)  # type: ignore[arg-type]
+    except ValueError:
+        _reject(f"{name} must be an ISO instant string")
+
+
+def _decode_role(value: object) -> DecisionEvidenceRole:
+    """Map one parsed string onto the known-role vocabulary, never coerce."""
+
+    if type(value) is not str:
+        _reject("role must be a known role value")
+    try:
+        return DecisionEvidenceRole(value)
+    except ValueError:
+        _reject("role must be a known role value")
+
+
+def _decode_base64(value: object) -> bytes:
+    """Decode strict canonical base64 into the exact raw content bytes."""
+
+    if type(value) is not str:
+        _reject("content_base64 must be a canonical base64 string")
+    try:
+        return base64.b64decode(value, validate=True)  # type: ignore[arg-type]
+    except ValueError:
+        _reject("content_base64 must be a canonical base64 string")
