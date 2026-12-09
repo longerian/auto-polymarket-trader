@@ -115,8 +115,23 @@ def _resolve_city(warehouse, fixture_id: str, home_name: str) -> str | None:
     return None
 
 
-def _has_fresh_weather_today(warehouse, fixture_id: str, now_utc: str) -> bool:
-    day_start = f"{canonical_utc(now_utc)[:10]}T00:00:00+00:00"
+def _has_fresh_weather_near_kickoff(
+    warehouse, fixture_id: str, kickoff_at: str
+) -> bool:
+    """Skip only when a fresh weather row was ALREADY pulled close to
+    kickoff (within the 2h pre-kickoff zone) — the whole point of this
+    window is a near-kickoff refresh, so an earlier same-UTC-day row
+    (T-24/T-12 daily collection, manual --weather-fixture) must NOT
+    suppress it (review P1-3).
+    """
+    from datetime import datetime, timedelta
+
+    cutoff = canonical_utc(
+        (
+            datetime.fromisoformat(canonical_utc(kickoff_at))
+            - timedelta(hours=2)
+        ).isoformat()
+    )
     row = warehouse.conn.execute(
         """
         SELECT 1 FROM feature_observations
@@ -125,7 +140,7 @@ def _has_fresh_weather_today(warehouse, fixture_id: str, now_utc: str) -> bool:
           AND source_status='fresh'
         LIMIT 1
         """,
-        (fixture_id, day_start),
+        (fixture_id, cutoff),
     ).fetchone()
     return row is not None
 
@@ -145,14 +160,18 @@ def run_window(
         "status": "ok",
     }
     for fixture_id, kickoff_at, home_name in fixtures:
-        if _has_fresh_weather_today(warehouse, fixture_id, now_utc):
+        if _has_fresh_weather_near_kickoff(warehouse, fixture_id, kickoff_at):
             summary["skipped_dedup"] += 1
             continue
         city = _resolve_city(warehouse, fixture_id, home_name)
         if city is None:
             summary["skipped_no_city"] += 1
             continue
-        lat, lon = open_meteo.VENUE_COORDINATES[city]
+        coords = open_meteo.VENUE_COORDINATES.get(city)
+        if coords is None:  # hint without coordinates: skip, not fail
+            summary["skipped_no_city"] += 1
+            continue
+        lat, lon = coords
         start, end = open_meteo.forecast_date_window(kickoff_at)
         url = open_meteo.build_forecast_url(
             lat, lon, start_date=start, end_date=end
@@ -172,7 +191,20 @@ def run_window(
                 summary["successful"] += 1
             else:
                 summary["failed"] += 1
-        except ProviderFetchError:
+        except ProviderFetchError as exc:
+            # P2-1: failure observable via the provider's own
+            # fetch-failure row, not a silent counter
+            try:
+                open_meteo.record_weather_fetch_failure(
+                    warehouse,
+                    fixture_id=fixture_id,
+                    kickoff_at=kickoff_at,
+                    fetched_at=now_utc,
+                    source_url=url,
+                    error=str(exc),
+                )
+            except Exception:  # noqa: BLE001 — never abort the loop
+                pass
             summary["failed"] += 1
         except Exception:  # noqa: BLE001 — per-fixture isolation
             summary["failed"] += 1

@@ -48,10 +48,26 @@ STATS_PAYLOAD = {
     "meta": {"available": True},
 }
 
+def _eleven(prefix, name):
+    return [
+        {
+            "player_id": f"{prefix}{i}",
+            "name": f"{name} P{i}",
+            "position": "M",
+            "jersey_number": i + 1,
+            "starter": True,
+        }
+        for i in range(11)
+    ]
+
+
 LINEUPS_PAYLOAD = {
+    # i603 P1-1: lineups must carry a full starting XI per side to be
+    # recorded — partial lineups are refused (was 1 row per side, an
+    # artifact of the old no-validation contract).
     "data": {
-        "home": [{"player_id": "p1", "name": "D. Raya", "position": "G", "jersey_number": 1, "starter": True}],
-        "away": [{"player_id": "p2", "name": "R. Sanchez", "position": "G", "jersey_number": 28, "starter": True}],
+        "home": _eleven("h", "Arsenal"),
+        "away": _eleven("a", "Chelsea"),
     },
     "meta": {"available": True},
 }

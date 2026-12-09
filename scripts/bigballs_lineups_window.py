@@ -235,6 +235,12 @@ def run_window(
             summary["skipped_dedup"] += 1
             continue
         if spent >= tier_limit:
+            # P2-2: budget skip observable (ops-skip row, no request
+            # spent) — mirrors api_football_ops._record_layer_unavailable
+            _record_unavailable(
+                warehouse, canonical_fid=canonical_fid, provider_fid=match_id,
+                fetched_at=now_utc, reason="tier-budget",
+            )
             summary["skipped_budget"] += 1
             continue
         if api_key is None:
@@ -249,11 +255,15 @@ def run_window(
         try:
             lineups = _fetch_lineups(match_id, api_key=api_key, fetch=fetch)
         except Exception:  # noqa: BLE001 — per-fixture isolation
+            # P2-1: transport failure is OBSERVABLE, not a silent
+            # counter — record a fetch_failed row (same contract as
+            # the provider layer's own failure rows).
+            _record_unavailable(
+                warehouse, canonical_fid=canonical_fid, provider_fid=match_id,
+                fetched_at=now_utc, reason="fetch-failed",
+            )
             summary["failed"] += 1
             continue
-        if lineups is not None:
-            # normalize to consumer shape BEFORE hashing/persisting
-            pass
         if lineups is None:
             # Not yet published — honest unavailable, retry next tick.
             _record_unavailable(
@@ -267,6 +277,11 @@ def run_window(
                 lineups, home_name=home_name, away_name=away_name
             )
         except ValueError:
+            # P2-1: refused partial lineup — observable, never silent
+            _record_unavailable(
+                warehouse, canonical_fid=canonical_fid, provider_fid=match_id,
+                fetched_at=now_utc, reason="partial-lineup-refused",
+            )
             summary["failed"] += 1
             continue
         fetch_utc = now_utc

@@ -323,7 +323,7 @@ def ingest_bigballs_day(
         )
         lineups = (
             None
-            if _has_fresh_lineups(warehouse, fixture_id)
+            if _has_fresh_lineups(warehouse, fixture_id, now)
             else _fetch_lineups(ev["match_id"], api_key=api_key, fetch=fetch)
         )
         kickoff_dt = datetime.fromisoformat(ev["kickoff_utc"])
@@ -374,42 +374,98 @@ def ingest_bigballs_day(
             )
             outcome.observations_recorded += 1
         if lineups:
-            warehouse.record_observation(
-                entity_type="fixture",
-                entity_id=fixture_id,
-                feature_key="lineups",
-                observed_at=canonical_utc(
-                    ev["kickoff_utc"]
-                ),  # lineup publish ~pre-kickoff, PIT-honest
-                provider=PROVIDER,
-                provider_entity_id=ev["match_id"],
-                fetched_at=fetch_utc,
-                provider_updated_at=None,
-                source_status="fresh",
-                raw_payload_hash=payload_hash,
-                value_json=canonical_json(lineups),
-            )
-            outcome.observations_recorded += 1
+            # i603 P1-1 (review): persist in the SAME normalized shape
+            # the window script writes ({side: {team, starters}}) — the
+            # snapshot consumer's side matching requires the dict form
+            # with a "team" name; the raw list form is read as
+            # not-published. Partial lineups refused on the same
+            # 11-starters rule as the window.
+            try:
+                normalized_lineups = _normalize_lineups(
+                    lineups,
+                    home_name=ev["home_name"],
+                    away_name=ev["away_name"],
+                )
+            except ValueError:
+                normalized_lineups = None
+            if normalized_lineups is not None:
+                warehouse.record_observation(
+                    entity_type="fixture",
+                    entity_id=fixture_id,
+                    feature_key="lineups",
+                    observed_at=canonical_utc(
+                        ev["kickoff_utc"]
+                    ),  # lineup publish ~pre-kickoff, PIT-honest
+                    provider=PROVIDER,
+                    provider_entity_id=ev["match_id"],
+                    fetched_at=fetch_utc,
+                    provider_updated_at=None,
+                    source_status="fresh",
+                    raw_payload_hash=payload_hash,
+                    value_json=canonical_json(normalized_lineups),
+                )
+                outcome.observations_recorded += 1
     return outcome
 
 
-def _has_fresh_lineups(warehouse, fixture_id: str) -> bool:
+def _has_fresh_lineups(warehouse, fixture_id: str, now: str) -> bool:
     """True when ANY fresh lineups observation exists for the fixture.
 
-    i603 merge rule: the pre-match window writes PIT-honest
+    i603 merge rule (P1-2: provider-scoped + same-UTC-day): the pre-match window writes PIT-honest
     (observed_at=fetched_at) lineups; once present, the post-match
     enrichment need not spend a second request on the same evidence.
     """
+    day_start = canonical_utc(now)[:10] + "T00:00:00+00:00"
     row = warehouse.conn.execute(
         """
         SELECT 1 FROM feature_observations
         WHERE entity_type = 'fixture' AND entity_id = ?
           AND feature_key = 'lineups' AND source_status = 'fresh'
+          AND provider = ?
+          AND fetched_at >= ?
         LIMIT 1
         """,
-        (fixture_id,),
+        (fixture_id, PROVIDER, day_start),
     ).fetchone()
     return row is not None
+
+
+def _normalize_lineups(
+    lineups: dict, *, home_name: str, away_name: str
+) -> dict:
+    """Validate + normalize a raw bigballs lineups payload.
+
+    Raw shape: {side: [players]}. Normalized shape (the snapshot
+    consumer contract): {side: {"team": name, "starters": [...]}}.
+    Raises ValueError on a partial lineup (not exactly 11 starters
+    per side) — never record a partial lineup as confirmed evidence.
+
+    Shared by the pre-match window (scripts/bigballs_lineups_window
+    .py keeps its own copy pending a provider-level consolidation)
+    and the post-match backstop here (i603 P1-1).
+    """
+    normalized = {}
+    for side, team_name in (("home", home_name), ("away", away_name)):
+        players = lineups.get(side)
+        if not isinstance(players, list) or not players:
+            raise ValueError(f"lineups side {side!r} missing/empty")
+        starters = [
+            {
+                "player_id": p.get("player_id"),
+                "player": p.get("name"),
+                "number": p.get("jersey_number"),
+                "position": p.get("position"),
+            }
+            for p in players
+            if isinstance(p, dict) and p.get("starter") is True
+        ]
+        if len(starters) != 11:
+            raise ValueError(
+                f"lineups side {side!r} has {len(starters)} starters, "
+                "expected 11; refusing partial lineup"
+            )
+        normalized[side] = {"team": team_name, "starters": starters}
+    return normalized
 
 
 def _team_alias_key(match_id: str, name: str) -> str:
