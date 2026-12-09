@@ -23,6 +23,23 @@ L-014 or L-015. Production authority remains V2 until V3-10. All completed
 V3-01 through V3-04C history, names, and contracts are preserved exactly:
 nothing completed is renumbered, rewritten, or reinterpreted.
 
+Amendment 2026-12-09 (branch `codex/v3-runtime-harness-roadmap`, base `v3`
+@ `581055d23f3b107801f7446e6411f212ce504da5`, the PR #649 merge):
+documentation-only alignment with the owner decisions recorded in #143 §8
+(2026-12-02), #613, and #614, and with the 2026-12-02–2026-12-09 `master`
+first-parent sample observed at tip `b29ce0b8e408`. It fixes the
+runtime-backend evaluation order and the Harness² research-lab boundary
+(section 4.5.1), records #181 semantic-port dispositions for the sampled
+master work (section 3.2), corrects the superseded V3-08 PydanticAI
+ordering (sections 1, 4, 4.5, and 9), and restates the current sequencing
+and delivered status (section 9.2). Behavior change: no. Production
+behavior change: no. It changes no code, test, schema, prompt, cron,
+config, database, runtime, V2, strategy, research regime, risk, approval,
+or execution behavior; it renames or renumbers no completed phase, merged
+commit, or #181 ledger entry; it runs no backfill, moves no
+auto-backup/memory data, and performs no master merge or cherry-pick.
+Production authority remains V2 until V3-10.
+
 ## 1. Decision and two-gate model
 
 `master` remains the stable V2 architecture line. V3 work branches from and merges
@@ -44,10 +61,22 @@ master                         # V2 production/stability line
     ├── codex/v3-05-prefect-sidecar
     ├── codex/v3-06-web-console
     ├── codex/v3-07-scheduler-migration
-    ├── codex/v3-08-pydanticai-shadow
+    ├── codex/rt-00-runtime-feasibility
+    ├── codex/v3-08-runtime-evaluation (optional/deferred)
+    ├── codex/v3-09a-decision-evidence
     ├── codex/v3-09-cutover-hardening
     └── codex/v3-10-explicit-cutover
 ```
+
+Phase branch names are illustrative. The merged V3-07A–O series on `v3` is
+Prefect/scheduling fixture evidence and the merged V3-08A fixture branch
+`codex/v3-08a-pydanticai-shadow-fixture` (#648) keep their exact historical
+names; the `V3-7`/`V3-07A–F` runtime labels in #143/#614 are issue-backlog
+aliases only, not names for the existing V3-07A–O Git history (section 9
+numbering note, section 4.5.1). RT-00 is a separate feasibility task, not a
+numbered runtime phase. The illustrative V3-08 evaluation branch is optional
+and independently owner-gated; neither it nor Harness² is a predecessor of
+V3-09A or V3-10.
 
 Each work branch starts from the latest reviewed `v3` and its PR targets `v3`.
 The reviewed V3-00 merge is the development baseline. Do not keep the architecture
@@ -215,6 +244,27 @@ alignment.
   ledger bullets: decision evidence/replay in section 4.7, and the
   operational/semantic duality as invariant 11 above.
 
+### 3.2 Bounded master semantic-port review (#181)
+
+This disposition is based on the verified `master` first-parent history from
+2026-12-02 through the observed tip `b29ce0b8e408` on 2026-12-09. It records
+semantic candidates for V3; it does not synchronize implementation history,
+merge or cherry-pick `master`, or copy operational data. In particular, the
+auto-backup commits and memory/run payloads are not migration inputs.
+
+| Source and observed master evidence | V3 disposition and landing zone |
+|---|---|
+| [#650](https://github.com/longerian/auto-polymarket-trader/issues/650), [commit `625e89be`](https://github.com/longerian/auto-polymarket-trader/commit/625e89be837e3563ba479991e6866826cc22d0d9) | First high-priority semantic absorption candidate: a small V3-native synthetic `FIXTURE`/`CONTRACT` for artifact type/schema version, candidate/producer/source identity, exactly attributable per-candidate result, and agreement between candidate truth and workflow projection. A valid output must not disappear silently when the producer's strategy lifecycle changes; consumer compatibility is tested independently of producer lifecycle. Keep the V2 read-side fallback and `scripts/t24_v2_research_backfill.py` in V2. Do not port or run the backfill. This fixture is architecture-decoupled from L-014 write-once persistence. |
+| [#651](https://github.com/longerian/auto-polymarket-trader/issues/651), [#652](https://github.com/longerian/auto-polymarket-trader/pull/652), [commit `4125cbf5`](https://github.com/longerian/auto-polymarket-trader/commit/4125cbf5041891c9b4214da93195161869f4dcae), [#492](https://github.com/longerian/auto-polymarket-trader/issues/492), [#636](https://github.com/longerian/auto-polymarket-trader/pull/636) | Carry only small, reproducible evidence rules into V3-09A/B fixtures and offline evaluation: freeze point-in-time inputs at the decision cutoff and exclude outcomes not yet knowable; keep recent-form data within the same season; represent missing sources and short/empty windows honestly; bind inputs to a manifest; retain the archived negative conclusion `V1S_DOES_NOT_BEAT_MARKET` as a negative control. Do not port the retired v1s experiment line or present this as reviving pure prediction. |
+| [#639](https://github.com/longerian/auto-polymarket-trader/pull/639), [#640](https://github.com/longerian/auto-polymarket-trader/pull/640), [#181 L-016 record](https://github.com/longerian/auto-polymarket-trader/issues/181#issuecomment-7432179280) | Add truncation/missing-structure as a fail-closed backup-acceptance fixture and integrity constraint under the existing L-016 backup acceptance work. L-016 already has a synthetic second-copy fixture; this is additional failure coverage, not a new ledger ID or a claim of production restore. Do not port the master backup script or prompt. |
+| [#603](https://github.com/longerian/auto-polymarket-trader/issues/603), [owner status note](https://github.com/longerian/auto-polymarket-trader/issues/603#issuecomment-7400876610), first-parent UI commits [`c1fbc27f`](https://github.com/longerian/auto-polymarket-trader/commit/c1fbc27fa1ad16afc2e534be97b0960a1e91772b) and [`bec9a67a`](https://github.com/longerian/auto-polymarket-trader/commit/bec9a67aa81c5a9fd081593bc36e2f4ae7cb9be5) | Keep a PIT snapshot contract or read-only console DTO as explicit V3 backlog. A lineup observation is eligible only when `observed_at < decision_at`; missing data stays null, and post-match `team_stats` stay outside pre-match input. Under the documented T-24/T-2 decision timing, actual lineups are expected to be absent. The lifecycle UI commits expose workflow/candidate state; they do not deliver #603 snapshot consumption. Preserve the pre-match/post-match boundary and append-only historical snapshots. |
+| [#195](https://github.com/longerian/auto-polymarket-trader/issues/195), first-parent follow-up [`104f0906`](https://github.com/longerian/auto-polymarket-trader/commit/104f09063799cf561d9da4fab3d5bf964063b336), [06W ADR](2026-12-02-v3-06w-judge-evidence-semantic-port-adr.md) | The follow-up is an OpenClaw-version-specific SQLite trajectory fallback for SpawnAudit. Keep that compatibility backend-specific under the 06W V2-only disposition; do not infer a generic V3 evidence adapter. Revisit a separate adapter only if a selected, versioned V3 backend has a concrete need and isolated fixtures. No OpenClaw `agent.sqlite` reader or live trace claim is added to V3 here. |
+
+The proposed acceptance/regression work above is semantic guidance only. Each
+implementation remains a separately scoped, reviewed V3 change; no ledger ID,
+historical artifact, strategy meaning, research regime, or production authority
+is created or changed by this plan update.
+
 ## 4. Target boundaries
 
 ```text
@@ -236,8 +286,10 @@ events + projection     leases + attempts     approval + execution
 
 Prefect ---- operational adapter only: schedule, task runtime, timeout, logs
 AgentGateway ---- typed cognitive boundary
-                   +-- OpenClawBackend (production first)
-                   +-- PydanticAIBackend (shadow/POC only, later)
+                   +-- OpenClawBackend (default/reference; production first)
+                   +-- OpenCodeBackend / PiBackend / CodexBackend
+                   |     offline evaluation candidates, in that order ([#614](https://github.com/longerian/auto-polymarket-trader/issues/614))
+                   +-- PydanticAIBackend (deferred, optional, last)
 ```
 
 ### 4.1 Domain layer
@@ -893,8 +945,17 @@ Proposed package: `trader/agents/`.
 - `gateway.py`: submit/poll/cancel semantics and typed validation.
 - `backends/openclaw.py`: the first production adapter, built from current K3
   dispatch/session/provenance logic.
-- `backends/pydantic_ai.py`: later shadow-only adapter; never a prerequisite for
-  T-2 or live execution.
+- Candidate runtime adapters are evaluated offline in the order OpenCode,
+  Pi, then Codex, only after RT-00 feasibility and separate owner approval
+  ([#143 §8](https://github.com/longerian/auto-polymarket-trader/issues/143),
+  [#614](https://github.com/longerian/auto-polymarket-trader/issues/614)). This is an evaluation order, not a performance ranking or
+  production switch.
+- `backends/pydantic_ai.py`: deferred optional adapter, last and only if a
+  demonstrated need remains ([#143 §8](https://github.com/longerian/auto-polymarket-trader/issues/143),
+  [#614](https://github.com/longerian/auto-polymarket-trader/issues/614)); never a prerequisite for T-2,
+  V3-09A, V3-10, or live execution. The merged V3-08A fixture (#648) is local
+  synthetic evidence only; it does not complete this adapter, prove model
+  benefit, or demonstrate production wiring.
 
 `AgentTask` includes task type, subject, requested model/capability, immutable
 input references and hashes, knowledge cutoff, deadline, tool policy, output
@@ -906,6 +967,72 @@ The northbound OpenClaw conversational console and southbound
 `OpenClawBackend` are different principals with separate permissions. The
 console may call Product Control API operations allowed to the operator. The
 backend can only fulfill a typed cognitive task and cannot call control commands.
+
+### 4.5.1 Runtime choice and Harness² research lab (#143, #613, #614)
+
+**Runtime is an independently evaluated backend variable.** OpenClaw remains
+the default and reference baseline. After a read-only RT-00 feasibility review
+and a separate owner decision, the candidate order is OpenCode, Pi, Codex, then
+PydanticAI only if needed. This is a development priority, not a quality
+conclusion. Every candidate must preserve the typed AgentTask/AgentResult
+boundary, centrally approved routing, independent evidence/schema validation,
+and the existing authority gates. No candidate is selected merely to satisfy a
+dependency or complete a numbered phase.
+
+The `V3-7` / `V3-07A–F` runtime labels in the older #143/#614 planning text are
+backlog aliases. The current V3-07A–O commits are Prefect, scheduler, and
+time-window evidence; they are not runtime backend implementations and keep
+their existing names. The aliases neither rename nor renumber that Git history.
+RT-00 is feasibility only: it may assess the real transport, isolation,
+permissions, data availability, model identity, and cost bounds, but it does not
+authorize a new runtime, benchmark, model call, route, or production change.
+
+**Harness² is a separate Research Lab optimizer, not a runtime or a business
+Harness.** Keep the four variables distinct:
+
+| Variable | Meaning | Comparison discipline |
+|---|---|---|
+| Model | Effective model and version | Record requested and effective identity; hold fixed when measuring runtime or optimizer effects. |
+| Runtime | OpenClaw, OpenCode, Pi, Codex, or (last/optional) PydanticAI | OpenClaw is the reference; compare one approved candidate at a time with the same task, model, business Harness, tools, and evidence contract. |
+| Business Harness | The project's research prompts, schemas, instructions, and approved tools | Version and hash the candidate; change only the approved surface for a paired comparison. |
+| Optimizer | Harness² proposing and evaluating business-Harness candidates | Treat as an independent offline research experiment; it does not become an AgentGateway runtime or a production authority. |
+
+Master already contains the project's harness proposal/evolution and lineage
+foundation (`trader/harness_evolution.py`,
+`docs/evolution/self-evolution-runbook.md`, and closed issue
+[#107](https://github.com/longerian/auto-polymarket-trader/issues/107)). That
+path records proposals, evaluations, content identity, and evolution events;
+the default static paired evaluator consumes supplied scores and does not
+itself prove a candidate rollout. Preserve the boundary between harness
+evolution and strategy-parameter evolution.
+
+Issue [#613](https://github.com/longerian/auto-polymarket-trader/issues/613)
+remains **PLANNED / HOLD**: Google Harness² upstream adaptation is not an active
+or completed integration. Preserve its option A—fixed upstream PPC and
+experience library with an OpenClaw adapter—and #614's independently testable
+OpenCode substrate as an alternative. Do not silently replace one with the
+other or treat either as selected.
+
+If separately authorized, the first proposed step is H2-00 feasibility audit
+and ADR. H2-00 must inspect upstream/version compatibility, existing V2/V3
+evidence seams, real transport and isolation options, input coverage, output
+contracts, valid effective-model identity, permissions, budget, and exit
+criteria. No H2-00 has been performed by this plan update. Until explicit owner
+approval, do not install or run Harness² or a new runtime, request an external
+model, use online or live match data, or start an experiment.
+
+Any later approved offline experiment must use immutable point-in-time inputs
+and a fixed information cutoff, with no result, settlement, or other future
+information in the optimizer's input or candidate execution context. Validate
+versioned input/output schemas and effective model identity; isolate each run,
+workspace, session, and output root; and bind traces and outputs to a manifest.
+For a paired comparison, hold runtime, model, business Harness inputs, tools,
+and evaluator constant except for the single variable being tested. Use an
+untouched holdout set for independent evaluation and preserve lineage for every
+candidate, rejection, source, and decision. Harness² may emit recommendations
+or candidate artifacts only. An independent evaluation and explicit human
+promotion are required; it receives no production routing, research-semantic,
+strategy, control-plane, trading, approval, or safeguard authority.
 
 V3-03A implements the contract half of this boundary as the isolated
 `trader/agents/` package — exactly `contracts.py` (the immutable,
@@ -1396,12 +1523,12 @@ V3-05; the remaining Product Control work is deferred behind it (section
 | V3-04V | Interposed visible-vertical/convergence bridge (not a Product Control phase): deterministic daily-review-sidecar mechanics in the isolated V3 runtime — durable prepare/spawn/collect/finalize continuation over one or more DomainJobs plus durable checkpoint/evidence state (never `sessions_yield`/in-memory wakeup; one-vs-multiple-job decomposition decided by the V3-04V contract/ADR), independent out-of-band completeness reconciliation/audit, final delivery manifest/digest gate at the actual publish boundary, and centrally owned backend routing/fallback policy call sites cannot override | Precedes V3-05. Isolated only: no production authority, no production cron registration/replacement/disable/retire, no trading or T-2 effect; runs against recorded inputs/fixtures and writes only to the isolated V3 data root. Sub-slices V3-04V1… allowed, one authority boundary each. Deferred horizontal Product Control reads wait behind it (section 4.2). |
 | V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | May be developed independently of #142 production convergence; it schedules the V3-04V mechanics and never owns or redefines them. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design; production takeover remains gated. |
 | V3-06 | Web Console V3 read models and UI: candidate, job, agent, runtime, risk/execution, review/eval/performance views | Preserve existing console and `DESIGN.md`. Prefer read-only; any safe operation uses V3-04 and a separate authorization review. |
-| V3-07 | Operational scheduler adapters and migration rehearsal: sidecar, maintenance/backup/settlement helper, recovery, base, then T-2 last | One flow per sub-PR in an isolated runtime with recorded inputs or read-only exports, deterministic equivalence, observation, and rollback. It never registers, replaces, disables, or retires production cron; that happens only in V3-10. T-2 requires deadline/capacity evidence. |
-| V3-08 | `PydanticAIBackend` shadow A/B on a non-critical cognitive task | Never replaces critical production research without a separate evidence gate. Compare validity, quality, latency, cost, provenance, and failure recovery. |
-| V3-09A | Decision evidence capture and deterministic replay (L-014): decision-time inputs captured at each consumption point (repo/code-revision identity plus config/prompt/schema/model/fallback/session/market/feature/retrieval/raw-producer/validated-output/strategy/gate-risk-sizing bytes and hashes, as applicable), write-once/content-addressed evidence with conflict poisoning and exact lineage, hindsight exclusion, and verifier-derived readiness (FULL/PARTIAL/NON_REPLAYABLE; exact V3 enum/type names are this slice's deliverable) | Later-phase slice, not part of V3-04V. No current V2 path, cron, Feishu delivery, or pipeline glue becomes V3 authority; V2 #236 PR-A work is semantic precedent/fixtures only. Isolated evidence stores only; no production routing, research regime, strategy, risk, approval, or execution change. |
+| V3-07 | Historical scheduler/runtime rehearsal evidence only: Prefect isolation, scheduler behavior, and time-window fixtures from V3-07A–O | These merged records do not prove production migration, a real Agent transport, or production readiness. Preserve their names and numbering. Any future scheduler migration stays isolated and separately gated; V3-10 is the only production authority switch. |
+| V3-08 | Deferred optional runtime comparison, if RT-00 and a separate owner decision justify it: OpenClaw baseline, then OpenCode → Pi → Codex → PydanticAI only if needed | No fixed duration, sample, external model call, or runtime installation is authorized by this plan. Each experiment has its own cost/permission approval and may stop early. It is not a predecessor or hard gate for V3-09A or V3-10. The merged V3-08A (#648) remains a local opt-in synthetic fixture only. |
+| V3-09A | Decision evidence capture and deterministic replay (L-014): decision-time inputs captured at each consumption point (repo/code-revision identity plus config/prompt/schema/model/fallback/session/market/feature/retrieval/raw-producer/validated-output/strategy/gate-risk-sizing bytes and hashes, as applicable), write-once/content-addressed evidence with conflict poisoning and exact lineage, hindsight exclusion, and verifier-derived readiness (FULL/PARTIAL/NON_REPLAYABLE; exact V3 enum/type names are this slice's deliverable) | Current next architecture phase. Later than V3-04V, not part of it. No current V2 path, cron, Feishu delivery, or pipeline glue becomes V3 authority; V2 #236 PR-A work is semantic precedent/fixtures only. Isolated evidence stores only; no production routing, research regime, strategy, risk, approval, or execution change. The #650 synthetic acceptance contract is a separate small semantic candidate and neither replaces nor gates L-014 write-once persistence. |
 | V3-09B | Replay-backed evaluation, data continuity, and backup acceptance (L-014/L-015): replay-invariant evaluation and baseline advancement only after independently verified GREEN, decision-evidence continuity tiers, online-consistent backup with manifest/hash, independent second-copy verification, scratch restore plus `quick_check`, and reference-safe retention | Depends on V3-09A. Cutover-hardening preparation only: does not switch production cron, DB authority, or live execution, and does not change the research regime or any gate semantics. |
 | V3-09 | Production hardening and cutover preparation: physical isolation, backup/restore and DB migration rehearsals, failure injection, unavailable-runtime fail-closed behavior, paper shadow, console consistency, and rollback runbook | Preparation only. It does not switch production cron, DB authority, or live execution. Backup/restore rehearsals absorb the V3-09A/V3-09B acceptance evidence. |
-| V3-10 | Explicit production cutover | Separate Go/No-Go decision after required observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic. |
+| V3-10 | Explicit production cutover | Separate formal Go/No-Go after all required evidence and observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic; no runtime benchmark or Harness² result is an implicit prerequisite or substitute for this gate. |
 
 PR numbers are sequencing gates, not permission to merge concurrently. A phase
 may use suffixes such as V3-01A/01B/01C when needed, but each sub-PR still changes at
@@ -1409,6 +1536,29 @@ most one core authority boundary. A PR that mixes schema migration, scheduler
 migration, agent backend, and UI is invalid by construction. Temporary adapter
 duplication is preferable to a big-bang DRY rewrite when it improves review and
 rollback.
+
+### 9.2 Current progress and next work
+
+- Candidate, DomainJob, and AgentGateway isolation foundations are present on
+  `v3`; they are isolated architecture/API evidence, not production authority.
+- V3-07 contributes Prefect/scheduler and time-window evidence only. The merged
+  [V3-08A fixture PR #648](https://github.com/longerian/auto-polymarket-trader/pull/648)
+  is an opt-in local synthetic fixture; it is not a production transport, a
+  measured model benefit, or completion of V3-08.
+- [V3-09A1 PR #649](https://github.com/longerian/auto-polymarket-trader/pull/649)
+  merged as `6422ee4be285075d04fc0f0f9374811f8cf85937` (merge
+  `581055d23f3b107801f7446e6411f212ce504da5`). It adds synthetic evidence
+  envelope binding only. The recorded 1,399 local tests and all three Linux
+  checks in run `47592724335` passed on that head; this does not complete
+  L-014 or V3-09A.
+- Candidate/Job/Gateway foundations do not yet deliver L-014 persistence,
+  deterministic replay, or verifier-derived readiness; L-015 operational /
+  semantic outcome enforcement and the real transport are also outstanding.
+  Formal production Go/No-Go has not occurred; production authority remains V2.
+- Current next work is V3-09A/L-014 and a separate RT-00 feasibility assessment.
+  They are architecture-decoupled. Runtime comparison and Harness² remain
+  optional, separately approved work and are not hard prerequisites for either
+  V3-09A or V3-10.
 
 ### 9.1 Codex execution protocol
 
