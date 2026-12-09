@@ -45,7 +45,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -124,6 +124,42 @@ CREATE TABLE IF NOT EXISTS executed_ledger (
     settled_at TEXT,
     created_at TEXT NOT NULL
 );
+-- #658 first slice: the T-40~T-30 live-gate SHADOW ledger. Append-only,
+-- lineage-idempotent bookkeeping of the live micro-decision bundles
+-- (confirm / downgrade / abstain) — the module has NO execution path;
+-- rows exist so the shadow phase can compare the live final call
+-- against the T-2 final call on the same match (acceptance criterion:
+-- shadow 账本与 T-2 终决账本同场对照可查). Same-match multi-timepoint
+-- structure follows the T-2 bundle convention: lineage
+-- "live:<fixture>:<attempt>" with an attempt ordinal per firing.
+CREATE TABLE IF NOT EXISTS live_gate_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lineage_key TEXT NOT NULL UNIQUE,
+    attempt INTEGER NOT NULL CHECK (attempt > 0),
+    fixture_id TEXT NOT NULL,
+    market_id TEXT,
+    competition_id TEXT,
+    kickoff_at TEXT NOT NULL,
+    decided_at TEXT NOT NULL,
+    baseline_at TEXT NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('confirm','downgrade','abstain')),
+    reason TEXT NOT NULL,
+    data_gaps_json TEXT NOT NULL,
+    triggered_conditions_json TEXT NOT NULL,
+    confidence_delta TEXT NOT NULL,
+    executed_price_hint TEXT,
+    delta_json TEXT NOT NULL,
+    decision_source TEXT NOT NULL,
+    mode TEXT NOT NULL CHECK (mode IN ('shadow')),
+    schema_version INTEGER NOT NULL,
+    settled_outcome TEXT,
+    settled_at TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_live_gate_fixture
+    ON live_gate_ledger(fixture_id, kickoff_at);
+CREATE INDEX IF NOT EXISTS idx_live_gate_market
+    ON live_gate_ledger(market_id);
 """
 
 
@@ -602,6 +638,166 @@ class LedgerStore:
     def executed_records(self, **filters: Any) -> list[dict[str, Any]]:
         return self._records("executed_ledger", filters)
 
+    # -- Live-gate shadow ledger (#658) ----------------------------------
+
+    def next_live_gate_attempt(
+        self, *, fixture_id: str, decided_at: str
+    ) -> int:
+        """First free-or-idempotent live-gate attempt ordinal.
+
+        Mirrors the T-2 bundle convention (#284 P2-3): the same fixture
+        may legitimately fire more than once inside the T-40~T-30 window
+        (a */10 cron sees 1-2 ticks) — every occurrence leaves its OWN
+        row; an idempotent retry of the SAME occurrence (same
+        ``decided_at``) reuses its attempt so insert-or-verify republishes
+        identical bytes instead of duplicating the sample.
+        """
+        row = self.conn.execute(
+            "SELECT attempt FROM live_gate_ledger "
+            "WHERE fixture_id = ? AND decided_at = ?",
+            (fixture_id, decided_at),
+        ).fetchone()
+        if row is not None:
+            return int(row["attempt"])
+        latest = self.conn.execute(
+            "SELECT MAX(attempt) FROM live_gate_ledger WHERE fixture_id = ?",
+            (fixture_id,),
+        ).fetchone()
+        return int(latest[0]) + 1 if latest and latest[0] is not None else 1
+
+    def record_live_gate(
+        self,
+        *,
+        lineage_key: str,
+        attempt: int,
+        fixture_id: str,
+        kickoff_at: str,
+        decided_at: str,
+        baseline_at: str,
+        action: str,
+        reason: str,
+        data_gaps: Sequence[str],
+        triggered_conditions: Sequence[Mapping[str, Any]],
+        confidence_delta: Any,
+        delta: Mapping[str, Any],
+        decision_source: str,
+        schema_version: int,
+        executed_price_hint: Any | None = None,
+        market_id: str | None = None,
+        competition_id: str | None = None,
+        mode: str = "shadow",
+    ) -> int:
+        """Freeze one live-gate shadow decision bundle (idempotent upsert).
+
+        Bookkeeping only — no order path exists anywhere in the live
+        gate; the row's ``market_id`` (nullable until the decision-chain
+        wiring PR binds the Polymarket market) is what the shadow-phase
+        comparison joins the T-2 final ledger on.
+        """
+        data_gaps_json = json.dumps(list(data_gaps), sort_keys=True)
+        triggered_json = json.dumps(
+            [dict(item) for item in triggered_conditions], sort_keys=True
+        )
+        delta_json = json.dumps(dict(delta), sort_keys=True)
+        row_id = _verify_immutable(
+            "live_gate_ledger",
+            lineage_key,
+            {
+                "attempt": attempt,
+                "fixture_id": fixture_id,
+                "market_id": market_id,
+                "competition_id": competition_id,
+                "kickoff_at": kickoff_at,
+                "decided_at": decided_at,
+                "baseline_at": baseline_at,
+                "action": action,
+                "reason": reason,
+                "data_gaps_json": data_gaps_json,
+                "triggered_conditions_json": triggered_json,
+                "confidence_delta": str(_as_dec(confidence_delta)),
+                "executed_price_hint": executed_price_hint,
+                "delta_json": delta_json,
+                "decision_source": decision_source,
+                "mode": mode,
+                "schema_version": schema_version,
+                "settled_outcome": None,
+                "settled_at": None,
+            },
+            self.conn,
+        )
+        if row_id:
+            return row_id
+        cur = self.conn.execute(
+            """
+            INSERT INTO live_gate_ledger
+              (lineage_key, attempt, fixture_id, market_id, competition_id,
+               kickoff_at, decided_at, baseline_at, action, reason,
+               data_gaps_json, triggered_conditions_json, confidence_delta,
+               executed_price_hint, delta_json, decision_source, mode,
+               schema_version, settled_outcome, settled_at, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                lineage_key,
+                attempt,
+                fixture_id,
+                market_id,
+                competition_id,
+                kickoff_at,
+                decided_at,
+                baseline_at,
+                action,
+                reason,
+                data_gaps_json,
+                triggered_json,
+                str(_as_dec(confidence_delta)),
+                None
+                if executed_price_hint is None
+                else str(_as_dec(executed_price_hint)),
+                delta_json,
+                decision_source,
+                mode,
+                schema_version,
+                None,
+                None,
+                datetime.now(UTC).isoformat(),
+            ),
+        )
+        self.conn.commit()
+        return int(cur.lastrowid)
+
+    def settle_live_gate(
+        self, *, live_gate_id: int, winning_outcome: str
+    ) -> None:
+        """Backfill the settled outcome (idempotent-guarded, like every
+        other ledger). Shadow-phase accuracy comparison of the live final
+        call vs the T-2 final call reads this; settlement wiring into the
+        daily pipeline is deliberately NOT part of the #658 first slice."""
+        row = self.conn.execute(
+            "SELECT settled_outcome FROM live_gate_ledger WHERE id = ?",
+            (live_gate_id,),
+        ).fetchone()
+        if row is None:
+            raise ValueError(f"unknown live_gate_id={live_gate_id}")
+        if row["settled_outcome"] is not None:
+            raise ValueError(
+                f"live gate {live_gate_id} already settled to "
+                f"{row['settled_outcome']}; double settlement fail-closed"
+            )
+        self.conn.execute(
+            "UPDATE live_gate_ledger SET settled_outcome = ?, settled_at = ? "
+            "WHERE id = ?",
+            (
+                winning_outcome,
+                datetime.now(UTC).isoformat(),
+                live_gate_id,
+            ),
+        )
+        self.conn.commit()
+
+    def live_gate_records(self, **filters: Any) -> list[dict[str, Any]]:
+        return self._records("live_gate_ledger", filters)
+
     def unsettled_executed_ids(self, market_id: str) -> list[int]:
         rows = self.conn.execute(
             "SELECT id FROM executed_ledger WHERE market_id = ? "
@@ -706,6 +902,7 @@ class LedgerStore:
             "forecast_ledger",
             "counterfactual_ledger",
             "executed_ledger",
+            "live_gate_ledger",
         }:
             raise ValueError(f"unknown ledger table {table}")
         where: list[str] = []
@@ -722,6 +919,7 @@ class LedgerStore:
         json_fields = {
             "p_raw", "p_calibrated", "provenance", "q_mid", "best_bid",
             "best_ask", "spread", "p_trade",
+            "data_gaps_json", "triggered_conditions_json", "delta_json",
         }
         for row in rows:
             record = dict(row)
