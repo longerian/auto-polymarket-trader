@@ -21,14 +21,6 @@
         ]
       }
     ],
-    "reason": "low_confidence",
-    "adjudication": {
-      "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-08T14:56:45.235863+00:00",
-      "final_label": "WATCH",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-08",
-      "note": "Delegated. Both judges WATCH 0.70/0.60; low_confidence trigger. Severe data degradation acknowledged by both: search timeouts, blocked stats sources, no verified 2026-27 form/standings/injury/lineup data; only narrow-reliability evidence items. WATCH per both-judge consistent concern about degraded evidence base."
-    }
+    "reason": "low_confidence"
   }
 ]

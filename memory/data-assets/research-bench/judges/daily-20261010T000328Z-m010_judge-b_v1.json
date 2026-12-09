@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20261010T000328Z-m010",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:6003b187f76c64f383a4f1031077d2dd98427e66017a15e3e078b855bf01ec3c",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "The research is internally consistent and honest about its limits. All seven evidence items derive from a single feature-snapshot source (computed Elo plus recent-form tables), so source diversity is low, but the reasoning correctly triangulates them: the ~161-point Elo gap (evidence-0), Rennes' unbeaten 2026-27 home record including a PSG draw (evidence-3), and Auxerre's poor away record against top-half sides with heavy defeats (evidence-4) all support the home-first ranking, while the contrary signals — Rennes' 0-4 loss to Lyon (evidence-5) and Auxerre's two-match winning streak (evidence-6) — are explicitly weighed rather than ignored, justifying downgraded medium confidence (0.52/0.26/0.22) instead of a strong home-win call. Limitations are transparently disclosed: stale Elo (~4 weeks), no injury/lineup data, cross-season form mixing, and reliance on a single internal snapshot with no external corroboration. Probability values sum to 1.0, ranking matches market_consistency 'aligned', and no veto triggers (no fabrication, no hindsight leakage, no contract breach) are present. The main weakness is the lack of independent source corroboration, which keeps this at CLEAR with moderate rather than high confidence — a WATCH threshold is not met because the reasoning adequately and honestly handles the identified gaps. All evidence IDs (evidence-0 through evidence-6) are material to the final ranking.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:246ee5c1-22ba-40f9-8e07-c38dde0b2709",
+    "run_id": "246ee5c1-22ba-40f9-8e07-c38dde0b2709",
+    "model": "glm-5.2"
+  }
+}

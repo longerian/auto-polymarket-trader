@@ -1,0 +1,16 @@
+Task complete. Research assessment for market 7479321 written to staging:
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m003.json`
+
+**Key results**
+- Forecast (1X2, market-blind): home 0.15 / draw 0.23 / away 0.62 (sum = 1.000, within 0.001 tolerance)
+- Confidence: medium; veto_reasons: none
+- Written to `.staging` only — forbidden authoritative path untouched; no price/odds data anywhere in input or output
+
+**Basis** (snapshot was fully null, so external preview evidence used)
+- Ararat-Armenia: 0 wins in 5 UEL matches (L L L L L); NEC unbeaten since 5-0 opener loss, incl. 3-1 comeback over Omonia (Football Whispers, Sportskeeda)
+- NEC without Schuurs/Sandler but no new absentees (Football Whispers, 2026-12-09, pre-cutoff)
+- Consensus model lean: NEC win, commonly 1-2 (Statz.ai, Sports Mole)
+- Contrary case documented: Yerevan home advantage + NEC defensive absentees + rotation risk keeps draw at 0.23
+
+All six evidence entries carry timezone-aware `published_at` before the 2026-12-09T12:02:14Z decision cutoff, and schema conformance (required fields, no extra properties, no `market_consistency`) is verified. Ready for the requester to collect this run's result.

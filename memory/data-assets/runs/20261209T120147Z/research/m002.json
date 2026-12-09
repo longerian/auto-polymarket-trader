@@ -1,0 +1,53 @@
+{
+  "market_id": "7479318",
+  "researched_at": "2026-12-09T12:24:12.797260Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.27,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot (FootballFeatureSnapshotV1 at decision_at 2026-12-09T12:02:14Z) contains no Elo, recent-form, injury, or lineup observations for either side; probabilities rest on pre-match preview reporting only.",
+    "AZ have at least four reported absentees (Zoet, Smit, Hornkamp, Schouten); exact severity and lineup impact unverified.",
+    "No prior competitive head-to-head between the clubs exists, so no H2H signal is available.",
+    "Single-match cup context (UEL league phase) increases variance versus domestic-league baselines."
+  ],
+  "evidence": [
+    {
+      "claim": "Sturm Graz arrive in poor recent form, having lost two of their last five matches with only a single victory in that span, weakening the away case.",
+      "source_name": "ToffeeWeb",
+      "source_url": "https://www.toffeeweb.com/int/az-alkmaar-vs-sturm-graz-predictions-picks-odds-10-12-2026/",
+      "published_at": "2026-12-08T19:19:23+00:00",
+      "supports": "home",
+      "reliability_note": "Betting-oriented preview site; form claim plausible but not cross-verified against official results."
+    },
+    {
+      "claim": "AZ have multiple players unavailable for the match: Jeroen Zoet (unknown injury), Kees Smit (groin), Jizz Hornkamp (unknown injury), Lewis Schouten (hamstring).",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-az-alkmaar-vs-sturm-165000213.html",
+      "published_at": "2026-12-08T16:50:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated preview content; injury statuses not confirmed via club medical bulletins."
+    },
+    {
+      "claim": "Sturm Graz's Stije Resink remains a long-term absentee with a knee injury and is not expected back until the new year.",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/2029585/preview/europe-europa-league-2026-2027-az-alkmaar-sturm-graz",
+      "published_at": "2026-12-09T07:43:03+00:00",
+      "supports": "home",
+      "reliability_note": "Established stats/preview provider; single-source team news."
+    },
+    {
+      "claim": "There is no head-to-head history between AZ and Sturm Graz; both coaches must work from current form alone.",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/az-alkmaar-vs-sturm-graz-10-12-2026/",
+      "published_at": "2026-12-08T12:17:52+00:00",
+      "supports": null,
+      "reliability_note": "Contextual claim consistent with fixture novelty; limits use of H2H priors."
+    }
+  ],
+  "contrary_case": "The away case is live: AZ are missing at least four players including keeper Jeroen Zoet and midfielder Lewis Schouten, which can destabilize their buildup and defensive structure, while Sturm Graz remain an organized Austrian Bundesliga side that can sit deep and counter at the AFAS Stadion. If Sturm score first, AZ's patched-up lineup could struggle to break them down, pushing the match toward a draw or narrow away win.",
+  "summary": "Market-blind T-24 assessment for AZ vs Sturm Graz (UEL, 2026-12-10 17:45 UTC). With no Elo/form/lineup data in the feature snapshot, the estimate leans on preview reporting: AZ hold home advantage and Sturm arrive in weak form (one win in five), but AZ carry multiple defensive/midfield absentees and there is no H2H baseline. Net: modest home edge (home 0.47 / draw 0.27 / away 0.26), medium confidence, no veto. Key risks are AZ's injury-depleted squad and single-match cup variance."
+}

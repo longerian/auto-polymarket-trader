@@ -27,14 +27,6 @@
         ]
       }
     ],
-    "reason": "low_confidence",
-    "adjudication": {
-      "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-08T14:56:45.126542+00:00",
-      "final_label": "CLEAR",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-08",
-      "note": "Delegated (user authorized 2026-12-08 22:56). Both judges CLEAR (0.62-0.78); review reason low_confidence only. Evidence chain adequate (Elo prior + form triangulation, honest limitation disclosure). No content defect."
-    }
+    "reason": "low_confidence"
   }
 ]

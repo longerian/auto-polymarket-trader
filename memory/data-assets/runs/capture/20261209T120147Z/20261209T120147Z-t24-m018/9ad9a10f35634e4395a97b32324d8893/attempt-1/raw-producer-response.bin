@@ -1,0 +1,13 @@
+Task complete. Research JSON v2 written to staging:
+
+**`/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m018.json`** (Benfica vs OFI Crete, UEL, market 7487294)
+
+**Findings:**
+- The point-in-time feature snapshot was entirely null (no Elo/form/injury observations at decision_at), so probabilities were anchored on web evidence gathered in-session.
+- **Benfica case:** 11W-1D-1L in Primeira Liga (38:10 after 13), nine straight home wins, editorial consensus of a comfortable multi-goal home win.
+- **OFI case:** 21st in UEL league phase with 6 pts; beat Hoffenheim 2-0 but lost 1-3 at Anderlecht.
+- **Contrarian signals kept:** Benfica's 4-0 MD5 loss at Viktoria Plzeň; absences (Duran, Lenglet, Barreiro, Umeh) and rotation risk before the Braga league fixture.
+
+**Forecast (market-blind, sums to 1.0):** home 0.75 / draw 0.17 / away 0.08 — confidence **medium**.
+
+Contract compliance: no market prices touched or referenced; evidence timestamps carry explicit `+00:00` offsets; `market_id` matches `expected_market_id` 7487294; written to staging path only, not the forbidden authoritative path. No vetoes.

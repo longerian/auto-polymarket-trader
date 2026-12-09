@@ -1,0 +1,15 @@
+Research complete. Staged output written and verified against the v2 contract.
+
+**Deliverable**
+- Path: `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m011.json` (staging only; forbidden authoritative path untouched)
+- `market_id`: `7487336` (exact binding ✓)
+- `researched_at`: `2026-12-09T12:19:30+00:00` (timezone-aware ✓)
+- Forecast: home **0.54** / draw **0.25** / away **0.21** (sum = 1.000 ✓)
+- Confidence: **medium**; veto_reasons: [] (match scheduled, no veto triggers)
+
+**Key reasoning (market-blind, snapshot-only per input_refs)**
+- Bournemouth: computed-elo 1618.93; last 10 league: 6W-1D-3L, 14:10 — strong but with a fresh 2-0 loss to Hull and a 1-5 at Chelsea.
+- Viktoria Plzeň: **no observable data** at decision time (Elo/form/injuries/lineups all null with machine-readable reasons) — away probability is league-strength-prior driven, honestly reported as a limitation.
+- 4 evidence items, all citing the feature snapshot with pre-cutoff `published_at`; contrary case covers Plzeň's European experience, Bournemouth's defensive volatility, rotation risk, and the unknown away-side strength.
+
+**Collector note for requester**: no completion notification is sent by design — collect this run's result using run id `agent:polymarket-specialist:subagent:61fbc2b9-d7b8-44c8-ab53-a1c151073ebf` (task `20261209T120147Z-t24-v2-m011`).

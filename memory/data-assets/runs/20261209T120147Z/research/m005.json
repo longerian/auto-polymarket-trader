@@ -1,0 +1,70 @@
+{
+  "market_id": "7479302",
+  "researched_at": "2026-12-09T12:22:56.984235Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.24,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Home team feature data absent from point-in-time snapshot: no Elo observation and no completed-match form visible at decision_at (reasons: no_elo_observation_visible_at_decision_at / no_completed_match_visible_at_decision_at); home-side assessment relies on media reports rather than structured features.",
+    "No injury or lineup observations visible at decision_at in the snapshot; team news is taken from pre-match media reports and is subject to late change.",
+    "Juventus Europa League rotation under Spalletti is a material unknown: Juve are already strong in the league phase (4W-1D), so squad selection intensity for this away trip is uncertain.",
+    "Market-blind contract: no odds/prices were consulted, so probabilities are pure model estimates and carry the usual single-match variance.",
+    "Long-haul away fixture (Israel) with a hostile home environment historically compresses favorites' win rates; sample-size and travel effects are only partially captured."
+  ],
+  "evidence": [
+    {
+      "claim": "Point-in-time feature snapshot (decision_at 2026-12-09T12:02:14Z, payload sha256:d11375e6...) records Juventus Elo 1651.55 (computed-elo) and last-10 form of 5W-2D-3L with 17 GF / 11 GA, including a 4-0 win over Udinese on 2026-12-06 and heavy losses to Como (0-3), Genoa (0-2) and Lazio (0-3); home-side Elo/form fields are null with machine-readable reasons.",
+      "source_name": "FootballFeatureSnapshotV1 (internal point-in-time feature pipeline)",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-hapoel-be-er-vs-juventus-league-phase",
+      "published_at": "2026-12-09T01:35:21+00:00",
+      "supports": "away",
+      "reliability_note": "Authoritative internal structured features at decision cutoff; home-side fields honestly null, not zero-filled."
+    },
+    {
+      "claim": "In the 2026/27 Europa League league phase Juventus are unbeaten after five matches (4 wins, 1 draw, 15 GF / 5 GA, 13 points), positioned to advance as a seeded round-of-16 team.",
+      "source_name": "Wikipedia - 2026-27 Juventus FC season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Juventus_FC_season",
+      "published_at": "2026-12-06T18:52:07+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated season statistics consistent with multiple table providers (Goal.com shows same W4 D1 L0, 13 pts); possible lag vs official UEFA table."
+    },
+    {
+      "claim": "Juventus travel to Israel with an extensive injury list: striker Nick Woltemade is out with a left knee injury suffered against Udinese, and Spalletti is also without Kenan Yildiz, Manuel Locatelli, Khephren Thuram, Kamil Grabara and Juan Cabal; Randal Kolo Muani returns from a ban.",
+      "source_name": "Sports Mole - Hapoel Be'er Sheva vs Juventus preview",
+      "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-juventus-prediction-team-news-lineups_610779.html",
+      "published_at": "2026-12-08T16:33:42+00:00",
+      "supports": "home",
+      "reliability_note": "Established UK sports preview outlet; corroborated independently by Archynewsy and Dongqiudi/All Football reports."
+    },
+    {
+      "claim": "Nick Woltemade is ruled out of Juventus' Hapoel Be'er Sheva trip with a left knee injury sustained in the Udinese display.",
+      "source_name": "Dongqiudi (All Football) - Woltemade knee injury",
+      "source_url": "https://m.dongqiudi.com/en/news/358259",
+      "published_at": "2026-12-07T11:21:14+00:00",
+      "supports": "home",
+      "reliability_note": "Sports news aggregator; injury detail consistent with Sports Mole team news."
+    },
+    {
+      "claim": "Hapoel Be'er Sheva enter the fixture after a 2-0 away win over Beitar Jerusalem on December 6, which halted a six-match winless run across all competitions; their Europa League campaign includes a 0-2 home loss to OFI Crete and a 1-2 loss to Besiktas.",
+      "source_name": "World Today Journal - Hapoel Be'er Sheva faces Juventus preview",
+      "source_url": "https://world-today-journal.com/hapoel-beer-sheva-faces-juventus-in-europa-league-on-december-10/",
+      "published_at": "2026-12-08T23:01:02+00:00",
+      "supports": "draw",
+      "reliability_note": "Regional news outlet citing Betmines data; UEL results corroborated by UEFA.com (H. Beer-Sheva 0-2 OFI Crete highlights page, 2026-11-26)."
+    },
+    {
+      "claim": "Hapoel Be'er Sheva have their own absences: head coach Ran Kozuch navigates goalkeeper Ofir Marciano (calf injury) and midfielder Lucas Ventura (hamstring) being out.",
+      "source_name": "Freetips - Hapoel Beer Sheva vs Juventus tips & predictions",
+      "source_url": "https://www.freetips.com/football/uefa-europa-league/hapoel-beer-sheva-vs-juventus-tips-20261208-0017/",
+      "published_at": "2026-12-08T12:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Betting-adjacent outlet; used only for injury facts, not for any odds or price information (market-blind)."
+    }
+  ],
+  "contrary_case": "Juventus are badly depleted for this trip: Woltemade (knee), Yildiz, Locatelli, Thuram, Grabara and Cabal are all out, forcing Spalletti toward a patched-up or rotated XI in a competition where Juve (13 pts from 5) have little left to prove in the league phase. Juventus' away form in Serie A is genuinely erratic — 0-3 losses at Como and Lazio plus a 0-2 loss at Genoa inside the snapshot window — and a long trip to Turner Stadium, where Hapoel are traditionally awkward hosts, compresses the gap further. Hapoel just beat Beitar Jerusalem 2-0 to end a six-match winless slide and will treat a home date with Juventus as their fixture of the season; a low-scoring draw (or even a smash-and-grab home win against a rotated side) is a live scenario, which is why draw+home combine for roughly 38% of the distribution despite Juventus' clearly superior baseline strength.",
+  "summary": "Juventus are the rightful favorites on a large quality gap — Elo 1651.55, an unbeaten Europa League league phase (4W-1D, 15:5 GD) and far greater squad depth than Hapoel Be'er Sheva, whose own UEL campaign is struggling (home loss to OFI, loss at Besiktas) and who are missing GK Marciano and midfielder Ventura. However, Juventus arrive with an unusually long injury list (Woltemade, Yildiz, Locatelli, Thuram, Grabara, Cabal) and a rotation question in a competition they have all but banked, and their recent away league form is poor. Net assessment: away win 0.62, draw 0.24, home win 0.14; confidence medium, mainly limited by absent home-side features in the snapshot and Juventus' selection uncertainty."
+}

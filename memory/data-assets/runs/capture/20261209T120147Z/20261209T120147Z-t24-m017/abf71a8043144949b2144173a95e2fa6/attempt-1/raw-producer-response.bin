@@ -1,0 +1,15 @@
+Task complete. T-24 market-blind research for market 7487307 (Real Sociedad vs. SC União Torreense, UEL, kickoff 2026-12-10T20:00Z) written to staging:
+
+**Output**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m017.json`
+
+**Estimate** (market-blind, derived solely from the delegation's feature snapshot):
+- Home (Sociedad win): **0.78**
+- Draw: **0.15**
+- Away (Torreense win): **0.07** (sum = 1.00, within 0.001 tolerance)
+- Confidence: **medium** — no veto reasons
+
+**Key drivers**:
+- Home Elo 1497.35 (La Liga top-flight baseline) vs. an away side with zero observable Elo/form — supports a heavy home lean
+- Offsetting contrary signal: Sociedad on a 4-match La Liga losing streak (1-3, 0-4, 2-4, 2-3; 23 GA in 10 games), plus typical December Europa League rotation risk → draw held at 0.15 rather than lower
+
+**Contract compliance**: no market/price data used or emitted; no `market_consistency` field; `market_id` = `7487307`; `researched_at` and all evidence `published_at` timestamps carry explicit UTC offsets; all away-side gaps reported honestly as limitations rather than filled.

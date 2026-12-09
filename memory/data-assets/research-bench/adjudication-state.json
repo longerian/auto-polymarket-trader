@@ -6989,10 +6989,7 @@
     "error_count": 0,
     "case_hash": "sha256:d739dfa89ad47bc8",
     "template_version": "1",
-    "completed_at": "2026-12-08T14:16:05.662374+00:00",
-    "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-12-08T14:56:45.065880+00:00",
-    "adjudication_note": "Delegated (user authorized 2026-12-08 22:56). Both judges CLEAR (0.62-0.78); review reason low_confidence only. Evidence chain adequate (Elo prior + form triangulation, honest limitation disclosure). No content defect.;longerian-discord-2026-12-08"
+    "completed_at": "2026-12-09T03:26:51.038690+00:00"
   },
   "daily-20261010T000328Z-m013_v1": {
     "completed": true,
@@ -7002,10 +6999,7 @@
     "error_count": 0,
     "case_hash": "sha256:bccebffc8507e789",
     "template_version": "1",
-    "completed_at": "2026-12-08T14:16:05.669035+00:00",
-    "human_adjudication": "WATCH",
-    "human_adjudicated_at": "2026-12-08T14:56:45.235863+00:00",
-    "adjudication_note": "Delegated. Both judges WATCH 0.70/0.60; low_confidence trigger. Severe data degradation acknowledged by both: search timeouts, blocked stats sources, no verified 2026-27 form/standings/injury/lineup data; only narrow-reliability evidence items. WATCH per both-judge consistent concern about degraded evidence base.;longerian-discord-2026-12-08"
+    "completed_at": "2026-12-09T03:26:51.046156+00:00"
   },
   "daily-20261010T000328Z-m014_v1": {
     "completed": true,
@@ -7015,7 +7009,7 @@
     "error_count": 0,
     "case_hash": "sha256:04e0cb0a1fefad06",
     "template_version": "1",
-    "completed_at": "2026-12-08T14:16:05.680647+00:00"
+    "completed_at": "2026-12-09T03:26:51.053997+00:00"
   },
   "daily-20261010T000328Z-m016_v1": {
     "completed": true,
@@ -7025,10 +7019,7 @@
     "error_count": 0,
     "case_hash": "sha256:397e52d5d90e57db",
     "template_version": "1",
-    "completed_at": "2026-12-08T14:16:05.686877+00:00",
-    "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-12-08T14:56:45.126542+00:00",
-    "adjudication_note": "Delegated (user authorized 2026-12-08 22:56). Both judges CLEAR (0.62-0.78); review reason low_confidence only. Evidence chain adequate (Elo prior + form triangulation, honest limitation disclosure). No content defect.;longerian-discord-2026-12-08"
+    "completed_at": "2026-12-09T03:26:51.061514+00:00"
   },
   "edge-sized-v2:20261010T000328Z:5057134_v1": {
     "completed": true,
@@ -7038,9 +7029,19 @@
     "error_count": 0,
     "case_hash": "sha256:4dd7d94a1e387aae",
     "template_version": "1",
-    "completed_at": "2026-12-08T14:16:05.693289+00:00",
-    "human_adjudication": "CLEAR",
-    "human_adjudicated_at": "2026-12-08T14:56:45.181774+00:00",
-    "adjudication_note": "Delegated (user authorized 2026-12-08 22:56). Both judges CLEAR (0.62-0.78); review reason low_confidence only. Evidence chain adequate (Elo prior + form triangulation, honest limitation disclosure). No content defect.;longerian-discord-2026-12-08"
+    "completed_at": "2026-12-09T03:26:51.069367+00:00"
+  },
+  "daily-20261010T000328Z-m010_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:4f0ed7c99888fa1d",
+    "template_version": "1",
+    "completed_at": "2026-12-09T03:26:51.023346+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-09T03:29:58.512638+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-09 11:29). Judge split WATCH 0.72 vs CLEAR 0.72; transcript was late-arriving (collected next morning). judge-a flags material weakness: all 7 evidence items derive from a single feature-snapshot source (Elo + form tables) - source diversity low; judge-b acknowledges same but weights triangulation. Weaker-side rationale has substance - WATCH.;longerian-discord-2026-12-09"
   }
 }
