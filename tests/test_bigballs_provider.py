@@ -75,12 +75,20 @@ def test_parse_matches(tmp_path):
     assert events[1]["score"] is None
 
 
-def test_ingest_day(tmp_path):
+def test_ingest_day(tmp_path, monkeypatch):
     wh = _warehouse(tmp_path)
     payload = json.dumps(MATCHES_PAYLOAD).encode()
     # stub the enrichment fetchers (avoid network in tests)
-    bigballs._fetch_stats = lambda mid, **kw: (STATS_PAYLOAD["data"]["home"], STATS_PAYLOAD["data"]["away"])
-    bigballs._fetch_lineups = lambda mid, **kw: LINEUPS_PAYLOAD["data"]
+    # monkeypatch (NOT direct assignment): a bare module-attribute
+    # assignment leaks across tests and silently reroutes other
+    # tests' transport injections (caught by the i603 merge test).
+    monkeypatch.setattr(
+        bigballs, "_fetch_stats",
+        lambda mid, **kw: (STATS_PAYLOAD["data"]["home"], STATS_PAYLOAD["data"]["away"]),
+    )
+    monkeypatch.setattr(
+        bigballs, "_fetch_lineups", lambda mid, **kw: LINEUPS_PAYLOAD["data"]
+    )
     outcome = bigballs.ingest_bigballs_day(
         wh,
         payload,
