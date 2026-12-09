@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, model_validator
 
 from trader import quote_freshness
 from trader.models import (
@@ -161,6 +161,54 @@ class DailyStrategyComparison(BaseModel):
     cash_reserve: Decimal | None = None
 
 
+#: Issue #658 first slice: the closed set of observable evidence lanes
+#: a T-24 confirmation condition may reference. The T-40~T-30 live gate
+#: (``trader/football/live_gate.py``) re-checks contingent conditions
+#: against exactly these warehouse observation lanes; an unknown key
+#: fails contract validation (never silently re-targeted).
+CONFIRMATION_EVIDENCE_KEYS = frozenset({"lineups", "injuries", "weather"})
+
+
+class ConfirmationCondition(BaseModel):
+    """#658: one researcher-declared live confirmation condition.
+
+    A T-24 contingent decision may attach explicit conditions the
+    T-40~T-30 live gate re-checks against point-in-time warehouse
+    observations (confirmed starters, an injuries addition/removal vs
+    the T-24 baseline, venue weather). ``severity`` is the preset
+    action when the condition is VIOLATED on observable evidence; a
+    condition whose evidence lane is MISSING at decision time can
+    never abstain — the live gate's iron rule downgrades instead
+    (#658: 数据缺口只降级不弃权).
+    """
+
+    condition_id: str
+    description: str
+    severity: str = "downgrade"
+    evidence_key: str
+
+    @model_validator(mode="after")
+    def _validate_contract(self) -> "ConfirmationCondition":
+        if self.severity not in ("downgrade", "abstain"):
+            raise ValueError(
+                "confirmation condition severity must be 'downgrade' or "
+                f"'abstain', got {self.severity!r}"
+            )
+        if self.evidence_key not in CONFIRMATION_EVIDENCE_KEYS:
+            raise ValueError(
+                "confirmation condition evidence_key must be one of "
+                f"{sorted(CONFIRMATION_EVIDENCE_KEYS)}, got "
+                f"{self.evidence_key!r}"
+            )
+        if not self.condition_id.strip() or not self.description.strip():
+            raise ValueError(
+                "confirmation condition requires non-empty condition_id "
+                "and description (the live gate re-checks concrete, "
+                "observable claims)"
+            )
+        return self
+
+
 class DailyCandidateDecision(BaseModel):
     candidate_key: str
     market_id: str
@@ -171,6 +219,12 @@ class DailyCandidateDecision(BaseModel):
     blockers: tuple[str, ...]
     strategies: tuple[DailyStrategyComparison, ...]
     recommended_strategy_id: str | None
+    #: #658 contingent-decision contract: optional T-24 confirmation
+    #: conditions threaded from the research artifact into the plan.
+    #: Default empty = no confirmation conditions (backward compatible;
+    #: the field never gates or re-sizes the T-24 decision itself — it
+    #: is consumed only by the shadow live gate).
+    confirmation_conditions: tuple[ConfirmationCondition, ...] = ()
 
 
 class DailyStrategyPlan(BaseModel):
@@ -1647,6 +1701,102 @@ def _finalize_candidate(
     frozen_snapshot: tuple[int, datetime, FootballMarket] | None = None,
     frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> DailyCandidateDecision:
+    """#658 first slice: thin contingent-decision attachment wrapper.
+
+    The optional ``confirmation_conditions`` parsed from the research
+    artifact are attached to the returned decision WITHOUT touching any
+    existing decision semantics: the core pass below is byte-identical
+    to the pre-#658 finalize, and a missing/malformed conditions field
+    fails open to the empty default (never a trade gate).
+    """
+    decision = _finalize_candidate_core(
+        storage=storage,
+        config=config,
+        run_id=run_id,
+        run_dir=run_dir,
+        candidate=candidate,
+        now=now,
+        preflight_strategy=preflight_strategy,
+        global_blocker=global_blocker,
+        phase=phase,
+        research_folder=research_folder,
+        strategy_infix=strategy_infix,
+        v2_enabled=v2_enabled,
+        frozen_snapshot=frozen_snapshot,
+        frozen_equity=frozen_equity,
+    )
+    conditions = _load_confirmation_conditions(
+        run_dir / research_folder / f"{candidate.candidate_key}.json"
+    )
+    if conditions:
+        return decision.model_copy(
+            update={"confirmation_conditions": conditions}
+        )
+    return decision
+
+
+def _load_confirmation_conditions(
+    research_path: Path,
+) -> tuple[ConfirmationCondition, ...]:
+    """Parse the optional contingent conditions from a research file.
+
+    Fail-open BY DESIGN (the field is an additive shadow-layer input,
+    never a trade gate): a missing field is the documented "no
+    conditions" state; a malformed field drops ALL conditions with a
+    logged warning — erring toward the live gate's data-gap downgrade
+    path rather than masquerading malformed researcher intent as a
+    deliberate "no conditions" confirm.
+    """
+    try:
+        payload = json.loads(research_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ()
+    raw = (
+        payload.get("confirmation_conditions")
+        if isinstance(payload, dict)
+        else None
+    )
+    if raw is None:
+        return ()
+    if not isinstance(raw, list):
+        logger.warning(
+            "confirmation_conditions is not a list in %s; dropping all "
+            "conditions (fail-open, live gate will treat as none)",
+            research_path,
+        )
+        return ()
+    try:
+        return tuple(
+            ConfirmationCondition.model_validate(item) for item in raw
+        )
+    except ValidationError:
+        logger.warning(
+            "malformed confirmation_conditions in %s; dropping ALL "
+            "conditions (fail-open: the live gate treats the candidate "
+            "as unconditioned and its data-gap rules downgrade rather "
+            "than confirm on missing evidence)",
+            research_path,
+        )
+        return ()
+
+
+def _finalize_candidate_core(
+    *,
+    storage,
+    config,
+    run_id: str,
+    run_dir: Path,
+    candidate: DailyCandidate,
+    now: datetime,
+    preflight_strategy: Callable[[str, datetime], Any],
+    global_blocker: str | None,
+    phase: str,
+    research_folder: str,
+    strategy_infix: str,
+    v2_enabled: bool = False,
+    frozen_snapshot: tuple[int, datetime, FootballMarket] | None = None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
+) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
     research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
     if not research_path.exists():
@@ -2994,6 +3144,26 @@ def _research_brief(
         "official squad news, the latest reliable or confirmed lineup, venue "
         "weather, and any material late change. Do not reuse stale T-24 claims."
     )
+    contingent_guidance = (
+        "\n7. Optional `confirmation_conditions` (T-24 only, #658): you may "
+        "attach explicit live-confirmation conditions to a candidate as a "
+        "list of `{condition_id, description, severity, evidence_key}` "
+        "objects. `severity` is the preset action when the condition is "
+        "VIOLATED on later observable evidence and must be `downgrade` or "
+        "`abstain`; `evidence_key` must be one of `lineups`, `injuries`, "
+        "or `weather`. Every condition must reference a concretely "
+        "observable pre-kickoff fact — which starters are confirmed "
+        "(rotation size / key absences vs your expected XI), an injury or "
+        "suspension added or removed relative to this report, or venue "
+        "weather worsening to a stated threshold — because the T-40~T-30 "
+        "live gate re-checks these against structured warehouse "
+        "observations. A condition whose evidence is missing at decision "
+        "time downgrades (never abstains). Omit the field entirely when "
+        "no condition applies; do not attach vague or unobservable "
+        "conditions."
+        if phase == "T-24"
+        else ""
+    )
     return f"""# Codex {phase} research brief {manifest.run_id}
 
 Research these candidates thoroughly: {keys or 'none'}. If one run cannot finish
@@ -3035,7 +3205,7 @@ strength gate.
 6. Target at least three material evidence items from at least two independent
    publishers, including a primary/local source when available. A genuine full
    search that remains thin should use low confidence plus `limitations`; a
-   time-limited or incomplete search should remain unfinished instead.
+   time-limited or incomplete search should remain unfinished instead.{contingent_guidance}
 
 ## Candidate local-language plans
 
@@ -3064,9 +3234,21 @@ as `{research_folder}/<candidate-key>.json` with this contract:
   "veto_reasons": [],
   "limitations": ["non-material uncertainty or source limitation"],
   "contrary_case": "strongest evidence against the preferred result",
-  "summary": "concise conclusion"
+  "summary": "concise conclusion",
+  "confirmation_conditions": [
+    {{
+      "condition_id": "no-new-key-absence",
+      "description": "no new injury or suspension vs this report for the preferred side's expected XI",
+      "severity": "downgrade",
+      "evidence_key": "injuries"
+    }}
+  ]
 }}
 ```
+
+The `confirmation_conditions` field is optional (omit it entirely when no
+condition applies; T-2 research never writes it) — see source-process item 7
+for the contract.
 """
 
 
