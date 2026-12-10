@@ -193,7 +193,7 @@ class TestCatchupReanchored:
         stub = _ModuleSpawn({})
         monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
-        anchor = now.timestamp() - (3600 - 239)  # remaining = 239s (< 360 floor); tracks DEFAULT_WHOLE_RUN_BUDGET_SECONDS=3600
+        anchor = now.timestamp() - 1561  # remaining = 239s (< 360 floor)
         assert (
             main(
                 [
