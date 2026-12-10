@@ -138,7 +138,7 @@ EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
 #: (EDGE_SIZED_V2) — decision logic is untouched; the v1l arm is a
 #: shadow research delegation path that never feeds live decisions
 #: (same pattern as prior wiring-only bumps; see #254 family).
-EDGE_SIZED_V2_VERSION = "2.6.2"
+EDGE_SIZED_V2_VERSION = "2.6.3"
 #: Deterministic id prefix for canonical v2 commitments (generation
 #: SSOT; replaces the retired ``v2:`` magic prefix).
 EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"

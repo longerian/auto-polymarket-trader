@@ -146,6 +146,15 @@ note = "#126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs (EDGE_
 enabled = false
 lesson_whitelist = ["L003", "L006"]
 
+[live_gate]
+# #658/#662: T-40~T-30 临场微决策窗（shadow）。llm_enabled 随本 PR 合并
+# 即生效（cron 行只带 --ledger，LLM 激活走配置，无需再改 crontab）。
+# 分钟级单场单次调用；llm_max_calls_per_window 是每窗成本护栏，超预算
+# 场次回退 phase-1 规则引擎（仍出决策，不跳过）。
+llm_enabled = true
+llm_timeout_seconds = 120
+llm_max_calls_per_window = 4
+
 [v1s_shadow]
 # 2026-12-07 #651: Gate2 final verdict V1S_DOES_NOT_BEAT_MARKET; arm retired (capability merged to master via #652, pure prediction OFF by default)
 enabled = false
