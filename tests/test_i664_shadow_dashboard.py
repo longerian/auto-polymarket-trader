@@ -678,3 +678,59 @@ def test_predictions_page_fetches_and_renders_shadow_section() -> None:
     ):
         assert forbidden not in section
         assert forbidden not in block
+
+
+# ---------------------------------------------------------------------------
+# design-system contract for the #664 additions (#664 deliverable 5)
+# ---------------------------------------------------------------------------
+
+
+def test_i664_css_additions_use_design_tokens_only() -> None:
+    """新增样式只走设计变量（--ready/--review/--stop），不引入新裸色、
+    gradient、装饰阴影；字号只用现有阶。"""
+    import re
+
+    from test_dashboard_assets import asset, css_rule
+
+    styles = asset("styles.css")
+    marker = "/* #664 shadow 决策时点插槽三态"
+    assert marker in styles, "#664 lifecycle CSS block is missing"
+    added = styles[
+        styles.index(marker) : styles.index("@keyframes lc-pulse")
+    ]
+
+    review_rule = css_rule(styles, ".lc-node.lc-review")
+    stop_rule = css_rule(styles, ".lc-node.lc-stop")
+    assert "var(--review)" in review_rule
+    assert "var(--stop)" in stop_rule
+    for rule in (review_rule, stop_rule):
+        assert "#" not in rule, "raw hex color in the new state rule"
+    for tone_rule in (
+        css_rule(styles, '.lc-badge[data-tone="shadow"]'),
+        css_rule(styles, '.lc-badge[data-tone="production"]'),
+    ):
+        assert "var(--" in tone_rule and "#" not in tone_rule
+
+    badge_rule = css_rule(styles, ".lc-badge")
+    assert "font-size: 11px" in badge_rule
+    assert "linear-gradient" not in added
+    assert "radial-gradient" not in added
+    assert "box-shadow" not in added
+    for size in re.findall(r"font-size:\s*(\d+)px", added):
+        assert size in {"11", "12", "14", "20", "22", "28"}, size
+
+
+def test_i664_frontend_keeps_no_external_dependencies() -> None:
+    from test_dashboard_assets import asset
+
+    combined = (
+        asset("index.html") + asset("styles.css") + asset("app.js")
+    )
+    for forbidden in (
+        "https://",
+        "http://",
+        "innerHTML",
+        "outerHTML",
+        "document.write",
+    ):
+        assert forbidden not in combined
