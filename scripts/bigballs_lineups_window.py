@@ -49,11 +49,14 @@ from trader.football.snapshot import canonical_json  # noqa: E402
 from trader.football.timeutil import canonical_utc  # noqa: E402
 from trader.football.warehouse import FootballWarehouse  # noqa: E402
 
-#: Big-five league scope (canonical competition ids; the bigballs
-#: competitions map covers ucl too — league scope mirrors
-#: api_football_ops BIG_FIVE_COMPETITIONS for v1).
+#: League scope (canonical competition ids). #658 first-phase scope
+#: expansion: big-five + ucl (the bigballs competitions map already
+#: covers ucl, so the extension is collection-side free). UEL is
+#: deliberately NOT added — the map has no uel, so uel fixtures ride
+#: the documented data-gap downgrade path (issue #658 open question
+#: ruling: 降级优先于弃权).
 BIG_FIVE_COMPETITIONS = frozenset(
-    {"eng.1", "ger.1", "esp.1", "ita.1", "fra.1"}
+    {"eng.1", "ger.1", "esp.1", "ita.1", "fra.1", "ucl"}
 )
 
 #: Fixtures kicking off inside (now, now + WINDOW] are targeted.
