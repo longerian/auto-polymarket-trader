@@ -4782,10 +4782,13 @@ def _build_parser() -> argparse.ArgumentParser:
     k3_dispatch_parser.add_argument(
         "--whole-run-budget-seconds",
         type=int,
-        default=1800,
+        default=3600,
         help=(
-            "Issue #116 whole-run budget in seconds (default 1800, in "
-            "lockstep with the production scan cron timeoutSeconds)"
+            "Issue #116 whole-run budget in seconds (default 3600, in "
+            "lockstep with the #506 production scan cron timeoutSeconds "
+            "3600; the stale 1800 default clamped late-batch spawns "
+            "(e.g. 2026-12-10 m006/m012) into false timed_out while the "
+            "specialist was still productively running)"
         ),
     )
     k3_dispatch_parser.add_argument(

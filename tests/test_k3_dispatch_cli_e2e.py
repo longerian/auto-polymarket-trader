@@ -756,3 +756,23 @@ def test_route_proven_accepts_kimi_for_coding_primary(tmp_path, capsys, monkeypa
         # be proven — a legacy hardcoded "kimi/k3" comparison would
         # misreport these as "unproven"
         assert result["route_proven"] == "k3_primary"
+
+
+
+def test_k3_dispatch_whole_run_budget_default_matches_cron():
+    """Lockstep: k3-dispatch whole-run default must track the scan cron
+    timeoutSeconds (3600 since #506). A stale smaller default clamps
+    late-batch spawns into false timed_out (2026-12-10 m006/m012)."""
+    import re
+    from pathlib import Path
+
+    src = Path("trader/cli.py").read_text(encoding="utf-8")
+    m = re.search(
+        r'--whole-run-budget-seconds",\s*\n\s*type=int,\s*\n\s*default=(\d+)',
+        src,
+    )
+    assert m, "k3-dispatch whole-run-budget-seconds definition not found"
+    assert m.group(1) == "3600", (
+        f"whole-run default is {m.group(1)}, must be 3600 (#506 lockstep; "
+        "1800-era default produced false timed_out on late-batch spawns)"
+    )

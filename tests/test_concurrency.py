@@ -397,11 +397,14 @@ class TestDenseCohortCLI:
         monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
         anchor = _anchor_from(now, elapsed=0)  # fresh 1800s budget
+        # (explicit budget: the CLI default moved to 3600 per #506 lockstep;
+        #  these scenarios still model the 1800s wall)
         assert (
             main(
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -466,6 +469,7 @@ class TestDenseCohortCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -536,6 +540,7 @@ class TestDenseCohortCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -570,6 +575,7 @@ class TestDenseCohortCLI:
                     "k3-dispatch", "--workflow", wf,
                     "--candidate-key", "m01",
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -820,6 +826,7 @@ class TestBoundedConcurrencyDenseCohort:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -857,6 +864,7 @@ class TestBoundedConcurrencyDenseCohort:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -919,6 +927,7 @@ class TestConcurrentFailureIsolation:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -1042,6 +1051,7 @@ class TestPromoteLockSerialization:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -1223,6 +1233,7 @@ class TestDispatcherExceptionNoDeadlock:
                     [
                         "k3-dispatch", "--workflow", wf,
                         "--run-started-at-epoch", str(anchor),
+                        "--whole-run-budget-seconds", "1800",
                         "--json",
                     ],
                     app=app,

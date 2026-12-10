@@ -165,6 +165,7 @@ class TestWholeRunBudgetGuardCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -211,6 +212,7 @@ class TestWholeRunBudgetGuardCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -257,6 +259,7 @@ class TestWholeRunBudgetGuardCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor1),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -276,6 +279,7 @@ class TestWholeRunBudgetGuardCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor2),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -310,6 +314,7 @@ class TestWholeRunBudgetGuardCLI:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -460,6 +465,7 @@ class TestSpawnTimeoutClampedAtRealSpawn:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -633,6 +639,7 @@ class TestMidBatchBudgetStopResume:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor1),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
@@ -679,6 +686,7 @@ class TestMidBatchBudgetStopResume:
                 [
                     "k3-dispatch", "--workflow", wf,
                     "--run-started-at-epoch", str(anchor2),
+                    "--whole-run-budget-seconds", "1800",
                     "--json",
                 ],
                 app=app,
