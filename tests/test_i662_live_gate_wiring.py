@@ -11,6 +11,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -455,6 +457,7 @@ def _runner_args(tmp_path, *, ledger=False):
         "--db", str(tmp_path / "fb.db"), "--now", NOW,
         "--runs-dir", str(tmp_path / "runs"),
         "--observations", str(tmp_path / "obs.jsonl"),
+        "--no-llm",
     ]
     if ledger:
         args += ["--ledger", "--ledgers-db", str(tmp_path / "ledgers.db")]
@@ -561,3 +564,316 @@ def test_runner_conditions_reach_the_micro_decision(tmp_path, capsys):
     assert rows[0]["action"] == "abstain"
     triggered = rows[0]["triggered_conditions_json"]
     assert any(t.get("condition_id") == "c1" for t in triggered)
+
+
+# ---------------------------------------------------------------------------
+# LLM hook wiring (#662 commit 2)
+# ---------------------------------------------------------------------------
+
+
+from trader.football import live_gate_llm as lgllm  # noqa: E402
+from trader.config import load_config_from_text  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _plain_shell(monkeypatch):
+    """The real hook refuses agent-exec environments (#487); tests run
+    in whatever shell pytest inherited — pin the plain-shell view so
+    the wrapper tests exercise the subprocess path deterministically
+    (the guard itself is pinned explicitly in its own test)."""
+    monkeypatch.setenv("OPENCLAW_SHELL", "")
+
+
+def _fake_runner(reply_result=None, *, returncode=0, raw_stdout=None,
+                 raise_timeout=False, seen=None):
+    import subprocess as sp
+
+    def _run(cmd, **kwargs):
+        if seen is not None:
+            entry = {
+                "argv0": cmd[0],
+                "agent": cmd[cmd.index("--agent") + 1],
+                "session_key": cmd[cmd.index("--session-key") + 1],
+                "message": Path(
+                    cmd[cmd.index("--message-file") + 1]
+                ).read_text(encoding="utf-8"),
+                "json": "--json" in cmd,
+                "timeout": cmd[cmd.index("--timeout") + 1],
+            }
+            seen.append(entry)
+        if raise_timeout:
+            raise sp.TimeoutExpired(cmd=["openclaw"], timeout=1)
+        stdout = raw_stdout
+        if stdout is None:
+            stdout = json.dumps(
+                {
+                    "returncode": returncode,
+                    "sessionKey": "agent:polymarket-specialist:x",
+                    "resolvedProvider": "kimi",
+                    "resolvedModel": "kimi/kimi-for-coding",
+                    "fallbackUsed": False,
+                    "result": reply_result,
+                }
+            )
+        return sp.CompletedProcess(cmd, returncode, stdout, "")
+
+    return _run
+
+
+_LLM_PAYLOAD = {
+    "contract": {"action_domain": ["confirm", "downgrade", "abstain"]},
+    "delta": {
+        "fixture_id": "fx-eng-1-x",
+        "decision_at": NOW,
+        "data_gaps": [],
+    },
+    "t24_contingent": [],
+    "t2_revision": {"selected_best_ask": "0.58"},
+}
+
+
+def test_llm_prompt_carries_pit_and_first_class_signals():
+    prompt = lgllm.build_llm_prompt(_LLM_PAYLOAD)
+    assert "POINT-IN-TIME" in prompt
+    assert "Rotation scale" in prompt
+    assert "Park-the-bus" in prompt
+    assert "Key absences" in prompt
+    assert '"action"' in prompt  # the strict output contract
+    assert "fx-eng-1-x" in prompt  # payload rides verbatim
+
+
+def test_llm_session_key_is_attempt_scoped():
+    key = lgllm.session_key_for(_LLM_PAYLOAD)
+    assert key.startswith("agent:polymarket-specialist:live-gate:")
+    assert "fx-eng-1-x" in key
+    other = lgllm.session_key_for(
+        {**_LLM_PAYLOAD,
+         "delta": {**_LLM_PAYLOAD["delta"],
+                   "decision_at": "2026-12-10T19:55:00+00:00"}}
+    )
+    assert other != key  # every firing its own session
+
+
+def test_llm_decide_compliant_reply():
+    out = lgllm.openclaw_llm_decide(
+        _LLM_PAYLOAD,
+        runner=_fake_runner(
+            reply_result='{"action": "downgrade", "reason": "4 rotations", '
+            '"confidence_delta": -0.4, "data_gaps": []}'
+        ),
+        timeout_seconds=90,
+    )
+    assert out["action"] == "downgrade"
+    assert out["confidence_delta"] == -0.4
+
+
+def test_llm_decide_cli_shape_and_message_file():
+    seen = []
+    lgllm.openclaw_llm_decide(
+        _LLM_PAYLOAD,
+        runner=_fake_runner(
+            reply_result='{"action": "confirm", "reason": "clean", '
+            '"confidence_delta": 0, "data_gaps": []}',
+            seen=seen,
+        ),
+        timeout_seconds=90,
+    )
+    assert len(seen) == 1
+    entry = seen[0]
+    assert entry["agent"] == "polymarket-specialist"
+    assert entry["json"] is True
+    assert entry["timeout"] == "90"
+    assert "fx-eng-1-x" in entry["message"]
+    assert "POINT-IN-TIME" in entry["message"]
+
+
+def test_llm_decide_fenced_and_prose_replies():
+    fenced = (
+        'Here is my call:\n```json\n{"action": "confirm", '
+        '"reason": "ok", "confidence_delta": 0, "data_gaps": []}\n```'
+    )
+    out = lgllm.openclaw_llm_decide(
+        _LLM_PAYLOAD, runner=_fake_runner(reply_result=fenced)
+    )
+    assert out["action"] == "confirm"
+    prose = (
+        'The lineups show heavy rotation. Final answer: '
+        '{"action": "downgrade", "reason": "5 changes vs expected XI", '
+        '"confidence_delta": -0.5, "data_gaps": ["lineups_not_published"]}'
+    )
+    out = lgllm.openclaw_llm_decide(
+        _LLM_PAYLOAD, runner=_fake_runner(reply_result=prose)
+    )
+    assert out["action"] == "downgrade"
+    assert out["data_gaps"] == ["lineups_not_published"]
+
+
+def test_llm_decide_failure_modes_raise():
+    import pytest
+
+    with pytest.raises(lgllm.LiveGateLLMError):
+        lgllm.openclaw_llm_decide(
+            _LLM_PAYLOAD,
+            runner=_fake_runner(reply_result="no json at all here"),
+        )
+    with pytest.raises(lgllm.LiveGateLLMError):
+        lgllm.openclaw_llm_decide(
+            _LLM_PAYLOAD, runner=_fake_runner(returncode=2)
+        )
+    with pytest.raises(lgllm.LiveGateLLMError):
+        lgllm.openclaw_llm_decide(
+            _LLM_PAYLOAD, runner=_fake_runner(raise_timeout=True)
+        )
+    with pytest.raises(lgllm.LiveGateLLMError):
+        lgllm.openclaw_llm_decide(
+            _LLM_PAYLOAD, runner=_fake_runner(reply_result="")
+        )
+
+
+def test_llm_decide_agent_exec_guard(monkeypatch):
+    import pytest
+
+    monkeypatch.setenv("OPENCLAW_SHELL", "exec")
+    seen = []
+    with pytest.raises(lgllm.LiveGateLLMError):
+        lgllm.openclaw_llm_decide(
+            _LLM_PAYLOAD,
+            runner=_fake_runner(
+                reply_result='{"action": "confirm", "reason": "x", '
+                '"confidence_delta": 0, "data_gaps": []}'
+            ),
+        )
+    assert seen == []  # fail fast, no subprocess burned
+
+
+def test_llm_hook_exception_becomes_system_failure_abstain(tmp_path, capsys):
+    wh, fid = _seed_warehouse(tmp_path)
+    _seed_full_lanes(wh, fid)
+
+    def broken_hook(payload):
+        raise lgllm.LiveGateLLMError("llm call timed out after 120s")
+
+    summary = lgw.run_window(
+        wh, now=NOW, ledger_store=None, llm_decide=broken_hook,
+        runs_dir=None,
+    )
+    assert summary["abstain"] == 1
+    store_line = [
+        line
+        for line in capsys.readouterr().out.splitlines()
+        if line.startswith("live-gate-decision:")
+    ][0]
+    payload = json.loads(
+        store_line.split("live-gate-decision: ", 1)[1]
+    )
+    assert payload["action"] == "abstain"
+    assert "llm hook system failure" in payload["reason"]
+    assert payload["source"] == lg.LLM_HOOK_SOURCE
+
+
+def test_llm_gap_abstain_coerced_to_downgrade_through_wrapper():
+    """An LLM abstain without abstain_ground=system_failure is coerced
+    to a downgrade by the frozen iron rule (live_gate.py), and the real
+    wrapper's extraction feeds that path unchanged."""
+    reply = (
+        '{"action": "abstain", "reason": "lineups missing so I cannot '
+        'decide", "confidence_delta": -0.3, "data_gaps": '
+        '["lineups_not_published"]}'
+    )
+    extracted = lgllm.extract_decision_json(reply)
+    decision = lg.run_micro_decision(
+        _clean_delta(), llm_decide=lambda payload: extracted
+    )
+    assert decision.action == "downgrade"
+    assert "iron-rule coerced" in decision.reason
+    assert decision.source == lg.LLM_HOOK_SOURCE
+
+
+def _clean_delta(**overrides):
+    delta = {
+        "schema_version": 1,
+        "fixture_id": "fx-eng-1-x",
+        "competition_id": "eng.1",
+        "kickoff_at": KICKOFF,
+        "home": "Arsenal",
+        "away": "Everton",
+        "decision_at": NOW,
+        "baseline_at": "2026-12-09T20:20:00+00:00",
+        "baseline_source": "t24_decision",
+        "lineups": {"home_published": True, "away_published": True,
+                    "starters": {}, "formation": {}, "observed_at": NOW,
+                    "reason": None},
+        "lineups_baseline": {"home_published": None, "away_published": None,
+                             "starters": None, "formation": None,
+                             "observed_at": None, "reason": None},
+        "injuries": {"home_count": 0, "away_count": 0,
+                     "unattributed_count": 0, "records": [],
+                     "observed_at": NOW, "reason": None},
+        "injuries_baseline": {"home_count": 0, "away_count": 0,
+                              "unattributed_count": 0, "records": [],
+                              "observed_at": NOW, "reason": None},
+        "injuries_diff": {"added": [], "removed": [], "computable": True},
+        "weather": {"values": {}, "observed_at": NOW, "reason": None},
+        "weather_baseline": {"values": {}, "observed_at": NOW, "reason": None},
+        "weather_change": {"computable": True, "materially_worse": False},
+        "data_gaps": [],
+    }
+    delta.update(overrides)
+    return delta
+
+
+def test_llm_window_budget_falls_back_to_rule_engine(tmp_path):
+    wh, fid = _seed_warehouse(tmp_path)
+    _seed_full_lanes(wh, fid)
+    # second fixture in the same window (no binding — legacy mode)
+    wh.upsert_team("chelsea", "Chelsea", "england", now=NOW)
+    wh.upsert_team("leeds", "Leeds", "england", now=NOW)
+    fid2 = canonical_fixture_id(
+        "eng.1", "chelsea", "leeds", season="2026-2027", occurrence_key="league"
+    )
+    wh.upsert_fixture(
+        fid2, "eng.1", KICKOFF, "chelsea", "leeds",
+        provider="bigballs-data", provider_fixture_id="m1",
+        provider_observed_at=NOW, now=NOW,
+        season="2026-2027", occurrence_key="league",
+    )
+    _seed_full_lanes(wh, fid2)
+    _observe(
+        wh, fid2, "lineups", at="2026-12-10T19:20:00+00:00",
+        value={"home": _starters("Chelsea"), "away": _starters("Leeds")},
+    )
+
+    calls = []
+
+    def counting_hook(payload):
+        calls.append(payload["delta"]["fixture_id"])
+        return {
+            "action": "downgrade",
+            "reason": "budget test",
+            "confidence_delta": -0.2,
+            "data_gaps": [],
+        }
+
+    summary = lgw.run_window(
+        wh, now=NOW, ledger_store=None, llm_decide=counting_hook,
+        runs_dir=None, llm_max_calls=1,
+    )
+    assert summary["downgrade"] == 1  # the LLM-decided fixture
+    assert summary["confirm"] == 1  # the over-budget rule-engine fixture
+    assert len(calls) == 1  # the budget admitted exactly one LLM call
+    assert summary["llm_budget_fallbacks"] == 1
+    assert summary["llm_calls"] == 1
+
+
+def test_live_gate_config_section():
+    minimal = "[risk]\n[trading]\n[competitions]\ncodes = [\"eng.1\"]\n"
+    baseline = load_config_from_text(minimal)
+    assert baseline.live_gate.llm_enabled is False
+    assert baseline.live_gate.llm_max_calls_per_window == 4
+    enabled = load_config_from_text(
+        minimal
+        + "[live_gate]\nllm_enabled = true\nllm_max_calls_per_window = 6\n"
+    )
+    assert enabled.live_gate.llm_enabled is True
+    assert enabled.live_gate.llm_max_calls_per_window == 6
+    assert enabled.live_gate.llm_agent_id == "polymarket-specialist"

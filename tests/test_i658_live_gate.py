@@ -1000,6 +1000,7 @@ def test_runner_dry_run_writes_no_ledger(tmp_path, capsys):
             "--db", str(tmp_path / "fb.db"), "--now", NOW,
             "--runs-dir", str(runs),
             "--observations", str(tmp_path / "obs.jsonl"),
+            "--no-llm",
         ]
     )
     assert rc == 0
@@ -1018,6 +1019,7 @@ def test_runner_ledger_mode_records_shadow_rows(tmp_path, capsys):
         "--db", str(tmp_path / "fb.db"), "--now", NOW,
         "--runs-dir", str(runs),
         "--observations", str(tmp_path / "obs.jsonl"),
+        "--no-llm",
         "--ledger", "--ledgers-db", str(ledgers),
     ]
     assert lgw.main(args) == 0
@@ -1044,6 +1046,7 @@ def test_runner_pit_violation_yields_abstain_bundle(tmp_path, capsys):
             "--db", str(tmp_path / "fb.db"), "--now", NOW,
             "--runs-dir", str(runs),
             "--observations", str(tmp_path / "obs.jsonl"),
+            "--no-llm",
             "--ledger", "--ledgers-db", str(ledgers),
         ]
     )

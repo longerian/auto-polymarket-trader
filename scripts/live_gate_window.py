@@ -18,9 +18,11 @@ big-five ∪ {ucl}):
    fixture under ``runs/``. No recommending chain → a ``no-candidate``
    observation row is logged/appended and NO decision is fabricated.
 2. assemble the PIT delta vs the T-24 baseline.
-3. run the micro decision (phase-1 rule engine; the LLM hook wiring —
-   config-gated ``[live_gate] llm_enabled`` with a per-window call
-   budget as the cost guard — lands with #662's LLM commit).
+3. run the micro decision: the LLM hook when ``[live_gate]
+   llm_enabled`` (config-gated so the merged cron line activates it
+   without a crontab edit; per-window call budget as the cost guard,
+   over-budget fixtures fall back to the phase-1 rule engine), else
+   the rule engine.
 4. log the decision bundle as one JSON line; with ``--ledger`` also
    freeze it into the shadow ledger (``live_gate_ledger``).
 
@@ -322,6 +324,19 @@ def main(argv: list[str] | None = None) -> int:
         help="ledgers.db path when --ledger is given "
         "(default: data/strategy-v2/ledgers.db)",
     )
+    parser.add_argument(
+        "--config",
+        default="config.toml",
+        help="config.toml path for the [live_gate] LLM wiring",
+    )
+    parser.add_argument(
+        "--no-llm",
+        action="store_true",
+        help=(
+            "force the phase-1 rule engine even when [live_gate] "
+            "llm_enabled is true (rule-engine comparison runs, tests)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     now = (
@@ -362,6 +377,22 @@ def main(argv: list[str] | None = None) -> int:
 
     llm_decide = None
     llm_max_calls = None
+    if args.no_llm:
+        print("live-gate-window: llm disabled by --no-llm (rule engine)")
+    else:
+        try:
+            from trader.config import load_config
+            from trader.football.live_gate_llm import openclaw_llm_decide
+
+            live_gate_config = load_config(args.config).live_gate
+            if live_gate_config.llm_enabled:
+                llm_decide = openclaw_llm_decide
+                llm_max_calls = live_gate_config.llm_max_calls_per_window
+        except Exception as exc:  # noqa: BLE001 — config failure → rule engine
+            print(
+                f"live-gate-window: status=llm-unavailable (rule engine) {exc}"
+            )
+            llm_decide = None
 
     summary = run_window(
         warehouse,

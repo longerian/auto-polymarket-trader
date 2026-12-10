@@ -472,6 +472,28 @@ class V1SShadowConfig(BaseModel):
     domain_insight_injection: bool = False
 
 
+class LiveGateConfig(BaseModel):
+    """#658/#662: the T-40~T-30 live-gate window (shadow) wiring.
+
+    Config-gated (not a cron flag) so the merged production cron line
+    ``--ledger`` activates the LLM micro-decision exactly when this
+    code reaches the production checkout — no crontab edit at merge
+    time. The LLM hook is a MINUTE-LEVEL single call per fixture, not
+    the 17-minute research delegation; the per-window call budget is
+    the cost guard (over-budget fixtures fall back to the phase-1
+    rule engine — still a decision, never a skip).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    llm_enabled: bool = False
+    llm_timeout_seconds: PositiveInt = 120
+    llm_max_calls_per_window: PositiveInt = 4
+    #: OpenClaw agent id routing the call (the deployed specialist
+    #: profile carries the configured provider fallback chain).
+    llm_agent_id: NonEmptyString = "polymarket-specialist"
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -498,6 +520,11 @@ class AppConfig(BaseModel):
     #: experiment. DEFAULT OFF: flipping it is an explicit operator
     #: decision and the live prompt is byte-identical until then.
     domain_insight_injection: bool = False
+
+    #: #662 live-gate window wiring (shadow). Default OFF factory;
+    #: the repo ``config.toml`` ships it enabled so the merged cron
+    #: line activates the LLM micro-decision at merge.
+    live_gate: LiveGateConfig = Field(default_factory=LiveGateConfig)
 
     risk: RiskConfig
     trading: TradingConfig
