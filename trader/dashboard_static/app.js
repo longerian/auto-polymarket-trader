@@ -3547,6 +3547,37 @@ function lifecycleStageList(data) {
   return stages;
 }
 
+// #664: 该场临场终决（livegate 时点最终 attempt）——T-24 确认条件连线的判定侧
+function _finalShadowDecision(data) {
+  const rows = shadowRowsForPoint(data, 'livegate');
+  if (!rows.length) return null;
+  return rows.reduce((a, b) => (Number(b.attempt || 0) >= Number(a.attempt || 0) ? b : a));
+}
+
+// #664 连线：一条 T-24 确认条件 × 临场终决的判定结果。
+// 触发 = 终决 triggered_conditions 里出现同 condition_id；终决 confirm
+// 且未触发 = 条件经复核未违反；无终决 = 无临场判定（不下结论）。
+function _conditionVerdict(condition, finalShadow) {
+  if (!finalShadow) return { label: '无临场判定', state: 'unknown' };
+  const fired = (finalShadow.triggered_conditions || []).find(
+    (t) => t && t.condition_id === condition.condition_id,
+  );
+  if (fired) {
+    const abstained = fired.severity === 'abstain' || finalShadow.action === 'abstain';
+    return {
+      label: '触发 · ' + (fired.severity || finalShadow.action),
+      state: abstained ? 'stop' : 'review',
+    };
+  }
+  if (finalShadow.action === 'confirm') {
+    return { label: '终决确认（未见违反）', state: 'completed' };
+  }
+  return {
+    label: '终决 ' + (SHADOW_ACTION_LABEL[finalShadow.action] || finalShadow.action),
+    state: finalShadow.action === 'abstain' ? 'stop' : 'review',
+  };
+}
+
 // i603-v2: 执行节点并入 orders（paper/real 区分）
 function _executeState(data) {
   const executions = data.executions || [];
@@ -3578,8 +3609,19 @@ function _lifecycleStageState(data, stageKey) {
   switch (stageKey) {
     case 'scan':
       return { state: 'done', at: data.market && (data.market.starts_at ? null : null), detail: (data.market && data.market.event_id) || '—' };
-    case 't24':
-      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : (data.finalize_blockers && data.finalize_blockers.t24 ? { state: 'skipped', detail: (data.finalize_blockers.t24.blockers || []).slice(0, 2).join('; ') } : { state: 'skipped', detail: '无 T-24 研究落库记录' });
+    case 't24': {
+      if (!res.T24) {
+        return (data.finalize_blockers && data.finalize_blockers.t24)
+          ? { state: 'skipped', detail: (data.finalize_blockers.t24.blockers || []).slice(0, 2).join('; ') }
+          : { state: 'skipped', detail: '无 T-24 研究落库记录' };
+      }
+      const condCount = (data.confirmation_conditions || []).length;
+      return {
+        state: 'done',
+        at: res.T24.researched_at,
+        detail: _confidenceText(res.T24.confidence) + (condCount ? ' · ' + condCount + ' 项确认条件' : ''),
+      };
+    }
     case 't2':
       return res.T2 ? { state: 'done', at: res.T2.researched_at, detail: _confidenceText(res.T2.confidence) } : (res.T24 ? { state: 'skipped', detail: '无 T-2 复核记录' } : { state: 'none' });
     case 'livegate':
@@ -3668,6 +3710,29 @@ function _lifecycleStageDetails(data) {
       ];
       panels.push(mk(phase.toLowerCase(), phase + ' 研究评估全文', node('pre', { className: 'ledger-note', text: lines.join('\n') })));
     }
+  }
+  // #664: T-24 确认条件 × 临场终决判定连线（#658 契约字段）
+  if ((data.confirmation_conditions || []).length) {
+    const finalShadow = _finalShadowDecision(data);
+    panels.push(mk('t24-conditions', 'T-24 确认条件 × 临场终决连线', dataTable(
+      [
+        { label: '条件', key: 'cid' },
+        { label: '描述', key: 'desc' },
+        { label: '触发后果', key: 'sev' },
+        { label: '证据通道', key: 'evk' },
+        { label: '临场判定', key: 'verdict' },
+      ],
+      (data.confirmation_conditions || []).map((c) => {
+        const verdict = _conditionVerdict(c, finalShadow);
+        return {
+          cid: c.condition_id || '—',
+          desc: c.description || '—',
+          sev: c.severity === 'abstain' ? statusBadge('违反即弃权', 'stop') : statusBadge('违反即降级', 'review'),
+          evk: c.evidence_key || '—',
+          verdict: statusBadge(verdict.label, verdict.state),
+        };
+      }),
+      '确认条件连线表')));
   }
   // #664: 每个决策时点的 shadow 决策明细（含多 attempt 全量）
   for (const st of lifecycleStageList(data)) {

@@ -1061,6 +1061,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             evolution = []
         # i603-v2: 最近一次 T-24/T-2 finalize 的 per-candidate blockers（工作流级错误可见性）
         finalize_blockers = {}
+        # #664: 该市场最近一次 finalize 携带的 T-24 确认条件（#658 契约：
+        # condition_id / description / severity / evidence_key），供
+        # lifecycle T-24 详情与临场终决判定连线展示。
+        confirmation_conditions: list[dict[str, str]] | None = None
         try:
             for row in conn.execute(
                 "SELECT output_json FROM workflow_stage_attempts WHERE stage IN ('t24_finalized','t2_finalized') AND completed_at > '2026-11-01' ORDER BY completed_at DESC LIMIT 40",
@@ -1071,15 +1075,31 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     continue
                 plan = out.get("plan") or {}
                 for cand in plan.get("candidates") or []:
-                    if str(cand.get("market_id")) == market_id and cand.get("blockers"):
+                    if str(cand.get("market_id")) != market_id:
+                        continue
+                    if cand.get("blockers"):
                         finalize_blockers.setdefault("t24" if out.get("operation") == "finalize_t24" else "t2", {
                             "blockers": [str(b) for b in cand.get("blockers") or []],
                             "decision": cand.get("decision"),
                             "research_status": cand.get("research_status"),
                         })
+                    if confirmation_conditions is None:
+                        raw_conditions = cand.get("confirmation_conditions")
+                        if isinstance(raw_conditions, list) and raw_conditions:
+                            confirmation_conditions = [
+                                {
+                                    "condition_id": str(c.get("condition_id") or ""),
+                                    "description": str(c.get("description") or ""),
+                                    "severity": str(c.get("severity") or "downgrade"),
+                                    "evidence_key": str(c.get("evidence_key") or ""),
+                                }
+                                for c in raw_conditions
+                                if isinstance(c, dict)
+                            ]
         except _sq.Error:
             finalize_blockers = {}
         payload["finalize_blockers"] = finalize_blockers
+        payload["confirmation_conditions"] = confirmation_conditions or []
         # #664: generic shadow-experiment decisions bound to this
         # market — the lifecycle decision-point slot(s) render from
         # this data (every experiment's decision_point discovered from

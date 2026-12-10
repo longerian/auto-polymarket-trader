@@ -506,3 +506,126 @@ def test_lifecycle_extra_decision_point_renders_its_own_node() -> None:
     )
     assert result["extra"]["state"] == "review"
     assert result["livegate"] == "done"
+
+
+# ---------------------------------------------------------------------------
+# confirmation_conditions display + livegate linkage (#664 deliverable 4)
+# ---------------------------------------------------------------------------
+
+
+CONDITIONS = [
+    {
+        "condition_id": "cond-starter-out",
+        "description": "主队核心前锋不在首发",
+        "severity": "downgrade",
+        "evidence_key": "lineups",
+    },
+    {
+        "condition_id": "cond-keeper-out",
+        "description": "主力门将伤缺",
+        "severity": "abstain",
+        "evidence_key": "injuries",
+    },
+]
+
+
+def _seed_t24_finalize(trader_db: Path, market_id: str) -> None:
+    """A t24_finalized stage attempt whose plan candidate carries the
+    #658 confirmation conditions (the shape daily finalize persists)."""
+    storage = Storage.open(trader_db)
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO workflow_runs(
+                id, source, status, stage, daily_run_id, run_dir,
+                pending_action, consecutive_failures, last_error,
+                created_at, updated_at
+            ) VALUES (
+                'wf-664', 'interactive', 'waiting', 'awaiting_t2_window',
+                'run-664', 'runs/run-664', 'none', 0, NULL,
+                '2026-12-10T08:00:00Z', '2026-12-10T08:30:00Z'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO workflow_stage_attempts(
+                workflow_id, stage, attempt, input_fingerprint, status,
+                started_at, completed_at, output_json
+            ) VALUES (
+                'wf-664', 't24_finalized', 1, 'fp-664', 'completed',
+                '2026-12-10T08:00:00Z', '2026-12-10T08:20:00Z', ?
+            )
+            """,
+            (
+                json.dumps(
+                    {
+                        "operation": "finalize_t24",
+                        "plan": {
+                            "candidates": [
+                                {
+                                    "market_id": market_id,
+                                    "decision": "watch",
+                                    "blockers": [],
+                                    "confirmation_conditions": CONDITIONS,
+                                }
+                            ]
+                        },
+                    }
+                ),
+            ),
+        )
+    storage.close()
+
+
+def test_lifecycle_payload_exposes_confirmation_conditions(
+    tmp_path: Path,
+) -> None:
+    trader_db = _trader_db(tmp_path)
+    _seed_t24_finalize(trader_db, "market-664")
+    ledgers = tmp_path / "ledgers.db"
+    LedgerStore(ledgers).conn.close()
+    with _running(trader_db, ledgers) as server:
+        status, payload = _get(server, "/api/match-lifecycle/market-664")
+        assert status == 200
+        assert payload["confirmation_conditions"] == CONDITIONS
+
+
+def test_lifecycle_conditions_absent_by_default(tmp_path: Path) -> None:
+    trader_db = _trader_db(tmp_path)
+    with _running(trader_db, None) as server:
+        _, payload = _get(server, "/api/match-lifecycle/market-664")
+        assert payload["confirmation_conditions"] == []
+
+
+def test_condition_verdict_linkage_pure_logic() -> None:
+    expression = (
+        "(() => {"
+        "const cond = { condition_id: 'c1', severity: 'downgrade' };"
+        "const fired = { action: 'downgrade', triggered_conditions: "
+        "[{ condition_id: 'c1', severity: 'downgrade' }] };"
+        "const abstainFired = { action: 'abstain', triggered_conditions: "
+        "[{ condition_id: 'c1', severity: 'abstain' }] };"
+        "const confirmed = { action: 'confirm', triggered_conditions: [] };"
+        "const downgradedOther = { action: 'downgrade', "
+        "triggered_conditions: [{ condition_id: 'other' }] };"
+        "return {"
+        "none: _conditionVerdict(cond, null),"
+        "fired: _conditionVerdict(cond, fired),"
+        "abstain: _conditionVerdict(cond, abstainFired),"
+        "clear: _conditionVerdict(cond, confirmed),"
+        "other: _conditionVerdict(cond, downgradedOther),"
+        "t24Detail: _lifecycleStageState({ research: { T24: { researched_at: 't', confidence: 'medium' } }, confirmation_conditions: [1, 2] }, 't24'),"
+        "}; })()"
+    )
+    result = _run_lifecycle_js(expression)
+    assert result["none"] == {"label": "无临场判定", "state": "unknown"}
+    assert result["fired"]["state"] == "review"
+    assert "触发" in result["fired"]["label"]
+    assert result["abstain"]["state"] == "stop"
+    assert result["clear"] == {
+        "label": "终决确认（未见违反）",
+        "state": "completed",
+    }
+    assert result["other"]["state"] == "review"
+    assert "2 项确认条件" in result["t24Detail"]["detail"]
