@@ -841,168 +841,10 @@ def test_lineups_window_selects_ucl_fixture(tmp_path):
     assert fid in ids
 
 
-def _seed_bound_runs(
-    tmp_path,
-    *,
-    kickoff=KICKOFF,
-    decision="recommend",
-    t2="bound",
-    conditions=(),
-):
-    """#662: a minimal runs/ tree binding the seeded Arsenal fixture to
-    a recommending T-24 plan (+ bound T-2 attempt unless t2 is
-    "no_attempts" / "no_recommendation")."""
-    runs = tmp_path / "runs"
-    run_dir = runs / "20261209T203000Z"
-    (run_dir / "research").mkdir(parents=True)
-    candidate = {
-        "candidate_key": "m001",
-        "market_id": "74001",
-        "event_id": "1480001",
-        "question": "Arsenal vs. Everton",
-        "competition": "epl",
-        "home_team": "Arsenal",
-        "away_team": "Everton",
-        "kickoff_utc": kickoff,
-        "kickoff_beijing": kickoff,
-        "rules": "90-minute result only",
-        "rules_verified": True,
-        "quotes": [
-            {
-                "outcome": "home",
-                "yes_token_id": "tok-home",
-                "no_token_id": "tok-no",
-                "best_bid": "0.52",
-                "best_ask": "0.55",
-                "no_bid": "0.45",
-                "no_ask": "0.48",
-                "yes_spread": "0.03",
-                "no_spread": "0.03",
-                "min_order_size": "5",
-                "tick_size": "0.01",
-            }
-        ],
-    }
-    (run_dir / "candidates.json").write_text(
-        json.dumps(
-            {
-                "run_id": run_dir.name,
-                "created_at": "2026-12-09T20:00:00+00:00",
-                "horizon_hours": 48,
-                "candidates": [candidate],
-            }
-        )
-    )
-    strategy = {
-        "strategy_id": "daily-20261209T203000Z-m001-1_1_1-conservative",
-        "strategy_key": "football_1x2_bounded_loss",
-        "strategy_version": "1.1.1",
-        "lifecycle": "live",
-        "mode": "conservative",
-        "ready": True,
-        "covered_outcomes": ["home"],
-        "excluded_outcome": None,
-        "token_id": "tok-home",
-        "limit_price": "0.55",
-        "current_ask": "0.55",
-        "blockers": [],
-    }
-    plan_entry = {
-        "candidate_key": "m001",
-        "market_id": "74001",
-        "match": "Arsenal vs Everton",
-        "research_status": "accepted",
-        "research": None,
-        "decision": decision,
-        "blockers": [],
-        "strategies": [strategy],
-        "recommended_strategy_id": strategy["strategy_id"],
-        "confirmation_conditions": [dict(c) for c in conditions],
-    }
-    (run_dir / "strategy-plan.json").write_text(
-        json.dumps(
-            {
-                "run_id": run_dir.name,
-                "created_at": "2026-12-09T20:30:00+00:00",
-                "preferred_mode": "conservative",
-                "candidates": [plan_entry],
-                "phase": "T24",
-            }
-        )
-    )
-    if t2 == "bound":
-        attempt = (
-            run_dir / "t2" / "m001" / "lineages" / ("f" * 64)
-            / "attempts" / ("0" * 64)
-        )
-        attempt.mkdir(parents=True)
-        t2_strategy = {
-            **strategy,
-            "strategy_id": (
-                "daily-20261209T203000Z-m001-t2-000000000000-1_1_1-conservative"
-            ),
-            "current_ask": "0.58",
-            "limit_price": "0.58",
-        }
-        (attempt / "strategy-plan.json").write_text(
-            json.dumps(
-                {
-                    "run_id": run_dir.name,
-                    "created_at": "2026-12-10T18:30:00+00:00",
-                    "preferred_mode": "conservative",
-                    "candidates": [
-                        {**plan_entry, "strategies": [t2_strategy],
-                         "recommended_strategy_id": t2_strategy["strategy_id"],
-                         "confirmation_conditions": []}
-                    ],
-                    "phase": "T2",
-                }
-            )
-        )
-    elif t2 == "no_recommendation":
-        attempt = (
-            run_dir / "t2" / "m001" / "lineages" / ("f" * 64)
-            / "attempts" / ("0" * 64)
-        )
-        attempt.mkdir(parents=True)
-        (attempt / "strategy-plan.json").write_text(
-            json.dumps(
-                {
-                    "run_id": run_dir.name,
-                    "created_at": "2026-12-10T18:30:00+00:00",
-                    "preferred_mode": "conservative",
-                    "candidates": [
-                        {
-                            "candidate_key": "m001",
-                            "market_id": "74001",
-                            "match": "Arsenal vs Everton",
-                            "research_status": "accepted",
-                            "research": None,
-                            "decision": "no_trade",
-                            "blockers": ["price moved away"],
-                            "strategies": [],
-                            "recommended_strategy_id": None,
-                        }
-                    ],
-                    "phase": "T2",
-                }
-            )
-        )
-    return runs
-
-
 def test_runner_dry_run_writes_no_ledger(tmp_path, capsys):
     wh, fid = _seed_warehouse(tmp_path)
     _seed_full_lanes(wh, fid)
-    runs = _seed_bound_runs(tmp_path)
-    rc = lgw.main(
-        [
-            "--db", str(tmp_path / "fb.db"), "--now", NOW,
-            "--runs-dir", str(runs),
-            "--observations", str(tmp_path / "obs.jsonl"),
-            "--no-llm",
-        ]
-    )
+    rc = lgw.main(["--db", str(tmp_path / "fb.db"), "--now", NOW])
     assert rc == 0
     out = capsys.readouterr().out
     assert "mode=shadow-dry-run" in out
@@ -1013,13 +855,9 @@ def test_runner_dry_run_writes_no_ledger(tmp_path, capsys):
 def test_runner_ledger_mode_records_shadow_rows(tmp_path, capsys):
     wh, fid = _seed_warehouse(tmp_path)
     _seed_full_lanes(wh, fid)
-    runs = _seed_bound_runs(tmp_path)
     ledgers = tmp_path / "ledgers.db"
     args = [
         "--db", str(tmp_path / "fb.db"), "--now", NOW,
-        "--runs-dir", str(runs),
-        "--observations", str(tmp_path / "obs.jsonl"),
-        "--no-llm",
         "--ledger", "--ledgers-db", str(ledgers),
     ]
     assert lgw.main(args) == 0
@@ -1027,8 +865,6 @@ def test_runner_ledger_mode_records_shadow_rows(tmp_path, capsys):
     store = LedgerStore(ledgers)
     rows = store.live_gate_records(fixture_id=fid)
     assert len(rows) == 1
-    # #662: the row is bound to the main-arm market
-    assert rows[0]["market_id"] == "74001"
     # same tick rerun: idempotent
     lgw.main(args)
     assert len(store.live_gate_records(fixture_id=fid)) == 1
@@ -1037,16 +873,12 @@ def test_runner_ledger_mode_records_shadow_rows(tmp_path, capsys):
 def test_runner_pit_violation_yields_abstain_bundle(tmp_path, capsys):
     wh, fid = _seed_warehouse(tmp_path)
     _seed_full_lanes(wh, fid)
-    runs = _seed_bound_runs(tmp_path)
     _observe(wh, fid, "weather", at=NOW, value={"temperature_2m": 9.0},
              provider="open-meteo")
     ledgers = tmp_path / "ledgers.db"
     rc = lgw.main(
         [
             "--db", str(tmp_path / "fb.db"), "--now", NOW,
-            "--runs-dir", str(runs),
-            "--observations", str(tmp_path / "obs.jsonl"),
-            "--no-llm",
             "--ledger", "--ledgers-db", str(ledgers),
         ]
     )
