@@ -1,0 +1,87 @@
+{
+  "market_id": "7424899",
+  "market": "Tottenham Hotspur FC vs. Arsenal FC (EPL MW14, 2026-12-06)",
+  "settlement": {
+    "winning_outcome": "draw",
+    "score": "1-1",
+    "resolved_at": "2026-12-06T18:37:14Z",
+    "source": "gamma"
+  },
+  "decision_snapshot": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/m010.json",
+    "decision_cutoff_at": "2026-12-06T01:12:12.788422Z",
+    "forecast_probabilities": {
+      "home": 0.22,
+      "draw": 0.27,
+      "away": 0.51
+    },
+    "confidence": "medium"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Arsenal's 1-1 draw at Tottenham was their fifth consecutive draw in all competitions; they arrived at the derby on a four-match drawing run and without a win in a month, and the equaliser only came in the 74th minute from a Gabriel header off a Declan Rice free-kick.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13619707/spurs-1-1-arsenal-gabriels-header-cancels-out-mohammed-kudus-stunner-in-north-london-derby-draw",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T18:32:00Z",
+      "reliability_note": "Major UK broadcaster full-time match report with detailed incident timeline; high reliability for result, scorers and the five-straight-draws framing. Publication timestamp from page (6 Dec 2026 18:32 UK).",
+      "observed_match_fact": "draw 1-1; Kudus 37' (assist Robertson), Gabriel 74' (Rice free-kick); Arsenal's fifth straight draw in all competitions"
+    },
+    {
+      "post_match_claim": "Tottenham out-created Arsenal (xG 1.81 vs 0.95, 13 shots vs 10) with a compact counter-attacking display under De Zerbi, whose side has only one defeat in its last nine matches; Pedro Porro hit both post and crossbar in the closing stages, so the draw sat within fine margins of a Spurs win.",
+      "post_match_source_url": "https://www.espn.com/football/report?gameId=401879209",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "ESPN game analysis with Sofascore-sourced xG and shot data; corroborated identically by 90minWaffle match-data page (1.81-0.95) and Sky Sports. Publication timestamp approximate (page dated 6 Dec 2026; exact time not exposed, set conservatively post-full-time).",
+      "observed_match_fact": "xG 1.81-0.95 to Spurs; 13 shots v 10; Porro post + crossbar; Spurs one defeat in last nine"
+    },
+    {
+      "post_match_claim": "Mohammed Kudus put Tottenham ahead on 37 minutes with an acrobatic sideways volley from an Andy Robertson cross, ending Arsenal's run of derby wins; Rice called it a 'wow' goal and admitted 'having five draws in a row is a weird feeling' for a team used to winning.",
+      "post_match_source_url": "https://apnews.com/article/premier-league-arsenal-tottenham-newcastle-sunderland-fulham-8fe47e58e158db60e7440f370fc8a226",
+      "post_match_source_name": "AP News",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T20:00:00Z",
+      "reliability_note": "Wire-service match report with direct player quotes; high reliability. Publication timestamp approximate (page dated 6 Dec 2026; exact time not exposed).",
+      "observed_match_fact": "Kudus 37' opener from Robertson cross; Rice quotes confirming Arsenal's drawing malaise"
+    },
+    {
+      "post_match_claim": "Tottenham head coach Roberto De Zerbi said after the 1-1 draw: 'I'm disappointed just for the result, because I think we played very well against Arsenal, and we created more chances to score' — Spurs matched the champions rather than being blown away as the H2H record suggested.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13619707/spurs-1-1-arsenal-gabriels-header-cancels-out-mohammed-kudus-stunner-in-north-london-derby-draw",
+      "post_match_source_name": "Sky Sports (De Zerbi post-match presser quotes)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-06T18:32:00Z",
+      "reliability_note": "De Zerbi quotes delivered to Sky Sports post-match and reported in the same full-time report; Arteta's counterpart quotes ('Since August 7... we lost one game') also carried. High reliability.",
+      "observed_match_fact": "Spurs created the better chances per their own coach; game state was competitive, not an Arsenal cruise"
+    },
+    {
+      "post_match_claim": "Independent match-data models had Arsenal as most likely winners (54%) pre-match and were beaten by the draw, while pre-match previews showed Arsenal entering with three straight league draws (Dortmund 1-1, Man City 2-2, Brentford 1-1) and an away form string of five draws in 10 on the road.",
+      "post_match_source_url": "https://90minwaffle.co.uk/analysis/match/tottenham-hotspur-v-arsenal-2026-12-06",
+      "post_match_source_name": "90minWaffle (structured match data)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T23:00:00Z",
+      "reliability_note": "Automated structured match-data page with model probability and full stats; corroborates the away-side drawing tendency also stated in the easyodds pre-match preview. Publication timestamp approximate (page dated 6 Dec 2026).",
+      "observed_match_fact": "model 54% Arsenal missed; Arsenal road form 5W-4D-1L in 10 away; pre-derby form D-D-D"
+    }
+  ],
+  "attribution_class": "research_gap",
+  "attribution_rationale": "The research artifact's top ranking was away 0.51, anchored on Arsenal's table lead (30/13), four straight derby wins and H2H dominance. But the single most predictive pre-match signal for a draw — Arsenal's ongoing drawing run (three consecutive league draws and four in all competitions entering the derby, winless for a month) — is entirely absent from the artifact's evidence[] and limitations[]; the artifact even asserted Arsenal's away record as 'strong (4W-1D-1L)' without flagging the current streak. This signal was widely published pre-cutoff (easyodds preview, Sofascore news, All Football preview, Arsenal's own official preview of 5 Dec 2026) and materialized exactly: the 1-1 result was Arsenal's fifth consecutive draw, with the equaliser only arriving via a set-piece on 74'. Secondary contributors were within the artifact's own documented risk envelope (derby variance limitation, Saka/Zubimendi absences, Spurs near-full-strength attack), and the woodwork twice for Porro kept a Spurs win live — but the core miss is that the model's draw probability (0.27) was too low because a material, knowable, pre-cutoff form signal (Arsenal's inability to win recent matches, including against mid-table Brentford) was never retrieved.",
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Arsenal's 1-1 draw at Tottenham was their fifth consecutive draw in all competitions; they arrived at the derby on a four-match drawing run and without a win in a month, and the equaliser only came in the 74th minute from a Gabriel header off a Declan Rice free-kick.",
+      "pre_match_source_url": "https://easyodds.com/tottenham-vs-arsenal-betting-odds-tips-predictions-preview-6th-december-2026",
+      "pre_match_published_at": "2026-12-05T12:00:00+00:00",
+      "decision_cutoff_at": "2026-12-06T01:12:12.788422Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "runs/20261205T124527Z/research/m010.json evidence[0] (Wikipedia 2026-27 Arsenal F.C. season, 2026-12-04T13:58:06Z) — season table position was quoted, but Arsenal's recent match-by-match form (D-D-D-D entering the derby) was never retrieved; no evidence item in m010.json covers either side's last-5 form string. Note: pre-match page is dated for the 6 Dec 2026 fixture (pre-match preview); publication timestamp conservatively set to 2026-12-05T12:00:00+00:00 (mid-day before cutoff) because the page exposes only the fixture date, not an exact publish time."
+    }
+  ],
+  "three_questions": {
+    "why_match_differed": "Arsenal arrived not as the rampaging leaders of the H2H narrative but as a team that had drawn four in a row (Newcastle, Dortmund, Man City, Brentford) and hadn't won in a month. That attacking bluntness showed: 0.95 xG, an equaliser only from a Rice free-kick headed in by Gabriel on 74', and a fifth straight draw. Meanwhile Spurs, near full strength in attack as the artifact itself noted, generated 1.81 xG, led through a Kudus acrobatic volley on 37', and hit post and crossbar through Porro — the compact counter-attacking derby performance the artifact's contrary_case half-anticipated.",
+    "knowable_at_decision_time": "Yes, materially. Arsenal's drawing streak was public pre-cutoff: the easyodds preview ('three draws from their previous three matches without winning'), Sofascore news ('their last four games have all ended in draws'), All Football's preview and Arsenal's own official 5 Dec preview all carried it. None of these were retrieved; the artifact treated Arsenal's away record as strong (4W-1D-1L) without the recent-form overlay. Lineup specifics (Saliba benched for Konsa) were not confirmed pre-cutoff and remain observation-only.",
+    "why_not_exploited": "The artifact's away 0.51 was built from table position, H2H and relative injury severity — all static aggregates — and its research never pulled either side's last-5 form string, so the draw signal never had a path into the probabilities. The 0.27 draw was a derby-variance prior, not a form-driven estimate. A research-stage form-retrieval step (recent results for both teams, not just tables) would have surfaced the streak and lifted draw toward the 0.35-0.40 range implied by the five-draw run."
+  },
+  "run_id": "20261205T124527Z",
+  "candidate_key": "m010",
+  "generated_at": "2026-12-10T21:10:00+08:00"
+}

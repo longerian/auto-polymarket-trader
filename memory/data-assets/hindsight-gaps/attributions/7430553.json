@@ -1,0 +1,61 @@
+{
+  "market_id": "7430553",
+  "attribution_class": "match_variance",
+  "rationale": "Research ranked Atlético (home) at 0.55 on every structural signal (34 vs 27 pts, ~83 Elo gap, dominant long-run H2H), with the contrary case explicitly acknowledging a draw or narrow Betis win as a live scenario. The realized outcome — a 5-6 defeat in which Atlético led 2-0 and later 5-4, losing to a stoppage-time counter-attack goal at 90+9 — is an extreme tail event: La Liga's first 5-6 scoreline in 75 years (since Zaragoza–Espanyol 1951). No pre-match information gap changed the ranking: Betis's away quality and Atlético's fatigue/depleted attack were already priced into the 0.26 draw / 0.19 away tail. The loss came from a chaotic, disorganized eleven-goal shootout (Betis scored from nearly every chance created), not from any knowable structural signal. Probability mass on 'away' existed (0.19); the draw+narrow-loss scenario materialized in amplified form.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Betis beat Atlético 5-6 at the Riyadh Air Metropolitano: Atlético led 2-0 (Pubill 6', Giuliano Simeone 31'), Betis went 4-2 up (Isco 39', Ezzalzouli 46', Cucho Hernández ~50', Deossa ~54'), Atlético fought back to 5-4 (Baena 64', David 67', Grimaldo pen 81' after VAR retake), Parrott equalized 86' and Ezzalzouli won it at 90+9.",
+      "post_match_source_url": "https://www.europapress.es/deportes/estadisticas-deportivas/noticia-atletico-madrid-betis-resumen-goles-resultado-partido-hoy-20261206230714.html",
+      "post_match_source_name": "Europa Press (estadísticas deportivas)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-06T23:07:14Z",
+      "reliability_note": "Spanish national press agency; goal sequence cross-consistent with Mediotiempo and LaLiga highlights.",
+      "observed_match_fact": "Final score Atlético 5-6 Betis; Betis converted nearly every clear chance (6 goals from a modest chance count)."
+    },
+    {
+      "post_match_claim": "Simeone post-match: 'El desorden nos llevó a cometer errores... cada jugada de gol que [Betis] han tenido ha sido gol' — Atleti lost their defining organisation/calm; loss followed the 1-2 defeat at Barcelona, making it a second straight defeat.",
+      "post_match_source_url": "https://www.atleticodemadrid.com/videos/rueda-de-prensa-de-simeone-tras-el-atleti-getafe-2",
+      "post_match_source_name": "Club Atlético de Madrid (web oficial, rueda de prensa)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-06T23:00:00Z",
+      "reliability_note": "Official club site listing 'Simeone: \"Tenemos que seguir trabajando\"' published 6 Dec 23:00 CET-1; full presser transcript corroborated by Radio Marca / ElDesmarque via Football España.",
+      "observed_match_fact": "Atlético's collapse attributed by the coach to in-match disorganisation and Betis's clinical finishing, not to any pre-announced structural weakness."
+    },
+    {
+      "post_match_claim": "5-6 was the first such scoreline in La Liga in 75 years (since Real Zaragoza vs Espanyol in 1951); the winner came in the 99th minute of a wild match in which Atlético led twice.",
+      "post_match_source_url": "https://m.dongqiudi.com/en/news/356161",
+      "post_match_source_name": "All Football (Dongqiudi)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-07T00:30:00Z",
+      "reliability_note": "Aggregated report; 75-year scoreline rarity and 90+9/99' winner consistent with Europa Press goal timings.",
+      "observed_match_fact": "Outcome decided by a stoppage-time (90+9) goal after three lead changes — definitionally extreme match variance."
+    },
+    {
+      "post_match_claim": "Betis ratings: Ezzalzouli 8.45, Deossa 8.33, Jonathan David 8.65 top for Atlético; ElDesmarque called it the craziest Atlético match under Simeone; Betis have now won successive league games at the Metropolitano (0-1 on 8 Feb 2026, then 5-6).",
+      "post_match_source_url": "https://www.football-espana.net/2026/12/07/ezzalzouli-strikes-deep-in-stoppage-time-as-betis-win-11-goal-thriller-at-atletico",
+      "post_match_source_name": "Football España",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-12-07T08:00:00Z",
+      "reliability_note": "English-language Spain-focused outlet citing ElDesmarque, Goal and LaLiga; rating figures plausibly from WhoScored-style data.",
+      "observed_match_fact": "The match was an outlier on every dimension (11 goals, lead changes, stoppage-time winner); Betis's Metropolitano win streak was a minor pre-match-drownable signal, not a ranking changer."
+    },
+    {
+      "post_match_claim": "Pellegrini: 'I had not seen a match of this class for a long time' — Betis players (Isco, Cucho) echoed the extraordinary nature of the comeback win.",
+      "post_match_source_url": "https://www.marca.com/",
+      "post_match_source_name": "Marca (reactions de Pellegrini, Isco y Cucho)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T23:30:00Z",
+      "reliability_note": "Marca post-match reaction piece referenced via Betis fixture calendar; headline quote corroborated by multiple Spanish outlets.",
+      "observed_match_fact": "Both camps describe the match as a once-in-a-generation shootout, supporting match_variance over a systematic pre-match misjudgment."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "settlement": {
+    "winning_outcome": "away",
+    "resolved_at": "2026-12-06T22:19:50.116413Z",
+    "score": "5-6",
+    "source": "gamma"
+  },
+  "decision_cutoff_at": "2026-12-06T01:05:46.077819Z",
+  "research_artifact_ref": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/m015.json"
+}

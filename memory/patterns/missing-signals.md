@@ -53,3 +53,5 @@
 4. `源质量` 类条目应加入 source 排除意识（非权威域名的赛前面板类站点降权）
 5. `观察` 类条目待补验 pre_match_source_url + published_at <= decision_cutoff_at 后才可升级为 `未查`（必查）；无法证明的永久停留观察级
 6. occurrence_count ≥2 建议升级进 AUTO_TUNING_RULES 观察项（仍走 shadow/eval/人工审批，不直接进 live）
+
+| 2026-12-10 | 2026-12-10 | 1 | 2026-12-06 | EPL：德比前近 5 场状态串未查（Tottenham-Arsenal 案例） | Arsenal 德比前四连平（Newcastle、Dortmund 1-1、Man City 2-2、Brentford 1-1，一个月不胜）赛前预览已公开但 evidence[] 无任一方 last-5 form；1-1 成为第五连平（Gabriel 74' 头球扳平），Spurs 1.81 xG vs 0.95。research 仅引积分榜/历史交锋排 away 0.51 第一。与既有 last-5 form 缺口同场景 | https://easyodds.com/tottenham-vs-arsenal-betting-odds-tips-predictions-preview-6th-december-2026 （另有 Sofascore news、All Football、Arsenal.com 12-05 预览） | 2026-12-05T12:00:00Z（页面仅显 fixture date，保守取当日午间） | 2026-12-06T01:12:12.788422Z（T-2 artifact m010 researched_at） | k3 specialist 归因 data/hindsight-gaps/attributions/7424899.json（Sky Sports 战报+发布会、ESPN、AP） | 未查 |
