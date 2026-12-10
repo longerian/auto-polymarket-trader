@@ -61,12 +61,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from trader.football.timeutil import canonical_utc, to_utc  # noqa: E402
-from trader.ledgers import LedgerStore  # noqa: E402
-
-#: Shadow clock epoch (#662): counting starts at this PR's merge.
-#: Adjust here (or pass ``--epoch``) if the real merge date drifts —
-#: the epoch is a labeling boundary, never a data rewrite.
-SHADOW_CLOCK_EPOCH = "2026-12-11T00:00:00+00:00"
+from trader.ledgers import (  # noqa: E402
+    SHADOW_CLOCK_EPOCH,  # single source: trader/ledgers.py — also the
+    # ``--epoch`` default; shared with the #664 dashboard shadow view
+    LedgerStore,
+)
 
 DEFAULT_LEDGERS_DB = "data/strategy-v2/ledgers.db"
 DEFAULT_TRADER_DB = "data/trader.db"

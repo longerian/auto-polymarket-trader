@@ -56,6 +56,16 @@ from trader.storage import StorageConflictError  # noqa: F401 — re-export
 
 DEFAULT_LEDGERS_PATH = REPO_ROOT / "data" / "strategy-v2" / "ledgers.db"
 
+#: Shadow clock epoch (#662): counting the live-gate shadow ledger
+#: toward the n>=30 promotion gate starts at this instant (the #662
+#: merge). Single source of truth — the cron report
+#: (scripts/live_gate_shadow_report.py) and the dashboard shadow view
+#: (trader/dashboard_shadow.py) both import it; rows decided before the
+#: epoch are excluded from their cohorts and never deleted. Adjust here
+#: (or pass the report's ``--epoch``) if the real merge date drifts —
+#: the epoch is a labeling boundary, never a data rewrite.
+SHADOW_CLOCK_EPOCH = "2026-12-11T00:00:00+00:00"
+
 _ZERO = Decimal("0")
 _ONE = Decimal("1")
 OUTCOMES = ("home", "draw", "away")
