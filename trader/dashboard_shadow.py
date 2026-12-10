@@ -23,7 +23,11 @@ deterministic numbers live so the page never serves a stale file:
 
 - per share of the T-2 selection (USDC/share), never cash P&L;
 - ``abstain`` rows are excluded from P&L cohorts (system failure);
-- stake factor = clamp(1 + confidence_delta, 0, 1).
+- stake factor = clamp(1 + confidence_delta, 0, 1);
+- the same shadow-clock cut: final calls decided before
+  :data:`trader.ledgers.SHADOW_CLOCK_EPOCH` (single source, shared
+  with the cron report) never enter ``progress.n`` or the comparison
+  cohort — the report's ``pre_epoch`` rows.
 
 Read-only red line: the ledgers connection opens ``mode=ro`` with
 ``PRAGMA query_only = ON``; the trader connection is the dashboard's
@@ -40,6 +44,8 @@ from pathlib import Path
 from typing import Any
 
 from trader.dashboard_read import _timestamp
+from trader.football.timeutil import canonical_utc, to_utc
+from trader.ledgers import SHADOW_CLOCK_EPOCH
 
 #: Display normalization from the raw lineage prefix to the canonical
 #: experiment/decision-point key. "live" is the #658 lineage convention
@@ -80,6 +86,25 @@ def _stake_factor(action: str, confidence_delta: Any) -> Decimal:
     if factor > Decimal("1"):
         return Decimal("1")
     return factor
+
+
+#: Parsed shadow-clock boundary (single source:
+#: :data:`trader.ledgers.SHADOW_CLOCK_EPOCH`, shared with the cron
+#: report) — final calls decided before the epoch are the report's
+#: ``pre_epoch`` rows: visible in the display aggregates, never
+#: counted toward the promotion cohort.
+_SHADOW_EPOCH_AT = to_utc(canonical_utc(SHADOW_CLOCK_EPOCH))
+
+
+def _pre_epoch(decided_at: Any) -> bool:
+    """True when a final call predates the shadow-clock epoch. Missing
+    or unparseable instants fail closed (excluded, never counted)."""
+    if not decided_at:
+        return True
+    try:
+        return to_utc(canonical_utc(str(decided_at))) < _SHADOW_EPOCH_AT
+    except (TypeError, ValueError):
+        return True
 
 
 class ShadowDashboardStore:
@@ -275,6 +300,11 @@ class ShadowDashboardStore:
         settled = record.get("settled_outcome") or chosen.get(
             "winning_outcome"
         )
+        if not settled:
+            # not_settled (report caliber): neither the ledger settlement
+            # nor the T-2 winning outcome exists — excluded from every
+            # cohort (unreachable today; guards future silent drift)
+            return None
         entry: dict[str, Any] = {
             "t2_strategy_ids": [r["strategy_id"] for r in t2_rows],
             "t2_strategy_id": chosen["strategy_id"],
@@ -371,6 +401,11 @@ class ShadowDashboardStore:
                 block["final_by_action"].get(str(record["action"]), 0) + 1
             )
             block["fixtures_n"] += 1
+            if _pre_epoch(record.get("decided_at")):
+                # shadow clock (#662): pre-epoch final calls stay in the
+                # display aggregates above but never count toward
+                # progress.n / the comparison cohort (report pre_epoch)
+                continue
             t2 = t2_index.get(str(record.get("market_id") or ""))
             comparison = self._comparison_for(record, t2)
             if comparison and "incremental_per_share" in comparison:
@@ -482,7 +517,15 @@ def _key_matches(filter_value: str | None, record_key: str) -> bool:
     lineage prefix, so callers never need to know the alias table."""
     if filter_value is None:
         return True
-    return record_key in (filter_value, _unalias(filter_value))
+    # record_key arrives ALIASED, so the filter must be normalized
+    # through the alias table too (filter "live" -> records aliased to
+    # "livegate") — otherwise an aliased experiment ignores its own
+    # raw-prefix filter.
+    return record_key in (
+        filter_value,
+        _unalias(filter_value),
+        _KEY_ALIASES.get(filter_value, filter_value),
+    )
 
 
 def _json_list(raw: Any) -> list[Any]:

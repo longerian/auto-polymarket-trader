@@ -18,13 +18,15 @@ import threading
 from decimal import Decimal
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from trader.dashboard_server import create_dashboard_server
+from trader.dashboard_shadow import ShadowDashboardStore
 from trader.football import live_gate as lg
-from trader.ledgers import LedgerStore
+from trader.football.timeutil import to_utc
+from trader.ledgers import SHADOW_CLOCK_EPOCH, LedgerStore
 from trader.storage import Storage
 
 NOW = datetime(2026, 12, 10, 20, 0, tzinfo=UTC)
@@ -95,7 +97,7 @@ def _record(
     fixture_id: str,
     market_id: str,
     action: str,
-    decided_at: str = "2026-12-10T19:45:00+00:00",
+    decided_at: str = "2026-12-11T19:45:00+00:00",
     confidence_delta: str = "-0.25",
     settled_outcome: str | None = None,
 ) -> None:
@@ -215,7 +217,7 @@ def test_shadow_experiments_endpoint_with_data(tmp_path: Path) -> None:
     )
     _record(
         store, lineage_key="live:fx-664:2", attempt=2, fixture_id="fx-664",
-        market_id="market-664", action="confirm", decided_at="2026-12-10T19:50:00+00:00",
+        market_id="market-664", action="confirm", decided_at="2026-12-11T19:50:00+00:00",
         confidence_delta="0", settled_outcome="away",
     )
     store.conn.close()
@@ -304,6 +306,84 @@ def test_abstain_rows_never_enter_pnl_cohort(tmp_path: Path) -> None:
         assert "stake_factor" not in record["comparison"]
 
 
+def test_pre_epoch_final_rows_never_count_toward_progress(
+    tmp_path: Path,
+) -> None:
+    """Shadow clock (#662, single source ``trader.ledgers``): a final
+    call decided BEFORE the epoch stays in the display aggregates but
+    is excluded from progress.n and the comparison cohort (the cron
+    report's ``pre_epoch`` caliber). Test dates straddle the shared
+    epoch so the semantics hold whatever its value drifts to."""
+    epoch_at = to_utc(SHADOW_CLOCK_EPOCH)
+    trader_db = _trader_db(tmp_path)
+    ledgers = tmp_path / "ledgers.db"
+    store = LedgerStore(ledgers)
+    # two economically identical comparable finals, one on each side
+    _record(
+        store, lineage_key="live:fx-old:1", attempt=1, fixture_id="fx-old",
+        market_id="market-664", action="confirm", confidence_delta="0",
+        decided_at=(epoch_at - timedelta(hours=5)).isoformat(),
+        settled_outcome="away",
+    )
+    _record(
+        store, lineage_key="live:fx-new:1", attempt=1, fixture_id="fx-new",
+        market_id="market-664", action="confirm", confidence_delta="0",
+        decided_at=(epoch_at + timedelta(hours=5)).isoformat(),
+        settled_outcome="away",
+    )
+    store.conn.close()
+    with _running(trader_db, ledgers) as server:
+        _, payload = _get(server, "/api/shadow/experiments")
+        block = payload["experiments"][0]
+        # display aggregates see both fixtures…
+        assert block["fixtures_n"] == 2
+        assert block["final_by_action"]["confirm"] == 2
+        # …the promotion cohort counts only the post-epoch one
+        assert block["progress"]["n"] == 1
+        assert block["comparison"]["compared_n"] == 1
+        assert Decimal(block["comparison"]["incremental_sum"]) == Decimal(
+            "0.00"
+        )
+
+
+def test_not_settled_rows_join_no_cohort() -> None:
+    """not_settled guard (report caliber): when neither the ledger's
+    settled_outcome nor the T-2 winning_outcome exists, no comparison
+    object is produced at all. Unreachable through today's schema
+    (strategy_results.winning_outcome is NOT NULL) — this pins the
+    guard against future schema/join drift; settled by EITHER source
+    the same row still compares."""
+    store = object.__new__(ShadowDashboardStore)  # no DB needed
+    record = {
+        "market_id": "market-664",
+        "action": "confirm",
+        "confidence_delta": "0",
+        "settled_outcome": None,
+    }
+    t2_rows = [
+        {
+            "strategy_id": "strategy-664-t2",
+            "winning_outcome": None,
+            "decision_hit": False,
+            "return_per_share": "-0.40",
+            "execution_status": "not_executed",
+            "realized_pnl": None,
+            "covered_outcome": "home",
+        }
+    ]
+    assert store._comparison_for(record, t2_rows) is None
+    # either settlement source alone restores the comparison
+    record["settled_outcome"] = "away"
+    entry = store._comparison_for(record, t2_rows)
+    assert entry is not None
+    assert entry["incremental_per_share"] == "0.00"
+    record["settled_outcome"] = None
+    t2_rows[0]["winning_outcome"] = "away"
+    entry = store._comparison_for(record, t2_rows)
+    assert entry is not None
+    assert entry["settled_outcome"] == "away"
+
+
 # ---------------------------------------------------------------------------
 # generality: a second experiment needs zero registration
 # ---------------------------------------------------------------------------
@@ -351,6 +431,22 @@ def test_second_experiment_lineage_prefix_appears_automatically(
         assert second["fixtures_n"] == 2
         assert second["decision_point"] == SECOND_KEY
         assert second["arms"]["shadow"] == 2
+        # cohort aggregation is per-experiment and isolated: the second
+        # experiment's two comparable finals — and only its own — drive
+        # its progress.n / compared_n (fx-900 downgrade -0.25 on the
+        # -0.40/share miss -> +0.10; fx-901 confirm -> 0.00)
+        assert second["progress"]["n"] == 2
+        assert second["comparison"]["compared_n"] == 2
+        assert second["comparison"]["on_t2_miss"]["n"] == 2
+        assert Decimal(second["comparison"]["incremental_sum"]) == Decimal(
+            "0.10"
+        )
+        first = next(
+            b for b in payload["experiments"]
+            if b["experiment_key"] == "livegate"
+        )
+        assert first["progress"]["n"] == 1
+        assert first["comparison"]["compared_n"] == 1
 
         # experiment filter narrows to it
         _, filtered = _get(
@@ -366,6 +462,49 @@ def test_second_experiment_lineage_prefix_appears_automatically(
         assert fixture["found"] is True
         assert fixture["decisions"][0]["experiment_key"] == SECOND_KEY
         assert fixture["decisions"][0]["decision_point"] == SECOND_KEY
+
+
+def test_experiment_filter_accepts_raw_prefix_for_aliased_experiment(
+    tmp_path: Path,
+) -> None:
+    """The _rows filter contract: experiment / decision_point accept
+    EITHER the raw lineage prefix or the aliased canonical key. The
+    raw prefix ``live`` must select the records aliased to ``livegate``
+    (the aliased-form filter used to be the only one that worked)."""
+    trader_db = _trader_db(tmp_path)
+    ledgers = tmp_path / "ledgers.db"
+    store = LedgerStore(ledgers)
+    _record(
+        store, lineage_key="live:fx-664:1", attempt=1, fixture_id="fx-664",
+        market_id="market-664", action="confirm", confidence_delta="0",
+        settled_outcome="away",
+    )
+    _record(
+        store, lineage_key=f"{SECOND_KEY}:fx-900:1", attempt=1,
+        fixture_id="fx-900", market_id="market-664", action="downgrade",
+        confidence_delta="-0.25", settled_outcome="away",
+    )
+    store.conn.close()
+    with _running(trader_db, ledgers) as server:
+        # raw lineage-prefix form narrows to the aliased experiment
+        _, raw = _get(server, "/api/shadow/experiments?experiment=live")
+        assert [b["experiment_key"] for b in raw["experiments"]] == [
+            "livegate"
+        ]
+        assert raw["total"] == 1
+        # canonical aliased form narrows identically
+        _, aliased = _get(
+            server, "/api/shadow/experiments?experiment=livegate"
+        )
+        assert [b["experiment_key"] for b in aliased["experiments"]] == [
+            "livegate"
+        ]
+        assert aliased["total"] == 1
+        # the same either-form contract holds for decision_point
+        _, by_point = _get(
+            server, "/api/shadow/experiments?decision_point=live"
+        )
+        assert by_point["total"] == 1
 
 
 # ---------------------------------------------------------------------------
