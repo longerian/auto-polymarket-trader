@@ -1,0 +1,14 @@
+Completed T-24 market-blind research for `m010` (AC Milan vs. Sunderland AFC, UEL, market `7487321`).
+
+**Deliverable:** Written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m010.json` (authoritative path untouched).
+
+**Forecast (90-min 1X2):**
+- **Home (AC Milan):** 0.60
+- **Draw:** 0.23
+- **Away (Sunderland):** 0.17
+- **Confidence:** `medium` | **Veto reasons:** none
+
+**Key findings:**
+- **Pro-Milan:** +202 Elo edge (1693.32 vs 1491.25), 8W-1D-1L domestic form vs Sunderland's 2W-2D-6L, San Siro home advantage, and seven Sunderland first-team absences (Xhaka, Le Fée, Diarra, Brobbey, Mundle, Ballard, Alderete).
+- **Contrary case (draw/away):** Milan sit 20th in the UEL league phase (6 pts from 5) vs Sunderland 13th (8 pts); Rabiot injured, Modrić expected rested, five further Milan players reported out, and confirmed rotation ahead of Napoli. Sunderland's low-block resilience (1-0 away win at Newcastle on Dec 6 despite absences) keeps draw/upset risk material.
+- **Compliance:** All 6 cited evidence items carry timezone-aware `published_at` timestamps prior to the `decision_at` cutoff (`2026-12-10T12:01:26Z`); unpublished lineups and unobserved snapshot injury fields are disclosed in `limitations`; no market price/odds data used or emitted.

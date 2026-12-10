@@ -1,0 +1,16 @@
+Task `20261209T120147Z-t24-v2-m012` completed. Staged market-blind ResearchAssessment v2 artifact written and verified via read-back at the exact staging path:
+
+- **Staging path**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m012.json`
+- **market_id**: `7487257` (Bayer 04 Leverkusen vs. Beşiktaş JK, UEL, kickoff `2026-12-10T20:00:00Z`)
+- **forecast_probabilities**: `{"home": 0.62, "draw": 0.21, "away": 0.17}` (sum = 1.00)
+- **confidence**: `medium`
+- **veto_reasons**: `[]`
+- **evidence**: 7 entries (snapshot + multi-source pre-cutoff reports, all with tz-aware `published_at <= researched_at`)
+
+**Key findings**:
+- **Home edge**: Leverkusen (snapshot Elo 1688.54; 7W-1D-2L last 10 Bundesliga, 4-game win streak) sit 4th in UEL on 12 pts with only 1 goal conceded in 5 league-phase matches (4 clean sheets), hosting at BayArena.
+- **Availability swing**: Beşiktaş (7th, 10 pts, 13 GF / 9 GA in UEL) are without lead striker Dušan Vlahović, RB Amir Murillo, and CB Emmanuel Agbadou. Leverkusen miss Robert Andrich (calf, out until new year) and Martin Terrier; Facundo Medina's suspension is single-sourced and flagged as unconfirmed.
+- **Contrary case**: Beşiktaş's high-output attack (13 UEL goals; recent 6-2, 4-2, 2-1 wins and 1-1 vs Galatasaray) can test Leverkusen's Andrich-less midfield pivot (Fernández/García) and 16-goals-conceded domestic defensive record.
+- **Limitations documented**: Snapshot away Elo/form and injury/lineup fields were null at `decision_at` (not zero-filled); official lineups unpublished at research time; cross-league calibration uncertainty. External retrieval stayed within the 8-round budget (6 successful searches; 2 `web_fetch` attempts blocked by network SSRF policy, not bypassed).
+
+No market prices/odds were queried, received, or emitted; the forbidden authoritative path was untouched.

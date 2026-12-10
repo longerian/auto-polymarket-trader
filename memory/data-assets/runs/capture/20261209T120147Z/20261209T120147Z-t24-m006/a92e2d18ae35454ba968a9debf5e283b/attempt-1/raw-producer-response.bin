@@ -1,0 +1,16 @@
+Completed T-24 market-blind research task `20261209T120147Z-t24-v2-m006` for `NK Celje vs. Olympiakós SFP` (`market_id: "7479299"`).
+
+**Deliverable (staged & read-back verified):**
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m006.json`
+- `forecast_probabilities`: `{"home": 0.35, "draw": 0.28, "away": 0.37}` (sum = 1.00)
+- `confidence`: `"low"`
+- `veto_reasons`: populated (missing PIT feature values + external retrieval outage)
+- Schema v2 compliant: non-empty `evidence[]` with timezone-aware `published_at <= decision_at`, `limitations`, non-empty `contrary_case` and `summary`; no `market_consistency`, `ranking`, or extra fields. Authoritative `forbidden_path` was never touched.
+
+**Material limitations / blockers encountered:**
+1. **Snapshot payload absent inline:** The envelope's `feature_snapshot` block contained identity metadata only (`fixture_id`, `decision_at`, `kickoff_at`, `payload_hash`, `schema_version`). Elo, `recent_form`, `injuries`, and `lineups` values were not delivered in the producer context; they are reported honestly as missing/null rather than inferred or zero-filled.
+2. **External retrieval unavailable (3 rounds used, within 8-round cap):**
+   - `web_search` (Brave) returned `provider_error` on all queries.
+   - `web_fetch` failed with `Blocked: resolves to private/internal/special-use IP address` on all attempted URLs (UEFA/Wikipedia/club sites).
+   - Consequently, probabilities are explicitly labeled as generic structural priors (home advantage vs. unverified historical club-stature prior), not evidence-backed team assessments.
+3. **Market-blind integrity preserved:** No prices, odds, quotes, or market rankings were accessed or inferred.

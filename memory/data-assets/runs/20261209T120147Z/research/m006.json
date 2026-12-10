@@ -1,0 +1,41 @@
+{
+  "market_id": "7479299",
+  "researched_at": "2026-12-10T12:04:41.876397Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "evidence": [
+    {
+      "claim": "Task-bound FootballFeatureSnapshotV1 reference (fixture_id fx-uel-2026-27-nk-celje-vs-olympiacos-league-phase, payload_hash sha256:ac2747226301766ba2c92eab227be8b388eb68f89b9cf1f4179ee22147ee461a) binds NK Celje vs Olympiakos SFP at decision_at 2026-12-10T12:01:26.151110+00:00 with kickoff 2026-12-10T17:45:00+00:00. The delivered feature_snapshot block contained identity metadata only; Elo, recent_form, injuries, and lineups values were not present in the producer context and are treated as unknown (null).",
+      "source_url": "urn:polymarket:football_feature_snapshot_v1:fx-uel-2026-27-nk-celje-vs-olympiacos-league-phase",
+      "source_name": "Delegation envelope input_refs (FootballFeatureSnapshotV1)",
+      "published_at": "2026-12-10T12:01:26.151110+00:00",
+      "supports": null,
+      "reliability_note": "Authoritative task input reference; feature values absent from the inline block, so no team-specific statistics were inferred, zero-filled, or fabricated."
+    },
+    {
+      "claim": "Pre-match external verification of 2026-27 form, standings, injuries, suspensions, and press-conference news was attempted but unavailable: web_search (Brave) returned provider_error on every query and web_fetch failed with a private/special-use IP resolution block on every attempted URL.",
+      "source_url": "urn:openclaw:tool_audit:20261209T120147Z-t24-v2-m006",
+      "source_name": "OpenClaw specialist tool execution audit",
+      "published_at": "2026-12-10T12:14:00Z",
+      "supports": null,
+      "reliability_note": "Direct record of retrieval failure during this task; explains the absence of external pre-match citations and caps confidence at low."
+    }
+  ],
+  "veto_reasons": [
+    "Missing verified point-in-time team features: the delivered FootballFeatureSnapshotV1 block carried metadata only, leaving Elo, recent form, injuries, and lineup status unknown at decision time.",
+    "External research channels failed (Brave web_search provider_error; web_fetch blocked by private-IP SSRF guard), so no independent pre-match reports could verify team state.",
+    "Forecast is prior-dominated rather than evidence-backed; confidence is low and the assessment should not authorize an automated trade."
+  ],
+  "limitations": [
+    "No Elo, recent-form, xG, injury, suspension, or lineup values were available in the inline feature_snapshot block; per contract they are reported honestly as missing/null rather than estimated.",
+    "Retrieval budget discipline: 3 external retrieval rounds were attempted and stopped once both Brave search and direct URL fetch were confirmed unavailable in this environment.",
+    "Probabilities (0.35 / 0.28 / 0.37) reflect generic football structural priors only: standard home advantage for NK Celje offset modestly against Olympiakos's broader historical European pedigree, with high uncertainty across all three outcomes.",
+    "Strict market-blind compliance: no market prices, quotes, odds, implied probabilities, or market rankings were received, accessed, or inferred."
+  ],
+  "contrary_case": "Because no 2026-27 form, squad, or injury data could be verified, the slight away lean is fragile: NK Celje enjoys home advantage in Slovenia and could enter with strong domestic/European momentum, a settled lineup, or a favorable matchup against a rotated or depleted Olympiakos side. Conversely, if Celje's current form is weak, Olympiacos's edge could be substantially larger than the prior suggests. A draw also remains a major live possibility (~28%). Any evidence-based update from confirmed lineups or team news could shift the distribution materially.",
+  "summary": "Low-confidence, prior-dominated 1X2 assessment for NK Celje vs Olympiakos SFP (UEL, kickoff 2026-12-10T17:45:00Z): home 0.35, draw 0.28, away 0.37. The bound FootballFeatureSnapshotV1 input arrived with identity metadata only (no feature values), and both web_search (Brave provider_error) and web_fetch (private-IP block) were unavailable, preventing verification of current form, injuries, or lineups. Confidence is explicitly low with veto_reasons recorded; no market data was seen or inferred."
+}

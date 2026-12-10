@@ -1,0 +1,133 @@
+{
+  "market_id": "7479306",
+  "researched_at": "2026-12-10T12:23:52.576740Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "contrary_case": "The case against a Rennes home win (0.45) is substantial, leaving a combined 0.55 probability on draw (0.27) or Dinamo Zagreb win (0.28). Rennes are missing first-choice goalkeeper Brice Samba (hip surgery), first-choice left-back Quentin Merlin, and midfielders Mahdi Camara and Henrick Do Marcolino, while Mousa Al-Tamari was left out of the 23-man European squad. Young academy goalkeeper Kilian Belazzoug is expected to start behind a backline that has conceded at least twice in each of Rennes' last four matches (1-2 vs Lille, 1-3 at N.E.C., 2-3 at Toulouse, 4-3 vs Brest). Rennes only just ended a six-match winless run under interim coach Sébastien Tambouret, whose long-term future remains unresolved with Walid Regragui still favored for the permanent job. Conversely, Jerko Leko's Dinamo Zagreb lead the Croatian HNL after a 7-0 rout of Osijek on December 6, have won three straight domestic away matches, and kept clean sheets in both Europa League away fixtures (0-0 at Hapoel Be'er Sheva and 2-0 at Sunderland). Dion Beljo (around 20 goals in all competitions this season) gives Dinamo an elite penalty-box threat against Rennes' depleted defense, and if doubtful captain Josip Misic and center-back Sergi Dominguez are fit enough to feature, the visitors have the midfield control and counter-attacking quality to take at least a point at Roazhon Park.",
+  "summary": "Market-blind 1X2 assessment for UEFA Europa League Matchday 6 at Roazhon Park (2026-12-10 17:45 UTC): Rennes 45%, Draw 27%, Dinamo Zagreb 28%. Rennes hold a moderate home edge backed by strong domestic home form (six Ligue 1 home wins in seven, including a 4-3 bounce-back derby win over Brest that ended a six-match winless run) and superior individual attacking quality in Ligue 1 (Esteban Lepaul, Boulaye Dia, Eliezer Mayenda, Valentin Rongier). However, the edge is tempered by four confirmed first-team absentees (GK Brice Samba, LB Quentin Merlin, Mahdi Camara, Henrick Do Marcolino), recent defensive fragility, and an unsettled interim coaching situation. Dinamo Zagreb arrive in excellent domestic form (top of HNL after a 7-0 win over Osijek) with prolific striker Dion Beljo and clean sheets in both UEL away games, though captain Josip Misic and CB Sergi Dominguez are minor-injury doubts expected to start on the bench. Both sides sit just inside the top-24 playoff cutoff (Dinamo 17th on 7 points, Rennes 22nd on 6 points) with identical 5-6 goal records in Europe, making a closely contested match with goals at both ends the most likely scenario.",
+  "veto_reasons": [],
+  "limitations": [
+    "The delegation envelope reported feature_snapshot_status 'build_failed:fixture_unresolved' and supplied no pre-built statistical snapshot or input_refs; assessment relies on live public sports reporting.",
+    "The runtime web_fetch tool was blocked for external hosts (network special-use IP restriction), so evidence was extracted from search-engine snippets and metadata from established outlets (L'Equipe, Ouest-France, UEFA, BBC, ESPN, Sportklub, Jutarnji.hr) rather than full-page text.",
+    "Official starting lineups are not yet released at research time (roughly five hours before kickoff); Dinamo's Josip Misic and Sergi Dominguez are reported as minor-injury doubts likely to be benched, and probable Rennes XIs vary slightly across French and English sources.",
+    "Strict market-blind protocol followed: no bookmaker odds, betting lines, or prediction-market prices were consulted, received, or used in forming the probability distribution."
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes interim coach Sebastien Tambouret confirmed four absentees for the Europa League Matchday 6 visit of Dinamo Zagreb: goalkeeper Brice Samba, left-back Quentin Merlin, Henrick Do Marcolino, and Mahdi Camara.",
+      "source_name": "L'Equipe",
+      "source_url": "https://www.lequipe.fr/Football/Actualites/Ligue-europa-quatre-absents-pour-rennes-contre-le-dinamo-zagreb/1749587",
+      "published_at": "2026-12-09T16:23:12+01:00",
+      "supports": "away",
+      "reliability_note": "High reliability; confirmed by the head coach at the pre-match press conference and corroborated by Ouest-France and Foot-National."
+    },
+    {
+      "claim": "Ouest-France's probable Rennes lineup (4-2-3-1) has young goalkeeper Kilian Belazzoug (#60) starting in place of the injured Samba, with Valentin Rongier captaining a depleted side.",
+      "source_name": "Ouest-France",
+      "source_url": "https://www.ouest-france.fr/sport/football/stade-rennais/stade-rennais-dinamo-zagreb-les-compositions-probables-et-les-absents-de-cette-affiche-de-ligue-europa-80d02dee-f3ec-11f1-9da8-b471bf7a4477",
+      "published_at": "2026-12-10T05:58:27+01:00",
+      "supports": "draw",
+      "reliability_note": "High reliability local beat reporting; probable lineup subject to final team selection."
+    },
+    {
+      "claim": "Tambouret named a 23-man Rennes squad without Jordanian forward Mousa Al-Tamari, while Issa Soumare returned to the group for the Dinamo Zagreb fixture.",
+      "source_name": "Ouest-France / MadeInFoot",
+      "source_url": "https://www.ouest-france.fr/sport/football/stade-rennais/stade-rennais-dinamo-zagreb-un-groupe-rennais-sans-moussa-al-tamari-en-ligue-europa-eb2d6748-f486-11f1-af69-3079f260c458",
+      "published_at": "2026-12-10T11:07:25+01:00",
+      "supports": null,
+      "reliability_note": "High reliability; based on the club's official matchday squad announcement."
+    },
+    {
+      "claim": "Rennes defeated Stade Brestois 4-3 in a chaotic Ligue 1 home derby on December 6 under interim coach Sebastien Tambouret, ending a six-match winless run across all competitions.",
+      "source_name": "Archysport",
+      "source_url": "https://www.archysport.com/2026/12/rennes-ends-winless-run-in-chaotic-4-3-derby-win-over-brest-tambouret-interim-for-zagreb-and-monaco-fixtures/",
+      "published_at": "2026-12-07T19:42:20Z",
+      "supports": "home",
+      "reliability_note": "Corroborated by ESPN match records showing a brace from Esteban Lepaul and goals from Mayenda and Nordin; conceding three at home also highlights defensive vulnerability."
+    },
+    {
+      "claim": "Before beating Brest, Rennes lost 3-2 away at Toulouse on November 29 in Tambouret's first match after Franck Haise's departure, prolonging their winless crisis to six games.",
+      "source_name": "Ouest-France",
+      "source_url": "https://www.ouest-france.fr/sport/football/ligue-1/direct/ligue-1-le-stade-rennais-paye-son-reveil-tardif-a-toulouse-et-prolonge-la-crise-964b578d-3935-43f5-ab3d-8067a0d93e3d",
+      "published_at": "2026-11-30T06:28:53+01:00",
+      "supports": "draw",
+      "reliability_note": "High reliability; illustrates recent defensive instability and late-game fightback under the interim coach."
+    },
+    {
+      "claim": "Rennes also lost 1-2 at home to Lille on November 8, showing that Roazhon Park is not impregnable against organized opposition.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/ckjwe539v682t",
+      "published_at": "2026-11-09T02:23:04Z",
+      "supports": "away",
+      "reliability_note": "High reliability official match result."
+    },
+    {
+      "claim": "Heading into Matchday 6, Dinamo Zagreb sit 17th in the Europa League league phase on 7 points while Rennes sit 22nd on 6 points, with both clubs inside the top-24 playoff places.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cw23jz2kvrkjt",
+      "published_at": "2026-12-10T06:19:22Z",
+      "supports": "draw",
+      "reliability_note": "High reliability; confirms a one-point gap and high stakes for both sides to secure knockout-phase qualification."
+    },
+    {
+      "claim": "Rennes lost 3-1 away to N.E.C. Nijmegen in their Europa League Matchday 5 fixture on November 26, leaving them with one win, three draws and one loss in the league phase.",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050145--n-e-c-vs-rennes/",
+      "published_at": "2026-11-27T23:38:04Z",
+      "supports": "away",
+      "reliability_note": "Primary governing-body source; confirms Rennes' European struggles away from home."
+    },
+    {
+      "claim": "Dinamo Zagreb beat Sunderland 2-0 away at the Stadium of Light on November 5 in Europa League Matchday 4, with Luka Stojkovic and Dion Beljo scoring.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cr78pyje5052t",
+      "published_at": "2026-11-05T22:07:00Z",
+      "supports": "away",
+      "reliability_note": "High reliability; demonstrates Dinamo's ability to win away against English opposition."
+    },
+    {
+      "claim": "Dinamo Zagreb lost 0-2 at home to Bayer Leverkusen in Europa League Matchday 5 on November 26, their second defeat in five league-phase matches.",
+      "source_name": "VAVEL",
+      "source_url": "https://www.vavel.com/en/football/2026/11/26/1280847-dinamo-zagreb-vs-bayer-leverkusen-live-latest-score-goals-and-europa-league-updates.html",
+      "published_at": "2026-11-26T19:50:01Z",
+      "supports": "home",
+      "reliability_note": "Consistent with ESPN and UEFA records; Dinamo have kept clean sheets in both UEL away matches (0-0 Hapoel Be'er Sheva, 2-0 Sunderland)."
+    },
+    {
+      "claim": "Dinamo Zagreb thrashed ten-man Osijek 7-0 at Maksimir on December 6, moving two points clear at the top of the Croatian HNL.",
+      "source_name": "Nacionale",
+      "source_url": "https://www.nacionale.com/en/articles/dinamo-osijek-7-0-dinamo-zagreb-top-of-hnl-beljo-topic-heister-red-card",
+      "published_at": "2026-12-07T01:24:27Z",
+      "supports": "away",
+      "reliability_note": "Corroborated by HRT and Sportske novosti (33 shots to 3); Osijek played with ten men from the 23rd minute."
+    },
+    {
+      "claim": "Dinamo captain Josip Misic and center-back Sergi Dominguez are carrying minor injuries and are expected to start on the bench against Rennes, prompting two forced changes (Kravtsov and Niko Galesic expected to step in).",
+      "source_name": "Sportklub.hr",
+      "source_url": "https://sportklub.hr/nogomet/europa-league/leko-sprema-dvije-prisilne-promjene-ovo-je-ocekivani-sastav-dinama-za-rennes/",
+      "published_at": "2026-12-10T07:31:26+01:00",
+      "supports": "home",
+      "reliability_note": "Reputable Croatian sports outlet citing Germanijak; also reported as doubts by 24sata.hr and Večernji.hr, pending official teamsheet."
+    },
+    {
+      "claim": "Veteran Dinamo backup goalkeeper Danijel Zagorac (39) suffered a serious knee injury in training in Rennes on December 9, with Croatian media fearing a cruciate ligament rupture.",
+      "source_name": "Jutarnji.hr",
+      "source_url": "https://www.jutarnji.hr/sportske/nogomet/uzasna-vijest-za-dinamova-vratara-iz-rennesa-snasla-ga-je-teska-ozljeda-upitan-i-nastavak-karijere-15773320",
+      "published_at": "2026-12-09T22:39:02+01:00",
+      "supports": null,
+      "reliability_note": "High reliability for the training injury; first-choice goalkeeper Dominik Kotarski is expected to start, limiting direct impact on the starting XI."
+    },
+    {
+      "claim": "Dinamo striker Dion Beljo travels to Rennes as one of Europe's most in-form scorers, having already reached roughly 20 goals across all competitions this season.",
+      "source_name": "Archysport",
+      "source_url": "https://www.archysport.com/2026/12/rennes-face-dinamo-zagreb-in-europa-league-must-win-as-beljo-leads-europes-top-scorers/",
+      "published_at": "2026-12-10T07:32:41Z",
+      "supports": "away",
+      "reliability_note": "Corroborated by match reports of his goals against Sunderland and Anderlecht in the Europa League."
+    }
+  ]
+}

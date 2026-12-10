@@ -1,0 +1,69 @@
+{
+  "market_id": "7487269",
+  "researched_at": "2026-12-10T12:17:38.369289Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "low",
+  "evidence": [
+    {
+      "claim": "Levski Sofia host continental strugglers Lillestrom at Stadion Vasil Levski aiming for their maiden victory of December; preview expects a narrow home victory backed by a hostile home crowd under manager Julio Velazquez.",
+      "source_url": "https://www.sportsmole.co.uk/football/levski-sofia/europa-league/preview/levski-sofia-vs-lillestrom-prediction-team-news-lineups_610781.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T19:53:02Z",
+      "supports": "home",
+      "reliability_note": "Editorial match preview published two days before kickoff; qualitative assessment rather than statistical model."
+    },
+    {
+      "claim": "Lillestrom suffered a heavy 4-0 away defeat to Kristiansund BK in the Norwegian Eliteserien on 6 December 2026, four days before travelling to Sofia.",
+      "source_url": "https://africa.espn.com/football/match/_/gameId/401843503",
+      "source_name": "ESPN",
+      "published_at": "2026-12-06T18:05:00Z",
+      "supports": "home",
+      "reliability_note": "Official final match score record; indicates recent defensive collapse and short rest before European away trip."
+    },
+    {
+      "claim": "Levski Sofia have gone five consecutive games conceding goals heading into the Europa League fixture.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-levski-sofia-vs-lillestrom-193000491.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-09T10:23:01Z",
+      "supports": "draw",
+      "reliability_note": "Pre-match team news statistical note; highlights Levski defensive vulnerability that keeps draw/away upset paths open."
+    },
+    {
+      "claim": "Levski Sofia sit 16th in the 2026/27 Europa League league phase with seven points from five games (two wins, one draw, two defeats) and only four goals scored, following a 0-1 away loss at Marseille on 26 November 2026.",
+      "source_url": "https://statz.ai/team/levski-sofia",
+      "source_name": "Statz.ai",
+      "published_at": "2026-11-26T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated competition standings and match record; corroborated by FotMob fixture log showing 0-1 home loss to Ludogorets Razgrad on 3 December 2026."
+    },
+    {
+      "claim": "Lillestrom are making their debut in a major UEFA competition league phase and lost 0-6 to Real Sociedad (22 October 2026) and 1-2 to Torreense in the Europa League league phase.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/52314--lillestrom/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-10-22T22:29:00Z",
+      "supports": "home",
+      "reliability_note": "Official UEFA club competition page and highlights log; confirms heavy defeat against higher-tier opposition and debut league-phase status."
+    },
+    {
+      "claim": "Prior to the 4-0 loss at Kristiansund, Lillestrom recorded three consecutive Eliteserien wins without conceding: 1-0 at Start (1 November), 2-0 at Sarpsborg 08 (22 November), and 2-0 vs HamKam (30 November 2026).",
+      "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
+      "source_name": "FotMob",
+      "published_at": "2026-11-30T19:10:00Z",
+      "supports": "away",
+      "reliability_note": "Match result log showing Lillestrom's strong domestic form and defensive capability before the Kristiansund setback."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Point-in-time FootballFeatureSnapshotV1 at decision_at 2026-12-10T12:01:26.151110Z contains null Elo, null recent_form, null injuries, and null lineups for both teams; missing values are reported honestly as unavailable and were never invented or zero-filled.",
+    "Exact Lillestrom Europa League league-phase points/goal totals and confirmed suspensions or starting lineups for 10 December 2026 were not verifiable within the research window.",
+    "Direct web_fetch to preview and statistics domains was blocked by the runtime network guard; evidence relies on pre-cutoff search-indexed snippets from Sports Mole, Yahoo Sports, ESPN, Statz.ai, UEFA.com, and FotMob.",
+    "No prior competitive head-to-head meetings between PFK Levski Sofia and Lillestrom SK were identified."
+  ],
+  "contrary_case": "Lillestrom can draw or win if Levski's blunt attack (just four goals in five Europa League games, consecutive 0-1 defeats to Marseille and Ludogorets) struggles to break them down. Lillestrom finished near the top of the Norwegian Eliteserien and kept three straight clean sheets (1-0 at Start, 2-0 at Sarpsborg 08, 2-0 vs HamKam) before the Kristiansund loss, proving they can defend compactly. Because Levski have conceded in five consecutive matches, a Lillestrom transition or set-piece goal could expose Levski's fragile confidence and produce a 1-1 draw or an away upset, particularly if the home side rotate or press anxiously for a first December win.",
+  "summary": "Market-blind 1X2 forecast for PFK Levski Sofia vs Lillestrom SK (UEFA Europa League league phase, 2026-12-10 20:00 UTC): Home 0.50 / Draw 0.27 / Away 0.23, confidence low. Levski merit home favouritism at Stadion Vasil Levski against a Lillestrom side making its UEFA league-phase debut, coming off a 0-6 loss to Real Sociedad and a 4-0 defeat at Kristiansund on 6 December with a short turnaround. However, Levski's own low scoring output (4 goals in 5 UEL matches), 0-1 home loss to Ludogorets on 3 December, and five-game conceding streak keep the draw and away outcomes substantial. Snapshot Elo, recent form, injuries, and lineups were null at decision_at and are explicitly flagged as missing rather than imputed."
+}

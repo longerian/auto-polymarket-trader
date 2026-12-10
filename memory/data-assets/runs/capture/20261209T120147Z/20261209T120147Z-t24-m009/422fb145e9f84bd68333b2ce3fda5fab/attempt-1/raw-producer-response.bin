@@ -1,0 +1,19 @@
+Completed T-24 market-blind research for `m009` (market_id `7479306`, Stade Rennais FC 1901 vs. GNK Dinamo Zagreb, UEFA Europa League Matchday 6, kickoff `2026-12-10T17:45:00Z`).
+
+**Deliverable written to staging:**
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m009.json`
+(The forbidden authoritative path was not touched.)
+
+**Forecast (market-blind 1X2, sum = 1.000):**
+- **Home (Rennes):** `0.45`
+- **Draw:** `0.27`
+- **Away (Dinamo Zagreb):** `0.28`
+- **Confidence:** `medium`
+- **Veto reasons:** `[]`
+
+**Key findings:**
+- **Rennes:** Interim coach Sébastien Tambouret confirmed four absentees — first-choice GK Brice Samba (hip surgery), LB Quentin Merlin, Mahdi Camara, and Henrick Do Marcolino — with young GK Kilian Belazzoug expected to start and Mousa Al-Tamari omitted from the 23-man squad. Rennes ended a six-match winless run with a 4–3 home derby win over Brest on Dec 6, backed by strong Ligue 1 home form, but have conceded 2+ goals in each of their last four matches.
+- **Dinamo Zagreb:** Top of the Croatian HNL after a 7–0 win over Osijek on Dec 6, with prolific striker Dion Beljo (~20 goals in all competitions) and clean sheets in both UEL away matches (0–0 Hapoel Be'er Sheva, 2–0 Sunderland). Captain Josip Mišić and CB Sergi Domínguez are minor-injury doubts expected to start on the bench; backup GK Danijel Zagorac suffered a serious knee injury in training in Rennes.
+- **Stakes:** Dinamo sit 17th (7 pts) and Rennes 22nd (6 pts) in the UEL league phase, both inside the top-24 playoff zone with identical 5–6 goal records.
+
+**Compliance & limitations noted in JSON:** Strict market-blind protocol observed (no odds/prices consulted or emitted). Because `feature_snapshot_status` was `build_failed:fixture_unresolved` (no `input_refs`) and `web_fetch` was blocked by the runtime network policy, evidence (14 dated, timezone-aware items) was gathered via `web_search` snippets from L'Équipe, Ouest-France, UEFA, BBC, ESPN, Sportklub, and Jutarnji.hr.

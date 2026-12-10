@@ -1,0 +1,12 @@
+Completed T-24 market-blind research for `m004` (market_id `7479315`, Jagiellonia Białystok vs Crystal Palace FC).
+
+**Staged artifact (verified via read-back):**
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m004.json`
+
+**Forecast & contract compliance:**
+- `forecast_probabilities`: `home=0.31`, `draw=0.28`, `away=0.41` (sum = 1.000)
+- `confidence`: `"low"`
+- `evidence`: 7 items (all `published_at` timezone-aware and ≤ `2026-12-10T12:01:26+00:00` cutoff)
+- `veto_reasons`: `[]`; non-empty `contrary_case`, `limitations`, `summary`
+- No `ranking` or `market_consistency` fields (research v2 schema compliant); no market prices/odds accessed or inferred; authoritative path untouched.
+- Null snapshot fields (home Elo/form, injuries, lineups) were left uninvented and documented in `limitations`; missing home/European context was supplemented via 4 pre-cutoff web-search rounds (full-page `web_fetch` was blocked by the host IP guard, noted in `limitations`).
