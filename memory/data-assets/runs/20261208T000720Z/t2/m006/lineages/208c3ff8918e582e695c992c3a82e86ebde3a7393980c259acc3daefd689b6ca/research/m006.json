@@ -1,0 +1,60 @@
+{
+  "market_id": "7458431",
+  "researched_at": "2026-12-09T18:10:00Z",
+  "ranking": [
+    "away",
+    "home",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fenerbahçe are 16th with 8 points from five CL games (W2 D2 L1), having beaten Liverpool 3-2 and Shakhtar 1-0 in their last two European outings, on a six-match unbeaten run across all competitions (W4 D2) under new coach Emre Belözoğlu, who is unbeaten in his tenure (W3 D2).",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-fenerbahce-prediction-team-news-lineups_610724.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-07T19:47:00Z",
+      "supports": "away",
+      "reliability_note": "Established English football preview outlet with detailed team news; updated 2026-12-08; match-specific preview by named writer."
+    },
+    {
+      "claim": "Fenerbahçe are without Marco Asensio (knee, out until new year); Amara Diouf doubtful (muscle); Kojo Oppong returning and expected to partner Milan Skriniar in central defence. Expected away XI: Ederson; Semedo, Skriniar, Oppong, Brown; Kante, Yuksek; Aydin, Greenwood, Akturkoglu; Muriqi.",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-fenerbahce-prediction-team-news-lineups_610724.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:42:00Z",
+      "supports": "away",
+      "reliability_note": "Late-updated (Dec 8) team news with probable lineups from a reliable preview source; refreshed at T-2."
+    },
+    {
+      "claim": "LASK are 21st with 6 points from five CL games, have lost three of five European matches (AEK, Liverpool, Bodo/Glimt) and conceded 10 goals in five CL matches; defensively vulnerable despite domestic form (beat Rapid Vienna 1-0, third in Austrian Bundesliga). Andres Andrade (ankle) out, Ramiz Harakate (knee) doubtful, goalkeeper Jungwirth substituted at the weekend but expected fit.",
+      "source_url": "https://www.dailysabah.com/sports/football/fenerbahce-look-to-turn-screw-on-lask-strengthen-ucl-top-24-hopes",
+      "source_name": "Daily Sabah (with AA)",
+      "published_at": "2026-12-08T07:57:00Z",
+      "supports": "away",
+      "reliability_note": "Turkish English-language daily covering Fenerbahçe with Anadolu Agency photos/content; independent publisher cross-confirming Sports Mole team news and form."
+    },
+    {
+      "claim": "Fenerbahçe have never won three consecutive Champions League matches or back-to-back away CL victories, and have shown away-from-home inconsistency; they are, however, unbeaten against Austrian opposition (W7 D3).",
+      "source_url": "https://www.dailysabah.com/sports/football/fenerbahce-look-to-turn-screw-on-lask-strengthen-ucl-top-24-hopes",
+      "source_name": "Daily Sabah",
+      "published_at": "2026-12-08T07:57:00Z",
+      "supports": "draw",
+      "reliability_note": "Historical competition statistics; cross-referenced in both publishers; contrary signal tempering away confidence."
+    },
+    {
+      "claim": "Kickoff conditions in Linz ~1°C with light precipitation (about 1 mm/h) and moderate wind (~16-17 km/h) at Raiffeisen Arena; cold but playable, no material weather effect. Fenerbahçe travelled from Istanbul on Dec 8 with normal rest (weekend league game Dec 6); no material travel disadvantage.",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=48.3069&longitude=14.2858",
+      "source_name": "Open-Meteo forecast for Linz",
+      "published_at": "2026-12-09T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Open weather data for venue; verified per brief that weather/travel need only material effects reported."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups at T-2 remain probable/expected rather than officially confirmed; a late surprise (e.g. Belözoğlu surprise decisions reported in Turkish press) cannot be fully excluded.",
+    "Turkish local beat reports (Yeni Şafak, Ajansspor) about the final squad list could not be fully resolved from Google News redirects; team news relies on two independent English/Turkish-English publishers that agree."
+  ],
+  "contrary_case": "Fenerbahçe have never won consecutive away CL matches and are inconsistent on the road; LASK are strong at home (4-0 vs Slovan Bratislava), just beat league leaders Rapid Vienna, and sit 21st knowing a home win keeps knockout hopes alive; cold, wet Linz night adds variance. A draw or narrow home result is realistic.",
+  "summary": "Market leader Fenerbahçe (CL form W2 recent incl. Liverpool, 6-match unbeaten, stronger squad depth) face a defensively leaky LASK (10 conceded in 5 CL games, key defensive absences). Away preferred over home, draw last; consistent with market pricing (away 0.41, home 0.33, draw 0.25). Medium confidence: no officially confirmed lineups at T-2 and Fenerbahçe's poor historical away CL record."
+}

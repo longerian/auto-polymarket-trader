@@ -1,0 +1,61 @@
+{
+  "market_id": "7456526",
+  "researched_at": "2026-12-09T15:46:47Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "partially_aligned",
+  "evidence": [
+    {
+      "claim": "Betis 仅有 Lo Celso（膝伤，2027 年 2 月复出）与 Bellerín（赛前发布会确认缺阵）两名缺阵，主力框架完整；预计首发 Valles; Ortiz, Llorente, Natan, Fran García; Bernal, Ceballos; Antony, Isco, Abde; Parrott（4-2-3-1）",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-starting-and-predicted-line-ups-matchday-6-/",
+      "source_name": "UEFA.com official matchday 6 line-ups",
+      "published_at": "2026-12-09T07:48:00Z",
+      "supports": "home",
+      "reliability_note": "欧足联官方比赛页面，权威一手来源"
+    },
+    {
+      "claim": "Pellegrini 赛前发布会（12-08）：确认 Bellerín 缺阵，强调必须从 6-5 马竞之战立刻切换心态（“Partido disfrutado, partido olvidado”），目标冲击前八直接晋级",
+      "source_url": "https://www.rtve.es/deportes/20261208/betis-como-champions-jornada-6-pellegrini-rueda-prensa/17348312.shtml",
+      "source_name": "RTVE (西班牙公共广播)",
+      "published_at": "2026-12-08T14:10:54Z",
+      "supports": "home",
+      "reliability_note": "西班牙公共媒体对赛前发布会的直接报道"
+    },
+    {
+      "claim": "Como 缺 Kean（腿伤长期缺阵）、Luis Milla（肌肉伤）、Jesús Rodríguez，主力中锋位置交给 Douvikas，Nico Paz/Baturina/Diao 身后支援；Fàbregas 维持 4-2-3-1",
+      "source_url": "https://it.uefa.com/uefachampionsleague/news/02ac-223fed125bc8-4b10d3fda82d-1000--sesta-giornata-champions-league-probabili-formazioni-e-ultim/",
+      "source_name": "UEFA.com (意大利语版) 官方第6轮阵容快讯",
+      "published_at": "2026-12-08T16:41:41Z",
+      "supports": "home",
+      "reliability_note": "UEFA 官方意大利语页面，与 Sky Sport、cornertv.it 交叉印证"
+    },
+    {
+      "claim": "Como 客场近 7 场输 4 场，客场让盘连续 2 场未覆盖；两队联赛阶段同为 12 分（Como 第3/4位 +14、Betis 第6位 +4），实力接近但 Betis 拥有主场（贝尼托·比利亚马林）",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/real-betis-vs-como-prediction-lineups-odds-2026-12-09/",
+      "source_name": "Sports Gambler 预览（结合 NBC Sports/LiveScore 积分榜交叉核对）",
+      "published_at": "2026-12-09T12:38:02Z",
+      "supports": "home",
+      "reliability_note": "聚合预览仅作线索；积分榜数据已用 NBC Sports 与 LiveScore 交叉验证"
+    },
+    {
+      "claim": "Betis 主场近 9 场仅 2 负、近 7 场仅 1 负，且刚刚在西甲 6-5 击败马竞；但该役消耗极大，Goal.com 预览指出多名替补只能提供有限出场时间，轮换与体能是本场主要风险",
+      "source_url": "https://www.goal.com/en/news/real-betis-como-uefa-champions-league-preview/blt28b1d0c3a24c0ff1",
+      "source_name": "Goal.com UCL 预览",
+      "published_at": "2026-12-08T13:59:24Z",
+      "supports": "away",
+      "reliability_note": "可靠国际足球媒体预览，指出主队体能隐忧"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均为欧冠新军/首季交锋，无历史 H2H 可参照",
+    "Betis 6-5 马竞后的具体轮换幅度（Parrott/Cucho 之争）存在不确定性",
+    "Weather/TYO 检索受限（web_fetch 被网络策略阻断），但多源预报一致显示塞维利亚 12-9 晴、约16°C、无降水，天气非实质因素"
+  ],
+  "contrary_case": "市场微幅倾向客队（away 0.38 vs home 0.35）：Como 欧冠 4 胜 1 负 +14 净胜球、Nico Paz 状态火热，而 Betis 刚经历 6-5 消耗战、Pellegrini 自认替补可用分钟有限，若轮换过度主场优势可能被抵消；Betis 欧冠唯一失利即来自防线被高位打穿的场景，Como 的 Da Cunha/Paz 中路渗透可复制该打法",
+  "summary": "Betis 主场近 9 场仅 2 负且攻击线完整（Lo Celso/Bellerín 外无新伤停），Como 缺 Kean/Milla/Jesús Rodríguez 三人且客场近 7 场 4 负，主场小优可判 home 微弱第一；但两队欧冠同为 12 分、市场微幅偏向客队、主队刚打完 6-5 消耗战存在轮换/体能风险，胜负差距在半个档次内，仅给 medium 置信度。伤停/首发/发布会信号已在 T-2 全部刷新（对应 missing-signals 登记表 UCL 伤停场景），未发现未被覆盖的同场景缺口。"
+}

@@ -1,0 +1,142 @@
+{
+  "run_id": "20261208T000720Z",
+  "created_at": "2026-12-09T18:20:07.366732Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "7458440",
+      "match": "Liverpool FC vs FC Porto",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7458440",
+        "researched_at": "2026-12-09T18:20:04.136000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "利物浦伤停：Gravenberch（脚跟）确定缺席至12月26日，Gakpo（小腿，严重存疑，预计12月12日才复出）大概率缺席，Ekitike（跟腱）、Leoni（膝）、Bradley（膝）长期缺阵，Frimpong（ illness）小存疑；Barcola 因英超红牌周六停赛但本场欧冠可首发，Mac Allister 同理。官方预览给出的预计首发：Alisson; Araujo, Jacquet, Van Dijk, Tsimikas; Mac Allister, Nyoni; Barcola, Wirtz, Ngumoha; Isak",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/champions-league/injuries-and-suspensions/are-gakpo-and-gravenberch-ready-liverpool-injury-suspension-list-vs-porto_610669.html",
+            "source_name": "Sports Mole — Liverpool injury, suspension list vs Porto",
+            "published_at": "2026-12-07T01:23:00Z",
+            "supports": "draw",
+            "reliability_note": "专业体育媒体的逐球员伤停清单，含主帅表态与预计复出日期，属可靠本地beat报道级来源；赛前48小时内无更晚反证"
+          },
+          {
+            "claim": "波尔图近10场9胜1平不败（含欧冠4-1那不勒斯、1-0费耶诺德、联赛2-0胜葡萄牙体育），同期5场零封，以卫冕冠军身份领跑葡超；欧冠前3轮三连败后已两连胜积6分列第22",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/champions-league/preview/liverpool-vs-porto-prediction-team-news-lineups_610734.html",
+            "source_name": "Sports Mole — Liverpool vs Porto preview (Published 2026-12-07T23:30Z)",
+            "published_at": "2026-12-07T23:30:00Z",
+            "supports": "away",
+            "reliability_note": "专业媒体的完整赛前预览，战绩/形式数据可经赛程页交叉核验；Sports Mole 同时预测利物浦3-2胜"
+          },
+          {
+            "claim": "波尔图官方公布远征安菲尔德的24人名单：Diogo Costa/Cláudio Ramos/João Costa；Alberto Costa, Martim Fernandes, Bednarek, Nehuén Pérez, Kiwior, Moura, Zaidu, Souza；Rosario, Varela, Hwang, João Teixeira(B队上调), Froholdt, Fofana, Veiga；Pepê, William Gomes, Sainz, Pietuszewski, André Silva, Samu。Vasco Sousa（腿伤）未随行，Smalling 不在欧冠名单。主帅 Farioli 赛前发布会强调勇气与抗压，明确目标赢球",
+            "source_url": "https://www.fcporto.pt/pt/noticias/20261208-pt-24-jogadores-na-comitiva-para-liverpool",
+            "source_name": "FC Porto 官网 — 24 jogadores na comitiva para Liverpool",
+            "published_at": "2026-12-08T06:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手来源（本地语言葡萄牙语），名单权威，与官方 antevisão 页交叉一致"
+          },
+          {
+            "claim": "利物浦周六英超0-3负切尔西（当季最差表现，Barcola 红牌），此前4胜1平；欧冠5战4胜1负积12分列第5（两分领先第9）。H2H：波尔图对利物浦历史10战0胜3平7负，上次2021年1-2再负",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/champions-league/preview/liverpool-vs-porto-prediction-team-news-lineups_610734.html",
+            "source_name": "Sports Mole — Liverpool vs Porto preview",
+            "published_at": "2026-12-07T23:30:00Z",
+            "supports": "home",
+            "reliability_note": "同上，预览内含可交叉的 H2H 与积分事实"
+          },
+          {
+            "claim": "利物浦本赛季人员结构：Iraola 新帅上任，Salah/Robertson/Konaté/Jones 离队，Barcola/Isak/Araujo/Jacquet 等加盟；Isak 以10球（19场）领跑队内射手榜，含欧冠近两轮3球；本场在安菲尔德，波尔图远征（葡超周日 Santa Clara 2-2 后三日内客场作战）",
+            "source_url": "https://www.fcporto.pt/pt/noticias/20261209-pt-antevisao-liverpool-fc-fc-porto",
+            "source_name": "FC Porto 官网 — Antevisão Liverpool FC-FC Porto（含转会/阵容背景与 Farioli 发布会全文）",
+            "published_at": "2026-12-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "客队官方赛前预览，一手来源；对主队背景的陈述与英国媒体交叉一致"
+          },
+          {
+            "claim": "安菲尔德12月9日晚（开球20:00 UTC）约11°C，小雨概率32%，风速约20-25kph——无极端天气，不构成实质影响",
+            "source_url": "https://wttr.in/Liverpool,UK",
+            "source_name": "wttr.in 天气预报（场馆所在地利物浦）",
+            "published_at": "2026-12-09T18:45:00Z",
+            "supports": "draw",
+            "reliability_note": "聚合天气预报源，无专业文章时按契约以预报+场馆数据核实；仅验证无实质天气因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "波尔图官方24人名单与 Liverpool 官方伤停清单已核，但开赛前1小时的官方首发 XI 尚未公布（T-2 时点无法获得）",
+          "Gakpo（major doubt）与 Frimpong（minor doubt）的最终出战状态存在残余不确定性；Frimpong 若缺阵 Araujo 将首发右后卫（预览已覆盖该替代方案）",
+          "未获得 Polymarket 当前赔率快照与价格一致性直接读数（本 tick 为只读研究，未轮询盘口）"
+        ],
+        "contrary_case": "利物浦主场强势（安菲尔德）、H2H 对波尔图10战7胜3平0负、Isak 状态火热（10球、欧冠近两轮3球）、欧冠5轮12分；但周六0-3负切尔西暴露状态低谷，且中场核心 Gravenberch 脚跟缺阵、Gakpo 存疑，攻击厚度受损。波尔图10场不败（8胜）携5场零封、Farioli 明确求胜动机；若利物浦低谷延续+波尔图延续防守强度，客队不败乃至爆冷可能性显著高于市场结构性先验——预览自身也预测3-2险胜而非轻松碾压",
+        "summary": "综合：利物浦主胜方向仍是合理首选（主场+H2H+火力与 Isak 状态），但缺 Gravenberch/Gakpo 且刚遭当季最差失利，波尔图9/10场不败且阵容齐整、动机明确；平局与客队不败风险均不容忽视，故 home>draw>away 但仅 medium confidence，与预览自身3-2险胜判断一致（更支持胜但比分接近）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m007-t2-75cf1b36ec10-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "63100702753562739705915697477807413285624971292657950060853194382530375682514",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "6.08712614400",
+          "target_size": "9.78",
+          "max_loss": "6.082134",
+          "profit_if_hit": "3.697866",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41067",
+          "cash_reserve": "24.328536"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m007-t2-75cf1b36ec10-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "63100702753562739705915697477807413285624971292657950060853194382530375682514",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m007-t2-75cf1b36ec10-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

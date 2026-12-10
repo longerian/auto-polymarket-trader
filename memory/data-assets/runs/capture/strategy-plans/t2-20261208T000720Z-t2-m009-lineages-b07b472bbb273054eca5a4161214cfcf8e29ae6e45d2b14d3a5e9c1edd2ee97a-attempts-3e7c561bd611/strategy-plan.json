@@ -1,0 +1,98 @@
+{
+  "run_id": "20261208T000720Z",
+  "created_at": "2026-12-09T18:16:59.856205Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "7458437",
+      "match": "Racing Club de Lens vs FK Bodø/Glimt",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7458437",
+        "researched_at": "2026-12-09T18:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Glimt缺Evjen（膝）、Mikkelsen（腹股沟）、门将Sjøng（伤），Kitolano（膝）列为疑问，Knutsen表示其可能仅替补",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-starting-and-predicted-line-ups-matchday-6-/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-09T07:48:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方 matchday 6 team news"
+          },
+          {
+            "claim": "Lens缺Édouard（内收肌手术后恢复）、Nawrocki（ACL）、Aguilar（肌肉拉伤存疑），Baidoo（病毒）复出，首发Risser三中卫体系，阵型3-4-2-1",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-09T07:48:00Z",
+            "supports": "away",
+            "reliability_note": "赛事官方 team news；Lens伤停偏攻击端但主场首发基本齐整"
+          },
+          {
+            "claim": "Lens近4场不胜、近7场6场不胜、近6个主场5场不胜；Glimt冲击队史欧冠积分纪录、欧冠积分强势",
+            "source_url": "https://www.sofascore.com/news/rc-lens-vs-bodo-glimt-preview-fast-starters-meet-a-lens-side-seeking-a-reset",
+            "source_name": "Sofascore",
+            "published_at": "2026-12-09T13:58:25Z",
+            "supports": "away",
+            "reliability_note": "数据统计站当季 form，快节奏对攻风格"
+          },
+          {
+            "claim": "Lens当日确认大名单：Baidoo病愈复出，Édouard缺阵（10月末内收肌手术后康复中），Nawrocki/Chavez未注册",
+            "source_url": "https://www.score.fr/football/articles/rc-lens-un-groupe-quasi-complet-mais-deux-absences-qui-marquent-pour-bodoglimt/",
+            "source_name": "score.fr",
+            "published_at": "2026-12-09T07:45:04Z",
+            "supports": "home",
+            "reliability_note": "法语跟队媒体，当日官方大名单披露"
+          },
+          {
+            "claim": "Kitolano周六被提前换下存伤情，Knutsen称其为出场选项但可能替补；Glimt预计4-3-3首发 Haikin；Baidoo周末因病毒缺战",
+            "source_url": "https://www.flashscore.com/match/football/bodo-glimt-S0WZMUNG/lens-IBmris38/",
+            "source_name": "Flashscore",
+            "published_at": "2026-12-09T07:25:22Z",
+            "supports": "home",
+            "reliability_note": "resolution 备用源之一的赛前 team news"
+          },
+          {
+            "claim": "当日无Glimt队内疫情报道（针对2026-11-04 Sykdomskaos条目 必查项，检索无命中）",
+            "source_url": "https://www.vg.no/",
+            "source_name": "VG (检索未命中，负向确认)",
+            "published_at": "2026-12-09T18:15:00Z",
+            "supports": "home",
+            "reliability_note": "T-2刷新缺失信号的负向确认，无新疫情报道"
+          },
+          {
+            "claim": "Lens天气多云约3-6°C，无极端天气，无明显场地/天气影响；Glimt自北极圈主场（人工草）转战法国天然草为常规行程",
+            "source_url": "https://lens.maville.com/meteo/meteo_-lens_-62498_meteo.Htm",
+            "source_name": "lens.maville.com（Ouest-France集团）",
+            "published_at": "2026-12-08T09:07:07Z",
+            "supports": "home",
+            "reliability_note": "本地气象预报，无实质性影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "无法获取 Polymarket 订单簿以外赔率；odds 与市场快照报价一致",
+          "官方最终首发未在研究截止前公布（预计开赛前1小时）",
+          "-kitolano 最终出场状态未确认（Knutsen 仅称 bench option）",
+          "法/挪语本地 beat 源主要经聚合器检索，原始 VG/Norwegian 报道未直接获取"
+        ],
+        "contrary_case": "Lens主场Bollaert氛围+裁判哨有利主场，伤病集中在中前场但也削弱轮换深度，若Kitolano/攻击线发挥正常，Glimt的欧冠级别强度（冲击队史积分纪录、当季欧战输出）完全可能延续，而Lens近4场不胜状态低迷，主场主胜并非稳胆；Glimt +0.25亚洲让球获专业盘口支持",
+        "summary": "Glimt客场三项主力缺阵（Evjen/Mikkelsen/Sjøng+Kitolano疑问），Lens阵容基本齐整+Bollaert主场；但Lens当季状态明显滑坡（近7场6不胜），Glimt欧冠表现强势，平局概率不低。市场定价home 0.39-0.40基本反映此格局，无明确错误定价。按source ladder综合：home/draw/away，置信度low（首发未最终确认、多向证据存在冲突）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3930, gap=0.0398"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

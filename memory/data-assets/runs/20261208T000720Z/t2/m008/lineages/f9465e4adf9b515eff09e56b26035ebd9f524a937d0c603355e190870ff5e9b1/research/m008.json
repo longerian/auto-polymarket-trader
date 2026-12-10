@@ -1,0 +1,61 @@
+{
+  "market_id": "7458443",
+  "researched_at": "2026-12-09T18:17:15Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSV will be without Nagalo, Plea, Schouten, Mauro Junior and Ouaissa; Sven Mijnans picked up a calf injury vs AZ on Dec 5 and is doubtful — a deep injury crisis limiting the home side's rotation options",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/psv-vs-atletico-prediction-team-news-lineups_610691.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-12-08T10:43:33Z",
+      "supports": "away",
+      "reliability_note": "Established preview outlet with team-news sourcing; cross-corroborated by Goal.com and OneFootball (same injury list including Kuhn)"
+    },
+    {
+      "claim": "Atlético missing Sørloth (thigh/calf) and Lookman (knee), Hjulmand suspended (red card), Giuliano Simeone doubtful — but core squad intact",
+      "source_url": "https://psveindhovennieuws.nl/wedstrijd/champions-league/psv-atletico-de-madrid/09-12-2026",
+      "source_name": "PSV Eindhoven Nieuws (Dutch local, match page)",
+      "published_at": "2026-12-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Local Dutch match page listing both sides' absences; consistent with opstellingvandaag.nl (Dec 8) and tips.gg"
+    },
+    {
+      "claim": "Atlético sit 2nd in La Liga (34 pts from 14, 11W-1D-2L) and won their recent UCL fixtures (2-0 Man Utd, 2-0 Viking, 1-1 at Stuttgart), giving stronger overall pedigree than PSV's 4 pts from their first 3 UCL games",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com official league phase results",
+      "published_at": "2026-12-09T15:12:37Z",
+      "supports": "away",
+      "reliability_note": "Primary official competition source for UCL results; La Liga table per Goal.com/Wikipedia season page"
+    },
+    {
+      "claim": "Atlético lost 5-6 at home to Real Betis on Dec 6 (Abde 90+9'), a defensively chaotic result but with Betis scoring 6 from only ~1.85 xG — variance-laden rather than systemic collapse; PSV's 5-game win run (incl. 2-1 at AZ, 4-0 GA Eagles) is strong",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401882784",
+      "source_name": "ESPN match report + AS.com xG analysis",
+      "published_at": "2026-12-06T18:08:55Z",
+      "supports": "home",
+      "reliability_note": "Two independent major outlets with official scoreline and xG context; supports home/draw but tempered by variance interpretation"
+    },
+    {
+      "claim": "Weather at Philips Stadion ~8°C with no extreme conditions reported for Dec 9 evening; no material travel disruption context for either side",
+      "source_url": "https://www.fotmob.com/matches/psv-eindhoven-vs-atletico-madrid/2ueh59",
+      "source_name": "FotMob match page (venue weather)",
+      "published_at": "2026-12-08T11:17:39Z",
+      "supports": "draw",
+      "reliability_note": "Venue forecast data; non-material, listed for completeness of the T-2 checklist"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Direct fetch of full preview articles was network-blocked (private-IP resolution); team news was cross-verified from search snippets of Sports Mole, Goal.com, OneFootball, opstellingvandaag.nl and psveindhovennieuws.nl — multiple independent publishers agree on the injury lists",
+    "Exact official lineups were not published at research time (~T-2h); predicted lineups from Sports Mole/bet365 used instead",
+    "Confidence capped at medium per missing-signals rule: injury/suspension checklist items refreshed from aggregator-grade sources rather than direct club/league pages"
+  ],
+  "contrary_case": "PSV's five-match winning run and strong home form, plus Atlético's 5-6 defensive debacle three days before kickoff with Hjulmand suspended and Sørloth/Lookman out, could produce a draw or even a PSV result; the market's 0.54 away price may underprice home momentum",
+  "summary": "T-2 refresh confirms PSV are missing ~6-7 players (Plea, Schouten, Nagalo, Mauro Junior, Ouaissa, Kuhn, Mijnans doubt) while Atlético's absences (Sørloth, Lookman, Hjulmand suspension) are shallower given their 2nd-place La Liga depth. Atlético's 5-6 loss was xG-luck-heavy, not structural. Ranking away > draw > home, aligned with market (away 0.54); medium confidence due to aggregator-sourced injury data and lineup uncertainty."
+}

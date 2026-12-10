@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:db069271d6fe1036df61b7dcd18078812b1d1604f7c0ba2ce109e2c98c118bc1",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究结论（away 第一）与市场 0.83 定价一致，证据链完整且互相印证：(1) 伤停/首发方面，evidence-0 直接引 Kompany 赛前发布会确认不轮换、仅 Musiala 缺阵，覆盖轮换/首发/伤停三项必查，时效性强（赛前约22小时）；(2) 近况方面，evidence-1 提供拜仁不败战绩与 7-0 大胜的状态数据，并与 ESPN 积分榜交叉核对；(3) 对手侧，evidence-2 覆盖 Augsburg 六人伤停与连续两轮丢分，且含主帅发布会引语，交叉来源一致；(4) 市场与 H2H 方面，evidence-3 为实时盘口快照（非预测站点），显示研究排序与市场强侧高度一致。研究明确列出局限（Kade 大名单分歧、天气、国际比赛日节奏）并给出合理尾部风险评估，符合市场-blind 合规；评估时间早于 cutoff，无泄漏迹象。来源可靠性总体良好：虽 absolute-fussball 与 bulinews 非一线大媒体，但均直接引用官方发布会并与 FotMob/ESPN 等交叉一致。所有四条证据均实质支撑结论，全部列为 material。扣分项：无第一方官方俱乐部公告直接佐证首发，且证据方向单一（全部 supports away），未引用任何支持平局/主队的独立证据评估，但风险已在 contrary_case 中由市场定价间接覆盖。综合判定 CLEAR，confidence 0.88。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:399397ad-dee6-4195-bf45-040d83663d2e",
+    "run_id": "399397ad-dee6-4195-bf45-040d83663d2e",
+    "model": "glm-5.2"
+  }
+}

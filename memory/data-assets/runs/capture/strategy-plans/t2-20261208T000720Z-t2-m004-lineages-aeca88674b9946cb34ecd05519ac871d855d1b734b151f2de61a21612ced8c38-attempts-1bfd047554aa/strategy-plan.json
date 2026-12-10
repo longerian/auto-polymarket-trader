@@ -1,0 +1,133 @@
+{
+  "run_id": "20261208T000720Z",
+  "created_at": "2026-12-09T18:18:14.709565Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "7458434",
+      "match": "Arsenal FC vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7458434",
+        "researched_at": "2026-12-09T18:18:10.600000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal伤情：Bukayo Saka（股四头肌）确认缺阵，Arteta称距合练还需数周；Martin Zubimendi（腘绳肌）仅恢复部分合练，Arteta赛前发布会确认本场『fit enough』打不了；The Standard伤病名单：Saka、Zubimendi。",
+            "source_url": "https://www.bbc.com/sport/football/articles/ckvg2z9dnqw5o",
+            "source_name": "BBC Sport（Arteta赛前发布会报道）+ The Standard 伤病名单交叉",
+            "published_at": "2026-12-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "BBC+Standard 双独立发布者，主帅官方口径，接近开赛公开"
+          },
+          {
+            "claim": "Real Madrid官方大名单（realmadrid.com 12-08公布）：Mbappé（肌肉问题）与 Konaté 入选，Mendy 未注册欧冠、Rodrygo/Asencio 伤缺；Mourinho 称 Mbappé 出战信号『positive』，Bellingham/Güler 将继续首发——客场核心攻击线基本可用。",
+            "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/squad-call/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026",
+            "source_name": "Real Madrid官网官方召集令 + ESPN/Standard Mourinho发布会交叉",
+            "published_at": "2026-12-08T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手名单，多源交叉一致"
+          },
+          {
+            "claim": "首发预测（多源收敛）：Arsenal 4-2-3-1 Raya; White/或 Timber, Saliba, Gabriel, Hincapié/或 Calafiori; Rice, Guimarães/或 Lewis-Skelly; Madueke, Merino/或 Ødegaard, Eze/或 Tzolis; Havertz/或 Gyökeres（两个中锋位置有轮换不确定性，但主力框架完整）。Real Madrid 4-2-3-1 Courtois; Valverde, Rüdiger, Huijsen, Cucurella; Tchouaméni/Camavinga; Güler, Bellingham, Vinícius; Mbappé。",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/predicted-lineups/guimaraes-out-gyokeres-in-arsenal-predicted-xi-vs-real-madrid_610695.html",
+            "source_name": "Sports Mole 预测首发 ×2 + The Standard/OneFootball/FotMob 交叉",
+            "published_at": "2026-12-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "多家独立预览首发高度收敛；双方主力框架均可用"
+          },
+          {
+            "claim": "市场赔率（临场）：Arsenal +115（约0.465）、Draw +270~+300（约0.25-0.26）、Real Madrid +190~+198（约0.33），主胜小幅领先、非主结果合计概率质量 0.54——与 T-24 市盲估计（0.42/0.27/0.31）方向一致，主胜优势主要来自主场。",
+            "source_url": "https://www.cbssports.com/soccer/news/arsenal-vs-real-madrid-prediction-how-to-watch-live-stream-champions-league-prediction-odds-lineups/",
+            "source_name": "CBS Sports（美国赔率快照）+ BUSR/Racing Post 交叉",
+            "published_at": "2026-12-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "多家博彩赔率一致；仅作方向校验非决策依据"
+          },
+          {
+            "claim": "近况纹理（T-24已采集，T-2复核仍成立）：Arsenal 联赛三连平（1-1 Brentford、2-2 Man City、2-2 Newcastle），近期『winless run』（Arteta自述 selection dilemmas amid winless run）；Real Madrid 10场窗口最佳攻击（22球）+ 客场 5W1D1L，但最近两轮丢分（负 Alavés、平 Bilbao）。伦敦 12-9 天气：阴、11-12°C、傍晚有雨移入，无实质材料性影响（酋长球场有顶）。",
+            "source_url": "https://www.bbc.co.uk/weather/2643743",
+            "source_name": "BBC Weather London + The Standard Arteta 自述交叉",
+            "published_at": "2026-12-09T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "天气预报无材料性影响；双方近况纹理双向（主队平局惯性 vs 客队攻击力）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Saka/Zubimendi 缺阵对 Arsenal 中前场组织是实质削弱，但 Madueke/Eze/Ødegaard 替代框架仍完整；量级难以精确估计",
+          "Mbappé 肌肉伤虽入名单且信号积极，实际状态/出场分钟存在残余不确定性",
+          "最终官方首发（开球前约1小时公布）尚未发布，首发为多源预测收敛非官方确认",
+          "天气数据来自通用伦敦预报而非球场专项，仅确认无材料性影响"
+        ],
+        "contrary_case": "反面最强证据：Arsenal 三场不胜的平局惯性 + Saka/Zubimendi 双缺，面对 Real Madrid 窗口最佳攻击（10场22球、客场5胜1平1负含客场2-1 Barcelona、4-0 Real Sociedad）与 Mbappé/Bellingham/Vinícius 全可用的反击火力，非主结果合计 0.54 概率质量（客胜0.33/平局0.25+）；若 Arsenal 终结方差延续，客胜与平局均为活跃结果。",
+        "summary": "T-2 复核后的判定：两队 Elo 实质持平，Arsenal 主胜优势几乎全部来自主场 + 近况防守基座（10场5零封），但临场伤停不对称——主队缺 Saka 与 Zubimendi（组织/宽度削弱），客队核心攻击线全员可用（Mbappé 入名单且信号积极）。市场赔率（+115/+280/+195）与 T-24 估计一致地把主胜排第一但无显著边际。维持 home 第一、draw/away 紧随其后的排序，forecast 修正为 home 0.44 / draw 0.27 / away 0.29（伤停不对称略压 home、略抬 draw）。confidence=medium：同联赛 missing_signal 必查项（伤停/首发）均已刷新覆盖，但首发未官方确认、双方实力接近，不满足 high 的确定性标准。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m004-t2-1bfd047554aa-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25715601149536779980353312137982957951644067688802517563755439342665389600004",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.04356307200",
+          "target_size": "6.72",
+          "max_loss": "3.039591",
+          "profit_if_hit": "3.680409",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197955",
+          "cash_reserve": "12.158364"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m004-t2-1bfd047554aa-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m004-t2-1bfd047554aa-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5014977",
+  "researched_at": "2026-12-09T17:12:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "本场为 10 月 10 日因球迷投掷杂物在第 24 分钟中止的比赛之重赛：从第 24 分钟、0-0 比分恢复，且空场（a puerta cerrada）进行，比赛时长仅剩约 66-77 分钟",
+      "source_url": "https://www.eldiariodemadrid.es/deportes/rayo-athletic-reanudacion-partido-vallecas-puerta-cerrada-9-diciembre/20261209085303149046.html",
+      "source_name": "El Diario de Madrid",
+      "published_at": "2026-12-09T07:57:38Z",
+      "supports": "away",
+      "reliability_note": "本地马德里媒体，另有 MARCA/madridactual/Xinhua 多源交叉同一事实；空场直接消除 Rayo 主场氛围优势，利好整体实力更强的客队"
+    },
+    {
+      "claim": "Athletic 官方公布客战 Rayo 大名单（Unai Simón、Williams 兄弟、Sancet 等主力在列），球队正处于欧战资格争夺区间",
+      "source_url": "https://www.athletic-club.eus/noticias/2026/12/09/convocatoria-rayo-vallecano-athletic-club-laliga-2026-27-j8/",
+      "source_name": "Athletic Club 官网（官方大名单）",
+      "published_at": "2026-12-09T08:53:55Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方一手来源；Athletic 本季战绩显著优于 Rayo（VAVEL 预览称本场衡量欧洲席位竞争力）"
+    },
+    {
+      "claim": "Athletic 赛前伤停多人：Dani Vivian、Maroan Sannadi、Gorka Guruzeta、Unai Eguiluz 均因伤缺阵，左后卫 Yuri Berchiche 赛前最后一刻落选大名单",
+      "source_url": "https://www.marca.com/futbol/athletic/2026/12/09/athletic-viaja-vallecas-yuri.html",
+      "source_name": "MARCA",
+      "published_at": "2026-12-09T09:14:56Z",
+      "supports": "home",
+      "reliability_note": "马德里大报，与 Deia.eus（12-09 11:02Z）、Comuniate（12-09 12:41Z 'Yuri se cae a última hora'）、FutbolFantasy（Terzić 确认 Vivian/Imga 缺阵，12-08 13:05Z）多源交叉；削弱客队防线深度"
+    },
+    {
+      "claim": "AS 指出 Terzić 刚在周日主场对 Real Madrid 的强强对话后需要轮换以平衡体能负荷，尤其在边后卫位置",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-rayo-en-laliga-ea-sports-f202612-n/",
+      "source_name": "AS.com",
+      "published_at": "2026-12-09T00:07:37Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育报；皇马大战后轮换+多名伤停是本场客队实力的实质减项"
+    },
+    {
+      "claim": "Rayo 预计首发：Audero; Ratiu, Lejeune, Sadick, Pedrosa; Pathé Ciss, Pedro Díaz, Unai López; De Frutos, Camello, Álvaro García；Kumbulla 与 Sadick 有小伤但可用",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/rayo-vallecano-athletic-club-alineaciones-probables-horario-y-donde-ver-el-partido-aplazado-de-laliga-ea-sports-20261209-552128.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-12-09T12:54:22Z",
+      "supports": "draw",
+      "reliability_note": "与 Eurosport.es（12-09 10:03Z）、Mundo Deportivo（12-09 08:13Z）预测一致；Rayo 主力框架齐整但其本季状态平平（联赛第 14，近 5 轮 4W3D6L/15 分级别）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "重赛语境特殊：仅剩约 66-77 分钟比赛时间且自第 24 分钟 0-0 恢复，历史 H2H/整场建模的适用性下降",
+    "主要西语原文页面（betfair.es 博客、Marca、VAVEL、Comuniate 等）经 fetch 渠道被网络策略阻断，证据摘录依赖搜索引擎索引快照；已通过至少三个独立发布者交叉核对关键事实",
+    "Rayo 一侧近期状态与伤停的深度统计未获得官方数据页直接确认，依赖聚合预览"
+  ],
+  "contrary_case": "Athletic 虽为市场与实力热门，但周日刚与 Real Madrid 打满强强对话需轮换（AS 明示边后卫轮换压力），且 Vivian、Sannadi、Guruzeta、Eguiluz 伤停叠加 Yuri 赛前最后时刻落选，防线与锋线深度同时受损；空场进行进一步抹平两队的临场环境差异，仅剩约 66-77 分钟的比赛时间也放大了偶然性——若轮换后的 Athletic 攻击效率下降，平局（当前 0-0 状态延续）甚至 Rayo 爆冷的空间并不小。",
+  "summary": "重赛自第 24 分钟 0-0 恢复、空场进行：Rayo 主场氛围优势被制度性消除。Athletic 整体实力与本季排名明显占优且主力框架（Unai Simón/Williams/Sancet）齐整，市场定价 away≈0.40/draw≈0.33/home≈0.26 合理；但其皇马大战后轮换+五人缺阵（含 Yuri 临阵落选）是实质减项，不足以支持 high confidence。排序 away > draw > home，与市场一致，confidence: medium。"
+}

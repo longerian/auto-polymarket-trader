@@ -1,0 +1,63 @@
+{
+  "market_id": "7458428",
+  "researched_at": "2026-12-09T18:07:00Z",
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "misaligned",
+  "evidence": [
+    {
+      "claim": "Inter travel to Dortmund without both left-sided defenders: Carlos Augusto (mild soleus strain) joins Alessandro Bastoni on the absentee list, forcing Chivu to improvise with Bisseck on the left of the back three; Calhanoglu is also reported out.",
+      "source_url": "https://sempreinter.com/2026/12/08/carlos-augustos-calf-strain-leaves-inter-without-both-left-sided-defenders-for-dortmund/",
+      "source_name": "SempreInter (cross-reported by Yardbarker 2026-12-08T07:13:53Z and Yahoo Sports)",
+      "published_at": "2026-12-08T07:18:30Z",
+      "supports": "home",
+      "reliability_note": "Inter-focused specialist outlet with direct club sourcing, cross-confirmed by multiple independent publishers; published 36h before kickoff, pre-cutoff."
+    },
+    {
+      "claim": "Dortmund are depleted and illness-hit: Anton, Svensson, Karetsas and Beier are out (Karetsas ligament injury confirmed by Kovac at Tuesday's press conference; Svensson took a hip knock in final training), and WDR/Sportschau report the squad is playing 'auf der letzten Rille' amid injuries and illnesses; Ryerson returns.",
+      "source_url": "https://www.sportschau.de/regional/wdr/wdr-dortmund-spielt-auf-der-letzten-rille-gegen-inter-100.html",
+      "source_name": "Sportschau (WDR public broadcaster, incl. Kovac press conference quotes; corroborated by fussballnationalmannschaft.net 2026-12-09T17:00:43Z and Ruhr24 PK live ticker)",
+      "published_at": "2026-12-09T15:58:37Z",
+      "supports": "away",
+      "reliability_note": "German public broadcaster citing the head coach directly - primary-adjacent local source; illness/rotation late signal refreshed at T-2 per missing-signals contract."
+    },
+    {
+      "claim": "Sportsbooks price Dortmund as a narrow home favorite: DraftKings Dortmund +150 vs Inter +160 (Sports Betting Dime +145/+155; European books 2.40-2.50 home vs 2.50-2.60 away), i.e. roughly 40% home vs 38-39% away once margin is removed - divergent from the Polymarket book where away (0.39/0.40) leads home (0.34/0.35).",
+      "source_url": "https://www.sportsbettingdime.com/news/soccer/borussia-dortmund-vs-inter-milan-odds-picks-predictions-uefa-champions-league/",
+      "source_name": "Sports Betting Dime (cross-checked with DraftKings Network 2026-12-09T13:33:26Z and bwin.it 2026-12-08T09:12:25Z)",
+      "published_at": "2026-12-09T15:55:54Z",
+      "supports": "home",
+      "reliability_note": "Aggregate bookmaker pricing from multiple independent sportsbooks; used as a direction check only, not as sole evidence."
+    },
+    {
+      "claim": "Consensus match probability is nearly even with a meaningful draw component: Oddschecker consensus 36.4% home / 24.0% draw / 39.6% away, while several model-based previews (FootballPredictions.com 2-2; statz.ai '1-1 with Inter slightly more likely') point to a tight, low-separation game.",
+      "source_url": "https://www.oddschecker.com/it/pronostici/calcio/champions-league/cng401-20261209-borussia-dortmund-inter-pronostico-quote",
+      "source_name": "Oddschecker (consensus odds), statz.ai / FootballPredictions.com previews",
+      "published_at": "2026-12-08T16:57:39Z",
+      "supports": "draw",
+      "reliability_note": "Odds consensus aggregator plus prediction sites; per source ladder these are contrary-lead/secondary evidence only, never sufficient alone for medium+ confidence."
+    },
+    {
+      "claim": "Dortmund's defensive crisis is partially offset by returns/depth: Ryerson is back after his rest, Kovac left open whether Anton could at least make the bench, and UEFA's predicted line-ups show a recognizable Dortmund XI (Kobel; Gadou, Anton/Mane, Schlotterbeck; Ryerson, Veerman, Nmecha, Bensebaini/Svensson; Bellingham; Guirassy) with Inacio (meniscus) the only certain long-term defensive absentee.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+      "source_name": "UEFA.com official predicted line-ups (Matchday 6), corroborated by Sports Mole preview 2026-12-08T10:42:21Z and ruhr24.de 2026-12-09T14:33:43Z",
+      "published_at": "2026-12-09T07:48:00Z",
+      "supports": "home",
+      "reliability_note": "Competition's official newsroom predicted line-ups; official-competition source per ladder step 1."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed starting line-ups are published ~75-20 min before kickoff (DAZN: 19:45-20:00 local); final XIs remain probable rather than confirmed at research time.",
+    "Direct article fetches for several outlets (sportschau.de, football-italia.net, onefootball, sportsmole) were blocked by the sandbox network policy; evidence claims rely on search-result snippets cross-confirmed across at least two independent publishers each.",
+    "Weather: timeanddate Dortmund forecast for Dec 9 shows rain/overcast ~4-9C - no material effect expected; no dedicated stadium weather report could be fetched.",
+    "Inter's exact absences evolved during the day (Bisseck 'recuperato in extremis' per SOS Fanta/fanpage.it); the defensive reshuffle's net effect carries residual uncertainty.",
+    "Both squads are heavily depleted (Dortmund: Anton/Svensson/Karetsas/Beier out plus illness; Inter: Bastoni/Calhanoglu/Carlos Augusto out), which raises outcome variance beyond what clean-squad form data implies."
+  ],
+  "contrary_case": "The away-leading market price is defensible: Dortmund are the physically worse-hit side - four senior absences plus a viral/illness wave that led Kovac himself to describe the team as playing 'on the last fumes' ('auf der letzten Rille'), while Inter's league-only form (6W-3D-1L, 2.7 goals/game, +76.7 Elo) remains the stronger baseline and their absences are concentrated on one side of the back line where Bisseck's late recovery partially plugs the hole. If Dortmund's legs fade after a high-intensity start in front of the Yellow Wall, Inter's superior attacking weight (Thuram/Lautaro axis intact) can decide a tight game late, and the draw (24-26% across books and market, with both sides' 30% recent draw rates) is fully live - several model previews predict exactly 1-1/2-2.",
+  "summary": "T-2 refresh materially changes the picture from T-24: Inter's left side of defence is decimated (Bastoni + Carlos Augusto both out, Calhanoglu absent, Bisseck improvised wide), while Dortmund's much-publicized crisis (Anton/Svensson/Karetsas/Beier out + illness, 'letzte Rille') is real but partially offset by Ryerson's return and a recognizable XI. Bookmakers consistently make Dortmund a narrow home favorite (~40% vs ~38-39% away) even after the illness news, diverging from the Polymarket book where away leads home 0.39/0.34 - the Polymarket home Yes at 0.34-0.35 looks the value side against the Inter defensive emergency on the road. Ranking: home > away > draw, medium confidence (multiple fresh T-2 sources from >=2 independent publishers incl. official/broadcaster-tier, but final lineups unconfirmed and both squads' absences raise variance). Draw remains material (~24-26%) given both sides' profile. No veto."
+}

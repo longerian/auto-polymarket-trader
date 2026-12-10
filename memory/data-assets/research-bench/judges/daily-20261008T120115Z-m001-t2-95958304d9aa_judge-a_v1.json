@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2e62a46e767ddc401d9c91b33548df4db4878f5b8c40e6cf2c6fa83274e1421e",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究材料符合契约要求：4条证据覆盖双方近况/H2H/两队伤停，来源为可交叉验证的主流媒体（Goal.com、Last Word on Sports、Evening Standard、Sports Mole），发布时间均在 cutoff 之前，market_id 5009005 绑定明确，ranking 与 market_consistency aligned。核心论点（Arsenal H2H 压倒性、卫冕冠军实力、Gyökeres 状态）有证据支撑；风险面（Saliba 缺阵、Havertz/Konsa 存疑、布莱顿惨败、Leeds 不败防守）被纳入 contrary_case 与 limitations，confidence 定为 medium 是审慎且合理的降级。limitations 诚实披露了首发未公布与疲劳不可量化的不确定性。必查项（教练H2H、双方近况、欧战负荷）已逐项确认。未发现 schema 违规、market-blind 泄露或过度自信，无需 veto。扣分点：全部证据 supports 方向单一偏 home，Leeds 视角的证据仅在对方伤情清单中被动出现，缺少独立评估 Leeds 取胜/平局概率的证据，故 confidence 略降。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:dec1ddfe-11aa-45de-9bfb-8709bbd6f76f",
+    "run_id": "dec1ddfe-11aa-45de-9bfb-8709bbd6f76f",
+    "model": "glm-5.2"
+  }
+}

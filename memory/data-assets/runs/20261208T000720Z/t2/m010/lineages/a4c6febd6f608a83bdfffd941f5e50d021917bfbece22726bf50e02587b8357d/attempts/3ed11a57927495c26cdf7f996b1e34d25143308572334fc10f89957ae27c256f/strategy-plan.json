@@ -1,0 +1,143 @@
+{
+  "run_id": "20261208T000720Z",
+  "created_at": "2026-12-09T18:02:09.558307Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "7458424",
+      "match": "VfB Stuttgart vs Lille OSC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7458424",
+        "researched_at": "2026-12-09T18:02:04.326000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "VfB 官方赛前发布会确认：Chabot（大腿）与 Spalt（髋屈肌）确定缺阵至年底；Mittelstädt、Jeltsch（肌肉问题）与 Hendriks（足部挫伤）三人是『三个大问号』，Hendriks 周二缺席合练，教练或被迫让 Stiller 客串中卫；Elversberg 2-5 一役临时后防线（Al-Dakhil 连续失误）已暴露严重问题",
+            "source_url": "https://www.vfb.de/en/vfb/latest/news/professionals/2627/ucl-pressekonferenz-vor-vfb-stuttgart-gegen-losc-lille/",
+            "source_name": "VfB Stuttgart 官方（Hoeneß 赛前发布会）",
+            "published_at": "2026-12-08T13:59:22Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官网一手发布会报道，权威"
+          },
+          {
+            "claim": "斯图加特当地媒体 STIMME.de 同日详述防守危机：两名确定缺阵＋三个问号，且收官训练中 Jeltsch 仅部分合练、Mittelstädt 单独跑圈、Hendriks 未上训练场；主帅表示当前按三人全部缺阵做计划",
+            "source_url": "https://www.stimme.de/sport/vfb-stuttgart/personal-sorge-champions-league-abwehr-osc-lille-ausfall-fragezeichen-mittelstaedt-jeltsch-hendriks-grund-hoffnung-einsatz-chance-art-5243984",
+            "source_name": "STIMME.de（当地可靠跟队媒体）",
+            "published_at": "2026-12-08T11:32:37Z",
+            "supports": "away",
+            "reliability_note": "当地主流媒体独立报道，与俱乐部口径交叉一致"
+          },
+          {
+            "claim": "Lille 无新增伤病：Tiago Santos、Igamane（ACL）与 Nianzou（肌肉）长期缺阵属已知；Get French Football News 引 L'Équipe 预测首发（Özer; Goffi, Ngoy, Alexsandro, Verdonk; André, Bentaleb, Haraldsson; Mbappé, Ueda, Diaoune），Giroud 替补；两周前 2-1 击败拜仁",
+            "source_url": "https://sports.yahoo.com/soccer/articles/lille-predicted-xi-v-vfb-094700131.html",
+            "source_name": "Get French Football News（Yahoo 转载，引 L'Équipe）",
+            "published_at": "2026-12-09T09:47:00Z",
+            "supports": "away",
+            "reliability_note": "法语区权威跟队媒体，引 L'Équipe 名单"
+          },
+          {
+            "claim": "UEFA 官方 MD6 预测首发：Stuttgart（Seimen; Vagnoman, Jaquez, Al-Dakhil, Assignon; Prömel, Stiller; Leweling, El Khannouss, Führich; Demirović），Chabot 伤缺；Lille 4-3-3 常规首发。官方比赛页面同时确认 Mittelstädt 与 Jeltsch 赛前仍为不确定",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+            "source_name": "UEFA.com 官方",
+            "published_at": "2026-12-09T07:48:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方一手来源，含两队伤停与预测首发"
+          },
+          {
+            "claim": "Sports Mole 预览：斯图加特本季 UCL 主场不败（近 6 场 UCL 正赛主场不败），但最近两轮 UCL（加拉塔萨雷、国米）连败且零进球，联赛 17 位；预测 2-1 主胜；博彩主胜约 1.77",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/stuttgart-vs-lille-prediction-team-news-lineups_610704.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T10:43:50Z",
+            "supports": "home",
+            "reliability_note": "独立预览媒体，数据与市场赔率一致"
+          },
+          {
+            "claim": "Stats Zone / WhoScored 统计预览交叉：Lille 近 10 场 3 胜 4 平 3 负、均进 1.1 球；斯图加特 UCL 正赛主场连续 14 场有失球——防守危机叠加该纪录，主队零封概率低",
+            "source_url": "https://www.thestatszone.com/stuttgart-vs-lille-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-249057",
+            "source_name": "The Stats Zone（WhoScored 数据）",
+            "published_at": "2026-12-07T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计型预览，交叉 WhoScored"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "斯图加特 Mittelstädt/Jeltsch/Hendriks 三人出场与否要到官方首发（约开赛前 1 小时）才确定；按 missing-signals 契约该 lineup_ambiguity 属关键防守位置，未获最新证据覆盖，不得给 high/medium confidence",
+          "Lille 正式首发预计 4-3-3 存在 Haraldsson 位置（中场/边路）与 Diaoune/Bakwa 的选择分歧，非决定性",
+          "斯图加特当晚天气：小雨、约 3°C、西风中等阵风（wetter.net/FFH 预报）——轻微，无实质影响",
+          "Lille 上轮联赛 12-05 平 Auxerre 有轮换迹象，但周中无国内夹击（下一场为周末），旅行为常规短途客场"
+        ],
+        "contrary_case": "最强反面证据支持主胜：市场与多家预览（Sports Mole、Stats Zone、sportsgambler 1.77）仍倾向斯图加特——其 UCL 主场不败纪录、Demirović/Undav/El Khannouss 的攻击质量、以及 Lille 联赛阶段仅 4 分且客场表现平庸（近 10 场 3 胜）。若三疑问后卫中两人及时复出且 Hoeneß 变阵奏效，主胜概率将显著高于本研究的保守评估",
+        "summary": "T-2 复核（开赛前约 6 小时）：斯图加特防守线确定缺 Chabot/Spalt，另有 Mittelstädt/Jeltsch/Hendriks 三个大问号（收官训练仅 Jeltsch 部分合练），叠加 2-5 Elversberg 危机、连续两轮 UCL 零进球；Lille 相对健康且刚 2-1 胜拜仁。主胜市场赔率仍略占优但核心防守位置 lineup_ambiguity 未消除，按 PR#74 契约只能给 low confidence：排序 home>draw>away，平局被低估风险显著。建议 no_trade（研究不足支持自动下单）"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261208T000720Z-m010-t2-3ed11a579274-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "53014916711074753337052451894867298252571715272597768248303706646570479116718",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.04356307200",
+          "target_size": "6.30",
+          "max_loss": "3.039467",
+          "profit_if_hit": "3.260533",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197335",
+          "cash_reserve": "12.157868"
+        },
+        {
+          "strategy_id": "daily-20261208T000720Z-m010-t2-3ed11a579274-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "53014916711074753337052451894867298252571715272597768248303706646570479116718",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261208T000720Z-m010-t2-3ed11a579274-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

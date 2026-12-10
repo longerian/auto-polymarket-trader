@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2e62a46e767ddc401d9c91b33548df4db4878f5b8c40e6cf2c6fa83274e1421e",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究材料完整且可审计：四条证据均来自可信来源（Goal.com、Last Word on Sports、Evening Standard、Sports Mole），且明确注明相互交叉验证（H2H 数据、伤情信息在多源间一致），发布时间均在 cutoff 前。研究覆盖了必查项：教练 H2H（Farke vs Arteta）、双方近况（Leeds 不败但3平、客场攻坚乏力）、周中负荷（国际比赛日窗口无欧战，已确认）。推理链条清晰：H2H 压倒性 + 卫冕冠军实力 + Gyökeres 状态支撑 home 排序，同时 contrary_case 诚实纳入了主要风险（Saliba 缺阵、Havertz/Konsa 存疑、布莱顿 0-3 惨败后的状态波动），与 confidence=medium 的保守定级自洽。market_consistency=aligned（home≈0.68）无市场偏离信号。limitations 部分如实披露了临近开赛首发未确认的残余不确定性。弱点：所有 evidence 均标注 supports=home，缺少直接支持 draw/away 的独立证据条目（风险仅在 contrary_case 中文字表述），且伤情证据为 T-2 刷新而非开赛前最终确认。这些属于轻微瑕疵，不构成干预理由，故判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:00957547-2ab8-4f90-bd5c-04d9ba952871",
+    "run_id": "00957547-2ab8-4f90-bd5c-04d9ba952871",
+    "model": "glm-5.2"
+  }
+}

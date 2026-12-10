@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:da5fffb874ee2573b3703c6fded84b454770df0752b3db7f36951dde39b85a4f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-constructed and internally consistent. Five independent sources (kicker.de press-conference quotes, absolutfussball injury preview, syndicated Yahoo preview, wettbasis H2H data cross-checked against Transfermarkt, WhoScored late lineup refresh) converge on a coherent picture: Stuttgart favored on H2H (W4 D1) and squad value (~399M vs ~54M), with known defensive absences and a goalkeeper change; Paderborn with home momentum and a clean injury bill. Reasoning quality is solid: a contrary case is explicitly stated, the Jaquez conflict between sources is disclosed as a limitation rather than hidden, and the packet correctly declines to claim market mispricing at ~0.60, which is honest rather than result-seeking. Source reliability is appropriately weighted (direct press-conference confirmation ranked as authoritative; betting previews corroborated against official data). No signs of leakage, no overconfidence (medium), market_consistency 'aligned' matches the evidence, and no veto triggers are present. The disclosed limitations (Jaquez availability ambiguity, debut GK variance) are minor relative to the ranking's basis in H2H and squad quality, so they affect confidence, not admissibility. CLEAR with the noted caveats.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:449b1062-2bff-4596-adde-3410bb6fdb06",
+    "run_id": "449b1062-2bff-4596-adde-3410bb6fdb06",
+    "model": "glm-5.2"
+  }
+}

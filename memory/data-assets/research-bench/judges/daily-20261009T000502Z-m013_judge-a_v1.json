@@ -3,18 +3,19 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:42cac905b4162f17c90216938507ad00483b3444324a6ad62dc98744d7e0db80",
   "label": "CLEAR",
-  "confidence": 0.78,
+  "confidence": 0.8,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-4"
+    "evidence-4",
+    "evidence-3"
   ],
-  "rationale": "The assessment is well-constructed and internally consistent. Evidence quality is generally good: Inter's form (evidence-0, scoresandstats snapshot corroborated by tips.gg) and Parma's poor record (evidence-1, two independent sources agreeing) both support the home-heavy ranking; H2H dominance (evidence-2) is directionally consistent across aggregators despite window discrepancies; preview consensus (evidence-4) adds moderate corroboration. Limitations are candidly disclosed and material: direct page fetches were network-blocked so form/injury claims rely on search-snippet excerpts, the standings position is unverified, and lineups plus Lautaro's fitness were unconfirmed. The main reasoning concern is calibration, not direction: the market-blind forecast of 0.76/0.16/0.08 is aggressive given (a) evidence-0's snapshot is ~3.5 weeks stale and shows Inter conceding 1.5 goals/match — a defensive soft spot; (b) evidence-3 documents multiple midfield absences (Jones out, Çalhanoğlu/Dimarco/Stones/Spence doubts) and post-break disruption, which the contrary_case correctly flags as an upset vector; and (c) H2H includes an ~41% draw rate at San Siro. These caveats justify a somewhat lower home probability than 0.76, but the qualitative ranking (home > draw > away) is clearly supported by the evidence base, and no fabrication, source overreach, or market-blind violations are present. Evidence-0, -1, -2, and -4 are material to the ranking; evidence-3 is material only to calibration and is already reflected in the disclosed caveats. No veto grounds exist. Label CLEAR with moderately high confidence, slightly reduced for the stale form snapshot and snippet-level verification.",
+  "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning. Form/H2H/preview claims are corroborated by at least two independent sources each (stats aggregator + tips.gg for Inter's perfect start; Lega Serie A + tips.gg for Parma's poor form; sportsdunia + sportytrader for H2H; multiple credible outlets including official inter.it for the injury news). Reasoning is coherent: a clear favorite (reigning champions, 2.17 vs 0.67 PPG, dominant H2H) with a properly acknowledged contrary case (midfield absences, post-break disruption, ~41% historical draw rate at San Siro) that only tilts probability toward a draw without changing the ranking. The market-blind ranking [home, draw, away] follows directly from the stated evidence, and the probability distribution (0.76/0.16/0.08) is consistent with a strong home favorite facing upset caveats. Limitations are honestly disclosed (snippet-only verification due to blocked fetches, no confirmed lineups, Lautaro fitness unverified) and none are fatal to the directional conclusion. Minor weaknesses: form data is ~3 weeks stale (snapshot 14 Sep) with only a newer tips.gg note, minor H2H window discrepancies between aggregators, and a match-count framing discrepancy in Parma's record (5 listed matches vs 1W-1D-3L). These are noted by the researcher and do not undermine the ranking's material support, hence CLEAR with high (0.8) confidence rather than 1.0. All five evidence items are material: evidence-0/1 (form gap), evidence-2 (H2H), evidence-4 (consensus preview + goal averages), evidence-3 (injury caveats shaping the draw probability).",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:c6746ca8-9fbe-4c65-9510-32bafd92c8db",
-    "run_id": "c6746ca8-9fbe-4c65-9510-32bafd92c8db",
+    "session_key": "agent:polymarket-judge-a:subagent:e1395c3a-1950-4f55-9710-3f86b8a576d3",
+    "run_id": "e1395c3a-1950-4f55-9710-3f86b8a576d3",
     "model": "glm-5.2"
   }
 }

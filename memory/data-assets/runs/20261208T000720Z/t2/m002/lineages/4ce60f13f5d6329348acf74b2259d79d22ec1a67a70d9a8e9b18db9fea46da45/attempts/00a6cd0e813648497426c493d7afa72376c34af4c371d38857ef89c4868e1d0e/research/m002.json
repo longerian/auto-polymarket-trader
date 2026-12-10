@@ -1,0 +1,68 @@
+{
+  "market_id": "7456520",
+  "researched_at": "2026-12-09T15:55:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Slovan Bratislava 已经从欧冠联赛阶段出局：6 轮 0 分、联赛阶段垫底（35th），本场若负则被数学上淘汰，动机与实力双弱",
+      "source_url": "https://www.squawka.com/en/news/previews/slovan-bratislava-vs-shakhtar-donetsk-predictions-today-09-12-2026/",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-12-09T11:08:15Z",
+      "supports": "away",
+      "reliability_note": "独立体育媒体，发布于 T-2 窗口内，与 UEFA 联赛阶段积分表（Slovan 0 分、35 名，FBref）一致"
+    },
+    {
+      "claim": "Slovan 伤停：Alen Mustafic（膝伤，年内不归）、Kevin Wimmer、Suleiman Camara 均缺阵，Artur Gajdoš 存疑；主场阵容深度受损",
+      "source_url": "https://www.sportsmole.co.uk/football/shakhtar-donetsk/champions-league/preview/slovan-bratislava-vs-shakhtar-prediction-team-news-lineups_610694.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-12-08T10:41:49Z",
+      "supports": "away",
+      "reliability_note": "可靠独立预览媒体，与 WhoScored（12-08 18:13Z）及 Oddschecker（12-09 13:55Z）交叉印证同一伤停名单"
+    },
+    {
+      "claim": "Shakhtar 仍在争夺联赛阶段 top-24 淘汰赛附加赛席位（当前 21st），本场必须抢分，战意明确高于已出局的 Slovan",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-223fe667cad3-596597a381b6-1000--champions-league-predicted-line-ups-matchday-6-team-news-/",
+      "source_name": "UEFA.com Matchday 6 官方阵容/球队新闻",
+      "published_at": "2026-12-09T07:48:00Z",
+      "supports": "away",
+      "reliability_note": "赛事官方一手来源；同时给出官方层面确认的双方 probable lineups（Slovan 4-3-3/4-1-4-1、Shakhtar 4-1-4-1，Traoré 顶在最前）"
+    },
+    {
+      "claim": "Shakhtar 近 6 场各项赛事不胜、近 3 场零进球（欧冠近 2 场未进球），进攻端处于低谷；这是 draw 方向最主要的反面证据",
+      "source_url": "https://www.sofascore.com/news/slovan-bratislava-vs-shakhtar-donetsk-can-the-visitors-end-their-goal-drought",
+      "source_name": "Sofascore 官方预览（Can the visitors end their goal drought）",
+      "published_at": "2026-12-09T09:33:53Z",
+      "supports": "draw",
+      "reliability_note": "数据型官方统计媒体，与 dailysports.net（12-08：近 6 场仅进 1 球）交叉一致；构成 contrary case 核心"
+    },
+    {
+      "claim": "Shakhtar 侧伤停：Kauã Elias（脚伤）、Pedrinho、Gonzalo Mendoza、Kyrylo Fesiun 缺阵，Eguinaldo 赛前存疑（Sports Mole 亦列为 late doubt），但主力框架（Traoré/Newerton/Alisson Santana/Marlon Gomes）可用",
+      "source_url": "https://scores24.live/en/soccer/m-08-09-2026-slovan-bratislava-shakhtar-donetsk-prediction",
+      "source_name": "Scores24 预览",
+      "published_at": "2026-12-08T09:44:00Z",
+      "supports": "away",
+      "reliability_note": "与 UEFA 官方 MD6 team news（Kauã Elias foot injury out、Eguinaldo doubt）及 tips.gg（12-07）交叉一致"
+    },
+    {
+      "claim": "赔率共识把 Shakhtar 定为明确客胜热门：Oddschecker 聚合约 60.65% 客胜 / 21.28% 平 / 18.07% 主胜；BetMines 报 1.65 客胜赔率，与 Polymarket 盘口（away 0.59-0.60）一致",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261209-slovan-bratislava-vs-shakhtar-donetsk-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-12-09T13:55:54Z",
+      "supports": "away",
+      "reliability_note": "多 bookmaker 聚合，仅作 market consistency 校验，不作为独立信心来源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 临近开赛，官方首发名单（开赛前约 1 小时公布）尚未发布，lineup 依据 UEFA MD6 官方 predicted XI 与多家媒体预览一致推断",
+    "Shakhtar 近期进球荒（6 场不胜、3 场零进球）使 away 高置信存在一定回落风险；但对手 0 分出局+三人伤停抵消了该风险的大部分"
+  ],
+  "contrary_case": "Shakhtar 处于明显进攻低谷：近 6 场不胜、近 3 场零进球、欧冠近 2 场未进球，且自身有 4-5 名伤员（Kauã Elias/Pedrinho/Mendoza/Fesiun，Eguinaldo 存疑）；若客场终结能力持续低迷，面对摆出防守反击的已出局球队，最可能的翻车形态是低比分平局（Squawka 亦预测低比分之夜）。但 Slovan 0 分垫底、主场 0-3 负斯图加特级别的溃败记录 + Mustafic/Wimmer/Camara 伤停，使平局而非主胜是该 thesis 的主要风险方向。",
+  "summary": "欧冠 MD6：已出局的 0 分垫底主队（Slovan，35th）对阵仍在争夺 top-24 的客队（Shakhtar，21st）。Shakhtar 虽处 6 场不胜/3 场零进球的低谷，但战意、阵容完整度、纸面实力与全部赔率共识均指向客胜；Polymarket away 0.59-0.60 与 bookmaker ~60% 完全一致。T-2 刷新确认：主队 Mustafic/Wimmer/Camara 缺阵+Gajdoš 存疑，客队仅边缘伤停、主力框架齐整，首发大概率按 UEFA predicted XI。方向 away > draw > home，confidence high。"
+}

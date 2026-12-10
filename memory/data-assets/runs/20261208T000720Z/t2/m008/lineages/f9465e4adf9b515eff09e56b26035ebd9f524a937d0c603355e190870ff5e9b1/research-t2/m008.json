@@ -1,0 +1,59 @@
+{
+  "market_id": "7458443",
+  "researched_at": "2026-12-09T18:01:21.707Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSV 赛前伤停严重：Nagalo、Pléa、Schouten（韧带长期缺阵）、Mauro Júnior、Ouaissa、Mijnans（小腿伤，周末新伤）均缺阵，进攻组织核心 Mijnans 与中场屏障 Schouten 齐缺",
+      "source_url": "https://www.khelnow.com/football/psv-vs-atletico-madrid-preview-champions-league-202612",
+      "source_name": "Khelnow（聚合 OneFootball/Sports Mole/bet365 团队新闻）",
+      "published_at": "2026-12-09T10:16:36Z",
+      "supports": "away",
+      "reliability_note": "交叉印证荷兰语本地源：bet365 NL 12-09 亦列 Nagalo/Pléa/Schouten/Mauro Jr/Ouaissa；VI.nl/voetbalprimeur 12-09 确认 Mijnans 小腿伤缺阵"
+    },
+    {
+      "claim": " Atlético 方面伤停较轻：Lookman（膝伤，约1月复出）与 Sørloth（伤）缺阵，Romero 因个人原因缺阵，但 Álvarez/Baena/Grimaldo/Koke 等核心齐整，主力框架完整",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/psv-vs-atletico-prediction-team-news-lineups_610691.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:43:33Z",
+      "reliability_note": "独立预览站点，与 bet365 ES、FotMob 不可用名单（Lookman/Sørloth/Domínguez）一致"
+    },
+    {
+      "claim": "UCL 联赛阶段 5 轮后：Atlético 7 分第 18 位，PSV 4 分第 29 位；H2H Atlético 近 3 次欧冠交锋全胜，上次客战 Philips Stadion 3-2 取胜；Atlético 客场对本场 48% 隐含胜率 vs PSV 29%",
+      "source_url": "https://turingstats.com/tables/uefa-champions-league",
+      "source_name": "TuringStats（欧冠积分榜）",
+      "published_at": "2026-12-08T22:01:47Z",
+      "supports": "away",
+      "reliability_note": "积分与 forebet（H2H 三连胜）、Sofascore（48/29/23 隐含概率）、sportsgambler（上次客场 3-2）交叉一致"
+    },
+    {
+      "claim": "PSV 上周末联赛 5-6 惨败 Real Betis，防守端暴露严重问题（Bosz 赛前发布会自认「still give away too many chances」）；此前欧冠亦 1-5 负 Real Madrid，欧战防线脆弱",
+      "source_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/simeone-urges-atleti-to-keep-moving-forward-at-psv-after-laliga-thriller-2026-12-08",
+      "source_name": "beIN SPORTS（Simeone 赛前发布会报道）",
+      "published_at": "2026-12-08T21:00:32Z",
+      "supports": "away",
+      "reliability_note": "与 PSV 官方发布会（psv.nl 12-08，Bosz/Wanner）及 ESPN 赛果（12-06 皇马 5-1 PSV）交叉一致"
+    },
+    {
+      "claim": "PSV 本季 UCL 已打入 16 球（36 队中第 2 多），主场进攻火力真实存在；Atlético 上周末同样 5-6 输球（对 Betis），自身防线也在动荡，并非无懈可击",
+      "source_url": "https://tips.gg/article/psv-vs-atletico-madrid-09-12-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-12-08T11:31:39Z",
+      "supports": "draw",
+      "reliability_note": "单一聚合预览站点，仅作 contrary 参考，不单独构成中高置信依据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "主要预览全文（Sports Mole/Goal）直接抓取被网络策略阻断，依赖搜索摘要交叉；但伤停名单、积分、H2H 在 4+ 独立来源（荷语/西语/英语）一致",
+    "PSV 16 球进攻火力与 Atlético 防守动荡使 draw/进球场景不可忽视，away 优势非压倒性"
+  ],
+  "contrary_case": "PSV 主场进攻火力冠绝本赛季 UCL（16 球第 2 多），Atlético 周末刚 5-6 惨败且防线不稳、欧冠客场本季未尝胜绩（0-0-1），预期比赛可能演变为对攻互爆而非 Atlético 控制局；Simeone 球队back-to-back联赛连败，心理与状态存疑",
+  "summary": "PSV 中后场伤停 6 人（含组织核心 Mijnans、屏障 Schouten）+ 周中前 5-6/1-5 连续惨败的防线崩盘，对阵 H2H 三连胜、阵容核心齐整（仅 Lookman/Sørloth 边缘攻击手缺阵）的 Atlético，客胜为最优方向，但 Atlético 自身状态波动与 PSV 主场火力支持平局作为第二可能。市场 0.55 away 定价与证据方向一致。"
+}

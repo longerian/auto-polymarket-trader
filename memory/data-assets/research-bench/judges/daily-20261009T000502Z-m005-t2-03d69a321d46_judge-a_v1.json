@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:da5fffb874ee2573b3703c6fded84b454770df0752b3db7f36951dde39b85a4f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "Research quality is adequate at cutoff. Evidence set is diverse (press-conference quote from kicker, injury previews, H2H with Transfermarkt cross-check, late lineup refresh), all items predate the 2026-10-10T12:33:30Z cutoff, and sources are named with reasonable reliability notes. The reasoning is coherent: Stuttgart favored on H2H (W4 D1), squad value (~399M vs ~54M EUR), and restoration of #1 GK Seimen, while Paderborn's home form and Stuttgart's defensive absences justify keeping the hosts live — consistent with ranking [away, home, draw] and market alignment at ~0.60. The limitations section is honest: it flags the Jaquez conflict (evidence-1 vs evidence-4), the Seimen debut variance, and notes the away price already embeds the edge so no mispricing claim is made. material_evidence_ids are evidence-0 (goalkeeper confirmation via direct press-conference quote, highest reliability), evidence-3 (H2H and squad-value core of the away case), and evidence-4 (late availability refresh resolving material team news). Evidence-1 is not material because its Jaquez status is superseded by evidence-4; evidence-2 (Paderborn momentum) is routine context already priced in. No veto triggers: no hindsight leakage, no unverifiable claims, no market-inconsistency, and limitations transparently stated.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:185ef90f-da06-417e-ab40-faecca50f871",
+    "run_id": "185ef90f-da06-417e-ab40-faecca50f871",
+    "model": "glm-5.2"
+  }
+}
