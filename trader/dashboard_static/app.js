@@ -3481,12 +3481,71 @@ const LIFECYCLE_STAGES = [
   { key: 'scan',     label: '扫描发现', hint: '市场入池' },
   { key: 't24',      label: 'T-24 研究', hint: '赛前24h评估' },
   { key: 't2',       label: 'T-2 复核', hint: '临场复核' },
+  // #664 通用决策时点插槽：当前实例是 live gate（T-40~T-30 shadow 微决策）。
+  // 节点渲染按 shadow 实验数据驱动（见 lifecycleStageList / _shadowStageInfo），
+  // 数据里出现的新 decision_point 自动追加节点，无需改代码。
+  { key: 'livegate', label: '临场终决', hint: 'T-40~T-30 微决策（shadow）' },
   { key: 'decision', label: '实验决策', hint: '策略臂/入场判定' },
   { key: 'execute',  label: '交易执行', hint: '下单/成交' },
   { key: 'resolve',  label: '赛果结算', hint: '市场结算' },
   { key: 'hindsight',label: '赛后复盘', hint: '归因分析' },
   { key: 'lesson',   label: '经验归档', hint: '评测/lesson 产出' },
 ];
+
+// #664: shadow 决策三态 → lifecycle 节点状态色（confirm=绿 / downgrade=橙 / abstain=红）
+const SHADOW_ACTION_STATE = { confirm: 'done', downgrade: 'review', abstain: 'stop' };
+const SHADOW_ACTION_LABEL = { confirm: '确认', downgrade: '降级', abstain: '弃权' };
+
+function shadowRowsForPoint(data, point) {
+  return (data.shadow_decisions || []).filter((d) => d.decision_point === point);
+}
+
+function shadowDecisionPoints(data) {
+  const seen = new Set();
+  const points = [];
+  for (const d of data.shadow_decisions || []) {
+    if (!d.decision_point || seen.has(d.decision_point)) continue;
+    seen.add(d.decision_point);
+    points.push(d.decision_point);
+  }
+  return points.sort();
+}
+
+// 单个决策时点的节点信息：取该场最终 attempt（终决），三态 + reason 摘要 +
+// attempt/来源/shadow|production 徽标 + 数据缺口数
+function _shadowStageInfo(rows) {
+  if (!rows || !rows.length) {
+    return { state: 'none', detail: '无临场决策记录（窗口未触发或 shadow 未接线）' };
+  }
+  const final = rows.reduce((a, b) => (Number(b.attempt || 0) >= Number(a.attempt || 0) ? b : a));
+  const gaps = Array.isArray(final.data_gaps) ? final.data_gaps.length : 0;
+  const badges = [
+    { text: 'attempt ' + (final.attempt ?? '—') },
+    { text: final.source || '—' },
+    { text: final.mode === 'production' ? 'production' : 'shadow', tone: final.mode === 'production' ? 'production' : 'shadow' },
+  ];
+  if (gaps) badges.push({ text: gaps + ' 项数据缺口', tone: 'gaps' });
+  if (rows.length > 1) badges.push({ text: rows.length + ' 次尝试' });
+  return {
+    state: SHADOW_ACTION_STATE[final.action] || 'none',
+    at: final.decided_at,
+    detail: (SHADOW_ACTION_LABEL[final.action] || final.action || '—') + ' · ' + (final.reason || '—'),
+    badges,
+  };
+}
+
+// 数据驱动的节点清单：静态插槽之外，shadow 数据里出现的每个新
+// decision_point 按字典序插到 livegate 插槽之后（多时点多节点）
+function lifecycleStageList(data) {
+  const staticKeys = new Set(LIFECYCLE_STAGES.map((s) => s.key));
+  const extras = shadowDecisionPoints(data)
+    .filter((point) => !staticKeys.has(point))
+    .map((point) => ({ key: point, label: point, hint: 'shadow 实验决策时点', dynamic: true }));
+  const stages = LIFECYCLE_STAGES.slice();
+  const slot = stages.findIndex((s) => s.key === 'livegate');
+  stages.splice(slot + 1, 0, ...extras);
+  return stages;
+}
 
 // i603-v2: 执行节点并入 orders（paper/real 区分）
 function _executeState(data) {
@@ -3513,6 +3572,9 @@ function _lifecycleStageState(data, stageKey) {
   const resolution = data.resolution;
   const hindsight = data.hindsight;
   const evolution = data.evolution || [];
+  // #664: 决策时点插槽（livegate + 数据驱动的新时点）由 shadow 数据渲染
+  const shadowRows = shadowRowsForPoint(data, stageKey);
+  if (shadowRows.length) return _shadowStageInfo(shadowRows);
   switch (stageKey) {
     case 'scan':
       return { state: 'done', at: data.market && (data.market.starts_at ? null : null), detail: (data.market && data.market.event_id) || '—' };
@@ -3520,6 +3582,8 @@ function _lifecycleStageState(data, stageKey) {
       return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : (data.finalize_blockers && data.finalize_blockers.t24 ? { state: 'skipped', detail: (data.finalize_blockers.t24.blockers || []).slice(0, 2).join('; ') } : { state: 'skipped', detail: '无 T-24 研究落库记录' });
     case 't2':
       return res.T2 ? { state: 'done', at: res.T2.researched_at, detail: _confidenceText(res.T2.confidence) } : (res.T24 ? { state: 'skipped', detail: '无 T-2 复核记录' } : { state: 'none' });
+    case 'livegate':
+      return { state: 'none', detail: '无临场决策记录（窗口未触发或 shadow 未接线）' };
     case 'decision': {
       if (!strategies.length) {
         const vetoed = (res.T24 && res.T24.veto_reasons && res.T24.veto_reasons.length) || (res.T2 && res.T2.veto_reasons && res.T2.veto_reasons.length);
@@ -3545,7 +3609,9 @@ function _confidenceText(c) {
 
 function lifecycleFlow(data) {
   // 流程图主体：横向节点管线（桌面）/ 纵向（移动端，CSS 切换）
-  const stages = LIFECYCLE_STAGES.map(st => {
+  // #664: 节点清单数据驱动（静态插槽 + shadow 数据发现的新决策时点）
+  const stageList = lifecycleStageList(data);
+  const stages = stageList.map(st => {
     const info = _lifecycleStageState(data, st.key);
     const cls = 'lc-node lc-' + info.state;
     const dot = node('span', { className: 'lc-dot' });
@@ -3553,14 +3619,20 @@ function lifecycleFlow(data) {
     const hint = node('div', { className: 'lc-hint', text: st.hint });
     const detail = node('div', { className: 'lc-detail', text: info.detail || st.hint });
     const at = node('div', { className: 'lc-at', text: info.at ? beijingTime(info.at) : '' });
+    const badges = (info.badges || []).map((b) => node('span', {
+      className: 'lc-badge',
+      text: b.text,
+      attrs: b.tone ? { 'data-tone': b.tone } : {},
+    }));
     const head = node('div', { className: 'lc-node-head', children: [dot, label] });
     const body = node('div', { className: 'lc-node-body', children: [hint, detail, at] });
+    if (badges.length) body.append(node('div', { className: 'lc-badges', children: badges }));
     const box = node('div', { className: cls, children: [head, body], attrs: { role: 'button', tabindex: '0', 'aria-label': st.label + ' ' + info.state } });
     box.addEventListener('click', () => _lifecycleToggleDetail(st.key));
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _lifecycleToggleDetail(st.key); } });
     return box;
   });
-  const arrows = LIFECYCLE_STAGES.slice(0, -1).map(() => node('div', { className: 'lc-arrow', children: [node('span', { className: 'lc-arrow-line' }), node('span', { className: 'lc-arrow-head' })] }));
+  const arrows = stageList.slice(0, -1).map(() => node('div', { className: 'lc-arrow', children: [node('span', { className: 'lc-arrow-line' }), node('span', { className: 'lc-arrow-head' })] }));
   const flow = node('div', { className: 'lc-flow' });
   stages.forEach((s, i) => { flow.append(s); if (arrows[i]) flow.append(arrows[i]); });
   return flow;
@@ -3596,6 +3668,39 @@ function _lifecycleStageDetails(data) {
       ];
       panels.push(mk(phase.toLowerCase(), phase + ' 研究评估全文', node('pre', { className: 'ledger-note', text: lines.join('\n') })));
     }
+  }
+  // #664: 每个决策时点的 shadow 决策明细（含多 attempt 全量）
+  for (const st of lifecycleStageList(data)) {
+    const rows = shadowRowsForPoint(data, st.key);
+    if (!rows.length) continue;
+    const label = st.dynamic ? st.key : '临场终决';
+    panels.push(mk(st.key, label + '（shadow 决策 · ' + rows.length + ' 条）', dataTable(
+      [
+        { label: '实验', key: 'exp' },
+        { label: 'attempt', key: 'att' },
+        { label: '判定', key: 'action' },
+        { label: '理由', key: 'reason' },
+        { label: '数据缺口', key: 'gaps' },
+        { label: '来源', key: 'src' },
+        { label: '模式', key: 'mode' },
+        { label: '判定时间', key: 'at' },
+        { label: '赛果', key: 'settled' },
+      ],
+      rows.map((d) => ({
+        exp: d.experiment_key,
+        att: String(d.attempt ?? '—'),
+        action: statusBadge(
+          SHADOW_ACTION_LABEL[d.action] || d.action || '—',
+          d.action === 'confirm' ? 'completed' : (d.action === 'abstain' ? 'stop' : 'review'),
+        ),
+        reason: (d.reason || '—').slice(0, 90),
+        gaps: Array.isArray(d.data_gaps) && d.data_gaps.length ? d.data_gaps.join('; ').slice(0, 80) : '无',
+        src: d.source || '—',
+        mode: d.mode || '—',
+        at: beijingTime(d.decided_at),
+        settled: d.settled_outcome || '未结算',
+      })),
+      label + ' shadow 决策表')));
   }
   if ((data.strategies || []).length) {
     panels.push(mk('decision', '实验决策（策略臂）', dataTable(
@@ -3643,19 +3748,20 @@ function _lifecycleStageDetails(data) {
 }
 
 function lifecycleSummaryBar(data) {
-  // 顶部摘要：当前阶段 + 已完成计数
-  const states = LIFECYCLE_STAGES.map(st => _lifecycleStageState(data, st.key).state);
+  // 顶部摘要：当前阶段 + 已完成计数（节点清单数据驱动，#664）
+  const stageList = lifecycleStageList(data);
+  const states = stageList.map(st => _lifecycleStageState(data, st.key).state);
   const done = states.filter(s => s === 'done').length;
   const cur = states.findIndex(s => s !== 'done');
-  const curLabel = cur >= 0 ? LIFECYCLE_STAGES[cur].label : '全部完成';
+  const curLabel = cur >= 0 ? stageList[cur].label : '全部完成';
   const bar = node('div', { className: 'lc-summary', children: [
     node('div', { className: 'lc-summary-current', children: [
       node('span', { className: 'lc-summary-label', text: '当前阶段' }),
       node('span', { className: 'lc-summary-value', text: curLabel }),
     ] }),
     node('div', { className: 'lc-summary-progress', children: [
-      node('div', { className: 'lc-progress-track', children: [node('div', { className: 'lc-progress-fill', style: { width: Math.round((done / LIFECYCLE_STAGES.length) * 100) + '%' } })] }),
-      node('span', { className: 'lc-summary-count', text: done + ' / ' + LIFECYCLE_STAGES.length + ' 阶段完成' }),
+      node('div', { className: 'lc-progress-track', children: [node('div', { className: 'lc-progress-fill', style: { width: Math.round((done / stageList.length) * 100) + '%' } })] }),
+      node('span', { className: 'lc-summary-count', text: done + ' / ' + stageList.length + ' 阶段完成' }),
     ] }),
   ] });
   return bar;

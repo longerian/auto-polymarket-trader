@@ -366,3 +366,143 @@ def test_second_experiment_lineage_prefix_appears_automatically(
         assert fixture["found"] is True
         assert fixture["decisions"][0]["experiment_key"] == SECOND_KEY
         assert fixture["decisions"][0]["decision_point"] == SECOND_KEY
+
+
+# ---------------------------------------------------------------------------
+# lifecycle decision-point slot (#664 deliverable 2)
+# ---------------------------------------------------------------------------
+
+
+def test_match_lifecycle_payload_carries_shadow_decisions(
+    tmp_path: Path,
+) -> None:
+    trader_db = _trader_db(tmp_path)
+    ledgers = tmp_path / "ledgers.db"
+    store = LedgerStore(ledgers)
+    _record(
+        store, lineage_key="live:fx-664:1", attempt=1, fixture_id="fx-664",
+        market_id="market-664", action="downgrade",
+    )
+    _record(
+        store, lineage_key=f"{SECOND_KEY}:fx-664:1", attempt=1,
+        fixture_id="fx-664", market_id="market-664", action="confirm",
+        confidence_delta="0",
+    )
+    store.conn.close()
+    with _running(trader_db, ledgers) as server:
+        status, payload = _get(server, "/api/match-lifecycle/market-664")
+        assert status == 200
+        decisions = payload["shadow_decisions"]
+        points = sorted({d["decision_point"] for d in decisions})
+        # both experiments' decision points ride the SAME generic field
+        assert points == sorted({SECOND_KEY, "livegate"})
+
+
+def test_match_lifecycle_without_shadow_store_is_empty_list(
+    tmp_path: Path,
+) -> None:
+    trader_db = _trader_db(tmp_path)
+    with _running(trader_db, None) as server:
+        status, payload = _get(server, "/api/match-lifecycle/market-664")
+        assert status == 200
+        assert payload["shadow_decisions"] == []
+
+
+def _lifecycle_js() -> str:
+    from test_dashboard_assets import asset
+
+    script = asset("app.js")
+    return script[
+        script.index("const LIFECYCLE_STAGES") : script.index(
+            "function lifecycleFlow"
+        )
+    ]
+
+
+def _run_lifecycle_js(expression: str) -> Any:
+    import subprocess
+
+    program = f"{_lifecycle_js()}\nconsole.log(JSON.stringify({expression}));"
+    result = subprocess.run(
+        ["node", "--input-type=module", "--eval", program],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return json.loads(result.stdout)
+
+
+def test_lifecycle_stage_slot_sits_between_t2_and_decision() -> None:
+    result = _run_lifecycle_js(
+        "lifecycleStageList({}).map((s) => s.key)"
+    )
+    assert result.index("t2") < result.index("livegate") < result.index(
+        "decision"
+    )
+
+
+def test_lifecycle_shadow_node_three_states_and_badges() -> None:
+    result = _run_lifecycle_js(
+        "(() => {"
+        "const rows = (acts) => acts.map((a, i) => "
+        "({ decision_point: 'livegate', attempt: i + 1, action: a, "
+        "decided_at: '2026-12-10T19:50:00+00:00', "
+        "reason: 'r' + (i + 1), source: 'rule-engine-v1', mode: 'shadow', "
+        "data_gaps: i === 0 ? ['lineups_not_published'] : [] }));"
+        "return {"
+        "confirm: _shadowStageInfo(rows(['downgrade', 'confirm'])),"
+        "downgrade: _shadowStageInfo(rows(['downgrade'])),"
+        "abstain: _shadowStageInfo(rows(['abstain'])),"
+        "empty: _shadowStageInfo([]),"
+        "noData: _lifecycleStageState({ shadow_decisions: [] }, 'livegate'),"
+        "}; })()"
+    )
+    # final attempt wins: attempt-2 confirm is a green done node
+    assert result["confirm"]["state"] == "done"
+    assert result["confirm"]["at"] == "2026-12-10T19:50:00+00:00"
+    badges = [b["text"] for b in result["confirm"]["badges"]]
+    assert "attempt 2" in badges
+    assert "rule-engine-v1" in badges
+    assert "shadow" in badges
+    assert "2 次尝试" in badges
+    # three-state colors: downgrade=review(orange), abstain=stop(red)
+    assert result["downgrade"]["state"] == "review"
+    assert any(
+        b["text"].endswith("数据缺口") for b in result["downgrade"]["badges"]
+    )
+    assert result["abstain"]["state"] == "stop"
+    assert result["empty"]["state"] == "none"
+    assert result["noData"]["state"] == "none"
+    assert "无临场决策记录" in result["noData"]["detail"]
+
+
+def test_lifecycle_extra_decision_point_renders_its_own_node() -> None:
+    """多时点数据驱动：a second decision_point in the data adds a node
+    after the livegate slot and renders its own three-state — no
+    live_gate literal anywhere near this."""
+    point = "zzz_second_point"
+    expression = (
+        "(() => {"
+        "const data = { shadow_decisions: ["
+        "{ decision_point: 'livegate', attempt: 1, action: 'confirm', "
+        "decided_at: 't1', reason: 'ok', source: 's', mode: 'shadow', "
+        "data_gaps: [] },"
+        "{ decision_point: '" + point + "', attempt: 1, action: 'downgrade', "
+        "decided_at: 't2', reason: 'x', source: 's', mode: 'shadow', "
+        "data_gaps: [] }"
+        "] };"
+        "return {"
+        "keys: lifecycleStageList(data).map((s) => s.key),"
+        "extra: _lifecycleStageState(data, '" + point + "'),"
+        "livegate: _lifecycleStageState(data, 'livegate').state,"
+        "}; })()"
+    )
+    result = _run_lifecycle_js(expression)
+    keys = result["keys"]
+    assert keys.count("t2") == 1
+    assert keys.index("livegate") < keys.index(point) < keys.index(
+        "decision"
+    )
+    assert result["extra"]["state"] == "review"
+    assert result["livegate"] == "done"

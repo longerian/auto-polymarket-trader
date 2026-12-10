@@ -2572,6 +2572,19 @@ tr.lesson-detail-row pre.ledger-note { margin: 0; max-height: 320px; overflow: a
 .lc-node.lc-none { border-style: dashed; border-color: #cbd5e1; background: transparent; }
 .lc-node.lc-none .lc-dot { background: transparent; border: 1.5px dashed #cbd5e1; }
 .lc-node.lc-none .lc-label { color: #9ca3af; }
+/* #664 shadow 决策时点插槽三态：downgrade=review 橙 / abstain=stop 红（确认复用 lc-done 绿） */
+.lc-node.lc-review { border-color: var(--review); }
+.lc-node.lc-review .lc-dot { background: var(--review); }
+.lc-node.lc-review .lc-label { color: var(--review); }
+.lc-node.lc-stop { border-color: var(--stop); }
+.lc-node.lc-stop .lc-dot { background: var(--stop); }
+.lc-node.lc-stop .lc-label { color: var(--stop); }
+/* #664 决策节点徽标（attempt / 来源 / shadow|production / 缺口数） */
+.lc-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.lc-badge { font-size: 11px; line-height: 1; padding: 3px 8px; border: 1px solid var(--hairline); border-radius: var(--radius-full); background: var(--canvas); color: var(--mute); white-space: nowrap; }
+.lc-badge[data-tone="shadow"] { border-color: var(--review); color: var(--review); }
+.lc-badge[data-tone="production"] { border-color: var(--ready); color: var(--ready); }
+.lc-badge[data-tone="gaps"] { border-color: var(--review); color: var(--review); }
 
 @keyframes lc-pulse {
   0% { box-shadow: 0 0 0 0 rgba(15, 98, 254, .45); }

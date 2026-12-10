@@ -1080,6 +1080,20 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except _sq.Error:
             finalize_blockers = {}
         payload["finalize_blockers"] = finalize_blockers
+        # #664: generic shadow-experiment decisions bound to this
+        # market — the lifecycle decision-point slot(s) render from
+        # this data (every experiment's decision_point discovered from
+        # the rows themselves; absent store degrades to an empty list).
+        shadow_decisions: list[dict[str, Any]] = []
+        shadow_store = self.server.shadow_store
+        if shadow_store is not None:
+            try:
+                shadow_decisions = shadow_store.shadow_decisions_for_market(
+                    market_id
+                )
+            except _sq.Error:
+                shadow_decisions = []
+        payload["shadow_decisions"] = shadow_decisions
         payload["evolution"] = evolution
         return (HTTPStatus.OK, payload)
 
