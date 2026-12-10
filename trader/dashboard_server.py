@@ -22,6 +22,7 @@ from trader.dashboard_evolution import (
 from trader.dashboard_football import FootballDashboardStore
 from trader.dashboard_judge import load_judge_page
 from trader.dashboard_read import DashboardReadStore
+from trader.dashboard_shadow import ShadowDashboardStore
 
 _LOGGER = logging.getLogger(__name__)
 _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
@@ -29,6 +30,7 @@ _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
 _RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
 _HINDSIGHT_DETAIL_ROUTE = re.compile(r"^/api/hindsight/([^/]+)$")
 _MATCH_LIFECYCLE_ROUTE = re.compile(r"^/api/match-lifecycle/([^/]+)$")
+_SHADOW_FIXTURE_ROUTE = re.compile(r"^/api/shadow/fixture/([^/]+)$")
 _FOOTBALL_OBS_ROUTE = re.compile(r"^/api/football/observation/([0-9]+)$")
 _FOOTBALL_FIXTURE_ROUTE = re.compile(r"^/api/football/fixture/(.+)$")
 _RESEARCH_PHASEES = frozenset({"T24", "T2"})
@@ -55,12 +57,17 @@ class DashboardHTTPServer(ThreadingHTTPServer):
         server_address: tuple[str, int],
         store: DashboardReadStore,
         football_store: FootballDashboardStore | None = None,
+        shadow_store: ShadowDashboardStore | None = None,
     ) -> None:
         self.dashboard_store = store
         # Issue #597: optional read-only football warehouse accessor.
         # None (DB missing) degrades the football endpoints to 503
         # instead of taking the whole dashboard down.
         self.football_store = football_store
+        # Issue #664: optional read-only shadow-experiment ledger
+        # accessor (data/strategy-v2/ledgers.db). None (DB missing)
+        # degrades the shadow endpoints to their empty payloads.
+        self.shadow_store = shadow_store
         self.dashboard_clock: Callable[[], datetime] = lambda: datetime.now(UTC)
         try:
             super().__init__(server_address, DashboardHandler)
@@ -75,6 +82,8 @@ class DashboardHTTPServer(ThreadingHTTPServer):
             self.dashboard_store.close()
             if self.football_store is not None:
                 self.football_store.close()
+            if self.shadow_store is not None:
+                self.shadow_store.close()
 
 
 def _repo_root() -> "Path":
@@ -415,6 +424,19 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._football_fixtures(),
                 )
+            if path == "/api/shadow/experiments":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._shadow_experiments_page(),
+                )
+            shadow_fixture_match = _SHADOW_FIXTURE_ROUTE.fullmatch(path)
+            if shadow_fixture_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    self._shadow_fixture_page(
+                        unquote(shadow_fixture_match.group(1))
+                    ),
+                )
             if path == "/api/delegation-input":
                 from urllib.parse import parse_qs as _pq2
                 from urllib.parse import urlsplit as _us2
@@ -619,6 +641,55 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if maximum is not None and value > maximum:
             return maximum
         return value
+
+    # ---- issue #664: generic shadow experiments (read-only) ----
+
+    def _shadow_store(self) -> ShadowDashboardStore | None:
+        return self.server.shadow_store
+
+    def _shadow_experiments_page(self) -> dict[str, Any]:
+        """#664: list + aggregate view over every shadow experiment.
+
+        A missing ledgers.db degrades to ``available: false`` with
+        empty collections (the frontend empty state), never an error —
+        the shadow layer is additive by contract.
+        """
+        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        experiment = (params.get("experiment", [None])[0] or "").strip() or None
+        decision_point = (
+            params.get("decision_point", [None])[0] or ""
+        ).strip() or None
+        limit = self._int_query(
+            params, "limit", 50, minimum=1, maximum=200
+        )
+        offset = self._int_query(params, "offset", 0, minimum=0)
+        store = self._shadow_store()
+        if store is None:
+            return {
+                "generated_at": self.server.dashboard_clock(),
+                "available": False,
+                "experiments": [],
+                "decisions": [],
+                "decisions_total": 0,
+                "count": 0,
+                "total": 0,
+                "offset": offset,
+                "limit": limit,
+            }
+        return store.shadow_experiments(
+            self.server.dashboard_clock(),
+            experiment=experiment,
+            decision_point=decision_point,
+            limit=limit,
+            offset=offset,
+        )
+
+    def _shadow_fixture_page(self, fixture_id: str) -> dict[str, Any]:
+        """#664: per-fixture same-match comparison across experiments."""
+        store = self._shadow_store()
+        if store is None:
+            return {"found": False, "fixture_id": fixture_id, "available": False}
+        return store.shadow_fixture(fixture_id)
 
     def _research_page(self) -> tuple[HTTPStatus, dict[str, Any] | object]:
         query = urlsplit(self.path).query
@@ -1166,6 +1237,7 @@ def create_dashboard_server(
     host: str = "127.0.0.1",
     port: int = 0,
     football_db_path: Path | None = None,
+    ledgers_db_path: Path | None = None,
 ) -> ThreadingHTTPServer:
     if host != "127.0.0.1":
         raise ValueError("dashboard server must bind to the loopback address")
@@ -1182,7 +1254,22 @@ def create_dashboard_server(
                 "endpoints report unavailable",
                 football_db_path,
             )
-    return DashboardHTTPServer((host, port), store, football_store)
+    # Issue #664: attach the shadow-experiment ledger read-only when
+    # the DB exists; a missing file degrades only the shadow endpoints
+    # (they serve their empty payloads with available: false).
+    shadow_store = None
+    if ledgers_db_path is not None:
+        try:
+            shadow_store = ShadowDashboardStore.open(
+                Path(ledgers_db_path), trader_conn=store.conn
+            )
+        except FileNotFoundError:
+            _LOGGER.warning(
+                "shadow ledger %s not found; shadow-experiment "
+                "endpoints report unavailable",
+                ledgers_db_path,
+            )
+    return DashboardHTTPServer((host, port), store, football_store, shadow_store)
 
 
 def _parse_paging_params(params: dict[str, list[str]]) -> tuple[int, int, str | None]:
@@ -1211,6 +1298,9 @@ def serve_dashboard(
         # Issue #597: serve the sports-data-assets page from the
         # canonical football warehouse next to trader.db.
         football_db_path=Path("data/football/football.db"),
+        # Issue #664: serve the shadow-experiment views from the
+        # strategy-v2 shadow ledger next to trader.db.
+        ledgers_db_path=Path("data/strategy-v2/ledgers.db"),
     )
     try:
         server.serve_forever()
