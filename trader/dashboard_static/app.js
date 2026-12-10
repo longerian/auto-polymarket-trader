@@ -4403,6 +4403,195 @@ function _predictionRerenderKeepScroll() {
   const p = renderPredictions();
   if (p && typeof p.then === "function") p.then(done, done); else done();
 }
+// ── #664: shadow 实验对照（predictions 页扩展，只读） ────────────────
+
+function shadowActionBadge(action) {
+  return statusBadge(
+    SHADOW_ACTION_LABEL[action] || action || "—",
+    action === "confirm" ? "completed" : (action === "abstain" ? "stop" : "review"),
+  );
+}
+
+// #664: 单场 drill-in——/api/shadow/fixture/<id> 全部 attempt + 主臂 T-2 对照
+async function _showShadowFixtureDrawer(fixtureId) {
+  const wrap = document.createElement("div");
+  let payload = null;
+  try {
+    payload = await api("/api/shadow/fixture/" + encodeURIComponent(fixtureId));
+  } catch (error) {
+    const note = document.createElement("p");
+    note.className = "ledger-note";
+    note.textContent = "同场对照读取失败：" + (error && error.message ? error.message : "unknown");
+    wrap.append(note);
+    _openSysDrawer("shadow 同场对照 · " + fixtureId, wrap);
+    return;
+  }
+  if (!payload.found) {
+    const note = document.createElement("p");
+    note.className = "ledger-note";
+    note.textContent = "该场无 shadow 决策记录。";
+    wrap.append(note);
+    _openSysDrawer("shadow 同场对照 · " + fixtureId, wrap);
+    return;
+  }
+  const meta = document.createElement("p");
+  meta.className = "ledger-note";
+  meta.textContent = fixtureId + " · " + payload.decisions.length + " 条 shadow 决策（跨实验全部 attempt）";
+  wrap.append(meta);
+  wrap.append(dataTable(
+    [
+      { label: "实验", key: "exp" },
+      { label: "attempt", key: "att" },
+      { label: "判定", key: "action" },
+      { label: "理由", key: "reason" },
+      { label: "主臂每份", key: "t2r" },
+      { label: "shadow 每份", key: "sr" },
+      { label: "增量", key: "inc" },
+      { label: "赛果", key: "settled" },
+    ],
+    (payload.decisions || []).map((d) => ({
+      exp: d.experiment_key,
+      att: String(d.attempt ?? "—"),
+      action: shadowActionBadge(d.action),
+      reason: (d.reason || "—").slice(0, 80),
+      t2r: d.comparison ? (d.comparison.t2_return_per_share ?? "—") : "—",
+      sr: d.comparison ? (d.comparison.shadow_return_per_share ?? "—") : "—",
+      inc: d.comparison ? (d.comparison.incremental_per_share ?? "—") : "—",
+      settled: d.settled_outcome || "未结算",
+    })),
+    "shadow 同场对照表（" + fixtureId + "）",
+  ));
+  if (payload.t2 && Object.keys(payload.t2).length) {
+    const pre = document.createElement("pre");
+    pre.className = "ledger-note";
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.fontSize = "11px";
+    pre.textContent = "主臂 T-2 终决（每份 USDC）:\n" + JSON.stringify(payload.t2, null, 2);
+    wrap.append(pre);
+  }
+  _openSysDrawer("shadow 同场对照 · " + fixtureId, wrap);
+}
+
+function shadowExperimentBlock(exp, decisions) {
+  const rows = (decisions || []).filter(
+    (d) => d.experiment_key === exp.experiment_key,
+  );
+  const cmp = exp.comparison;
+  const progress = exp.progress || { n: 0, target: 30 };
+  const finals = exp.final_by_action || {};
+  const metrics = [
+    metric("决策记录", String(exp.decisions_total ?? rows.length), "本页显示最近 " + rows.length + " 条"),
+    metric(
+      "覆盖场次",
+      String(exp.fixtures_n ?? "—"),
+      "终决：确认 " + (finals.confirm ?? 0) + " / 降级 " + (finals.downgrade ?? 0) + " / 弃权 " + (finals.abstain ?? 0),
+    ),
+    metric(
+      "转正进度",
+      progress.n + " / " + progress.target,
+      progress.n >= progress.target ? "已达最小样本量" : "样本 <30，仅观察",
+    ),
+    metric(
+      "增量合计（每份）",
+      cmp ? cmp.incremental_sum : "—",
+      cmp ? "USDC/份 · 可对照 " + cmp.compared_n + " 条" : "暂无可对照样本",
+    ),
+  ];
+  if (cmp) {
+    metrics.push(metric("主臂命中场增量", cmp.on_t2_hit.incremental_sum, "n=" + cmp.on_t2_hit.n + " · 降级成本"));
+    metrics.push(metric("主臂失误场增量", cmp.on_t2_miss.incremental_sum, "n=" + cmp.on_t2_miss.n + " · 规避损失"));
+  }
+  const children = [
+    sectionHeading(
+      "实验 " + exp.experiment_key,
+      "决策时点 " + (exp.decision_point || "—") + " · 来源 " +
+        Object.entries(exp.by_source || {}).map(([k, v]) => k + " ×" + v).join(" / ") +
+        " · 最近判定 " + (exp.latest_decided_at ? beijingTime(exp.latest_decided_at) : "—"),
+    ),
+    node("div", { className: "metric-grid", children: metrics }),
+  ];
+  if (rows.length) {
+    const table = dataTable(
+      [
+        { label: "场次", key: "fx" },
+        { label: "attempt", key: "att" },
+        { label: "判定", key: "action" },
+        { label: "理由", key: "reason" },
+        { label: "缺口", key: "gaps" },
+        { label: "来源", key: "src" },
+        { label: "主臂每份", key: "t2r" },
+        { label: "shadow 每份", key: "sr" },
+        { label: "增量", key: "inc" },
+        { label: "判定时间", key: "at" },
+      ],
+      rows.map((d) => ({
+        fx: String(d.fixture_id || "—"),
+        att: String(d.attempt ?? "—"),
+        action: shadowActionBadge(d.action),
+        reason: (d.reason || "—").slice(0, 60),
+        gaps: Array.isArray(d.data_gaps) ? String(d.data_gaps.length) : "0",
+        src: d.source || "—",
+        t2r: d.comparison ? (d.comparison.t2_return_per_share ?? "—") : "—",
+        sr: d.comparison ? (d.comparison.shadow_return_per_share ?? "—") : "—",
+        inc: d.comparison ? (d.comparison.incremental_per_share ?? "—") : "—",
+        at: beijingTime(d.decided_at),
+      })),
+      "实验 " + exp.experiment_key + " shadow 决策对照表",
+    );
+    children.push(table);
+    // 行点击 → 同场对照抽屉（全部 attempt + 主臂 T-2）
+    const body = table.querySelector("tbody");
+    if (body) {
+      [...body.querySelectorAll("tr")].forEach((tr, i) => {
+        const record = rows[i];
+        if (!record || !record.fixture_id) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", () => {
+          _showShadowFixtureDrawer(String(record.fixture_id));
+        });
+      });
+    }
+  } else {
+    children.push(emptyState(
+      "等待首个 shadow 决策",
+      "该实验已写入账本元数据但暂无可展示的决策行。",
+      { code: "SHADOW / EMPTY" },
+    ));
+  }
+  return node("div", { className: "page-stack", children });
+}
+
+function renderShadowExperiments(shadowData) {
+  const children = [
+    sectionHeading(
+      "shadow 实验对照",
+      "影子实验臂假设盈亏 vs 主臂 T-2 终决 · 实验按决策账本 lineage 前缀自动发现 · 只读",
+    ),
+  ];
+  if (!shadowData) {
+    children.push(emptyState(
+      "shadow 实验数据暂时不可用",
+      "影子决策账本读取失败，稍后重试；本页其余数据不受影响。",
+      { code: "SHADOW / UNAVAILABLE", state: "error" },
+    ));
+    return node("section", { className: "section-block", children });
+  }
+  const experiments = shadowData.experiments || [];
+  if (!experiments.length) {
+    children.push(emptyState(
+      "等待首个 shadow 决策",
+      "任何按契约写影子决策账本的实验（决策时点 + 三态判定）会自动出现在这里。",
+      { code: "SHADOW / EMPTY" },
+    ));
+    return node("section", { className: "section-block", children });
+  }
+  const decisions = shadowData.decisions || [];
+  for (const exp of experiments) {
+    children.push(shadowExperimentBlock(exp, decisions));
+  }
+  return node("section", { className: "section-block", children });
+}
+
 function renderPredictions() {
   app.setAttribute("aria-busy", "true");
   app.replaceChildren(emptyState(
@@ -4415,7 +4604,14 @@ function renderPredictions() {
   activeRequest = new AbortController();
   try {
     return (async () => {
-      const data = await api(`/api/predictions?offset=${predictionPageState.offset}&limit=${predictionPageState.limit}${predictionLeagueFilter ? "&league=" + encodeURIComponent(predictionLeagueFilter) : ""}`, activeRequest.signal);
+      // #664: 主数据与 shadow 实验对照并行读取；shadow 失败不拖垮本页
+      const [data, shadowData] = await Promise.all([
+        api(`/api/predictions?offset=${predictionPageState.offset}&limit=${predictionPageState.limit}${predictionLeagueFilter ? "&league=" + encodeURIComponent(predictionLeagueFilter) : ""}`, activeRequest.signal),
+        api("/api/shadow/experiments?limit=50", activeRequest.signal).catch((error) => {
+          if (error && error.name === "AbortError") throw error;
+          return null;
+        }),
+      ]);
       updateOperationsStrip(data);
       // 联赛下钻改为服务端过滤（?league=），rows 已过滤+分页；totalFiltered 即 data.total_runs
       const pageRows = data.rows || [];
@@ -4509,6 +4705,8 @@ function renderPredictions() {
             }),
           ],
         }),
+        // #664: shadow 实验对照（predictions 页扩展；行点击开同场对照抽屉）
+        renderShadowExperiments(shadowData),
       );
       // PR #557 P2-2: predictions payload is bounded now, but the data only
       // changes after settlement; a slow 5-minute auto refresh is enough.

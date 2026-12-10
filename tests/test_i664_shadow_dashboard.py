@@ -629,3 +629,52 @@ def test_condition_verdict_linkage_pure_logic() -> None:
     }
     assert result["other"]["state"] == "review"
     assert "2 项确认条件" in result["t24Detail"]["detail"]
+
+
+# ---------------------------------------------------------------------------
+# shadow experiments tab on the predictions page (#664 deliverable 3)
+# ---------------------------------------------------------------------------
+
+
+def test_predictions_page_fetches_and_renders_shadow_section() -> None:
+    from test_dashboard_assets import asset
+
+    script = asset("app.js")
+    segment = script[
+        script.index("function renderPredictions()") : script.index(
+            "async function renderMatchLifecyclePage"
+        )
+    ]
+    # the tab is an extension of the predictions page (parallel fetch,
+    # shadow failure never breaks the main table)
+    assert '"/api/shadow/experiments?limit=50"' in script
+    assert "renderShadowExperiments(shadowData)" in script
+    # empty / unavailable states are honest
+    section = script[
+        script.index("function renderShadowExperiments") : script.index(
+            "function renderPredictions()"
+        )
+    ]
+    assert "等待首个 shadow 决策" in section
+    assert "shadow 实验数据暂时不可用" in section
+    assert "shadow 实验对照" in section
+    # per-experiment block: progress n/30 + incremental comparison copy
+    block = script[
+        script.index("function shadowExperimentBlock") : script.index(
+            "function renderShadowExperiments"
+        )
+    ]
+    assert "转正进度" in block
+    assert "增量合计（每份）" in block
+    assert "主臂命中场增量" in block
+    assert "主臂失误场增量" in block
+    assert '"/api/shadow/fixture/"' in script
+    # read-only red line: no mutation verbs anywhere in the new section
+    for forbidden in (
+        'method: "POST"',
+        'method: "PUT"',
+        'method: "PATCH"',
+        'method: "DELETE"',
+    ):
+        assert forbidden not in section
+        assert forbidden not in block
