@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import live_gate_window as lgw  # noqa: E402
+
 from trader.football import live_gate as lg  # noqa: E402
 from trader.football.identity import (  # noqa: E402
     canonical_fixture_id,
@@ -27,8 +28,8 @@ from trader.football.live_gate_binding import (  # noqa: E402
     T2_NO_ATTEMPTS,
     T2_NO_RECOMMENDATION,
     bind_decision_chain,
-    bind_t24_for_fixture,
     bind_t2_revision,
+    bind_t24_for_fixture,
 )
 from trader.football.providers.base import raw_payload_hash  # noqa: E402
 from trader.football.snapshot import canonical_json  # noqa: E402
@@ -233,7 +234,10 @@ def _seed_t2_attempt(
     decision="recommend",
     ask="0.58",
 ):
-    attempt = Path(run_dir) / "t2" / "m001" / "lineages" / lineage / "attempts" / fingerprint
+    attempt = (
+        Path(run_dir) / "t2" / "m001" / "lineages" / lineage
+        / "attempts" / fingerprint
+    )
     _write(
         attempt / "strategy-plan.json",
         {
@@ -571,8 +575,8 @@ def test_runner_conditions_reach_the_micro_decision(tmp_path, capsys):
 # ---------------------------------------------------------------------------
 
 
-from trader.football import live_gate_llm as lgllm  # noqa: E402
 from trader.config import load_config_from_text  # noqa: E402
+from trader.football import live_gate_llm as lgllm  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

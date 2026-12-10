@@ -97,7 +97,7 @@ def _decision(
     return lg.LiveGateDecision(
         fixture_id=fixture_id,
         decided_at=decided_at,
-        kickoff_at=f"2026-12-10T20:20:00+00:00",
+        kickoff_at="2026-12-10T20:20:00+00:00",
         competition_id="eng.1",
         baseline_at="2026-12-09T20:30:00+00:00",
         action=action,

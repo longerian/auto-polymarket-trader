@@ -41,8 +41,8 @@ import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
 
 #: Default per-call timeout (minute-level; the window budget — not this
 #: timeout — is the primary guard against a stuck call chain).
