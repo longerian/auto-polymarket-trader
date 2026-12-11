@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "agents_wait returned no completed entry (pending/timeout)", "fallbackReason": "timeout", "requestSessionKey": "agent:polymarket-specialist:20261211T000057Z-t24-m004:b60c8ef24a20472489cf01879f9cb011:a1"}

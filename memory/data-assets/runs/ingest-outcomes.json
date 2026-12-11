@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-10T01:40:20.772089+00:00",
-  "generated_at": "2026-12-10T01:41:00.001875+00:00",
+  "fetched_at": "2026-12-11T01:40:29.856747+00:00",
+  "generated_at": "2026-12-11T01:41:03.186692+00:00",
   "outcomes": [
     {
       "error": null,
@@ -54,15 +54,6 @@
       "provider": "understat",
       "source": "Ligue_1/2026-27",
       "status": "fetch_failed",
-      "teams_written": 0
-    },
-    {
-      "error": null,
-      "fixtures_written": 0,
-      "observations_recorded": 0,
-      "provider": "bigballs-data",
-      "source": "epl/2026-12-07",
-      "status": "fresh",
       "teams_written": 0
     },
     {
@@ -130,10 +121,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 3,
+      "fixtures_written": 0,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "laliga/2026-12-07",
+      "source": "epl/2026-12-15",
       "status": "fresh",
       "teams_written": 0
     },
@@ -202,10 +193,10 @@
     },
     {
       "error": null,
-      "fixtures_written": 2,
-      "observations_recorded": 6,
+      "fixtures_written": 0,
+      "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "seriea/2026-12-07",
+      "source": "laliga/2026-12-15",
       "status": "fresh",
       "teams_written": 0
     },
@@ -277,7 +268,7 @@
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "bundesliga/2026-12-07",
+      "source": "seriea/2026-12-15",
       "status": "fresh",
       "teams_written": 0
     },
@@ -349,7 +340,7 @@
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "ligue1/2026-12-07",
+      "source": "bundesliga/2026-12-15",
       "status": "fresh",
       "teams_written": 0
     },
@@ -413,6 +404,15 @@
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "ligue1/2026-12-14",
+      "status": "fresh",
+      "teams_written": 0
+    },
+    {
+      "error": null,
+      "fixtures_written": 0,
+      "observations_recorded": 0,
+      "provider": "bigballs-data",
+      "source": "ligue1/2026-12-15",
       "status": "fresh",
       "teams_written": 0
     }
