@@ -1,194 +1,51 @@
 [
  {
-  "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+  "case_id": "daily-20261009T000502Z-m016",
   "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
+   "case_id": "daily-20261009T000502Z-m016",
    "judge_id": "judge-a",
-   "packet_digest": "sha256:2e62a46e767ddc401d9c91b33548df4db4878f5b8c40e6cf2c6fa83274e1421e",
-   "label": "CLEAR",
-   "confidence": 0.78,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-3"
-   ],
-   "rationale": "研究材料符合契约要求：4条证据覆盖双方近况/H2H/两队伤停，来源为可交叉验证的主流媒体（Goal.com、Last Word on Sports、Evening Standard、Sports Mole），发布时间均在 cutoff 之前，market_id 5009005 绑定明确，ranking 与 market_consistency aligned。核心论点（Arsenal H2H 压倒性、卫冕冠军实力、Gyökeres 状态）有证据支撑；风险面（Saliba 缺阵、Havertz/Konsa 存疑、布莱顿惨败、Leeds 不败防守）被纳入 contrary_case 与 limitations，confidence 定为 medium 是审慎且合理的降级。limitations 诚实披露了首发未公布与疲劳不可量化的不确定性。必查项（教练H2H、双方近况、欧战负荷）已逐项确认。未发现 schema 违规、market-blind 泄露或过度自信，无需 veto。扣分点：全部证据 supports 方向单一偏 home，Leeds 视角的证据仅在对方伤情清单中被动出现，缺少独立评估 Leeds 取胜/平局概率的证据，故 confidence 略降。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:dec1ddfe-11aa-45de-9bfb-8709bbd6f76f",
-   "run_id": "dec1ddfe-11aa-45de-9bfb-8709bbd6f76f",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:2e62a46e767ddc401d9c91b33548df4db4878f5b8c40e6cf2c6fa83274e1421e",
-   "label": "CLEAR",
-   "confidence": 0.72,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-3"
-   ],
-   "rationale": "研究材料完整且可审计：四条证据均来自可信来源（Goal.com、Last Word on Sports、Evening Standard、Sports Mole），且明确注明相互交叉验证（H2H 数据、伤情信息在多源间一致），发布时间均在 cutoff 前。研究覆盖了必查项：教练 H2H（Farke vs Arteta）、双方近况（Leeds 不败但3平、客场攻坚乏力）、周中负荷（国际比赛日窗口无欧战，已确认）。推理链条清晰：H2H 压倒性 + 卫冕冠军实力 + Gyökeres 状态支撑 home 排序，同时 contrary_case 诚实纳入了主要风险（Saliba 缺阵、Havertz/Konsa 存疑、布莱顿 0-3 惨败后的状态波动），与 confidence=medium 的保守定级自洽。market_consistency=aligned（home≈0.68）无市场偏离信号。limitations 部分如实披露了临近开赛首发未确认的残余不确定性。弱点：所有 evidence 均标注 supports=home，缺少直接支持 draw/away 的独立证据条目（风险仅在 contrary_case 中文字表述），且伤情证据为 T-2 刷新而非开赛前最终确认。这些属于轻微瑕疵，不构成干预理由，故判 CLEAR。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:00957547-2ab8-4f90-bd5c-04d9ba952871",
-   "run_id": "00957547-2ab8-4f90-bd5c-04d9ba952871",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
-   "judge_id": "judge-a",
-   "packet_digest": "sha256:db069271d6fe1036df61b7dcd18078812b1d1604f7c0ba2ce109e2c98c118bc1",
+   "packet_digest": "sha256:7468f5651f975cfc0c62487aabf72f3befb239035c85c551dc26e1e36d8e0abd",
    "label": "CLEAR",
    "confidence": 0.85,
    "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
-    "evidence-3"
-   ],
-   "rationale": "研究质量高：四条证据覆盖轮换/首发/伤停（evidence-0，直接引用 Kompany 赛前发布会，一手信源）、近况与状态（evidence-1，独立预览并与 ESPN 交叉）、对手伤停与士气（evidence-2，德甲垂直媒体，伤停名单与 FotMob/365Scores 交叉）、市场与 H2H 基线（evidence-3，聚合数据+链上盘口快照，非预测站点）。必查项（轮换、伤停、首发、发布会、天气）均完成刷新，limitations 诚实披露（Kade 名单分歧为非决定性、天气无极端条件、国际比赛日节奏不确定性对两队对称）。排序 away>draw>home 与市场 0.83 客胜定价一致，market_consistency=aligned；contrary_case 明确陈述尾部风险并对应市场尾部定价，无隐藏偏差。结论 CLEAR。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:1702c3ac-0699-4e82-bb21-2d14092c00ea",
-   "run_id": "1702c3ac-0699-4e82-bb21-2d14092c00ea",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:db069271d6fe1036df61b7dcd18078812b1d1604f7c0ba2ce109e2c98c118bc1",
-   "label": "CLEAR",
-   "confidence": 0.88,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-3"
-   ],
-   "rationale": "研究结论（away 第一）与市场 0.83 定价一致，证据链完整且互相印证：(1) 伤停/首发方面，evidence-0 直接引 Kompany 赛前发布会确认不轮换、仅 Musiala 缺阵，覆盖轮换/首发/伤停三项必查，时效性强（赛前约22小时）；(2) 近况方面，evidence-1 提供拜仁不败战绩与 7-0 大胜的状态数据，并与 ESPN 积分榜交叉核对；(3) 对手侧，evidence-2 覆盖 Augsburg 六人伤停与连续两轮丢分，且含主帅发布会引语，交叉来源一致；(4) 市场与 H2H 方面，evidence-3 为实时盘口快照（非预测站点），显示研究排序与市场强侧高度一致。研究明确列出局限（Kade 大名单分歧、天气、国际比赛日节奏）并给出合理尾部风险评估，符合市场-blind 合规；评估时间早于 cutoff，无泄漏迹象。来源可靠性总体良好：虽 absolute-fussball 与 bulinews 非一线大媒体，但均直接引用官方发布会并与 FotMob/ESPN 等交叉一致。所有四条证据均实质支撑结论，全部列为 material。扣分项：无第一方官方俱乐部公告直接佐证首发，且证据方向单一（全部 supports away），未引用任何支持平局/主队的独立证据评估，但风险已在 contrary_case 中由市场定价间接覆盖。综合判定 CLEAR，confidence 0.88。"
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:399397ad-dee6-4195-bf45-040d83663d2e",
-   "run_id": "399397ad-dee6-4195-bf45-040d83663d2e",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
-   "judge_id": "judge-a",
-   "packet_digest": "sha256:da5fffb874ee2573b3703c6fded84b454770df0752b3db7f36951dde39b85a4f",
-   "label": "CLEAR",
-   "confidence": 0.78,
-   "material_evidence_ids": [
-    "evidence-0",
     "evidence-3",
-    "evidence-4"
-   ],
-   "rationale": "Research quality is adequate at cutoff. Evidence set is diverse (press-conference quote from kicker, injury previews, H2H with Transfermarkt cross-check, late lineup refresh), all items predate the 2026-10-10T12:33:30Z cutoff, and sources are named with reasonable reliability notes. The reasoning is coherent: Stuttgart favored on H2H (W4 D1), squad value (~399M vs ~54M EUR), and restoration of #1 GK Seimen, while Paderborn's home form and Stuttgart's defensive absences justify keeping the hosts live — consistent with ranking [away, home, draw] and market alignment at ~0.60. The limitations section is honest: it flags the Jaquez conflict (evidence-1 vs evidence-4), the Seimen debut variance, and notes the away price already embeds the edge so no mispricing claim is made. material_evidence_ids are evidence-0 (goalkeeper confirmation via direct press-conference quote, highest reliability), evidence-3 (H2H and squad-value core of the away case), and evidence-4 (late availability refresh resolving material team news). Evidence-1 is not material because its Jaquez status is superseded by evidence-4; evidence-2 (Paderborn momentum) is routine context already priced in. No veto triggers: no hindsight leakage, no unverifiable claims, no market-inconsistency, and limitations transparently stated."
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:185ef90f-da06-417e-ab40-faecca50f871",
-   "run_id": "185ef90f-da06-417e-ab40-faecca50f871",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
-  "judge_id": "judge-b",
-  "output": {
-   "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:da5fffb874ee2573b3703c6fded84b454770df0752b3db7f36951dde39b85a4f",
-   "label": "CLEAR",
-   "confidence": 0.78,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
-    "evidence-3",
-    "evidence-4"
-   ],
-   "rationale": "The research is well-constructed and internally consistent. Five independent sources (kicker.de press-conference quotes, absolutfussball injury preview, syndicated Yahoo preview, wettbasis H2H data cross-checked against Transfermarkt, WhoScored late lineup refresh) converge on a coherent picture: Stuttgart favored on H2H (W4 D1) and squad value (~399M vs ~54M), with known defensive absences and a goalkeeper change; Paderborn with home momentum and a clean injury bill. Reasoning quality is solid: a contrary case is explicitly stated, the Jaquez conflict between sources is disclosed as a limitation rather than hidden, and the packet correctly declines to claim market mispricing at ~0.60, which is honest rather than result-seeking. Source reliability is appropriately weighted (direct press-conference confirmation ranked as authoritative; betting previews corroborated against official data). No signs of leakage, no overconfidence (medium), market_consistency 'aligned' matches the evidence, and no veto triggers are present. The disclosed limitations (Jaquez availability ambiguity, debut GK variance) are minor relative to the ranking's basis in H2H and squad quality, so they affect confidence, not admissibility. CLEAR with the noted caveats."
-  },
-  "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:449b1062-2bff-4596-adde-3410bb6fdb06",
-   "run_id": "449b1062-2bff-4596-adde-3410bb6fdb06",
-   "model": "glm-5.2",
-   "source": "transcript-collect:sqlite"
-  }
- },
- {
-  "case_id": "daily-20261009T000502Z-m013",
-  "judge_id": "judge-a",
-  "output": {
-   "case_id": "daily-20261009T000502Z-m013",
-   "judge_id": "judge-a",
-   "packet_digest": "sha256:42cac905b4162f17c90216938507ad00483b3444324a6ad62dc98744d7e0db80",
-   "label": "CLEAR",
-   "confidence": 0.8,
-   "material_evidence_ids": [
-    "evidence-0",
-    "evidence-1",
-    "evidence-2",
     "evidence-4",
-    "evidence-3"
+    "evidence-5",
+    "evidence-7"
    ],
-   "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning. Form/H2H/preview claims are corroborated by at least two independent sources each (stats aggregator + tips.gg for Inter's perfect start; Lega Serie A + tips.gg for Parma's poor form; sportsdunia + sportytrader for H2H; multiple credible outlets including official inter.it for the injury news). Reasoning is coherent: a clear favorite (reigning champions, 2.17 vs 0.67 PPG, dominant H2H) with a properly acknowledged contrary case (midfield absences, post-break disruption, ~41% historical draw rate at San Siro) that only tilts probability toward a draw without changing the ranking. The market-blind ranking [home, draw, away] follows directly from the stated evidence, and the probability distribution (0.76/0.16/0.08) is consistent with a strong home favorite facing upset caveats. Limitations are honestly disclosed (snippet-only verification due to blocked fetches, no confirmed lineups, Lautaro fitness unverified) and none are fatal to the directional conclusion. Minor weaknesses: form data is ~3 weeks stale (snapshot 14 Sep) with only a newer tips.gg note, minor H2H window discrepancies between aggregators, and a match-count framing discrepancy in Parma's record (5 listed matches vs 1W-1D-3L). These are noted by the researcher and do not undermine the ranking's material support, hence CLEAR with high (0.8) confidence rather than 1.0. All five evidence items are material: evidence-0/1 (form gap), evidence-2 (H2H), evidence-4 (consensus preview + goal averages), evidence-3 (injury caveats shaping the draw probability)."
+   "rationale": "The assessment is well-constructed within cutoff constraints. Evidence quality is strong: evidence-0 (ESPN, corroborated) establishes Barcelona's perfect 8-match start with 36 goals scored; evidence-1 (Sports Mole, consistent with FotMob) documents a 19W-4D-0L home H2H record across 23 meetings; evidence-3 quantifies Getafe's weak attack (4 goals in 7 matches, 0.7/game away); evidence-4 provides a ~358-point Elo gap implying 85-90% home win probability; evidence-5 (Sports Mole, close to cutoff) flags the injury risk, and evidence-7 (The Athletic) substantiates attacking depth. Reasoning is balanced: the summary's 78/15/7 estimate is more conservative than the raw Elo-derived 85-90%, appropriately discounting for injuries, post-international-break timing, and Getafe's low-block style. Limitations are honestly disclosed (stale Elo snapshot from 2026-09-13, unconfirmed lineups, uncertain injury availability). Contrary-case reasoning is present and plausible but correctly weighted as low-probability. Source reliability notes are credible for each item, with major outlets (ESPN, The Athletic, Sports Mole) carrying the load. Ranking (home > draw > away) is consistent with the evidence. No red flags, no veto grounds, no schema or consistency violations. Deduction from full confidence only for the stale Elo snapshot and inherently uncertain injury status — both disclosed in limitations and mitigated by cross-referencing multiple sources."
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:e1395c3a-1950-4f55-9710-3f86b8a576d3",
-   "run_id": "e1395c3a-1950-4f55-9710-3f86b8a576d3",
+   "session_key": "agent:polymarket-judge-a:subagent:6b6b0b48-7387-407b-9b83-56dd280580cc",
+   "run_id": "6b6b0b48-7387-407b-9b83-56dd280580cc",
    "model": "glm-5.2",
    "source": "transcript-collect:sqlite"
   }
  },
  {
-  "case_id": "daily-20261009T000502Z-m013",
+  "case_id": "daily-20261009T000502Z-m016",
   "judge_id": "judge-b",
   "output": {
-   "case_id": "daily-20261009T000502Z-m013",
+   "case_id": "daily-20261009T000502Z-m016",
    "judge_id": "judge-b",
-   "packet_digest": "sha256:42cac905b4162f17c90216938507ad00483b3444324a6ad62dc98744d7e0db80",
+   "packet_digest": "sha256:7468f5651f975cfc0c62487aabf72f3befb239035c85c551dc26e1e36d8e0abd",
    "label": "CLEAR",
-   "confidence": 0.78,
+   "confidence": 0.85,
    "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-3",
-    "evidence-4"
+    "evidence-4",
+    "evidence-7"
    ],
-   "rationale": "The research is well-structured and internally consistent: ranking (home > draw > away) matches the summary's forecast (0.76/0.16/0.08), the confidence label (high) is supported by the convergence of multiple independent evidence lines, and the market_consistency field is aligned. Evidence quality: form (evidence-0, evidence-1) is corroborated by two independent sources; H2H (evidence-2) is directionally consistent despite minor window discrepancies, which the reliability notes honestly flag; injuries (evidence-3) rest on multiple credible outlets including the official club site; preview consensus (evidence-4) carries moderate weight but is editorial. Limitations are candidly disclosed (network-blocked full-page verification, no confirmed lineups, Lautaro fitness unverified), and a reasonable contrary case is presented (post-break disruption, depleted midfield, ~41% historical draw rate at San Siro). One soft spot: the summary's claim of a 'fit core' including Lautaro is not directly verified in the evidence, and 13:6 goals (1.5 conceded/match) is a genuine defensive caveat acknowledged in the contrary case. These are minor calibration concerns, not disqualifying flaws; the conclusion is proportionate to the evidence and no hindsight leakage or market-blindness violations are present."
+   "rationale": "The research is well-grounded and internally coherent. Five independent, credible lines of evidence converge on Barcelona as a strong home favorite: (1) evidence-0 (ESPN, corroborated) documents a perfect 8/8 start with 36 goals; (2) evidence-1 (Sports Mole, cross-checked against FotMob) shows a 19W-4D-0L home H2H record; (3) evidence-3 quantifies Getafe's weak away attack (0.7 goals/game); (4) evidence-4 provides a quantitative Elo-based probability estimate (85-90%); (5) evidence-7 (The Athletic) confirms attacking depth. Risk factors (injuries, evidence-5; low-block style, evidence-6) are acknowledged in the limitations and contrary case rather than suppressed, which supports reasoning adequacy. Two minor weaknesses, neither rising to WATCH: the Elo snapshot is ~4 weeks stale (flagged in limitations, and the staleness direction favors the conclusion if anything), and the summary's 78% estimate sits below the evidence-4 Elo-derived 85-90% — a mild conservative inconsistency, not a fabrication. Contrary-case reasoning is genuinely two-sided (draw path articulated, away win correctly dismissed). Ranking (home/draw/away) is consistent with the evidence and labeled market alignment. No schema, market_id binding, or hindsight-leak violations observed."
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:2dfc676e-2490-498c-a601-b92472d3a0f8",
-   "run_id": "2dfc676e-2490-498c-a601-b92472d3a0f8",
+   "session_key": "agent:polymarket-judge-b:subagent:3c619129-d7f5-4395-8e06-ff016102105d",
+   "run_id": "3c619129-d7f5-4395-8e06-ff016102105d",
    "model": "glm-5.2",
    "source": "transcript-collect:sqlite"
   }
@@ -201,7 +58,34 @@
    "judge_id": "judge-a",
    "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
    "label": "CLEAR",
-   "confidence": 0.85,
+   "confidence": 0.82,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-5",
+    "evidence-6",
+    "evidence-8",
+    "evidence-9"
+   ],
+   "rationale": "The research is well-grounded and internally consistent. Multiple independent sources corroborate the core thesis: heavy PSG H2H dominance (evidence-0, evidence-1 — Tips.GG and AiScore agree on 16 meetings with only 2 Le Mans wins, differing marginally on PSG win count 10 vs 11, a minor discrepancy that does not affect the conclusion), massive attacking volume gap (evidence-5), Le Mans' newly-promoted status and inferior squad quality (evidence-2), and Le Mans' key absences (evidence-6: top scorer Bourabaa injured, Sidibé suspended) while PSG's absences are minor (evidence-7). The ranking home > draw > away with ~78/15/7 forecast is proportionate to the evidence and the contrary case is honestly articulated (Le Mans competitive start, PSG patchy domestic form, clean sheet uncertainty in evidence-8) with correct acknowledgment of its low probability. Notable strength: limitations section is candid, including the disclosure that structured fixture data failed to build, forcing reliance on qualitative web evidence. Weaknesses: sources are betting/preview sites of moderate reliability rather than primary data; H2H count discrepancy (10 vs 11 wins) is unexplained; no explicit market odds reference to verify the 'aligned' market_consistency claim. These are insufficient for a WATCH label given the direction and strength of the evidence, absence of red flags, and no veto_reasons. Material evidence: H2H records, form/context data, team news, and attacking-volume stats. Non-material: evidence-2 (promotion fact, background context), evidence-4 (PSG recent form, redundant with stronger volume evidence-5), evidence-7 (PSG minor absences, low impact)."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:72741c7b-12d8-4710-94d6-fc82eb2ca8de",
+   "run_id": "72741c7b-12d8-4710-94d6-fc82eb2ca8de",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261009T000502Z-m019",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20261009T000502Z-m019",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
+   "label": "CLEAR",
+   "confidence": 0.78,
    "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
@@ -211,43 +95,214 @@
     "evidence-5",
     "evidence-6",
     "evidence-7",
-    "evidence-8",
     "evidence-9"
    ],
-   "rationale": "The research demonstrates strong evidentiary support for a PSG (home) win. Ten evidence items from multiple independent sources (Tips.GG, AiScore, Get French Football News, Sports Mole, Football Whispers, Sportskeeda) converge on the same conclusion: dominant H2H record (PSG ~10-11 wins in 16 meetings, most recent 2025 encounter a 2-0 PSG win), large squad-quality gap vs a newly promoted side, superior recent PSG form (3 straight wins, 81 shots vs 23 attacking-volume disparity), and key Le Mans absences (top scorer Bourabaa injured, Sidibé suspended). The reasoning is balanced: the contrary case is honestly stated (Le Mans' unbeaten run, PSG's patchy domestic start, 2-point gap), limitations are enumerated including the build-failure fallback to qualitative evidence, and the probability forecast (~78/15/7) is consistent with the ranking and the market-consistency claim. Minor weaknesses — a small H2H discrepancy between sources (10 vs 11 PSG wins in 16, likely different competition scope), no odds-derived benchmark since structured fixture data failed, and reliance on secondary sports-content sites rather than primary data — are disclosed and do not undermine the direction or materiality of the conclusion. No veto grounds; nothing indicates hindsight leakage, unsupported claims, or internal contradiction."
+   "rationale": "The packet presents a coherent, well-sourced case for a PSG home win. H2H dominance is corroborated by two independent sources (Tips.GG: evidence-0; AiScore: evidence-1; the 10-vs-11 win discrepancy is trivial and does not change direction). Squad-quality gap is grounded in the promotion fact (evidence-2, GFFN, a credible France-specific outlet) and the table context (evidence-3). Recent form and shot-volume asymmetry (evidence-4, evidence-5) and team news from two outlets (evidence-6, evidence-7) are consistent and pre-cutoff. The contrary case is acknowledged honestly, limitations are explicit (including the fixture_snapshot build failure, meaning the assessment is qualitative-only), and the probability allocation (~78/15/7) is a defensible expert-style prior for a heavy favorite with the noted caveats. No hindsight contamination, no fabrication signals, sources are typical mid-tier sports outlets but cross-corroborated. Minor deduction: no single high-authority source (official league data) and the draw-side evidence (evidence-8) is thin, keeping confidence below 0.85; nothing rises to WATCH-level concern."
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-a:subagent:d86477fb-f176-4877-ade8-82c53fa05f27",
-   "run_id": "d86477fb-f176-4877-ade8-82c53fa05f27",
+   "session_key": "agent:polymarket-judge-b:subagent:951602f1-5b7f-4eeb-804a-66d698ce64d5",
+   "run_id": "951602f1-5b7f-4eeb-804a-66d698ce64d5",
    "model": "glm-5.2",
    "source": "transcript-collect:sqlite"
   }
  },
  {
-  "case_id": "daily-20261009T000502Z-m019",
-  "judge_id": "judge-b",
+  "case_id": "daily-20261009T000502Z-m021",
+  "judge_id": "judge-a",
   "output": {
-   "case_id": "daily-20261009T000502Z-m019",
-   "judge_id": "judge-b",
-   "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
+   "case_id": "daily-20261009T000502Z-m021",
+   "judge_id": "judge-a",
    "label": "CLEAR",
-   "confidence": 0.9,
+   "confidence": 0.78,
    "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
     "evidence-3",
     "evidence-4",
-    "evidence-6",
-    "evidence-7",
-    "evidence-9"
+    "evidence-5"
    ],
-   "rationale": "The research is well-structured and internally consistent. Evidence quality: multiple independent sources (Tips.GG, AiScore, Sports Mole, Sportskeeda, Football Whispers, GFFN) cover complementary angles — H2H (evidence-0/1, minor 10 vs 11 win discrepancy acknowledged but immaterial to direction), squad quality gap via promotion context (evidence-2), current form/table positions (evidence-3/4), attacking volume (evidence-6), and team news for both sides (evidence-7/9). All published dates precede the cutoff; all claims align with the home-favored conclusion, with the single draw-supporting item (evidence-8) properly retained as contrary context. Reasoning adequacy: the summary's 78/15/7 forecast is coherent with the stated evidence (massive quality gap, home advantage, H2H dominance, Le Mans absences), limitations are candid (PSG's patchy form, fixture_snapshot build failure forcing qualitative-only reliance), the contrary case is presented fairly, and the ranking matches the confidence ordering. No market inconsistency, no veto triggers, no fabricated or unverifiable claims in the evidence set. The acknowledged gap in structured feature data is the main weakness, but it is disclosed and the qualitative evidence is sufficient to support a high-confidence home-favor call. Material evidence includes the core H2H, squad-quality, form, team-news, and shot-volume items; evidence-5 (81 vs 23 shots) was excluded from material as a volume stat whose source lacks reliability notes and whose magnitude is less decision-critical, while evidence-8 is contrary rather than supporting. Overall: CLEAR.",
-   "packet_digest_copy_note": null
+   "rationale": "The research is internally coherent and adequately sourced. The home-side case rests on multiple independent lines — a ~229-point Elo gap plus home advantage (evidence-0, internal snapshot), dominant historical H2H (evidence-5, FBref/AiScore, with an honest caveat that the sample is small and partly stale and the most recent meeting was 2-2), and an xG-based 100k-run simulation (evidence-4) whose 61/20/18 split closely matches the assessment's own 0.60/0.22/0.18 probabilities. The contrary case is not ignored: it is explicitly articulated (Frosinone unbeaten in five, 10 points vs Napoli's 7, injury crisis, 6% shot conversion) and is backed by standings evidence (evidence-2, corroborated across OneFootball/Yahoo/forebet), injury-report evidence (evidence-1, aggregated from fotmob/whoscored), and a finishing stat (evidence-3). Ranking (home/draw/away), medium confidence, and the modest down-weighting of home vs a pure Elo prior are all consistent with this evidence. The limitations section is candid and material: injuries were reconstructed from post-cutoff pre-kickoff news with doubtful statuses (McTominay, Olivera), the Elo observation is ~1 month stale, direct fetches of fotmob/whoscored/oddalerts were blocked (reliance on search snippets), and Frosinone squad news is absent. These weaken individual evidence items but do not break the reasoning chain; the 0.60/0.22/0.18 point estimate is corroborated by the independent simulation and plausibly shaded toward draw/away on form and injuries. No fabricated-looking evidence, no veto triggers, market-consistency is declared aligned. No material flaw sufficient for WATCH or VETO; case is CLEAR with solid but not airtight confidence given snippet-level sourcing and stale Elo.",
+   "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b"
   },
   "provenance": {
-   "session_key": "agent:polymarket-judge-b:subagent:372ba31f-60a3-44ab-89ec-75d0e957c228",
-   "run_id": "372ba31f-60a3-44ab-89ec-75d0e957c228",
+   "session_key": "agent:polymarket-judge-a:subagent:593e4df5-a2ea-4569-8900-88b20f8dd8b7",
+   "run_id": "593e4df5-a2ea-4569-8900-88b20f8dd8b7",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261009T000502Z-m021",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20261009T000502Z-m021",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
+   "label": "WATCH",
+   "confidence": 0.62,
+   "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+   ],
+   "rationale": "Reasoning is coherent and self-aware: an independent xG simulation (evidence-4, ~61/20/18) closely matches the assessment's home 0.60, and multiple independent lines (Elo gap + home advantage in evidence-0, historical H2H in evidence-5) support the ranking [home, draw, away]. The contrary case is honestly stated and material evidence for it is documented: Napoli's injury crisis (evidence-1), standings showing Frosinone above Napoli (evidence-2), and Napoli's ~6% shot conversion (evidence-3). Limitations are disclosed in detail: injuries reconstructed from post-cutoff-but-pre-kickoff snippet sources that may shift before kickoff, stale Elo (observed 2026-09-13), direct fetches blocked with reliance on search snippets, and no Frosinone squad news. These limitations, plus the medium confidence and unresolved lineup uncertainty at decision time, argue against CLEAR but do not rise to VETO — there is no fabrication, market-blind discipline appears maintained, and the conclusion is adequately evidence-bound. The confidence-relevant material drivers of tail risk are the injury picture (evidence-1), the table-position/form reversal (evidence-2), and the corroborating independent model (evidence-4)."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-b:subagent:d3ca2f03-6027-4568-af53-e3e2dfe96b85",
+   "run_id": "d3ca2f03-6027-4568-af53-e3e2dfe96b85",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261009T000502Z-m022",
+  "judge_id": "judge-a",
+  "output": {
+   "case_id": "daily-20261009T000502Z-m022",
+   "judge_id": "judge-a",
+   "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
+   "label": "CLEAR",
+   "confidence": 0.86,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5"
+   ],
+   "rationale": "The research reasoning is adequately supported. The core case for Real Madrid rests on a large Elo gap (~156 points, evidence-0), superior recent form (8W-0D-2L vs 3W-2D-5L, evidence-1/evidence-2), and dominant home results (three consecutive 3+ margin home wins, evidence-3). These are mutually consistent and directly support the stated ranking (home > draw > away) and the 72/18/10 forecast, which is internally coherent with market_consistency=aligned. Limitations are honestly disclosed: no injury/lineup data and Elo staleness (2026-09-13). The contrary case is acknowledged but properly weighted: evidence-4 (Villarreal's 5-1 over Atlético in May 2026) is a single stale high-end result explicitly flagged as not sustained by recent form, so its 'away' support is weakly material. Evidence-5 (Madrid's 2-1 loss to Atlético, most recent match) is the strongest cautionary item and is correctly reflected in residual draw/away probability. The 18% draw / 10% away split is judgmental but within reasonable bounds given a most-recent-match loss to a pressing side. No schema violations, no hindsight contamination detected, no veto grounds. Minor deduction: all sources are internal aggregates with no independent corroboration, and probability calibration is asserted without a model — hence CLEAR rather than perfect confidence."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:899f6f44-0c85-4e86-acc0-89b87c0d4628",
+   "run_id": "899f6f44-0c85-4e86-acc0-89b87c0d4628",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261009T000502Z-m022",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20261009T000502Z-m022",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
+   "label": "CLEAR",
+   "confidence": 0.8,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+   ],
+   "rationale": "Research is internally consistent and well-reasoned within the packet's evidence. The 72/18/10 home-draw-away forecast is grounded in a large Elo gap (evidence-0, ~156 points, consistent with ~70% win expectancy), Madrid's strong 10-match form (evidence-1), Villarreal's poor 3W-2D-5L run (evidence-2), and dominant recent home wins (evidence-3). Contrarian evidence (evidence-4 Villarreal 5-1 high ceiling, evidence-5 Madrid loss to Atlético) is acknowledged and weighed with appropriate skepticism: the reliability notes correctly flag the 5-1 as a non-sustained outlier and the loss as a single recent data point. Limitations are honestly stated (no injury/lineup data, Elo staleness, early-season sample) and 'high' confidence is arguably optimistic given those gaps, but the ranking home>draw>away aligns with market_consistency:aligned. All evidence is internal computed data with dates on/before the cutoff; no hindsight contamination detectable. Weaknesses: all sources are internal/derived (no independent corroboration), a ~3-week gap between last form data (2026-09-20) and decision time (2026-10-09) leaves recent-match blindness, and evidence-5 is labeled supports:'draw' while the summary treats it only as uncertainty — minor labeling mismatch, not material. None of these warrant WATCH/VETO. Verdict: CLEAR with moderate-to-high confidence.",
+   "packet_digest_check": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7"
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-b:subagent:6610fedf-e621-4126-b073-7a429377ab32",
+   "run_id": "6610fedf-e621-4126-b073-7a429377ab32",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261010T000328Z-m006",
+  "judge_id": "judge-a",
+  "output": {
+   "case_id": "daily-20261010T000328Z-m006",
+   "judge_id": "judge-a",
+   "packet_digest": "sha256:b00350128d4f412b5ccdf3bcdf9607748996779d50bc50fa754dea9af08cc88e",
+   "label": "CLEAR",
+   "confidence": 0.75,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+   ],
+   "rationale": "The assessment is internally coherent and the ranking (home > draw > away) is well supported by the evidence in the packet. The ~284-point Elo gap (evidence-0) plus Lazio's unbeaten 5-match current-season form with only 3 goals conceded (evidence-1, evidence-4) versus Monza's 1W-1D-3L record with repeated multi-goal concessions to stronger sides (evidence-2, evidence-3) form a consistent picture. Derived probabilities (0.68/0.19/0.13) are a reasonable draw-share adjustment from the Elo-implied dominance and are not overconfident. Key weaknesses are honestly disclosed: all evidence derives from a single delegated feature snapshot with no external cross-check, no injury/lineup data at decision time, and cross-season staleness in the 10-match aggregates. These are material but acknowledged limitations rather than reasoning defects; the contrary case is stated and remains non-trivial. No schema, market_id binding, or market-blind violations observed; no veto reasons. Confidence in my own judgment is capped at 0.75 because single-source snapshot evidence (no independent corroboration) is the residual risk that cannot be eliminated from within the packet."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:deb929b3-14fe-4a63-90d2-0a3b9fd6def4",
+   "run_id": "deb929b3-14fe-4a63-90d2-0a3b9fd6def4",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "daily-20261010T000328Z-m006",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "daily-20261010T000328Z-m006",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:b00350128d4f412b5ccdf3bcdf9607748996779d50bc50fa754dea9af08cc88e",
+   "label": "CLEAR",
+   "confidence": 0.86,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+   ],
+   "rationale": "All five evidence items are internally consistent, mutually reinforcing, and directly support the ranking (home > draw > away). The ~284-point Elo gap (evidence-0) is the strongest quantitative anchor, and current-season form for both sides (evidence-1, evidence-2) plus the 10-match aggregate pattern of Monza conceding multiple goals to stronger opponents (evidence-3) corroborate the home-win lean. The 0.68/0.19/0.13 probability distribution is a reasonable draw-share-adjusted tempering of the raw Elo expectation rather than an overconfident ~0.85, showing appropriate calibration. Limitations are honestly disclosed: no injury/lineup data, snapshot-only sourcing with no external cross-check, and cross-season staleness in the 10-match windows; the contrary case (Monza's attacking uptick, unknown rotation risk) is articulated rather than ignored. Reliability is weakened by single-source (internal feature snapshot) provenance and point-in-time values without cross-checks, which prevents a perfect confidence score, but nothing in the packet suggests hallucination, contradiction, or market-inconsistency, and no veto conditions are present. Verdict: CLEAR, high-quality evidence-to-conclusion chain with adequate calibration and honest limitation reporting."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-b:subagent:90d46ea8-f90e-4baa-9864-f71676a85b99",
+   "run_id": "90d46ea8-f90e-4baa-9864-f71676a85b99",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+  "judge_id": "judge-a",
+  "output": {
+   "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+   "judge_id": "judge-a",
+   "packet_digest": "sha256:c95c9173a63876f1f3c1787431742d75315fc5b932c20104f3f0ae0aa3410930",
+   "label": "CLEAR",
+   "confidence": 0.82,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+   ],
+   "rationale": "The research is well-grounded at the cutoff time. Multiple corroborated, high-reliability sources (ESPN, The Athletic, Sports Mole) establish Barcelona's perfect 8-match start with 36 goals scored, an unbeaten home H2H record (19W-4D-0L vs Getafe at Camp Nou), and Getafe's poor away attack (0.7 goals/game, 11th place, 4 goals in 7 matches). The Elo gap estimate (evidence-4) independently supports a high home win probability, and the assessor transparently flags its staleness and internal feature-snapshot injury null. Contrary factors are adequately addressed: the injury evidence (evidence-5) and Getafe's low-block tactical profile (evidence-6) are acknowledged in the contrary case, but the reasoning correctly downweights them given squad depth and the historical pattern. No evidence supports the away outcome at all, and the draw case is plausible but properly bounded (~15%). Limitations are honestly enumerated (lineups unknown, Elo snapshot a month stale, injury uncertainty). No veto triggers are present and the evidence chain is sufficient for the stated high confidence in the home side."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-a:subagent:52a26e98-d945-4ba9-98f2-be536dcaf5a4",
+   "run_id": "52a26e98-d945-4ba9-98f2-be536dcaf5a4",
+   "model": "glm-5.2",
+   "source": "transcript-collect:sqlite"
+  }
+ },
+ {
+  "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+  "judge_id": "judge-b",
+  "output": {
+   "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+   "judge_id": "judge-b",
+   "packet_digest": "sha256:c95c9173a63876f1f3c1787431742d75315fc5b932c20104f3f0ae0aa3410930",
+   "label": "CLEAR",
+   "confidence": 0.82,
+   "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-7"
+   ],
+   "rationale": "The research is well-structured, coherent, and honest about its own limitations. Evidence base is strong: Barcelona's perfect 8-match start with 36 goals (evidence-0, ESPN, corroborated), an unblemished home H2H record vs Getafe of 19W-4D in 23 (evidence-1, Sports Mole), Getafe's weak attacking output (evidence-3), a large Elo gap (evidence-4, with a transparent staleness caveat), and elite attacking depth (evidence-7, The Athletic). Contrary factors are properly incorporated rather than suppressed: injury concerns including Raphinha, De Jong, and possibly the starting goalkeeper (evidence-5) and Bordalas's low-block style (evidence-6) are acknowledged in the contrary case, and the probability estimate (78/15/7) is conservative relative to the raw Elo-implied 85-90%, showing appropriate discounting. Limitations are disclosed (stale Elo snapshot, unconfirmed lineups, null injury data in the feature snapshot). Minor deductions: evidence-4 is an internal feature snapshot roughly a month stale; evidence-6 comes from a lower-tier betting-analysis source; and the summary slightly overstates the home H2H record as 'competitive' without noting it's Camp-Nou-specific. These are not disqualifying. No fabricated or outcome-leaking content detected, and evidence is pre-cutoff. Overall: solid evidence quality from reputable sources with adequate, self-critical reasoning — CLEAR."
+  },
+  "provenance": {
+   "session_key": "agent:polymarket-judge-b:subagent:8e00ab83-2e2e-44d0-9f87-8313702399e3",
+   "run_id": "8e00ab83-2e2e-44d0-9f87-8313702399e3",
    "model": "glm-5.2",
    "source": "transcript-collect:sqlite"
   }

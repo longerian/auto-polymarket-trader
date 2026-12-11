@@ -1,0 +1,142 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T18:02:34.447523Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "7487336",
+      "match": "AFC Bournemouth vs FC Viktoria Plzeň",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487336",
+        "researched_at": "2026-12-10T18:16:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bournemouth 主帅 Marco Rose 赛前发布会确认无新增伤病，缺阵仅限长期伤号（Tóth 大腿、Araújo 大腿、Juanlu 脚踝）与未注册欧战名单球员（Forster、Jebbison、Aarons 等）；并明确因未来一周三赛将进行轮换，但称队内状态好的球员多，会找平衡",
+            "source_url": "https://www.bbc.com/sport/football/articles/cky9722w59ylo",
+            "source_name": "BBC Sport — Rose press conference",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC 对官方发布会的直接报道，权威一手转述，T-2 当日信息"
+          },
+          {
+            "claim": "Bournemouth 本季欧联 5 战全胜（进13失3）；Sports Mole 预测 3-0，指出其 5 场欧战全部大于 2.5 球；Diakité 停赛（MD5 红牌），Hill/Silva 将搭档中卫",
+            "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-plzen-prediction-team-news-lineups_610729.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "长期可靠的英国赛前预览，团队新闻与官方发布会交叉一致"
+          },
+          {
+            "claim": "Plzeň 欧战反弹：客场 1-0 胜 Lillestrøm、上轮主场 4-0 大胜 Benfica，Kabongo（本季 10 球）状态火热；Kováč 表示每场都用最强阵容、不轮换（轮换曾破坏默契）；Plzeň 目前 6 分列第 19，凭净胜球位居附加赛区，仍需抢分保住前 24",
+            "source_url": "https://www.kurzovesazeni.com/zap/bournemouth-plzen-viktoria/10074259/preview",
+            "source_name": "kurzovesazeni.com（捷克本地赛前预览）",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "捷克语本地预览，与 ČT sport / All Football 对 Kováč 发布会的转述相互印证（近全主力、Jemelka 唯一伤缺、Pališčák 欧战可出场）"
+          },
+          {
+            "claim": "Bournemouth 上周六英超主场 0-2 负于 Hull（控球 72.8%、24 射门仅 8 正），国内状态波动；本地 Echo 预测本场首发轮换幅度较大：Evanilson 得到轮休、Rodríguez/Kroupi/Brooks 首发、Cook 客串右后卫",
+            "source_url": "https://www.bournemouthecho.co.uk/sport/26795349.afc-bournemouth-predicted-line-up-viktoria-plze",
+            "source_name": "Bournemouth Echo（本地跟队媒体）",
+            "published_at": "2026-12-09T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "本地跟队记者对首发轮换的具体预测，与 BBC 发布会轮换表态吻合；Hull 赛果另有独立战报佐证"
+          },
+          {
+            "claim": "Plzeň 欧战客场数据偏弱：近 3 个欧战客场输 2 场，近欧联客场场均仅进 0.67 球；捷克国内联赛近 7 轮输 4 场。Bournemouth 欧联场均失球 0.60、主场欧战全胜；两队直线距离约 675 英里，常规欧战行程",
+            "source_url": "https://www.forebet.com/en/football-matches/bournemouth-viktoria-plzen-2550436",
+            "source_name": "Forebet（统计聚合）",
+            "published_at": "2026-12-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计/趋势聚合，与联赛积分榜（Bournemouth 15 分第 1、Plzeň 6 分第 19）一致"
+          },
+          {
+            "claim": "开球时 Bournemouth 当晚天气约 12-13°C、小雨、微风，场地影响不显著，无实质性天气/行程不利因素",
+            "source_url": "https://weathercall.co.uk/stadiums/vitality-stadium-bournemouth",
+            "source_name": "WeatherCall（UK Met Office / Open-Meteo 模型）",
+            "published_at": "2026-12-10T12:25:00Z",
+            "supports": "home",
+            "reliability_note": "预报与 talkSport 预览（12 度微风）交叉一致，非实质性因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发将于开球前约 1 小时公布，Bournemouth 轮换的具体幅度（Evanilson/Kluivert 是否首发）存在非实质性不确定",
+          "部分页面无精确发布时间戳，published_at 取日期近似值；内容均为赛前公开信息"
+        ],
+        "contrary_case": "Bournemouth 已基本锁定头名（5 战 15 分、领先第 8 名 5 分），且未来一周三赛，Rose 明确将轮换：本地 Echo 预测首发抽掉 Evanilson、Kluivert、Tavernier 等主力并让 Cook 客串右后卫；叠加上轮英超 0-2 负 Hull 的国内低迷与 Plzeň 4-0 大胜 Benfica 的反弹（Kabongo 10 球、几乎全主力、还需抢分保附加赛席位），轮换后的主队若效率不足存在被逼平的空间——这正是 missing-signals 登记表中 UEL 强队轮换/国内近况被淹没场景的直接翻版，故置信度封顶 medium。",
+        "summary": "Bournemouth 欧联 5 战全胜、阵容深度与主场优势明显（模型 66-84%、欧赔约 1.20-1.28），Plzeň 欧战客场弱（近 3 客场输 2、场均 0.67 球）但刚 4-0 胜 Benfica 且战意十足。主队轮换 + 国内上轮失利 vs 客队全主力抢分使平局风险上升，仍判 home 第一，confidence=medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m011-t2-935347944122-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108980141074269264443332037345793552778387423713329286989511441459956141000375",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "6.08741334400",
+          "target_size": "8.01",
+          "max_loss": "6.082594",
+          "profit_if_hit": "1.927406",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41297",
+          "cash_reserve": "24.330376"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m011-t2-935347944122-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108980141074269264443332037345793552778387423713329286989511441459956141000375",
+          "limit_price": "0.75",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261209T120147Z-m011-t2-935347944122-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

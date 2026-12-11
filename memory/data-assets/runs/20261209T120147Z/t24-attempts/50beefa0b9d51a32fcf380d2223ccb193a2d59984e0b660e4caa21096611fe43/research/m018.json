@@ -1,0 +1,70 @@
+{
+  "market_id": "7487294",
+  "researched_at": "2026-12-09T12:12:32.510425Z",
+  "forecast_probabilities": {
+    "home": 0.75,
+    "draw": 0.17,
+    "away": 0.08
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Point-in-time feature snapshot at decision_at contained no observable Elo, recent-form, injury, or lineup data for either side (all null with machine-readable reasons); probabilities are therefore anchored on secondary editorial/web reporting gathered during this research window rather than on structured quantitative features.",
+    "Benfica are coming off a heavy 4-0 Europa League defeat at Viktoria Plzen (MD5, 2026-11-26); current squad morale/rotation intentions are not directly observable and the Primeira Liga home form may not transfer to a rotated UEL XI.",
+    "UEL league-phase rotation risk is real with a top-of-table domestic fixture (vs Braga) four days later; probable lineups cited by preview outlets are projected, not confirmed.",
+    "Source timestamps from search results were normalized by appending a +00:00 offset; original publishers' timezones could not all be independently verified.",
+    "OFI Crete domestic (Greek Super League) form was only partially visible; UEL-level evidence (21st place, 6 pts) is the stronger signal available."
+  ],
+  "evidence": [
+    {
+      "claim": "Benfica have won each of their last nine home games across competitions; preview analysis expects a convincing Benfica victory over a side with much lesser European pedigree.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-ofi-crete-prediction-team-news-lineups_610780.html",
+      "published_at": "2026-12-08T16:46:02+00:00",
+      "supports": "home",
+      "reliability_note": "Established UK football preview outlet; editorial prediction, not market data. Timestamp normalized from search result."
+    },
+    {
+      "claim": "Editorial consensus ahead of the match strongly favors Benfica: Sportskeeda forecasts a 3-0 Benfica win, and other preview outlets project comfortable multi-goal home victories.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/benfica-vs-ofi-crete-prediction-betting-tips-december-10th-2026",
+      "published_at": "2026-12-08T16:56:24+00:00",
+      "supports": "home",
+      "reliability_note": "Editorial forecast only; scoreline predictions aggregated across multiple independent preview sites. Timestamp normalized from search result."
+    },
+    {
+      "claim": "Benfica sit near the top of the 2026/27 Primeira Liga with 11 wins, 1 draw, 1 loss from 13 matches, scoring 38 and conceding 10.",
+      "source_name": "Dongqiudi (match preview data)",
+      "source_url": "https://m.dongqiudi.com/en/preview/54506863",
+      "published_at": "2026-12-07T18:01:06+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated league statistics consistent with multiple season trackers. Timestamp normalized from search result."
+    },
+    {
+      "claim": "OFI Crete sit 21st in the UEL league phase with 6 points after five matches, including a 2-0 home win over Hoffenheim and a 1-3 away loss to Anderlecht.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cq1j6x9r2y64t",
+      "published_at": "2026-11-26T21:35:03+00:00",
+      "supports": "home",
+      "reliability_note": "BBC live coverage citing official UEL table; corroborated by ESPN results listing. Timestamp normalized from search result."
+    },
+    {
+      "claim": "Benfica were thrashed 4-0 away by Viktoria Plzen on UEL Matchday 5 (2026-11-26), a heavy defeat that exposed away defensive fragility despite their strong league campaign.",
+      "source_name": "UEFA.com",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02ab-222a8b7281ee-613f6f283146-1000--europa-league-matchday-5-round-up-bournemouth-stay-perfect/",
+      "published_at": "2026-11-26T22:23:25+00:00",
+      "supports": "away",
+      "reliability_note": "Official governing-body match roundup; highest-reliability source for the result itself. Contrarian evidence kept deliberately."
+    },
+    {
+      "claim": "Benfica's injury list for the OFI fixture includes Jhon Duran (leg injury, out until late December), Clement Lenglet, Leandro Barreiro (muscle), and Jaden Umeh (muscle); Enzo Barrenechea returned to full training without limitations.",
+      "source_name": "Yahoo Sports / Newsy Today team news",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-benfica-vs-ofi-team-200500487.html",
+      "published_at": "2026-12-08T20:29:25+00:00",
+      "supports": "away",
+      "reliability_note": "Team-news aggregation from press-conference reporting; absences reduce Benfica's margin, partially offset by Barrenechea's return. Timestamp normalized from search result."
+    }
+  ],
+  "contrary_case": "Benfica's 4-0 humbling at Viktoria Plzen on Matchday 5 shows this squad can collapse defensively in Europe, and they travel into a congested fixture block (top-of-table Braga away on Dec 14) with several absentees (Duran, Lenglet, Barreiro, Umeh), raising rotation and intensity risks. OFI are no pushovers at this level: they beat Hoffenheim 2-0 and qualified for the league phase by twice defeating CSKA Sofia. If Benfica rest key attackers, a disciplined low block plus set-piece threat from OFI could plausibly hold out for a draw, and single-match variance in the UEL league phase regularly produces shock results — a draw is a live outcome and the draw leg resolving 'Yes' for this market must be taken seriously.",
+  "summary": "Benfica are strong home favorites: 11-1-1 domestically (38:10) with nine consecutive home wins across competitions, against an OFI Crete side 21st in the UEL league phase with 6 points. Offsetting factors: Benfica's 4-0 MD5 loss at Plzen, a growing injury list (Duran, Lenglet, Barreiro, Umeh), and rotation risk before a Braga clash. Market-blind 1X2 estimate: Benfica win 0.75, draw 0.17, OFI win 0.08; confidence medium given the null structured feature snapshot and reliance on editorial reporting."
+}

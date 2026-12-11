@@ -3,19 +3,19 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
   "label": "CLEAR",
-  "confidence": 0.78,
+  "confidence": 0.8,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-3",
     "evidence-2",
-    "evidence-5"
+    "evidence-3"
   ],
-  "rationale": "The research is coherent and well-supported by pre-cutoff evidence. The home-win conclusion rests primarily on a ~156-point Elo gap (evidence-0), strong overall form 8W-0D-2L (evidence-1), and dominant recent home results by 3+ goal margins (evidence-3), all internally consistent and sourced from computed/recent-form data with stated publication times before the cutoff. The ranking (home > draw > away) and 72/18/10 forecast are consistent with the stated evidence weight, and the packet acknowledges contrary signals: Villarreal's poor form (evidence-2), their high-ceiling 5-1 result (evidence-4), and Madrid's most recent loss to Atlético (evidence-5), with an explicit contrary case section. Limitations (no injury/lineup data, Elo staleness) are disclosed rather than hidden, and confidence 'high' is mildly aggressive given missing lineup data and reliance on a slightly stale Elo snapshot, but the reasoning is adequate and market-consistent. No hindsight leakage or schema violations detected. Minor deductions: all evidence derives from internal computed/form sources with no independent corroboration, and the draw/away probability split is under-justified, but these do not warrant WATCH.",
+  "rationale": "Research is internally consistent and well-reasoned within the packet's evidence. The 72/18/10 home-draw-away forecast is grounded in a large Elo gap (evidence-0, ~156 points, consistent with ~70% win expectancy), Madrid's strong 10-match form (evidence-1), Villarreal's poor 3W-2D-5L run (evidence-2), and dominant recent home wins (evidence-3). Contrarian evidence (evidence-4 Villarreal 5-1 high ceiling, evidence-5 Madrid loss to Atlético) is acknowledged and weighed with appropriate skepticism: the reliability notes correctly flag the 5-1 as a non-sustained outlier and the loss as a single recent data point. Limitations are honestly stated (no injury/lineup data, Elo staleness, early-season sample) and 'high' confidence is arguably optimistic given those gaps, but the ranking home>draw>away aligns with market_consistency:aligned. All evidence is internal computed data with dates on/before the cutoff; no hindsight contamination detectable. Weaknesses: all sources are internal/derived (no independent corroboration), a ~3-week gap between last form data (2026-09-20) and decision time (2026-10-09) leaves recent-match blindness, and evidence-5 is labeled supports:'draw' while the summary treats it only as uncertainty — minor labeling mismatch, not material. None of these warrant WATCH/VETO. Verdict: CLEAR with moderate-to-high confidence.",
+  "packet_digest_check": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:fcb74b72-b4b7-4a04-8441-64e7a375a07f",
-    "run_id": "fcb74b72-b4b7-4a04-8441-64e7a375a07f",
+    "session_key": "agent:polymarket-judge-b:subagent:6610fedf-e621-4126-b073-7a429377ab32",
+    "run_id": "6610fedf-e621-4126-b073-7a429377ab32",
     "model": "glm-5.2"
   }
 }

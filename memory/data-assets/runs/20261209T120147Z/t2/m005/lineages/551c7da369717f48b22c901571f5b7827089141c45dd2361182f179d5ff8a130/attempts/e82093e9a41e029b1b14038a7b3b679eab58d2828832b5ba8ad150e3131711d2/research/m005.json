@@ -1,0 +1,53 @@
+{
+  "market_id": "7479302",
+  "researched_at": "2026-12-10T16:05:39.900Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.26,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 refresh completed with a restricted network: general search engines (Bing/Google/DDG) and UEFA.com, Italian and Hebrew local beat outlets returned bot-challenges or blocks; official confirmed lineups could not be retrieved at T-2. Team news is from the latest pre-cutoff Sports Mole preview (article:modified_time 2026-12-09T19:36:57Z), consistent with the T-24 injury list.",
+    "Zlatanovic (Hapoel) illness is a late fitness call not definitively resolved pre-cutoff; either East or Joao Victor would deputise.",
+    "Weather is from an Open-Meteo point forecast over Bucharest rather than a stadium-specific report; only material effects were required and none were found.",
+    "Market-blind at research time: probabilities are model estimates from refreshed team news, not calibrated to orderbook prices."
+  ],
+  "evidence": [
+    {
+      "claim": "T-2 refresh of team news (Sports Mole preview, last modified 2026-12-09T19:36:57Z, i.e. after the T-24 artifact and before cutoff): Juventus remain without Woltemade (knee), Yildiz, Locatelli, Thuram, Grabara and Cabal; Kolo Muani returns from a two-game Serie A ban and should start, with Jeff Ekhator in line for minutes up front. Hapoel are still missing GK Marciano (calf) and Ventura (hamstring); striker Zlatanovic is doubtful with illness. Probable lineups given: Hapoel: Wolff; Mizrahi, Vitor, Nachmias, Amador; Forson, Yehoshua, Ahmed; Rumi, East, Malede. Juventus: Neto; Gatti, Lucumi, Kelly; McKennie, Luiz, Sarr, Cambiaso; Gonzalez, Kolo Muani; Ekhator. No new injuries or suspensions versus the T-24 report on either side; Sports Mole predict H. Be'er Sheva 0-2 Juventus.",
+      "source_name": "Sports Mole - Hapoel Be'er Sheva vs Juventus preview (T-2 refresh)",
+      "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-juventus-prediction-team-news-lineups_610779.html",
+      "published_at": "2026-12-09T19:36:57Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet re-fetched directly at T-2; article:modified_time metadata confirms pre-cutoff freshness; injury set matches the T-24 evidence list (no material late change)."
+    },
+    {
+      "claim": "Matchday confirmation: BBC Sport scores-fixtures for 2026-12-10 lists Hapoel Be'er Sheva vs Juventus in the Europa League at 17:45 UTC (Beijing 01:45 2026-12-11), alongside the full Europa League slate; the fixture is on schedule with no postponement or venue change indicated.",
+      "source_name": "BBC Sport - Football scores & fixtures 2026-12-10 (T-2 refresh)",
+      "source_url": "https://www.bbc.com/sport/football/scores-fixtures/2026-12-10",
+      "published_at": "2026-12-10T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "Authoritative broadcaster fixture feed fetched directly at T-2; confirms scheduling/travel context with no material late change."
+    },
+    {
+      "claim": "Venue weather at T-2 (Open-Meteo hourly forecast for Bucharest, matchday 17:00-21:00 local): temperature 1.0-1.9C, precipitation probability 0%, wind 5-6 m/s. Cold but dry and calm: no material weather effect on either side's style or on the favorite's technical play.",
+      "source_name": "Open-Meteo forecast API - Bucharest (T-2 refresh)",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=44.4167&longitude=26.0667&hourly=temperature_2m,precipitation_probability,wind_speed_10m",
+      "published_at": "2026-12-10T16:02:00Z",
+      "supports": "away",
+      "reliability_note": "Open weather data API queried directly at T-2; used only for venue weather verification, per the source ladder requirement."
+    },
+    {
+      "claim": "Context refresh from the same T-2 Sports Mole preview: Juventus are unbeaten in this season's Europa League (W W D W W, 13/15 pts, second in the league phase, unbeaten in 11 group/league games at this level) and arrive off a 4-0 Serie A win over Udinese and a Coppa Italia quarter-final berth; Hapoel sit second-bottom of the league phase with 1 point from 5 (D L L L L), on a four-match UEFA losing run, though they beat Beitar Jerusalem 2-0 domestically on Sunday.",
+      "source_name": "Sports Mole - Hapoel Be'er Sheva vs Juventus preview (form context, T-2 refresh)",
+      "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-juventus-prediction-team-news-lineups_610779.html",
+      "published_at": "2026-12-09T19:36:57Z",
+      "supports": "away",
+      "reliability_note": "Form lines consistent with T-24 evidence and UEFA-reported results; included as the same publisher's form context refreshed at T-2."
+    }
+  ],
+  "contrary_case": "Juventus travel with a long injury list (Woltemade, Yildiz, Locatelli, Thuram, Grabara, Cabal) and Spalletti will rotate with a top-eight finish in reach but little left to prove in the league phase; their Serie A away form inside the snapshot window was poor (0-3 Como, 0-2 Genoa, 0-3 Lazio). A patched XI featuring Ekhator up front in a cold away night against a hosts' fixture-of-the-season mentality keeps the draw (and a marginal home smash-and-grab) live — roughly 40% of the model distribution — despite the huge baseline quality gap. Hapoel's own absences (Marciano, Ventura, likely Zlatanovic) and 1-point league-phase form cap how far that scenario can be pushed.",
+  "summary": "T-2 refresh found no material late change versus T-24: Juventus' six absences persist, Kolo Muani returns from suspension, probable XIs are as expected, the fixture is confirmed on schedule in Bucharest, and dry cold weather is non-material. Away win estimated 0.60, draw 0.26, home 0.14 — away first, ranking aligned with market. Confidence stays medium because official lineup confirmation and local beat sources were unreachable at T-2 (network blocked), leaving the exact degree of Juventus rotation and Zlatanovic's fitness unresolved."
+}

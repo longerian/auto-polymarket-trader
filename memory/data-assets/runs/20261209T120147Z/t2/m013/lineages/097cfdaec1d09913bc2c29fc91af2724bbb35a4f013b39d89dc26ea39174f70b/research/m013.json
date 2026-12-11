@@ -1,0 +1,61 @@
+{
+  "market_id": "7487332",
+  "researched_at": "2026-12-10T18:25:00.000000Z",
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Salzburg are without five players for the match: Haris Tabaković (top scorer, knee surgery, back in training early January), Kevin Boma, Jesper Lindström, Dominik Schmid and Tim Drexler; coach Danny Röhl called the game '50:50' and demanded a perfect performance against a physically strong Sparta side; ORF published probable lineups: Salzburg: Zawieschitzky – Morgalla, Chase, Zabransky, Krätzig – Mazurek, Barry – Redžić, Diakité, Vertessen – Konaté; Sparta: Surovcik – Hoever, Guddal, Soh, Zeleny – Irving, Macek, Vydra – Alocer, Brunes, Mercado.",
+      "source_url": "https://sport.orf.at/stories/3166058/",
+      "source_name": "ORF.at (Austrian public broadcaster, sports desk)",
+      "published_at": "2026-12-10T14:41:00Z",
+      "supports": "home",
+      "reliability_note": "Austrian public broadcaster with direct beat coverage of FC Salzburg; publish date 10.12.2026 15:41 local (day-of-match), includes coach quotes and probable lineups — primary local source."
+    },
+    {
+      "claim": "Sparta Praha have only 4 points after 5 Europa League league-phase matches, sit 3 points behind Salzburg, and need at least 2 wins from the remaining 3 matches per coach Ronny Deila; they must attack at Wals-Siezenheim, while Salzburg (7 UEL points) advance to the playoff places with a home win.",
+      "source_url": "https://www.sport.cz/clanek/fotbal-evropska-liga-2026-2027-sparta-praha-salcburk-online-5594269",
+      "source_name": "Sport.cz (Czech leading sports portal)",
+      "published_at": "2026-12-10T09:05:32Z",
+      "supports": "home",
+      "reliability_note": "Czech primary sports outlet with Sparta beat coverage; day-of-match article with Deila quotes; independent of Austrian sources."
+    },
+    {
+      "claim": "Sparta fired sporting director Tomáš Rosický and coach Brian Priske in late November; under new coach Ronny Deila they took 4 points from the last two league games, but only 2 wins in their last 12 competitive matches, sitting 4th in the Czech league, 15 points behind Slavia. Tabaković's absence means Konaté (per Transfermarkt Salzburg's most valuable player) likely leads the line.",
+      "source_url": "https://www.sport.cz/clanek/fotbal-evropska-liga-sparta-si-muze-oddychnout-jeji-soupec-postrada-klicoveho-strelce-5594294",
+      "source_name": "Sport.cz (Czech leading sports portal)",
+      "published_at": "2026-12-10T12:32:27Z",
+      "supports": "home",
+      "reliability_note": "Czech primary source, day-of-match; corroborated by ORF reporting on the same coaching change and injury list."
+    },
+    {
+      "claim": "Salzburg warmed up with a 6:1 away win at Altach, and Röhl warned Sparta are dangerous and 'Kleinigkeiten werden entscheiden' (fine margins will decide); a home win would put Salzburg on 10 points, historically enough for a top-24 (playoff) place.",
+      "source_url": "https://www.derstandard.at/story/3000000353355/salzburgs-matchball-bei-sieg-ueber-sparta-prag-winkt-das-playoff-der-europa-league",
+      "source_name": "derStandard.at (Austrian daily, sports desk)",
+      "published_at": "2026-12-10T09:03:00Z",
+      "supports": "home",
+      "reliability_note": "Major Austrian daily with FC Salzburg beat coverage; day-of-match preview with coach quotes; independent publisher from ORF."
+    },
+    {
+      "claim": "Venue weather at Salzburg (Red Bull Arena, Wals-Siezenheim) around kickoff 20:00 UTC: ~6°C, light rain 1.4-2.1 mm/h, wind 8-9 km/h — playable winter conditions with only minor slickness effect on a high-pressing technical game; no material travel disadvantage for Sparta (short flight from Prague).",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=47.81&longitude=13.04&hourly=temperature_2m,precipitation,wind_speed_10m",
+      "source_name": "Open-Meteo (weather forecast API, venue coordinates)",
+      "published_at": "2026-12-10T18:20:00Z",
+      "supports": null,
+      "reliability_note": "Open meteorological data for venue coordinates at kickoff hour; used to verify T-2 weather requirement; non-material."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Probable lineups are media-projected (ORF), not officially confirmed one hour before kickoff; no squad-list announcement was reachable from uefa.com (site timed out from this host).",
+    "Czech-language specialist squad-detail sources (iDNES, isport) RSS feeds did not surface Sparta-specific injury items beyond coaching-change and Tabaković coverage; no additional Sparta absences were reported by any reachable source.",
+    "Web search engines (DuckDuckGo HTML, Bing, Ecosia, Brave) were blocked or empty from this host; evidence was gathered via Google News RSS discovery plus direct fetches of ORF, derStandard and Sport.cz."
+  ],
+  "contrary_case": "Salzburg's home lean rests on a thin margin: five absences including top scorer Tabaković (Boma, Lindström, Schmid, Drexler also out) strip depth from a young squad, and coach Röhl himself framed the match as 50:50 with 'fine margins deciding'. Sparta are winless-ish in Europe (4 points from 5) but under new coach Deila took 4 points from the last two league games, hold a physical and aerial edge (Röhl warned about many players over 1.85m), and their knockout-stage necessity forces them to play for the win — a scenario in which an away victory or a draw (Sparta can still mathematically recover in later rounds) is fully live. A Konaté-led makeshift attack against Sparta's physical back line could stall, turning the game into a low-event draw or an away smash-and-grab.",
+  "summary": "T-2 refresh for UEL MD6 RB Salzburg vs Sparta Praha (2026-12-10T20:00Z, market 7487332). Salzburg (home, 7 pts) need a win for a near-secured playoff place; Sparta (4 pts, must-win to stay alive) travel under new coach Deila amid poor form (2 wins in 12). Day-of-match primary local reporting (ORF, derStandard, Sport.cz) converged on: five Salzburg absences led by top scorer Tabaković (knee), probable lineups published with Konaté up front; Sparta's coaching change and physical/aerial profile highlighted; weather mild (~6°C, light rain, light wind) and travel short — non-material. Ranking home > away > draw aligns with market (0.49/0.27/0.24); confidence medium due to media-projected (not officially confirmed) lineups and the genuinely fine margins both coaches describe."
+}

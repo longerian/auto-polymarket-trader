@@ -1,0 +1,8 @@
+任务完成。合约有效的 v2 研究 JSON 已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/research/.staging/m015.json`。
+
+**结果 (market 7579681, PSG vs Paris FC):**
+- forecast_probabilities: home 0.76 / draw 0.14 / away 0.10 (sums to 1.0)
+- confidence: medium; veto_reasons: none
+- 主要依据：来自委托快照的 Elo 差距约 243 分（1830.84 对比 1587.45）以及 PSG 完美的 10/10 胜率（GF 24, GA 6）；Paris FC 5W-2D-3L 的战绩支撑了反向分析。
+- 已遵守 Market-blind 规则：未在任何地方访问或输出价格/市场数据。
+- 限制：所有外部网络访问均被拦截（Brave 搜索 HTTP 402；每个 web_fetch 均因 DNS/私网解析被拦截 — 包括 ligue1.com、BBC、Flashscore、维基百科，甚至 example.com），因此无法收集伤害/阵容/新闻证据；仅使用了委托的 FootballFeatureSnapshotV1，且此约束已如实记录在 `limitations` 中。证据 `published_at` 时间戳仅来源于快照观测时间（时区感知，符合 schema 要求）。

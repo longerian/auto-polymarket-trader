@@ -2977,7 +2977,7 @@
               "required": false
             },
             {
-              "message": "t2_runs=10, completed=0, scheduled=10, running=0; pending T2 execution (not overdue)",
+              "message": "t2_runs=10, completed=9, scheduled=0, running=0, failed=1, missed=0",
               "name": "fact:automation.t2_has_success",
               "passed": true,
               "required": true
@@ -3019,9 +3019,9 @@
               "required": false
             },
             {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "message": "actual=1; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
               "name": "fact:automation.t2_failed",
-              "passed": true,
+              "passed": false,
               "required": false
             }
           ],

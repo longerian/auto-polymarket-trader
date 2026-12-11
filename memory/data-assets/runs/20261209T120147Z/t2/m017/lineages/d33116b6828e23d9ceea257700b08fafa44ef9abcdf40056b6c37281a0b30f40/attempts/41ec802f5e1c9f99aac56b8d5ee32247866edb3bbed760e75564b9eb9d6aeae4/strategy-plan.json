@@ -1,0 +1,140 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T19:03:49.539231Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "7487307",
+      "match": "Real Sociedad de Fútbol vs SC União Torreense",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487307",
+        "researched_at": "2026-12-10T19:03:44.417000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Sociedad sit 27th of 36 in the UEL league phase on 5 points (W1 D2 L2, 10-6) and must win to keep top-24 knockout hopes alive; Matarazzo stressed the game's importance in Wednesday's press conference.",
+            "source_url": "https://english.news.cn/20261209/dfe44b6222814c37a81b19ceb727fff7/c.html",
+            "source_name": "Xinhua",
+            "published_at": "2026-12-09T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "National news agency preview; independently confirms standings and must-win stakes."
+          },
+          {
+            "claim": "Confirmed absentees: Jon Martín (UEFA one-match suspension after second yellow at Selhurst Park; also minor knock, missed Tuesday training); Yangel Herrera (soleus/calf) and Ander Barrenetxea (hamstring surgery rehab) out; Odriozola not yet fit (recent partial training after ACL). 24-man squad includes four B-team call-ups (Beitia, Dani Díaz, Lebarbier, Fraga).",
+            "source_url": "https://www.noticiasdegipuzkoa.eus/reala/2026/12/09/matarazzo-pellegrino-torreense-real-sociedad-rueda-prensa-europa-league-11839743.html",
+            "source_name": "Noticias de Gipuzkoa (local Basque beat, official press conference)",
+            "published_at": "2026-12-09T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary local beat coverage of the pre-match press conference; corroborated by futbolfantasy.com/156922 and Sports Mole preview."
+          },
+          {
+            "claim": "Mikel Oyarzabal (3 UEL assists, main attacking reference) is fit, in the squad and projected to start with Óskarsson; predicted XI: Marrero; Fort, Zubeldia, Sarr, Muñoz/Gómez; Ochieng, Turrientes, Gorrotxategi, Guedes; Oyarzabal, Óskarsson.",
+            "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/real-sociedad-vs-torreense-prediction-team-news-lineups_610757.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-10T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established preview publisher; lineup projection corroborated by WhoScored statistical preview and Sofascore news preview (both 2026-12-10). An Oyarzabal-out item from a Chinese aggregate was rejected as year-old (2025) stale data."
+          },
+          {
+            "claim": "Real Sociedad have lost five in a row in all competitions (most recently 3-1 at Villarreal on Dec 5) — strongest evidence against a comfortable home win.",
+            "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/real-sociedad-vs-torreense-prediction-team-news-lineups_610757.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-10T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Form cross-confirmed by BeSoccer team page (last five: L 3-1 Villarreal, L 0-4 Real Madrid, L 2-4 Sevilla, L 2-1 Crystal Palace, L vs Racing)."
+          },
+          {
+            "claim": "Torreense (Segunda Liga, 23rd in UEL league phase on 6 points, W2 L3) come off a 3-2 Segunda win over Sporting CP B on Dec 6; missing only Jatta (out) and Baradji (doubtful), both depth absences; attack led by Pozo, Jean, Drammeh.",
+            "source_url": "https://www.sofascore.com/news/real-sociedad-vs-torreense-preview-can-la-real-end-their-losing-run",
+            "source_name": "Sofascore news",
+            "published_at": "2026-12-10T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats-provider preview; Torreense form cross-confirmed by Sports Mole and aimatchpulse."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No dedicated weather report found; mid-December night kickoff at Reale Arena with no material weather disruption reported in any preview; travel immaterial.",
+          "Lineups unconfirmed until ~1h before kickoff; three independent previews agree Oyarzabal/Óskarsson start.",
+          "Rotulation risk: La Liga fixture 3 days later, starting11 projects ~45% XI retention — rotation breadth unknown until team sheet."
+        ],
+        "contrary_case": "Five-match losing run plus a La Liga fixture three days later invite heavy rotation; Jon Martín suspended, Herrera/Barrenetxea/Odriozola out with four B-team call-ups: a rotated out-of-form La Real could fail to beat a Torreense side that has already won twice in this competition; a draw effectively kills Sociedad's knockout hopes.",
+        "summary": "Must-win home fixture for La Real (27th, 5pts, needing top-24) vs a Segunda Liga side; Oyarzabal fit and projected to start, absences are depth-level not key-XI; three independent previews predict a home win. Losing run and rotation risk keep confidence at medium; market home ~0.84-0.85 broadly aligned but medium confidence does not justify buying at that price."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m017-t2-41ec802f5e1c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "36051346269818747107963032122497373518472310825534044300532562195877553407375",
+          "limit_price": "0.85",
+          "current_ask": "0.86",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.281875",
+          "risk_budget": "6.08741334400",
+          "target_size": "7.10",
+          "max_loss": "6.080263",
+          "profit_if_hit": "1.019737",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.401315",
+          "cash_reserve": "24.321052"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m017-t2-41ec802f5e1c-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "36051346269818747107963032122497373518472310825534044300532562195877553407375",
+          "limit_price": "0.85",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,63 @@
+{
+  "market_id": "7584715",
+  "researched_at": "2026-12-11T00:12:46.324188Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or suspension data was collected at decision time (injuries.observed_at is null), so fitness-based adjustments are not reflected.",
+    "Lineups were not published at decision time; final-team news could materially shift these probabilities.",
+    "Probabilities derive solely from the provided FootballFeatureSnapshotV1 (computed-elo and last-10 league form); no H2H head-to-head data was included in the snapshot.",
+    "Elo gap (Como +92 before home advantage) may overstate Como, since their strong run came largely against lower-table opponents, while Bologna's comparable form includes away wins at Milan and a home win over Roma."
+  ],
+  "evidence": [
+    {
+      "claim": "Como's computed Elo is 1685.66 vs Bologna's 1593.59 (observed 2026-12-10), a ~92-point edge for the home side before home advantage.",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, decision_at cutoff)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Como's last 10 league matches: 6W-1D-3L, 14 goals for, 8 against, with strong home results (3-0 vs Juventus, 2-0 vs Cagliari, 2-0 vs Sassuolo, 1-0 vs Venezia, 0-0 vs Roma) — unbeaten at home in the window.",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Como's most recent match was a 0-2 away loss at Monza (2026-12-05), their only loss in the last six league games, suggesting some vulnerability even in good form.",
+      "published_at": "2026-12-05T15:00:00+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form match list)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna's last 10 league matches: 6W-3D-1L, 16 goals for, 10 against, unbeaten in eight since 2026-10-17, including a 1-0 home win over Roma (2026-12-04) and a 4-2 away win at Milan.",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna's only recent defeat was 1-3 at home to Inter (2026-10-17); their away form in the window is excellent (4-2 at Milan, 2-1 at Parma, 2-0 at Cagliari, 2-1 at Lecce, draws at Venezia and Udinese, keeping 4 clean sheets in the last 5 away matches).",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form match list)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Neither injuries nor lineups were observed at decision time; the snapshot reports no_injuries_observation_visible_at_decision_at and no_lineups_observation_visible_at_decision_at, so no fitness/availability signal was usable.",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "source_name": "FootballFeatureSnapshotV1 (injuries/lineups null reason fields)",
+      "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Bologna is arguably the better team on current evidence despite the Elo gap: they are unbeaten in eight league games (6W-3D-1L overall, only loss to Inter), just beat Roma 1-0, and have outstanding away form with wins at Milan, Parma, Cagliari and Lecce and clean sheets in 4 of their last 5 on the road. Como's Elo edge partly reflects a soft run of home fixtures, and they just lost 0-2 at Monza; if Bologna's away resilience holds, an away win — or at minimum a draw, which Bologna have taken in 3 of their last 10 — is fully plausible. A forecast weighted too heavily toward Como on Elo alone would be miscalibrated.",
+  "summary": "T-24 market-blind assessment for Como 1907 vs Bologna FC 1909 (Serie A, 2026-12-12 19:45 UTC). Como hold a ~92-point computed-Elo edge plus home advantage and are unbeaten at home in the 10-match window (3-0 vs Juventus the standout), supporting a home-lean. Bologna counter with better raw form: unbeaten in eight (1-0 vs Roma most recently), 4-2 win at Milan, and strong defensive away record. Blending Elo (which implies roughly 55-60% raw home expected score) tempered by Bologna's superior schedule-adjusted form yields P(Como) 0.42, P(draw) 0.28, P(Bologna) 0.30. Confidence is medium: no injury, lineup, or H2H data was available at decision time, and the Elo gap likely overstates Como given fixture strength."
+}

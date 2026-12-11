@@ -1,0 +1,52 @@
+{
+  "market_id": "7579243",
+  "researched_at": "2026-12-11T00:13:20.846938Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.24,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were visible at decision time; team news unavailable.",
+    "Evidence is limited to the delegated feature snapshot (Elo, last-10 league form); no H2H history supplied.",
+    "Rayo's most recent match (0-5 loss vs Athletic Bilbao on 2026-12-09) occurred 3 days before this fixture; short-rest fatigue effect not quantified."
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal's computed Elo (1629.77) is ~124 points above Rayo Vallecano's (1505.62), implying a strongly favored home side before home advantage.",
+      "published_at": "2026-12-10T01:35:17.201932+00:00",
+      "reliability_note": "Computed Elo from delegated feature snapshot; point-in-time as of 2026-12-10.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Villarreal's last-10 La Liga form is 6W-1D-3L with 17 goals for and 10 against, including back-to-back wins (3-1 vs Real Sociedad on 2026-12-05, 2-1 at Celta on 2026-11-29).",
+      "published_at": "2026-12-05T18:30:00+00:00",
+      "reliability_note": "Official league results in delegated snapshot.",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo Vallecano's last-10 form is 4W-2D-4L with 10 goals for and 14 against, and their most recent match was a 0-5 home loss to Athletic Bilbao on 2026-12-09, only three days before this fixture.",
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "reliability_note": "Official league result in delegated snapshot; the 0-5 loss's observed_at (2026-10-10) appears inconsistent with kickoff_at, but kickoff timestamp is used.",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+      "supports": "home"
+    },
+    {
+      "claim": "No injury or lineup data was collected at decision time, so squad availability for both teams is unknown.",
+      "published_at": "2026-12-11T00:01:39.331915+00:00",
+      "reliability_note": "Snapshot explicitly reports no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at.",
+      "source_name": "football_feature_snapshot_v1 (injuries/lineups null reasons)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Rayo have proven capable on the road this season: recent away results include a 1-0 win at Real Betis (2026-11-28), a 1-1 draw at Real Sociedad, and a 1-1 draw at Osasuna, showing resilience as underdogs. Villarreal, while favored, have dropped home points this season (0-1 home loss to Espanyol on 2026-10-30, 0-0 home draw with Elche) and lost to Barcelona and Real Madrid when facing higher-quality opposition, so a draw or an upset is a live outcome if Villarreal's attack underperforms.",
+  "summary": "Market-blind T-24 forecast for Villarreal CF vs Rayo Vallecano (La Liga, 2026-12-12 15:15 UTC). Blending the ~124-point Elo gap (plus home advantage) with recent form: Villarreal 6W-1D-3L and scoring freely, versus Rayo 4W-2D-4L coming off a 0-5 home thrashing by Athletic Bilbao on short rest. Estimated 1X2: home 0.55, draw 0.24, away 0.21. Confidence is medium because injury/lineup data was unavailable at decision time and no H2H record was supplied."
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "7479315",
+  "researched_at": "2026-12-10T12:16:10.479574Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.28,
+    "away": 0.41
+  },
+  "confidence": "low",
+  "evidence": [
+    {
+      "claim": "Point-in-time FootballFeatureSnapshotV1 at decision_at 2026-12-10T12:01:26Z records Crystal Palace computed Elo at 1450.45 and a 1W-2D-7L last-10 Premier League run (12 goals for, 24 against, latest a 3-3 draw at Aston Villa on 2026-12-05); Jagiellonia Elo, home recent form, injuries, and lineups are null with explicit missing-data reasons.",
+      "source_url": "urn:openclaw:football-feature-snapshot:sha256:7045afee40223e2e0c9f9d1db295cdc5fa1008312f7fcd93b877148864fb0844",
+      "source_name": "FootballFeatureSnapshotV1 (inline PIT snapshot)",
+      "published_at": "2026-12-10T12:01:26+00:00",
+      "supports": null,
+      "reliability_note": "Authoritative task-supplied PIT snapshot; null fields reported honestly as missing rather than inferred or zero-filled."
+    },
+    {
+      "claim": "UEFA's official match page lists Crystal Palace 12th in the 2026/27 Europa League league phase on 8 points and Jagiellonia Bialystok 30th on 4 points ahead of their December 10 meeting.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050160--jagiellonia-vs-crystal-palace/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-12-10T11:30:18+00:00",
+      "supports": "away",
+      "reliability_note": "Official UEFA competition match page; pre-cutoff search index timestamp."
+    },
+    {
+      "claim": "Jagiellonia Bialystok beat Piast Gliwice 1-0 away on 2026-12-06 (Kajetan Szmyt goal), extending their strong domestic run to five wins in six Ekstraklasa matches.",
+      "source_url": "https://ekstraklasa.org/en/news/highlights-piast-01-jagiellonia-jagas-raid/",
+      "source_name": "PKO BP Ekstraklasa (official)",
+      "published_at": "2026-12-07T13:44:25+00:00",
+      "supports": "home",
+      "reliability_note": "Official league report, corroborated by Piast Gliwice's official match report (2026-12-06, 1-0 Szmyt)."
+    },
+    {
+      "claim": "Jagiellonia Bialystok drew 1-1 away at Sunderland in the Europa League on 2026-11-26, with Kamil Jozwiak scoring the equalizer.",
+      "source_url": "https://www.theguardian.com/football/2026/nov/26/sunderland-jagiellonia-bialystok-europa-league-match-report",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-27T21:58:52+00:00",
+      "supports": "home",
+      "reliability_note": "Established professional media match report, corroborated by TNT Sports live commentary."
+    },
+    {
+      "claim": "Jagiellonia hold a 5W-0D-3L home record in eight Ekstraklasa matches (15 home points) and were 9th in the table with 21 points from 14 matches (7W-0D-7L) prior to the December 6 win at Piast.",
+      "source_url": "https://news.7msport.com/news/newsdata/20261209/277342.shtml",
+      "source_name": "7M Sport / FotMob",
+      "published_at": "2026-12-09T07:16:18+00:00",
+      "supports": "home",
+      "reliability_note": "Secondary stats preview corroborated by FotMob team overview (2026-11-26 index); used only for domestic home split missing from snapshot."
+    },
+    {
+      "claim": "Crystal Palace's 2026/27 Europa League results are W 2-1 Real Sociedad (H, Nov 26), D 1-1 Hoffenheim (H, Nov 5), D 2-2 Besiktas (A, Oct 22), and L 2-3 Lyon (A, Oct 15) — competitive in Europe but conceding in every league-phase match and winless in two away European ties.",
+      "source_url": "https://www.101greatgoals.com/football/europa-league/crystal-palace-europa-league-fixtures-results-squad-schedule/",
+      "source_name": "101 Great Goals / Yahoo Sports",
+      "published_at": "2026-12-02T00:13:23+00:00",
+      "supports": "away",
+      "reliability_note": "Results corroborated by Guardian (2-1 Real Sociedad), Dongqiudi (2-2 Besiktas), and Yahoo Sports/ESPN (3-2 Lyon)."
+    },
+    {
+      "claim": "Crystal Palace are without Ismaila Sarr (groin), Chadi Riad (knee), and Takehiro Tomiyasu (calf), with Yeremy Pino suspended and Adam Wharton returning from a European ban; Jagiellonia striker Youssuf Sylla is an injury doubt after missing the Piast win, and Aleksandar Cirkovic requires a pre-kickoff fitness assessment.",
+      "source_url": "https://www.101greatgoals.com/match-previews/europa-league-matches/jagiellonia-v-crystal-palace-preview-expected-line-ups-stats-and-where-to-watch/",
+      "source_name": "101 Great Goals / Sports Mole",
+      "published_at": "2026-12-09T16:08:53+00:00",
+      "supports": null,
+      "reliability_note": "Corroborated across Sports Mole (2026-12-10T09:46:51Z), The Hard Tackle (2026-12-09), and Dongqiudi (2026-12-08); mixed impact on both attacks."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PIT feature snapshot has null home Elo (no_elo_observation_visible_at_decision_at), null home recent form (no_completed_match_visible_at_decision_at), null injury counts, and unpublished lineups at decision_at 2026-12-10T12:01:26Z; nulls were not zero-filled or invented.",
+    "External retrieval was used only to fill missing home form/European context and team news; full-page web_fetch was blocked by host network policy (private/internal IP resolution guard), so external claims rely on pre-cutoff search snippets from official and secondary sources.",
+    "One of Jagiellonia's four Europa League league-phase match results was not individually retrieved in snippets (aggregate 4 points from 4 matches confirmed by UEFA.com); Palace's sharp domestic vs European form divergence adds model uncertainty.",
+    "Confirmed starting lineups and late fitness tests (Sylla, Cirkovic) were not available before the decision cutoff; rotation or late absences could shift probabilities materially."
+  ],
+  "contrary_case": "The main case against the away-win lean is that Crystal Palace's domestic collapse (1 win in 10 league games, 24 goals conceded) and depleted attack/defense (Sarr, Riad, Tomiyasu out; Pino suspended) make their Premier League squad advantage far less reliable than raw Elo suggests, especially away in Bialystok. Jagiellonia have won five of their last six league matches, boast a 5W-0D-3L home record, and just held Sunderland 1-1 in England; if Sylla or Cirkovic is fit enough to feature, a home win (0.31) or draw (0.28) is highly plausible. Conversely, the case against a home result is Jagiellonia's lowly 30th-place UEL standing (4 points), Sylla's injury doubt, and Palace's much stronger European level (8 points, win over Real Sociedad) with Wharton back in midfield.",
+  "summary": "Market-blind 1X2 forecast for Jagiellonia Bialystok vs Crystal Palace (UEL league phase, 2026-12-10 17:45 UTC): home 0.31, draw 0.28, away 0.41 (confidence: low). Crystal Palace's superior baseline squad quality (Elo 1450.45) and stronger Europa League campaign (8 pts, 12th vs Jagiellonia's 4 pts, 30th) keep the away win narrowly ahead, despite Palace's poor Premier League run (1W-2D-7L in last 10) and absences (Sarr, Riad, Tomiyasu out; Pino suspended; Wharton returns). Jagiellonia's strong recent form (5 wins in 6 league games, 1-0 at Piast) and 5W-0D-3L home league record keep home/draw probabilities substantial, tempered by Youssuf Sylla's injury doubt. Missing home Elo/form in the PIT snapshot was partially supplemented via pre-cutoff web sources; low confidence reflects missing snapshot baseline, unconfirmed lineups, and Palace's domestic/European split."
+}

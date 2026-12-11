@@ -1,0 +1,11 @@
+Task complete. Research JSON written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/research/.staging/m014.json` (authoritative path untouched).
+
+Deliverable summary (market-blind, v2 contract):
+- **market_id**: 7579243 (matches expected)
+- **forecast_probabilities**: home 0.55 / draw 0.24 / away 0.21 (sum = 1.0)
+- **confidence**: medium
+- **veto_reasons**: none
+- **Basis**: ~124-point Elo gap favoring Villarreal (1629.77 vs 1505.62) plus home advantage; Villarreal 6W-1D-3L last 10 with 17 GF vs Rayo 4W-2D-4L with 14 GA and a 0-5 loss to Athletic on Dec 9 (short rest)
+- **Limitations**: injuries/lineups null at decision time (reported honestly, not zero-filled); no H2H supplied; Rayo short-rest effect unquantified
+- **Contrary case**: Rayo's away resilience (1-0 at Betis, draws at Sociedad/Osasuna) and Villarreal's occasional home stumbles (loss to Espanyol, draw vs Elche) keep draw/away live
+- All evidence items carry timezone-aware ISO-8601 `published_at`; no market data viewed or inferred.

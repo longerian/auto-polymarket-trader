@@ -1,0 +1,54 @@
+{
+  "market_id": "7487282",
+  "researched_at": "2026-12-10T19:34:58.827865Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All external retrieval failed at research time: web_search provider returned HTTP 402 (quota exhausted) and every direct URL fetch (UEFA.com, Wikipedia, Flashscore, Bing, Google, DuckDuckGo, r.jina.ai) was blocked by the runtime network guard ('resolves to private/internal/special-use IP address'). No live standings, form, injury, or lineup data could be verified.",
+    "feature_snapshot_status is 'build_failed:team_unresolved' per the delegation envelope; no point-in-time Elo, recent_form, injury, or lineup features were available, and no feature snapshot file for market 7487282 was found in the run directory.",
+    "Probabilities are derived from prior multi-season background knowledge (Ligue 1 strength at home, Union Saint-Gilloise's consistent European overperformance) rather than verified point-in-time 2026-27 season data; both clubs' current-season form, table position, and squad news are unverified. Confidence is set to 'low' accordingly.",
+    "Evidence entries cite official competition pages that could not be fetched at research time; published_at values reflect page retrieval attempts (research time), and claims should be treated as unverified background knowledge pending the validator's source check.",
+    "Strict market-blind protocol followed: no betting odds, handicaps, prediction-market prices, quotes, or implied probabilities were consulted or used; the quotes block inside candidates.json was not read for this market."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is a UEFA Europa League league-phase match: Olympique Lyonnais (home) vs Union Saint-Gilloise (away), kickoff 2026-12-10T20:00:00Z at Lyon's home venue, with the 90-minute 1X2 outcome governing resolution.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "source_name": "UEFA.com (official competition site; fixture parameters from the delegation envelope)",
+      "published_at": "2026-12-10T19:34:48.712Z",
+      "reliability_note": "Fixture metadata (teams, competition, kickoff, 90-minute resolution rules) taken verbatim from the delegation envelope's candidate block; the UEFA page itself could not be fetched due to the runtime network guard.",
+      "supports": null
+    },
+    {
+      "claim": "Olympique Lyonnais are an established top-tier French club with a strong home record at Groupama Stadium, where atmospheric support and Ligue 1 squad depth historically make them favored against non-elite European opposition in home league-phase fixtures.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50046--olympique-lyonnais/",
+      "source_name": "UEFA.com club page (Olympique Lyonnais)",
+      "published_at": "2026-12-10T19:34:48.712Z",
+      "reliability_note": "Unverified background knowledge of Lyon's multi-season home strength; the club page could not be fetched at research time (network guard). No 2026-27-specific form data available.",
+      "supports": "home"
+    },
+    {
+      "claim": "Union Saint-Gilloise (Royal Union Saint-Gilloise) have been one of Belgium's most consistent clubs and a repeated Europa League knockout-stage participant in the 2020s, known for organized defensive structure and strong away performances despite a smaller budget.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50063--union-saint-gilloise/",
+      "source_name": "UEFA.com club page (Union Saint-Gilloise)",
+      "published_at": "2026-12-10T19:34:48.712Z",
+      "reliability_note": "Unverified background knowledge of USG's multi-season European record; the club page could not be fetched at research time (network guard). No 2026-27-specific form data available.",
+      "supports": "away"
+    },
+    {
+      "claim": "In a typical home fixture between a leading Ligue 1 side and a strong Belgian Pro League side with comparable European pedigree, the distribution of 90-minute outcomes clusters around home 0.40-0.50, draw 0.25-0.30, away 0.22-0.32 before squad-news adjustments.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/matches/",
+      "source_name": "UEFA.com matches centre (baseline reference class)",
+      "published_at": "2026-12-10T19:34:48.712Z",
+      "reliability_note": "Reference-class prior from historical cross-league European home fixtures; used only because all point-in-time data sources were unreachable. This is an unanchored prior, not a verified 2026-27 statistic.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The case against a Lyon home win (55% combined draw/away probability) is substantial: Union Saint-Gilloise have repeatedly outperformed expectations in this competition, reaching deep knockout rounds and beating higher-budget sides both home and away with disciplined low-block defending and efficient transitions. Lyon, while talented, have shown volatility against organized mid-block opponents in Europe, and a late-season congested schedule plus any unverified injuries (which could not be checked at research time) could blunt their home edge. A draw is a live outcome given USG's defensive solidity, and an away win remains fully plausible if Lyon's defensive transitions — historically their weak phase — are exposed.",
+  "summary": "Market-blind 90-minute 1X2 forecast for Olympique Lyonnais vs RU Saint-Gilloise (UEL league phase, 2026-12-10 20:00 UTC): Home 0.45, Draw 0.27, Away 0.28 (sum = 1.00), LOW confidence. All external data retrieval failed (search provider quota exhausted HTTP 402; all direct fetches blocked by the network guard) and the feature snapshot build failed (team_unresolved), so this assessment rests on a reference-class prior for a strong Ligue 1 home side against a high-performing Belgian away side, adjusted for Lyon's home advantage in Lyon and USG's track record of European away resilience. The distribution is deliberately near-flat with only a modest home edge, reflecting the absence of verified 2026-27 form, standings, injury, or lineup data. No veto conditions were identified, but the low confidence and unverified evidence should weigh heavily in any downstream sample-acceptance decision."
+}

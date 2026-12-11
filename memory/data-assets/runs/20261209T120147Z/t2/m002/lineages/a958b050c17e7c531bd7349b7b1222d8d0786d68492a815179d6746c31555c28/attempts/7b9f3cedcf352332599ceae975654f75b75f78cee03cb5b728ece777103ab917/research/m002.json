@@ -1,0 +1,53 @@
+{
+  "market_id": "7479318",
+  "researched_at": "2026-12-10T16:03:05.099Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "AZ（UEL 第10名、9分）主场冲击前八直接晋级区，近期攻击力强：客场4-2胜布拉格斯巴达、5-1胜鹿特丹斯巴达、4-3胜格罗宁根；近6场中5场≥3球",
+      "source_url": "https://www.squawka.com/en/news/previews/az-alkmaar-vs-sturm-graz-predictions-today-10-12-2026",
+      "source_name": "Squawka (Opta data)",
+      "published_at": "2026-12-10T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "体育数据媒体，引用 Opta 官方伤停数据（无 AZ 缺阵），赛日当日发布"
+    },
+    {
+      "claim": "格拉茨风暴刚炒掉主帅 Ingolitsch，临时教练 Witamwas 周中首秀；31名仅4分，客场两战全败（进1球失6球）；队内多名伤员，周日还有对 GAK 的德比，Kleine Zeitung 记者 Kohlmann 预期教练可能大幅轮换",
+      "source_url": "https://www.goal.com/en/news/az-face-faltering-sturm-graz-but-must-contend-with-one-of-the-greatest-talents-ever/blt51e5e212373dbf33",
+      "source_name": "Goal.com（采访奥地利《Kleine Zeitung》区域跟队记者）",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体引用奥地利本地跟队记者一手采访，T-2 时效内"
+    },
+    {
+      "claim": "奥地利当地报道：Witamwas 国际首秀告捷（1-0 胜维也纳奥地利）后士气回升，但伤兵营仅部分缓解（Kiteishvili 回归但不足100%），客战 Alkmaar 是『真正的考验』；距附加赛区还差2分，无积分则晋级希望渺茫",
+      "source_url": "https://www.laola1.at/de/red/fussball/europa-league/news/sturm-graz-mit-push-aus-witamwas-debuet-gegen-alkmaar",
+      "source_name": "Laola1.at（奥地利体育媒体）",
+      "published_at": "2026-12-10T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "奥地利本地权威体育媒体，含临时教练直接引语，本地语言一手来源"
+    },
+    {
+      "claim": "聚合赔率与模型一致看主胜：Wincomparator 算法给 AZ 71.8% 胜率（平17.3%、客10.9%），与 Polymarket 0.67/0.68 主胜价一致；Forebet 预测 AZ 胜 54%、比分 3-0/3-1",
+      "source_url": "https://www.wincomparator.com/predictions/az-alkmaar-sturm-graz-8787025",
+      "source_name": "Wincomparator",
+      "published_at": "2026-12-10T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立赔率聚合与模型，作为市场一致性交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未能获取 AFAS Stadion 当夜具体天气数据（无单独气象来源可核实，未发现极端天气预警，判为非重大）",
+    "Sturm Graz 是否因周日 GAK 德比大幅轮换尚不可证（官方首发开赛前约1小时才公布），已作为 contrary_case 处理",
+    "各预测站对 AZ 缺阵名单口径不一（Squawka/Opta 称无缺阵，Forebet 列 Resink/Smit/Schouten 等伤员），但被列为伤停的多为轮换边缘或长期伤号，不影响主力框架"
+  ],
+  "contrary_case": "最强反例：格拉茨风暴为保欧战出线必须赢球（距附加赛区仅差2分），临时教练首秀带来士气提升，Kiteishvili 回归补强进攻组织；且 AZ 主场欧战本季曾 1-2 负尤文图斯、0-1 负桑德兰，主场并非稳赢——若风暴全力出击而非轮换，客场爆冷或拿平局的可能性高于市场隐含的 33%",
+  "summary": "T-2 复核维持主胜优先：AZ 状态与攻击力显著更强（场均2.2球、近5场3胜），坐拥主场且取胜即进前八动机充分；Sturm 临时帅位动荡、客场欧战全败、伤兵问题与周日德比轮换风险叠加。市场 0.67 主胜价与独立赔率/模型一致。置信中等：主要不确定性是 Sturm 轮换幅度与 AZ 欧战主场的两次失利记录，未触发否决条件。"
+}

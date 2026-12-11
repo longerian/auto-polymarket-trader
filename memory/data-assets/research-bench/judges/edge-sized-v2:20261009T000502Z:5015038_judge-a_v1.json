@@ -3,20 +3,20 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:c95c9173a63876f1f3c1787431742d75315fc5b932c20104f3f0ae0aa3410930",
   "label": "CLEAR",
-  "confidence": 0.85,
+  "confidence": 0.82,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-3",
     "evidence-4",
-    "evidence-7"
+    "evidence-5",
+    "evidence-6"
   ],
-  "rationale": "The research is well-grounded and internally consistent. Core directional evidence is corroborated by reputable, mainstream sources: ESPN and The Athletic document Barcelona's historic 8-for-8 start with 36 goals; Sports Mole provides the 23-match unbeaten home H2H record (19W-4D-0L) consistent with FotMob's overall H2H; the Elo gap (~358 points, implying ~85-90% home win probability) independently supports the directional conclusion via a distinct quantitative methodology; Getafe's 11th-place form and 0.7 away goals/game further corroborate. Contrary evidence (injury list, Getafe's low-block under Bordalas) was actively sought, labeled as supporting 'draw', and honestly integrated into a contrary_case with a stated variance mechanism — a mark of non-confirmatory reasoning. Limitations are candid: lineups unpublished, injury data missing from the snapshot, Elo ~1 month stale (noted as likely understating the gap). Reasoning adequately bridges the evidence to a 78/15/7 estimate, which is slightly more conservative than the Elo-implied 85-90%, a defensible haircut given injuries and the post-international-break timing. Weaknesses are minor: the betting-analysis source (SoccerPunter) is low-reliability and the 7% away estimate is not independently sourced, but neither materially drives the conclusion. No red flags of fabricated, circular, or overfit reasoning.",
+  "rationale": "The research is well-grounded at the cutoff time. Multiple corroborated, high-reliability sources (ESPN, The Athletic, Sports Mole) establish Barcelona's perfect 8-match start with 36 goals scored, an unbeaten home H2H record (19W-4D-0L vs Getafe at Camp Nou), and Getafe's poor away attack (0.7 goals/game, 11th place, 4 goals in 7 matches). The Elo gap estimate (evidence-4) independently supports a high home win probability, and the assessor transparently flags its staleness and internal feature-snapshot injury null. Contrary factors are adequately addressed: the injury evidence (evidence-5) and Getafe's low-block tactical profile (evidence-6) are acknowledged in the contrary case, but the reasoning correctly downweights them given squad depth and the historical pattern. No evidence supports the away outcome at all, and the draw case is plausible but properly bounded (~15%). Limitations are honestly enumerated (lineups unknown, Elo snapshot a month stale, injury uncertainty). No veto triggers are present and the evidence chain is sufficient for the stated high confidence in the home side.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:ab74293f-06f1-4d1d-a8bf-d857ea171297",
-    "run_id": "ab74293f-06f1-4d1d-a8bf-d857ea171297",
+    "session_key": "agent:polymarket-judge-a:subagent:52a26e98-d945-4ba9-98f2-be536dcaf5a4",
+    "run_id": "52a26e98-d945-4ba9-98f2-be536dcaf5a4",
     "model": "glm-5.2"
   }
 }

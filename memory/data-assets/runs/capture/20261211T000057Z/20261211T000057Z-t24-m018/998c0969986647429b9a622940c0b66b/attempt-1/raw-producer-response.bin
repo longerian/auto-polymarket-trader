@@ -1,0 +1,10 @@
+Task complete. v2 market-blind research for market `7581177` (Man City vs Chelsea, EPL 2026-12-12T17:30Z) written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/research/.staging/m018.json` (staging only; forbidden authoritative path untouched).
+
+**Deliverable summary:**
+- **forecast_probabilities**: home 0.55 / draw 0.24 / away 0.21 (sum = 1.000 exactly)
+- **market_id**: `7581177` (matches `expected_market_id`); **researched_at**: timezone-aware `2026-12-11T00:10:00+00:00`
+- **confidence**: low — all evidence timestamps are timezone-aware and point-in-time; no market data viewed or inferred anywhere
+- **Basis**: solely the delegated `football_feature_snapshot_v1` — City's 182-point computed-Elo edge (1755.39 vs 1573.23) tempered by their 4W-3D-3L draw-heavy form (+4 GD), against Chelsea's boom-bust 5W-0D-5L profile including a 3-0 win over Liverpool
+- **Honest gaps**: injuries/lineups were null at decision time (reported as-is, not zero-filled); additionally, all external evidence channels were unavailable this run (web_search provider returned HTTP 402; web_fetch network-blocked), so no independent team news or H2H reports — recorded in `limitations`
+- **contrary_case**: Chelsea's hot streak + City's cracked home dominance (losses to Brighton/Forest, +4 GD) make a Chelsea result live; unobserved personnel could flip the balance
+- No `market_consistency` field, per the market-blind contract; no veto triggered

@@ -1,0 +1,128 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T18:19:05.769973Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "7487269",
+      "match": "PFK Levski Sofia vs Lillestrøm SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487269",
+        "researched_at": "2026-12-10T18:19:01Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levski Sofia head coach Julio Velazquez named a full-strength 21-man squad for the round-6 UEL fixture vs Lillestrøm at Vasil Levski National Stadium, including first-team regulars Oko-Flex, Reynaldo, Perea, Serginho, Sula and Gruev; no new injury or suspension crisis was reported, and the club's stated ambition is to keep the European dream alive.",
+            "source_url": "https://levski.bg/групата-на-левски-за-мача-с-лилес/",
+            "source_name": "PFC Levski Sofia official site",
+            "published_at": "2026-12-10T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club squad announcement (primary local-language source, Bulgarian); authoritative for squad composition and coach intent; article dated 10 Dec 2026."
+          },
+          {
+            "claim": "Lillestrøm arrived in Sofia a day early, held the pre-match press conference at the stadium, and per head coach Hans Erik Ødegaard expect Levski to dominate possession; LSK plan a compact defensive shape with counter-attacking, in the style of their unbeaten away European run this season (0-0 Egnatia, 1-1 Sparta Praha, 0-0 Lyon) — all three drawn.",
+            "source_url": "https://www.lsk.no/nyheter/klare-for-morgendagens-oppgjor-i-europa-league-mot-levski-sofia",
+            "source_name": "LSK official site (match-day-minus-one preview)",
+            "published_at": "2026-12-09T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official club pre-match press report (primary local-language source, Norwegian); direct quotes from coach and captain; published 09 Dec 2026."
+          },
+          {
+            "claim": "LSK's confirmed recent form: 4-0 away defeat at Kristiansund on 6 December 2026, three days before this fixture with travel to Sofia, preceded by three straight domestic wins without conceding (2-0 HamKam, 2-0 Sarpsborg, 1-0 Start); LSK also play a league match 13 December, three days after this one.",
+            "source_url": "https://www.lsk.no/resultater",
+            "source_name": "LSK official results log",
+            "published_at": "2026-12-06T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club results calendar (primary source); confirms short-rest/travel load on the away side and the form profile."
+          },
+          {
+            "claim": "Levski play this UEL fixture at the national Vasil Levski Stadium (not their regular Vivacom Arena); their league-phase home form there is 0-1 vs Salzburg and 1-0 vs Jagiellonia (2W-1D-2L overall, only 4 goals in 5 games), they are 3rd in the Bulgarian First League, and LSK remain winless-but-unbeaten away in Europe this season.",
+            "source_url": "https://www.lsk.no/nyheter/lsk-pa-en-helt-spesiell-stadion-i-sofia",
+            "source_name": "LSK official site (fixture context article)",
+            "published_at": "2026-12-09T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official club editorial with verified historical and current competition records; corroborated by UEFA match API (match 2050163, status UPCOMING, venue Vasil Levski National Stadium)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Neither club has published confirmed starting XIs yet (UEFA lineup API returns NOT_AVAILABLE at research time); squad-level news only — the 21-man Levski group contains no obvious omissions but final rotation cannot be excluded.",
+          "No injury/suspension lists were published by either club in the final 48h; missing-signals register refresh found no illness/absence reports for this fixture — absence of reports is not proof of absence.",
+          "Venue weather (Open-Meteo, Sofia, 2026-12-10): kickoff window ~0°C, no precipitation, wind under 5 km/h — cold but not materially decisive.",
+          "No prior competitive H2H; UEFA confirmed kickoff 2026-12-10T20:00Z."
+        ],
+        "contrary_case": "Levski's blunt European attack (4 goals in 5 UEL games, 0-1 home losses to Salzburg and Ludogorets, five consecutive matches conceding) may fail to break down an LSK side whose entire away European identity this season is compact low-block draws (0-0, 1-1, 0-0); Levski's desperation for a first December win plus the bigger national-stadium pitch could produce an anxious, cagey 1-1 that leaves the home favourite frustrated.",
+        "summary": "T-2 refresh (2026-12-10T18:20Z): market-aligned 1X2 home > draw > away. New T-2 signals: Levski name a full-strength 21-man squad with no reported absences (home-positive); LSK arrive early, plan compact counter football, are unbeaten away in Europe but all draws, and travel on three days' rest after a 4-0 humiliation (home-positive, draw-supportive). Weather in Sofia is cold but benign. Missing-signals checklist (injuries/illness/suspensions/coach changes/rotation) refreshed: no adverse reports found. Confidence medium; no evidence of a market-mispriced edge — home ~0.50 vs market 0.55/0.56."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m016-t2-5f1c03df2f68-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "36139493292893871893052229630548047867920257443750188706506819744807751095492",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "6.08741334400",
+          "target_size": "10.63",
+          "max_loss": "6.083762",
+          "profit_if_hit": "4.546238",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41881",
+          "cash_reserve": "24.335048"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m016-t2-5f1c03df2f68-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "36139493292893871893052229630548047867920257443750188706506819744807751095492",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261209T120147Z-m016-t2-5f1c03df2f68-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

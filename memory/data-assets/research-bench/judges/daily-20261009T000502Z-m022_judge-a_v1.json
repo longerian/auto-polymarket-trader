@@ -3,18 +3,19 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:69eaed4201dba3d62734eb4a4bba5e29361138665250f67ffb759f91b4fb9bb7",
   "label": "CLEAR",
-  "confidence": 0.82,
+  "confidence": 0.86,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-3"
+    "evidence-3",
+    "evidence-5"
   ],
-  "rationale": "The research provides a coherent, well-sourced case for the home ranking. Evidence quality is consistent: the Elo gap (evidence-0, ~156 points) is a strong, quantified strength signal; recent form (evidence-1, evidence-2) compares symmetrically across both teams (8W-2L with +15 GD vs 3W-5L with 18 conceded) from the same source type and recency window; home-form dominance (evidence-3) with three consecutive 3+ goal-margin home wins directly supports the home outcome. Contrarian evidence (evidence-4, evidence-5) is acknowledged and weighted with appropriate discounting — the 5-1 Villarreal result is nearly five months stale and flagged as a non-sustained outlier, while the Madrid loss to Atlético is a single recent data point placed in context of the broader 8W-2L form. Reasoning is adequate: the ranking (home > draw > away) follows logically from the evidence, the 72/18/10 allocation is roughly proportionate to the strength signals, and limitations (no injury/lineup data, Elo staleness of ~26 days) are explicitly disclosed rather than hidden. Market consistency is stated as aligned with no veto reasons. No source reliability red flags: internal computed sources are consistently noted with update timestamps, and no unsupported claims or temporal leakage beyond the cutoff are present. Confidence is capped slightly below maximum due to the disclosed absence of lineup/injury data and mild staleness of the Elo snapshot, but neither rises to WATCH-level concern.",
+  "rationale": "The research reasoning is adequately supported. The core case for Real Madrid rests on a large Elo gap (~156 points, evidence-0), superior recent form (8W-0D-2L vs 3W-2D-5L, evidence-1/evidence-2), and dominant home results (three consecutive 3+ margin home wins, evidence-3). These are mutually consistent and directly support the stated ranking (home > draw > away) and the 72/18/10 forecast, which is internally coherent with market_consistency=aligned. Limitations are honestly disclosed: no injury/lineup data and Elo staleness (2026-09-13). The contrary case is acknowledged but properly weighted: evidence-4 (Villarreal's 5-1 over Atlético in May 2026) is a single stale high-end result explicitly flagged as not sustained by recent form, so its 'away' support is weakly material. Evidence-5 (Madrid's 2-1 loss to Atlético, most recent match) is the strongest cautionary item and is correctly reflected in residual draw/away probability. The 18% draw / 10% away split is judgmental but within reasonable bounds given a most-recent-match loss to a pressing side. No schema violations, no hindsight contamination detected, no veto grounds. Minor deduction: all sources are internal aggregates with no independent corroboration, and probability calibration is asserted without a model — hence CLEAR rather than perfect confidence.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:9a954cae-500d-410a-9b08-ecad0ba5eca2",
-    "run_id": "9a954cae-500d-410a-9b08-ecad0ba5eca2",
+    "session_key": "agent:polymarket-judge-a:subagent:899f6f44-0c85-4e86-acc0-89b87c0d4628",
+    "run_id": "899f6f44-0c85-4e86-acc0-89b87c0d4628",
     "model": "glm-5.2"
   }
 }

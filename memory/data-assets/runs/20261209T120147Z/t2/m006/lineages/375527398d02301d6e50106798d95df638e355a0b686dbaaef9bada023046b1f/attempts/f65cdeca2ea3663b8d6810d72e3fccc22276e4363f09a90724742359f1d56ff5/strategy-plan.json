@@ -1,0 +1,140 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T17:10:23.493766Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "7479299",
+      "match": "NK Celje vs Olympiakós SFP",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479299",
+        "researched_at": "2026-12-10T17:10:19.616000Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Olympiacos 缺阵确认：El Kaabi、Yazıcı、Bailey、Chiquinho、Hezze、Puerta 六人伤缺（叠加多项停赛共约 11 人缺阵），客队锋线深度受损；预计首发 Ortega；Retsos, Samjlovic, Pirola, Onyemaechi; Freuler, Sa; Pedersen, Jota Silva, Martins; Gonzalez（4-2-3-1，Alguacil 主帅）",
+            "source_url": "https://www.sportsmole.co.uk/football/celje/europa-league/preview/celje-vs-olympiacos-prediction-team-news-lineups_610759.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T12:00:01Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole 为英国主流赛事预览媒体，团队新闻与预计阵容详尽；The Football Faithful（12/08）独立交叉印证同一缺阵名单与预计首发"
+          },
+          {
+            "claim": "Celje 方面无重大伤病，仅 Tutyškinas 因累积黄牌停赛；Celje 各项赛事 13 场不败（含 UEL 0-0 客平 Ferencváros）；本场赔率主胜 6.25 / 客胜 1.48",
+            "source_url": "https://www.rtvslo.si/sport/nogomet/evropska-liga/ob-18-45-celje-olympiacos-postavi/802853",
+            "source_name": "RTV Slovenija (MMC)",
+            "published_at": "2026-12-10T17:41:00Z",
+            "supports": "away",
+            "reliability_note": "斯洛文尼亚国家广播电视台官网，开赛日（T-2 窗口内）本地权威信源，确认主队伤停与不败状态"
+          },
+          {
+            "claim": "Olympiacos 本季 UEL 战绩 3W1D1L（胜 Jagiellonia 2-1、Marseille 1-0、Sparta Praha 1-0，平 Rennes 0-0，负 Milan 2-4 时曾 2-0 领先），积 10 分列第 9；4 场仅失 1 球（对 Milan 前的数据），Celje 5 分列第 28、4 场失 9 球",
+            "source_url": "https://www.rtvslo.si/sport/nogomet/evropska-liga/ob-18-45-celje-olympiacos-postavi/802853",
+            "source_name": "RTV Slovenija (MMC)",
+            "published_at": "2026-12-10T17:41:00Z",
+            "supports": "away",
+            "reliability_note": "国家台事实性赛果数据；The Football Faithful 同样给出 Olympiacos UEL 防守数据（4 场失 1 球）与 Celje 失 9 球，两源一致"
+          },
+          {
+            "claim": "市场与定价：Smarkets 客胜 1.57（63.7%）、平局 4.60（21.7%）、主胜 6.40（15.6%）；TFF 预测 0-1 客胜（medium confidence）；Polymarket 当前 home 0.125 / draw ~0.215 / away ~0.645，与博彩定价一致",
+            "source_url": "https://thefootballfaithful.com/celje-vs-olympiacos-f-c-prediction-odds-10-12-2026/",
+            "source_name": "The Football Faithful",
+            "published_at": "2026-12-08T17:47:19Z",
+            "supports": "away",
+            "reliability_note": "独立博彩预览站，提供多平台赔率对比与数据分析；Polymarket gamma API 实时价格交叉验证"
+          },
+          {
+            "claim": "T-2 当日刷新：12/10 16:37-16:49 多源（YSscores、Oddschecker）发布 Confirmed Lineups；Tu Futbolero（12/09）确认 Olympiakos 五人缺阵随行；懂球帝转载（12/09 06:04）确认 El Kaabi 与 Yazıcı 伤缺——无新的关键伤停变化",
+            "source_url": "https://news.google.com/rss/search?q=Celje+Olympiakos+Europa+League",
+            "source_name": "Google News 聚合（Oddschecker/YSscores/Tu Futbolero/懂球帝）",
+            "published_at": "2026-12-10T16:49:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 开赛日多发布者交叉，与 Sports Mole 12/08 的缺阵名单一致，未见矛盾或新增关键缺席"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Olympiacos 缺阵多达 11 人（6 伤 5 停赛），阵容深度风险高，爆冷或平局方差加大",
+          "Celje 各项赛事 13 场不败与 TFF 近 5 场 1W2D2L 表述存在口径差异（RTV/Sports Mole 口径更完整，包含 UEL 与联赛全部），以国家台为准",
+          "12/10 当日 confirmed lineups 正文未能直接抓取（Oddschecker/YSscores 反爬 403），仅通过 Google News 标题与斯语国家台开赛日报道交叉确认"
+        ],
+        "contrary_case": "Sports Mole 预测 1-1 平局，理由是 Celje 近期不败势头强劲（13 场）且坐镇主场；Squawka 虽倾向客队但强调「another away clean sheet」的难度；Olympiacos 11 人缺阵后若轮换阵容终结效率下降，主场 Celje 有能力逼平",
+        "summary": "UEL 联赛阶段收官轮：客队 Olympiacos（10 分第 9，UEL 4 场失 1 球的强防守）对阵 Celje（5 分第 28，4 场失 9 球但 13 场不败）。客队虽 11 人缺阵，预计首发仍含 Jota Silva/González/Freuler 等主力框架；主队仅一人停赛、无伤。市场三家口径一致：客胜 ~63%、平 ~22%、主胜 ~13-16%。Polymarket away 0.645 与博彩一致。选 away 为首选，draw 次之，置信度 medium（伤停规模与主队不败构成实质下行风险）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m006-t2-f65cdeca2ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "94725492228551544954304284712329652032208876362858820433429831926431975739229",
+          "limit_price": "0.65",
+          "current_ask": "0.69",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "6.08741334400",
+          "target_size": "9.20",
+          "max_loss": "6.084650",
+          "profit_if_hit": "3.115350",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42325",
+          "cash_reserve": "24.338600"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m006-t2-f65cdeca2ea3-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "94725492228551544954304284712329652032208876362858820433429831926431975739229",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

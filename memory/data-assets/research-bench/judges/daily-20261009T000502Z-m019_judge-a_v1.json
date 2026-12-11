@@ -3,24 +3,21 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
   "label": "CLEAR",
-  "confidence": 0.85,
+  "confidence": 0.82,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-3",
-    "evidence-4",
     "evidence-5",
     "evidence-6",
-    "evidence-7",
     "evidence-8",
     "evidence-9"
   ],
-  "rationale": "The research demonstrates strong evidentiary support for a PSG (home) win. Ten evidence items from multiple independent sources (Tips.GG, AiScore, Get French Football News, Sports Mole, Football Whispers, Sportskeeda) converge on the same conclusion: dominant H2H record (PSG ~10-11 wins in 16 meetings, most recent 2025 encounter a 2-0 PSG win), large squad-quality gap vs a newly promoted side, superior recent PSG form (3 straight wins, 81 shots vs 23 attacking-volume disparity), and key Le Mans absences (top scorer Bourabaa injured, Sidibé suspended). The reasoning is balanced: the contrary case is honestly stated (Le Mans' unbeaten run, PSG's patchy domestic start, 2-point gap), limitations are enumerated including the build-failure fallback to qualitative evidence, and the probability forecast (~78/15/7) is consistent with the ranking and the market-consistency claim. Minor weaknesses — a small H2H discrepancy between sources (10 vs 11 PSG wins in 16, likely different competition scope), no odds-derived benchmark since structured fixture data failed, and reliance on secondary sports-content sites rather than primary data — are disclosed and do not undermine the direction or materiality of the conclusion. No veto grounds; nothing indicates hindsight leakage, unsupported claims, or internal contradiction.",
+  "rationale": "The research is well-grounded and internally consistent. Multiple independent sources corroborate the core thesis: heavy PSG H2H dominance (evidence-0, evidence-1 — Tips.GG and AiScore agree on 16 meetings with only 2 Le Mans wins, differing marginally on PSG win count 10 vs 11, a minor discrepancy that does not affect the conclusion), massive attacking volume gap (evidence-5), Le Mans' newly-promoted status and inferior squad quality (evidence-2), and Le Mans' key absences (evidence-6: top scorer Bourabaa injured, Sidibé suspended) while PSG's absences are minor (evidence-7). The ranking home > draw > away with ~78/15/7 forecast is proportionate to the evidence and the contrary case is honestly articulated (Le Mans competitive start, PSG patchy domestic form, clean sheet uncertainty in evidence-8) with correct acknowledgment of its low probability. Notable strength: limitations section is candid, including the disclosure that structured fixture data failed to build, forcing reliance on qualitative web evidence. Weaknesses: sources are betting/preview sites of moderate reliability rather than primary data; H2H count discrepancy (10 vs 11 wins) is unexplained; no explicit market odds reference to verify the 'aligned' market_consistency claim. These are insufficient for a WATCH label given the direction and strength of the evidence, absence of red flags, and no veto_reasons. Material evidence: H2H records, form/context data, team news, and attacking-volume stats. Non-material: evidence-2 (promotion fact, background context), evidence-4 (PSG recent form, redundant with stronger volume evidence-5), evidence-7 (PSG minor absences, low impact).",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:d86477fb-f176-4877-ade8-82c53fa05f27",
-    "run_id": "d86477fb-f176-4877-ade8-82c53fa05f27",
+    "session_key": "agent:polymarket-judge-a:subagent:72741c7b-12d8-4710-94d6-fc82eb2ca8de",
+    "run_id": "72741c7b-12d8-4710-94d6-fc82eb2ca8de",
     "model": "glm-5.2"
   }
 }

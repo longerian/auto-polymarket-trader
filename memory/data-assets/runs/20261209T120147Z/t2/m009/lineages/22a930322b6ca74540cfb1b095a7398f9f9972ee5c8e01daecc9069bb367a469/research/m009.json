@@ -1,0 +1,61 @@
+{
+  "market_id": "7479306",
+  "researched_at": "2026-12-10T17:12:35.414Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rennes official XI vs Dinamo Zagreb (4-2-3-1): Belazzoug; Reynolds, Cresswell, Oliveira, Nagida; Rongier, Thomasson; Nordin, Szymanski, Dia; Lepaul — attacking trio intact, Lepaul (11 Ligue 1 goals, top scorer) starts",
+      "source_url": "https://www.onzemondial.com/europa-league/rennes-dinamo-zagreb-les-compos-officielles-1014527",
+      "source_name": "Onze Mondial",
+      "published_at": "2026-12-10T16:46:52Z",
+      "supports": "home",
+      "reliability_note": "French football media publishing official confirmed lineups ~1h before kickoff; corroborated independently by Foot Mercato live page"
+    },
+    {
+      "claim": "Dinamo Zagreb official XI (4-3-3): Kotarski; Vinlöf, Galešić, McKenna, Pérez; Stojković, Kacavenda, Kravtsov; Hoxha, Beljo, Dani Rodríguez — backup GK Kotarski starts as Zagorac suffered suspected ACL rupture in training",
+      "source_url": "https://www.footmercato.net/live/6670312996527740830-rennes-vs-dinamo-zagreb",
+      "source_name": "Foot Mercato (live match page)",
+      "published_at": "2026-12-10T16:26:24Z",
+      "supports": "home",
+      "reliability_note": "Major French live match page with official lineups; Zagorac knee injury (cruciate suspected) reported 2026-12-09 by KarloBag/dongqiudi cross-referenced"
+    },
+    {
+      "claim": "Rennes have four confirmed absentees: GK Brice Samba, LB Quentin Merlin, FW Henrick Do Marcolino (all out until winter break) plus MF Mahdi Camara (forfeit for this match only) — backup GK Belazzoug and rotated back line must start",
+      "source_url": "https://www.foot-sur7.fr/800080-stade-rennais-quatre-absences-confirmees-avant-le-dinamo-zagreb",
+      "source_name": "Foot Sur 7 (citing L'Équipe and Stade Rennais Online)",
+      "published_at": "2026-12-10T00:26:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregates L'Équipe's 'quatre absents' report (2026-12-09) and Stade Rennais Online beat reporting; consistent with confirmed XI showing Belazzoug in goal"
+    },
+    {
+      "claim": "League-phase standings: Dinamo Zagreb 17th (7 pts), Rennes 22nd (6 pts) — both in the playoff race, a win decisive for qualification; Dinamo coach Leko publicly targets all three points",
+      "source_url": "https://www.footmercato.net/live/6670312996527740830-rennes-vs-dinamo-zagreb",
+      "source_name": "Foot Mercato",
+      "published_at": "2026-12-10T16:26:24Z",
+      "supports": "draw",
+      "reliability_note": "Standings from live match page; Leko quote via dongqiudi (2026-12-09). Motivation on both sides, reducing one-sided conviction"
+    },
+    {
+      "claim": "Rennes beat Brest 4-3 last weekend in Ligue 1 (Lepaul volley, 11 goals, league top scorer); Dinamo striker Dion Beljo leads Europe with 22 goals+10 assists this calendar year (49 club goals in 2026)",
+      "source_url": "https://news.google.com/rss/search?q=Rennes+Dinamo",
+      "source_name": "dongqiudi / Reuters-sourced wire reports",
+      "published_at": "2026-12-10T04:49:00Z",
+      "supports": "home",
+      "reliability_note": "Wire-sourced stats on current form of both teams' key strikers; Lepaul's form materially supports home attack despite absences"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "English preview sites (SportyTrader, Squawka, FootballPredictions) returned 403/404 via automation; market odds taken from Polymarket order book (home 0.545/draw 0.225/away 0.225)",
+    "UEFA.com match page not retrievable programmatically; official lineups cross-verified via two independent French sources instead",
+    "No dedicated weather report found; December night match in Rennes (indoor-adjacent Brittany climate) with no reported material weather signal"
+  ],
+  "contrary_case": "Rennes' defensive spine is degraded: starting GK Samba, first-choice LB Merlin and rotation forward Do Marcolino are all out, and midfield anchor Camara is a match-specific forfeit; backup Belazzoug starts in goal behind a rotated back line. Dinamo are higher in the table (17th vs 22nd), have the in-form European striker Beljo (22 goals this season), and their coach explicitly targets an away win, so the home side's defensive reshuffle against Beljo/Hoxha could concede — supporting draw/away scenarios.",
+  "summary": "Both teams need a win for playoff qualification (Rennes 22nd/6pts, Dinamo 17th/7pts). Rennes start their full-strength attack (Lepaul–Dia–Nordin–Szymański) and are on a 4-3 league win with Lepaul as Ligue 1 top scorer, but are missing four players including both GK Samba and LB Merlin through the winter break, forcing a reshuffled defense. Dinamo lose backup-turned-starter Zagorac (suspected ACL) with Kotarski in goal. Market prices home 0.545 vs 0.225/0.225. Home edge from attacking form and superior squad depth is real but the defensive absences and Dinamo's strong incentive point to elevated draw risk. Medium confidence, home first, aligned with market."
+}

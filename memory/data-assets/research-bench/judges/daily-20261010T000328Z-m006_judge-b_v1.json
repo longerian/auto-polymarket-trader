@@ -3,18 +3,19 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:b00350128d4f412b5ccdf3bcdf9607748996779d50bc50fa754dea9af08cc88e",
   "label": "CLEAR",
-  "confidence": 0.78,
+  "confidence": 0.86,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-3"
+    "evidence-3",
+    "evidence-4"
   ],
-  "rationale": "The research reasoning is well-grounded in the provided evidence. All five evidence items are internally consistent and drawn from a single delegated feature snapshot; the ranking (home > draw > away) follows coherently from the ~284-point Elo gap (evidence-0), Lazio's unbeaten 5-match form with only 3 goals conceded (evidence-1), and Monza's weak form with a pattern of multi-goal concessions to stronger opponents (evidence-2, evidence-3). Probability calibration (0.68/0.19/0.13) appropriately tempers the raw Elo-implied 0.85 share downward, and the contrary case plus limitations sections honestly disclose the material gaps: no injury/lineup data, no external news verification, cross-season staleness in the 10-match aggregates, and no H2H-specific data. Given the snapshot-only evidence base and unverified availability inputs, a residual draw/away tail is acknowledged rather than dismissed. No veto triggers: no internal contradictions, no unsupported claims beyond the snapshot, market_consistency is aligned, and confidence labeling is proportionate. Slightly below 0.8 confidence only because all evidence is single-source (one provider, no cross-check) and the cross-season aggregate staleness (evidence-4 is the weakest item and not material) is disclosed but not quantified.",
+  "rationale": "All five evidence items are internally consistent, mutually reinforcing, and directly support the ranking (home > draw > away). The ~284-point Elo gap (evidence-0) is the strongest quantitative anchor, and current-season form for both sides (evidence-1, evidence-2) plus the 10-match aggregate pattern of Monza conceding multiple goals to stronger opponents (evidence-3) corroborate the home-win lean. The 0.68/0.19/0.13 probability distribution is a reasonable draw-share-adjusted tempering of the raw Elo expectation rather than an overconfident ~0.85, showing appropriate calibration. Limitations are honestly disclosed: no injury/lineup data, snapshot-only sourcing with no external cross-check, and cross-season staleness in the 10-match windows; the contrary case (Monza's attacking uptick, unknown rotation risk) is articulated rather than ignored. Reliability is weakened by single-source (internal feature snapshot) provenance and point-in-time values without cross-checks, which prevents a perfect confidence score, but nothing in the packet suggests hallucination, contradiction, or market-inconsistency, and no veto conditions are present. Verdict: CLEAR, high-quality evidence-to-conclusion chain with adequate calibration and honest limitation reporting.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:e438762b-6d4a-43df-ba2f-e1d51f5f8000",
-    "run_id": "e438762b-6d4a-43df-ba2f-e1d51f5f8000",
+    "session_key": "agent:polymarket-judge-b:subagent:90d46ea8-f90e-4baa-9864-f71676a85b99",
+    "run_id": "90d46ea8-f90e-4baa-9864-f71676a85b99",
     "model": "glm-5.2"
   }
 }

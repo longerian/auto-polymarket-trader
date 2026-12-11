@@ -1,0 +1,67 @@
+{
+  "market_id": "7487294",
+  "researched_at": "2026-12-10T18:18:07Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Benfica official pre-match press conference (Marco Silva, eve of match): Jhon Durán (leg injury) is out for the OFI game; Leandro Barreiro not yet fit and only doing individualized work; coach stresses total focus on taking the three points at Estádio da Luz.",
+      "source_url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/12/09/futebol-antevisao-marco-silva-benfica-ofi-creta-6-jornada-fase-de-liga-liga-europa",
+      "source_name": "SL Benfica official site (club primary source)",
+      "published_at": "2026-12-09T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club publication of the head coach's eve-of-match press conference; primary/local source for Benfica team news."
+    },
+    {
+      "claim": "Sports Mole team news: Benfica without Barreiro (thigh), Barrenechea (knee), Durán (bruised leg) doubtful-to-out, Lenglet a concern after being withdrawn at half-time vs Nacional; Pavlidis expected to lead the line with 24 goals in 23 games this season. OFI away vulnerability: lost 5 of their last 7 away games across all competitions, with Kodro, Apostolakis, Dickmann, González and Poungouras doubts/out.",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-ofi-crete-prediction-team-news-lineups_610780.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-09T18:00:00Z",
+      "reliability_note": "Established English match-preview outlet with detailed injury/lineup coverage; timestamp approximate (published on match eve; page carries no machine-readable timestamp)."
+    },
+    {
+      "claim": "OFI Crete arrive with a heavy injury list: FotMob lists Dickmann, Iseka, González, Poungouras, Kodro, Koutsoupias, Lagoudakis and Chnaris as unavailable; Sofascore notes OFI's three-match domestic winning run but their last Europa League outing was a 1-3 home defeat to Anderlecht (22 Nov), leaving OFI 21st in the league phase on 6 points from 5 games (2W-3L, 6:7).",
+      "source_url": "https://www.fotmob.com/matches/ofi-crete-vs-benfica/2jfs4j",
+      "source_name": "FotMob (Opta data) / Sofascore news preview",
+      "published_at": "2026-12-09T12:00:00Z",
+      "reliability_note": "Data-driven match pages with Opta-backed unavailability lists and recent results; corroborated by Sofascore preview text."
+    },
+    {
+      "claim": "UEFA official league-phase stats: Benfica have 12 points from 5 matches (4W-1L), 13 goals scored (2.6 per match), 54.4% possession, 89.2% passing accuracy — clear competition-level superiority over OFI's 6 points and 1.2 goals per game; Benfica also won their last match 4-0 at Nacional (Pavlidis hat-trick).",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50147--benfica/statistics",
+      "source_name": "UEFA.com official statistics",
+      "published_at": "2026-12-06T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Competition's primary official source for league-phase standings and team statistics."
+    },
+    {
+      "claim": "Aggregate models and books price Benfica around 1.12-1.15 (implied 83-89%); independent models (All Football average of 4 models: 71% home; statz.ai 86%; Oddspedia 79%) are consistent with, or slightly below, the market, with the draw at 10-15% and OFI at 6-14%.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/benfica-vs-ofi-prediction-lineups-odds-2026-12-10",
+      "source_name": "SportsGambler / All Football / Oddspedia aggregate",
+      "published_at": "2026-12-09T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting-market aggregation used only as consistency cross-check, not as primary evidence."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Published timestamps for Sports Mole / SportsGambler / FotMob entries are approximated to match eve; only the Benfica official preview and UEFA stats carry machine-readable timestamps.",
+    "Weather checked via Lisbon forecast aggregators (~15°C/10°C, chance of rain) — no material effect expected on a closed-roof-capable top-level pitch; no dedicated weather article found.",
+    "Confirmed starting lineups (drop ~1h before kickoff, after this research window) are not yet public; predicted XIs used (Benfica 4-2-3-1 with Trubin and Pavlidis; OFI 3-4-3 with Fountas/Cantalapiedra)."
+  ],
+  "contrary_case": "OFI enter on a three-match winning run (incl. 2-0 vs Iraklis, 1-0 vs Levadiakos, Greek Cup win) with a compact low-possession block (lowest possession rate in this Europa League) that has kept two clean sheets in five European games; Benfica must rotate (Durán, Barreiro, Barrenechea out; Lenglet a doubt) with a congested schedule and essentially secured knockout position (12 pts after 5 rounds), so a rotated/low-intensity Benfica performance and a low-scoring draw is the realistic bear case for the home win at an 0.88-0.89 market price.",
+  "summary": "T-2 refresh confirms the home thesis without material late negatives: Benfica's official press conference confirms Durán and Barreiro out but Pavlidis (24 goals in 23) leads the line; Marco Silva emphasizes total focus and a full-strength front line in a competition where Benfica are 5th on 12 points with 2.6 goals/game. OFI sit 21st on 6 points, lost their last European match 1-3 at home to Anderlecht, are without eight players, and have lost 5 of their last 7 away games. Refreshed signals per the missing-signals register (both teams' injury/availability lists, current-season UEL form, rotation motive) are all covered by fresh sources. Market (0.88-0.89 home) is consistent with evidence-based ~80-86% home win probability; no evidence of mispricing in either direction.",
+  "confirmation_conditions": [
+    {
+      "condition_id": "no-new-key-absence",
+      "description": "no new injury or suspension vs this report for the preferred side's expected XI",
+      "severity": "downgrade",
+      "evidence_key": "injuries"
+    }
+  ]
+}

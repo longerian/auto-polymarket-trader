@@ -1,0 +1,50 @@
+{
+  "market_id": "7577198",
+  "researched_at": "2026-12-11T00:10:29.744471Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No live external web sources were reachable during this run (search provider error, fetch blocked); analysis relies solely on the delegated feature snapshot",
+    "Injury/lineup observations were not collected at decision time (null with reason); unknown absences could materially shift probabilities",
+    "No head-to-head history included in the snapshot beyond current-season form"
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund hold computed Elo 1745.16 vs Augsburg 1544.97 (200-point gap), a strong home-side rating edge",
+      "source_name": "delegated feature snapshot (computed-elo, observed 2026-12-10T01:35:17Z)",
+      "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#elo",
+      "published_at": "2026-12-10T01:35:17.201932+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from collector; no independent verification possible this run"
+    },
+    {
+      "claim": "Dortmund form: 6W-3D-1L over last 10, 14 goals for / 7 against, including a 1-0 win at Schalke on 2026-12-06",
+      "source_name": "delegated feature snapshot (recent_form window=10)",
+      "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#home-form",
+      "published_at": "2026-12-06T15:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg form: 3W-3D-4L over last 10 with 22:20 goals, but three straight wins in the most recent matches (2-0 vs FC Koeln, 4-0 at Hoffenheim, 3-1 vs Mainz)",
+      "source_name": "delegated feature snapshot (recent_form window=10)",
+      "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#away-form",
+      "published_at": "2026-12-05T15:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Away side is on a clear upswing; recent-weighted form is stronger than the 10-match aggregate suggests"
+    },
+    {
+      "claim": "Augsburg have conceded 20 goals in 10 matches and lost heavily to top-half sides (2-5 at RB Leipzig, 2-3 at Elversberg), indicating vulnerability against stronger attacks",
+      "source_name": "delegated feature snapshot (recent_form window=10)",
+      "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#away-form",
+      "published_at": "2026-11-07T15:30:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Augsburg enter on a three-match winning streak with a +8 aggregate score (9-1) across those games, while Dortmund lost their most recent home match against elite opposition (1-2 vs Leverkusen, 2026-11-29) and have drawn three of their last ten, showing recurring dropped points even in favorable spots. If Dortmund's marginal home wins (several 1-0/2-1 results) reflect a narrow rather than dominant edge, a draw or an in-form Augsburg away result is a plausible outcome; injuries/lineups are unobserved, and a key Dortmund absence would further compress the home edge.",
+  "summary": "T-24 market-blind forecast for Dortmund vs Augsburg (Bundesliga, 2026-12-12 14:30 UTC). Dortmund combine a ~200-point Elo edge, strong 10-match form (6W-3D-1L, 14:7), and home advantage, supporting a home win probability of 0.60. Draw 0.24, away 0.16. Augsburg's current three-match hot streak and Dortmund's recent home loss to Leverkusen temper but do not overturn the home edge. No vetoes. Limitations: external sources unreachable this run; injuries and lineups unobserved at decision time."
+}

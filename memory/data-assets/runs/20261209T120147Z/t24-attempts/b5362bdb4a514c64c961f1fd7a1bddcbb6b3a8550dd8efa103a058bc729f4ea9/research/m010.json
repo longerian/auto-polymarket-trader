@@ -1,0 +1,69 @@
+{
+  "market_id": "7487321",
+  "researched_at": "2026-12-10T12:19:59.014601Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "summary": "AC Milan are clear but not overwhelming favorites at San Siro (home 0.60, draw 0.23, away 0.17). Milan hold a +202 Elo edge (1693.32 vs 1491.25), elite recent domestic form (8W-1D-1L, 23 goals for and 10 against, four straight wins conceding just once), and home advantage against a Sunderland side missing seven first-team players including Xhaka, Le Fee, Diarra, Brobbey, Mundle, Ballard and Alderete. However, Milan's own European struggles (6 points from 5 UEL matches, 20th), significant absences (Rabiot out; Gabbia, Gila, Saelemaekers, Chukwueze and Terracciano reported out) and planned rotation ahead of Napoli temper the home-win probability and keep draw risk elevated against Sunderland's compact, low-scoring setup.",
+  "contrary_case": "Against a home win (favoring draw or Sunderland): Milan have underperformed in the Europa League with just 6 points from 5 matches (20th, four points off the top eight), whereas Sunderland sit 13th on 8 points and held Jagiellonia to a 0-0 draw in their previous European fixture. Ruben Amorim has confirmed rotation with Napoli looming, Adrien Rabiot is injured, Luka Modric is expected to be rested, and five further defenders/wingers (Gabbia, Gila, Saelemaekers, Chukwueze, Terracciano) are reported unavailable, disrupting Milan's spine and wide play. Sunderland have already shown they can win tough away matches without their absentees—beating Newcastle 1-0 on December 6 with four clean sheets in their last six domestic outings—so a disciplined low block and set-piece/transition threat could plausibly produce a 0-0/1-1 draw or a narrow away upset.",
+  "evidence": [
+    {
+      "claim": "Point-in-time snapshot shows AC Milan at 1693.32 Elo vs Sunderland at 1491.25 (+202.07 home edge), with Milan 8W-1D-1L (23 goals for, 10 against) and Sunderland 2W-2D-6L (7 for, 16 against) over their last 10 domestic league matches.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo and recent_form)",
+      "source_url": "urn:openclaw:football-feature-snapshot:fx-uel-2026-27-milan-vs-sunderland-league-phase",
+      "published_at": "2026-12-10T01:35:17Z",
+      "reliability_note": "Point-in-time structured snapshot bound to decision_at 2026-12-10T12:01:26Z (payload sha256:7acdebff...); covers domestic league matches only.",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland travel without captain Granit Xhaka, Enzo Le Fee, Romaine Mundle and Dan Ballard through injury, plus Omar Alderete, Brian Brobbey and Habib Diarra, who did not travel; AC Milan coach Ruben Amorim confirmed rotation plans ahead of the Napoli league match.",
+      "source_name": "Sunderland Echo",
+      "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-team-news-ac-milan-team-news-9496896",
+      "published_at": "2026-12-10T08:12:39Z",
+      "reliability_note": "Established regional beat outlet reporting pre-match press conference and travel squad details on matchday morning.",
+      "supports": "home"
+    },
+    {
+      "claim": "AC Milan midfielder Adrien Rabiot is sidelined by injury and Luka Modric is widely expected to be rested as Amorim manages a congested schedule.",
+      "source_name": "Sunderland Echo",
+      "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-ac-milan-news-europa-league-9496584",
+      "published_at": "2026-12-09T17:01:16Z",
+      "reliability_note": "Pre-match press conference report; Modric rest is described as widely expected rather than officially confirmed.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Milan's rotation is constrained by an injury list that reportedly rules out Pietro Terracciano, Matteo Gabbia, Mario Gila, Alexis Saelemaekers and Samuel Chukwueze alongside Rabiot for the Sunderland fixture.",
+      "source_name": "MilanReports",
+      "source_url": "https://milanreports.com/2026/12/09/milan-injury-crisis-rotation-plans/",
+      "published_at": "2026-12-09T17:31:10Z",
+      "reliability_note": "Dedicated Milan news aggregator; individual absences beyond Rabiot await official team-sheet confirmation.",
+      "supports": "draw"
+    },
+    {
+      "claim": "In the UEFA Europa League league phase, Milan sit 20th on six points from five matches (four points behind the automatic top-eight places) while Sunderland sit 13th on eight points.",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en-gb/news/watch-milan-vs-sunderland-live-today-tv-channel-and-live-stream-details/blt09db8872e4e73915",
+      "published_at": "2026-12-09T20:23:04Z",
+      "reliability_note": "Major sports outlet matchday guide; standings consistent across BBC Sport and AC Milan official preview.",
+      "supports": "draw"
+    },
+    {
+      "claim": "AC Milan's official preview confirms this is the first-ever European meeting between the clubs and notes Sunderland sit 13th in the league phase after drawing 0-0 at home to Jagiellonia in their previous European fixture.",
+      "source_name": "AC Milan Official Website",
+      "source_url": "https://www.acmilan.com/en/news/articles/europa-league/2026-12-10/ac-milan-vs-sunderland-match-preview",
+      "published_at": "2026-12-10T10:03:01Z",
+      "reliability_note": "Primary club source for fixture context, historical H2H and official league-phase table position.",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "Official starting lineups were not published at the decision cutoff (lineups.home_published and lineups.away_published are null); both teams are expected to rotate.",
+    "Snapshot injury fields were unobserved (no_injuries_observation_visible_at_decision_at), so availability assessments rely on pre-match press reports and may differ from final UEFA team sheets.",
+    "Feature snapshot recent_form covers domestic league matches only and omits Europa League league-phase results, where Milan (6 pts in 5) and Sunderland (8 pts in 5) have diverged from domestic trends.",
+    "No prior head-to-head meetings exist between the clubs, increasing reliance on cross-league Elo and current squad availability."
+  ],
+  "veto_reasons": []
+}

@@ -1,0 +1,14 @@
+Research v2 JSON written to the designated staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261209T120147Z/research/.staging/m014.json`.
+
+**Result summary:**
+- **market_id**: `7487241` (matches expected exactly)
+- **forecast_probabilities**: home 0.36 / draw 0.28 / away 0.36, sum = 1.0
+- **confidence**: low — honestly reflects data availability, not a hedge
+- **market-blind**: maintained throughout — no price, odds, or market data was queried or inferred
+
+**Evidence situation (reported honestly, nothing invented):**
+- The decision-time feature snapshot (2026-12-10T18:30:42Z) contains no form, Elo, injury, or lineup observations for either team — all null with machine-readable reasons; no values were zero-filled or fabricated.
+- External evidence gathering was blocked: `web_search` returned provider errors (HTTP 402) on every attempt, and `web_fetch` requests to all public sources (Wikipedia, Bing, Ecosia, DuckDuckGo) were network-policy blocked. This is documented in `limitations`.
+- The two `evidence` entries cite the snapshot itself and the delegation's fixture metadata (venue/home advantage for Lech Poznań), each with timezone-aware `published_at` timestamps. The `contrary_case` notes Ferencváros's stronger recent European pedigree as the offsetting factor.
+
+Output conforms to the research-assessment v2 schema (required fields present, no `market_consistency`, no extra properties).

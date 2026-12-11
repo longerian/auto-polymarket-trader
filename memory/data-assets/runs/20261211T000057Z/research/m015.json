@@ -1,0 +1,53 @@
+{
+  "market_id": "7579681",
+  "researched_at": "2026-12-11T00:08:35.825272Z",
+  "forecast_probabilities": {
+    "home": 0.76,
+    "draw": 0.14,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "All external web sources (search providers and direct page fetches: ligue1.com, BBC, Flashscore, Wikipedia) were unreachable from this environment (DNS resolution blocked), so no fresh news, injury, suspension, or confirmed-lineup evidence could be gathered; assessment relies exclusively on the delegated FootballFeatureSnapshotV1.",
+    "Injury/suspension and lineup observations are null in the snapshot (reason: no observation visible at decision_at), so squad availability for both teams is unverified.",
+    "No head-to-head history between PSG and Paris FC was available in the snapshot.",
+    "Elo values are 'computed-elo' observed 2026-12-10; draw probability is a modeling prior rather than directly evidenced."
+  ],
+  "evidence": [
+    {
+      "claim": "PSG's computed Elo is 1830.84 vs Paris FC's 1587.45 (observed 2026-12-10), a ~243-point gap favoring the home side.",
+      "published_at": "2026-12-10T01:35:17Z",
+      "reliability_note": "Provider: computed-elo within delegated feature snapshot; point-in-time at decision cutoff.",
+      "source_name": "Delegated FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG have won all 10 of their last 10 Ligue 1 matches (24 goals for, 6 against), including away wins at Toulouse, Nice and Marseille and a 3-1 win at home over Le Mans on 2026-11-07.",
+      "published_at": "2026-12-04T20:45:00Z",
+      "reliability_note": "Match-level records from delegated snapshot, window=10, latest observation 2026-12-04.",
+      "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form home)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC's recent form is solid but mixed: 5W-2D-3L over 10 matches (15 for, 9 against), most recently a 0-0 home draw vs Le Mans (2026-12-05) and a 1-0 loss at Brest (2026-11-27).",
+      "published_at": "2026-12-05T20:45:00Z",
+      "reliability_note": "Match-level records from delegated snapshot, window=10, latest observation 2026-12-05; shows Paris FC can beat mid-table sides but has lost away at Lens, Lorient, Brest.",
+      "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form away)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC have scored freely in recent wins (4-0 vs Angers, 3-1 vs Monaco, 4-3 vs Rennes), showing attacking capability that keeps an upset or high-scoring draw scenario non-negligible.",
+      "published_at": "2026-11-22T15:00:00Z",
+      "reliability_note": "Derived from delegated snapshot match list; supportive of away/draw tail risk only.",
+      "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form away match detail)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Paris FC arrive in their best top-flight form stretch of the season (5 wins in 10, 15 goals scored, wins over Monaco and Rennes) while PSG may rotate ahead of a congested December schedule including European fixtures; a Paris derby atmosphere plus PSG's occasional narrow 1-0/2-1 scorelines (five of their ten wins were by a single goal) leaves real room for a draw or an away smash-and-grab, especially since no injury or lineup data was available to confirm PSG's strongest XI. Elo gap (~243) implies roughly 80% two-way superiority, but draw share and derby variance keep the non-PSG outcomes around 24% combined.",
+  "summary": "Market-blind T-24 assessment for PSG vs Paris FC (Ligue 1, 2026-12-12 16:15 UTC, market 7579681). Based solely on the delegated feature snapshot: Elo gap of ~243 points plus a perfect 10/10 home win streak (GF 24, GA 6) against a mid-table-caliber Paris FC side strongly favors PSG. Estimated distribution: home 0.76, draw 0.14, away 0.10, confidence medium — reduced from high because no injury, lineup, or H2H data was available and external web verification was blocked from this environment. No veto reasons."
+}

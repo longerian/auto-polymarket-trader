@@ -1,0 +1,941 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-11T00:13:28.982845Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7564566",
+      "match": "Hamburger SV vs FC Schalke 04",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "7565269",
+      "match": "AJ Auxerre vs Toulouse FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "7565594",
+      "match": "Udinese Calcio vs Frosinone Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "7565135",
+      "match": "Elche CF vs Sevilla FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "7574886",
+      "match": "Levante UD vs Deportivo Alavés",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "7576950",
+      "match": "Cagliari Calcio vs Venezia FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "7577202",
+      "match": "1. FC Köln vs RB Leipzig",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "7577198",
+      "match": "BV Borussia 09 Dortmund vs FC Augsburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7577198",
+        "researched_at": "2026-12-11T00:10:29.744471Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Dortmund hold computed Elo 1745.16 vs Augsburg 1544.97 (200-point gap), a strong home-side rating edge",
+            "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#elo",
+            "source_name": "delegated feature snapshot (computed-elo, observed 2026-12-10T01:35:17Z)",
+            "published_at": "2026-12-10T01:35:17.201932Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time computed Elo from collector; no independent verification possible this run"
+          },
+          {
+            "claim": "Dortmund form: 6W-3D-1L over last 10, 14 goals for / 7 against, including a 1-0 win at Schalke on 2026-12-06",
+            "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#home-form",
+            "source_name": "delegated feature snapshot (recent_form window=10)",
+            "published_at": "2026-12-06T15:30:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Augsburg form: 3W-3D-4L over last 10 with 22:20 goals, but three straight wins in the most recent matches (2-0 vs FC Koeln, 4-0 at Hoffenheim, 3-1 vs Mainz)",
+            "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#away-form",
+            "source_name": "delegated feature snapshot (recent_form window=10)",
+            "published_at": "2026-12-05T15:30:00Z",
+            "supports": "away",
+            "reliability_note": "Away side is on a clear upswing; recent-weighted form is stronger than the 10-match aggregate suggests"
+          },
+          {
+            "claim": "Augsburg have conceded 20 goals in 10 matches and lost heavily to top-half sides (2-5 at RB Leipzig, 2-3 at Elversberg), indicating vulnerability against stronger attacks",
+            "source_url": "fixture://fx-ger-1-2026-27-dortmund-vs-augsburg-league#away-form",
+            "source_name": "delegated feature snapshot (recent_form window=10)",
+            "published_at": "2026-11-07T15:30:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No live external web sources were reachable during this run (search provider error, fetch blocked); analysis relies solely on the delegated feature snapshot",
+          "Injury/lineup observations were not collected at decision time (null with reason); unknown absences could materially shift probabilities",
+          "No head-to-head history included in the snapshot beyond current-season form"
+        ],
+        "contrary_case": "Augsburg enter on a three-match winning streak with a +8 aggregate score (9-1) across those games, while Dortmund lost their most recent home match against elite opposition (1-2 vs Leverkusen, 2026-11-29) and have drawn three of their last ten, showing recurring dropped points even in favorable spots. If Dortmund's marginal home wins (several 1-0/2-1 results) reflect a narrow rather than dominant edge, a draw or an in-form Augsburg away result is a plausible outcome; injuries/lineups are unobserved, and a key Dortmund absence would further compress the home edge.",
+        "summary": "T-24 market-blind forecast for Dortmund vs Augsburg (Bundesliga, 2026-12-12 14:30 UTC). Dortmund combine a ~200-point Elo edge, strong 10-match form (6W-3D-1L, 14:7), and home advantage, supporting a home win probability of 0.60. Draw 0.24, away 0.16. Augsburg's current three-match hot streak and Dortmund's recent home loss to Leverkusen temper but do not overturn the home edge. No vetoes. Limitations: external sources unreachable this run; injuries and lineups unobserved at decision time."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m008-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1084006781696516078617847305522652671154100051159307312725832346316881002496",
+          "limit_price": "0.63",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.208275",
+          "risk_budget": "6.08741334400",
+          "target_size": "9.48",
+          "max_loss": "6.082890",
+          "profit_if_hit": "3.397110",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41445",
+          "cash_reserve": "24.331560"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m008-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1084006781696516078617847305522652671154100051159307312725832346316881002496",
+          "limit_price": "0.63",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m008-1_1_1-conservative",
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "7577210",
+      "match": "SC Paderborn 07 vs SV 07 Elversberg",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "7577205",
+      "match": "VfB Stuttgart vs 1. FC Union Berlin",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7577205",
+        "researched_at": "2026-12-11T00:06:09.044552Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elo differential of +197.7 in favor of VfB Stuttgart (1616.47 vs 1418.74), plus home advantage at Stuttgart, implies a strong home win edge.",
+            "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+            "source_name": "football_feature_snapshot_v1 (computed-elo)",
+            "published_at": "2026-12-10T01:35:17.201932Z",
+            "supports": "home",
+            "reliability_note": "computed-elo from feature snapshot (input_ref fx-ger-1-2026-27-stuttgart-vs-union-berlin-league), observed pre-cutoff"
+          },
+          {
+            "claim": "Union Berlin took 1 win, 3 draws, 6 losses in last 10 league matches, scoring 7 and conceding 23, including a 0-5 loss to RB Leipzig and 1-7 at Bayern; recent away form is poor.",
+            "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+            "source_name": "football_feature_snapshot_v1 (recent_form, away)",
+            "published_at": "2026-12-05T15:30:00Z",
+            "supports": "home",
+            "reliability_note": "league-only recent-form window from feature snapshot, observed pre-cutoff"
+          },
+          {
+            "claim": "Stuttgart's last 10 league matches show 3 wins, 2 draws, 5 losses with 14 goals for and 16 against, including a 2-5 loss at Elversberg on 2026-12-06, indicating volatile, inconsistent form despite the Elo edge.",
+            "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+            "source_name": "football_feature_snapshot_v1 (recent_form, home)",
+            "published_at": "2026-12-06T17:30:00Z",
+            "supports": null,
+            "reliability_note": "league-only recent-form window from feature snapshot, observed pre-cutoff"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search provider failed (HTTP 402) and direct fetches to search engines/bundesliga.com were blocked; no external editorial, injury, or lineup data could be gathered",
+          "injury and lineup observations were null at decision_at in the feature snapshot",
+          "probabilities derived solely from Elo differential and recent-form window in the feature snapshot; no H2H or motivational context available"
+        ],
+        "contrary_case": "Stuttgart's own recent form is poor (5 losses in 10, 0-5 at Elversberg last weekend, only 1 win in the last 6). Union Berlin, while weak overall, have drawn three of their last ten including against Dortmund and FC Koln, and Stuttgart's home record this window includes losses to Gladbach and Dortmund. If Stuttgart's defensive fragility (16 GA in 10) persists and Union sit deep, a draw or narrow Union result is plausible; the Elo gap may overstate Stuttgart's current true strength given their December collapse.",
+        "summary": "T-24 market-blind forecast for VfB Stuttgart vs 1. FC Union Berlin (Bundesliga, 2026-12-12 14:30 UTC). Based on a +197.7 Elo differential plus home advantage and Union Berlin's very poor recent form (1W/3D/6L, 7 GF / 23 GA), the model favors Stuttgart at home (0.60 home / 0.25 draw / 0.15 away). Confidence is low: external research (injuries, lineups, editorial previews) was unavailable because the search provider failed and direct fetches were blocked, and Stuttgart's own form (5 losses in 10, 2-5 at Elversberg) is a genuine warning sign that caps the home probability below what raw Elo would imply."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "7578706",
+      "match": "Fulham FC vs Brentford FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "7578703",
+      "match": "Ipswich Town FC vs Newcastle United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "7578709",
+      "match": "Liverpool FC vs Leeds United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "7579243",
+      "match": "Villarreal CF vs Rayo Vallecano de Madrid",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7579243",
+        "researched_at": "2026-12-11T00:13:20.846938Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Villarreal's computed Elo (1629.77) is ~124 points above Rayo Vallecano's (1505.62), implying a strongly favored home side before home advantage.",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+            "source_name": "football_feature_snapshot_v1 (computed-elo)",
+            "published_at": "2026-12-10T01:35:17.201932Z",
+            "supports": "home",
+            "reliability_note": "Computed Elo from delegated feature snapshot; point-in-time as of 2026-12-10."
+          },
+          {
+            "claim": "Villarreal's last-10 La Liga form is 6W-1D-3L with 17 goals for and 10 against, including back-to-back wins (3-1 vs Real Sociedad on 2026-12-05, 2-1 at Celta on 2026-11-29).",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+            "source_name": "football_feature_snapshot_v1 (recent_form)",
+            "published_at": "2026-12-05T18:30:00Z",
+            "supports": "home",
+            "reliability_note": "Official league results in delegated snapshot."
+          },
+          {
+            "claim": "Rayo Vallecano's last-10 form is 4W-2D-4L with 10 goals for and 14 against, and their most recent match was a 0-5 home loss to Athletic Bilbao on 2026-12-09, only three days before this fixture.",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+            "source_name": "football_feature_snapshot_v1 (recent_form)",
+            "published_at": "2026-12-09T19:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league result in delegated snapshot; the 0-5 loss's observed_at (2026-10-10) appears inconsistent with kickoff_at, but kickoff timestamp is used."
+          },
+          {
+            "claim": "No injury or lineup data was collected at decision time, so squad availability for both teams is unknown.",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/feature_snapshots/m014.json",
+            "source_name": "football_feature_snapshot_v1 (injuries/lineups null reasons)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": null,
+            "reliability_note": "Snapshot explicitly reports no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or lineup observations were visible at decision time; team news unavailable.",
+          "Evidence is limited to the delegated feature snapshot (Elo, last-10 league form); no H2H history supplied.",
+          "Rayo's most recent match (0-5 loss vs Athletic Bilbao on 2026-12-09) occurred 3 days before this fixture; short-rest fatigue effect not quantified."
+        ],
+        "contrary_case": "Rayo have proven capable on the road this season: recent away results include a 1-0 win at Real Betis (2026-11-28), a 1-1 draw at Real Sociedad, and a 1-1 draw at Osasuna, showing resilience as underdogs. Villarreal, while favored, have dropped home points this season (0-1 home loss to Espanyol on 2026-10-30, 0-0 home draw with Elche) and lost to Barcelona and Real Madrid when facing higher-quality opposition, so a draw or an upset is a live outcome if Villarreal's attack underperforms.",
+        "summary": "Market-blind T-24 forecast for Villarreal CF vs Rayo Vallecano (La Liga, 2026-12-12 15:15 UTC). Blending the ~124-point Elo gap (plus home advantage) with recent form: Villarreal 6W-1D-3L and scoring freely, versus Rayo 4W-2D-4L coming off a 0-5 home thrashing by Athletic Bilbao on short rest. Estimated 1X2: home 0.55, draw 0.24, away 0.21. Confidence is medium because injury/lineup data was unavailable at decision time and no H2H record was supplied."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "7579681",
+      "match": "Paris Saint-Germain FC vs Paris FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7579681",
+        "researched_at": "2026-12-11T00:08:35.825272Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "PSG's computed Elo is 1830.84 vs Paris FC's 1587.45 (observed 2026-12-10), a ~243-point gap favoring the home side.",
+            "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+            "source_name": "Delegated FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-12-10T01:35:17Z",
+            "supports": "home",
+            "reliability_note": "Provider: computed-elo within delegated feature snapshot; point-in-time at decision cutoff."
+          },
+          {
+            "claim": "PSG have won all 10 of their last 10 Ligue 1 matches (24 goals for, 6 against), including away wins at Toulouse, Nice and Marseille and a 3-1 win at home over Le Mans on 2026-11-07.",
+            "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+            "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form home)",
+            "published_at": "2026-12-04T20:45:00Z",
+            "supports": "home",
+            "reliability_note": "Match-level records from delegated snapshot, window=10, latest observation 2026-12-04."
+          },
+          {
+            "claim": "Paris FC's recent form is solid but mixed: 5W-2D-3L over 10 matches (15 for, 9 against), most recently a 0-0 home draw vs Le Mans (2026-12-05) and a 1-0 loss at Brest (2026-11-27).",
+            "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+            "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form away)",
+            "published_at": "2026-12-05T20:45:00Z",
+            "supports": "away",
+            "reliability_note": "Match-level records from delegated snapshot, window=10, latest observation 2026-12-05; shows Paris FC can beat mid-table sides but has lost away at Lens, Lorient, Brest."
+          },
+          {
+            "claim": "Paris FC have scored freely in recent wins (4-0 vs Angers, 3-1 vs Monaco, 4-3 vs Rennes), showing attacking capability that keeps an upset or high-scoring draw scenario non-negligible.",
+            "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-sg-vs-paris-fc-league",
+            "source_name": "Delegated FootballFeatureSnapshotV1 (recent_form away match detail)",
+            "published_at": "2026-11-22T15:00:00Z",
+            "supports": null,
+            "reliability_note": "Derived from delegated snapshot match list; supportive of away/draw tail risk only."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "All external web sources (search providers and direct page fetches: ligue1.com, BBC, Flashscore, Wikipedia) were unreachable from this environment (DNS resolution blocked), so no fresh news, injury, suspension, or confirmed-lineup evidence could be gathered; assessment relies exclusively on the delegated FootballFeatureSnapshotV1.",
+          "Injury/suspension and lineup observations are null in the snapshot (reason: no observation visible at decision_at), so squad availability for both teams is unverified.",
+          "No head-to-head history between PSG and Paris FC was available in the snapshot.",
+          "Elo values are 'computed-elo' observed 2026-12-10; draw probability is a modeling prior rather than directly evidenced."
+        ],
+        "contrary_case": "Paris FC arrive in their best top-flight form stretch of the season (5 wins in 10, 15 goals scored, wins over Monaco and Rennes) while PSG may rotate ahead of a congested December schedule including European fixtures; a Paris derby atmosphere plus PSG's occasional narrow 1-0/2-1 scorelines (five of their ten wins were by a single goal) leaves real room for a draw or an away smash-and-grab, especially since no injury or lineup data was available to confirm PSG's strongest XI. Elo gap (~243) implies roughly 80% two-way superiority, but draw share and derby variance keep the non-PSG outcomes around 24% combined.",
+        "summary": "Market-blind T-24 assessment for PSG vs Paris FC (Ligue 1, 2026-12-12 16:15 UTC, market 7579681). Based solely on the delegated feature snapshot: Elo gap of ~243 points plus a perfect 10/10 home win streak (GF 24, GA 6) against a mid-table-caliber Paris FC side strongly favors PSG. Estimated distribution: home 0.76, draw 0.14, away 0.10, confidence medium — reduced from high because no injury, lineup, or H2H data was available and external web verification was blocked from this environment. No veto reasons."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "7580959",
+      "match": "US Lecce vs US Sassuolo Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "7581251",
+      "match": "Borussia Mönchengladbach vs Eintracht Frankfurt",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "7581177",
+      "match": "Manchester City FC vs Chelsea FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7581177",
+        "researched_at": "2026-12-11T00:11:52.312070Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester City Elo rating at decision time was 1755.39 vs Chelsea 1573.23 (computed-elo), a 182-point gap in favor of City",
+            "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#elo",
+            "source_name": "football_feature_snapshot_v1 / computed-elo (observed_at 2026-12-10T01:35:17Z, decision_at 2026-12-11T00:01:39Z)",
+            "published_at": "2026-12-10T01:35:17Z",
+            "supports": "home",
+            "reliability_note": "Provider 'computed-elo' with no source breakpoints; treated as reasonably reliable for relative strength but not a full team-quality model"
+          },
+          {
+            "claim": "Manchester City are unbeaten in their last 4 league matches (W vs Leeds, D vs Brentford, D vs Arsenal, D vs Fulham) but have only 4 wins in 10 (19 GF / 15 GA), a soft-dominance profile",
+            "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#home-form",
+            "source_name": "football_feature_snapshot_v1 / recent_form window=10 (home team matches)",
+            "published_at": "2026-12-05T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time snapshot matches list; goal difference +4 over 10 games is modest for an Elo of 1755, tempering the home case"
+          },
+          {
+            "claim": "Chelsea's last 10 league form is 5W-0D-5L with 17 GF / 15 GA, including heavy defeats (1-4 Leeds, 2-3 Forest) immediately before two wins (2-1 Palace, 3-0 Liverpool) — a boom-bust profile with no draws",
+            "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#away-form",
+            "source_name": "football_feature_snapshot_v1 / recent_form window=10 (away team matches)",
+            "published_at": "2026-12-05T14:30:00Z",
+            "supports": "away",
+            "reliability_note": "The 3-0 win over Liverpool suggests ceiling; the zero draws in 10 matches reduces plausibility of the draw outcome relative to typical baselines"
+          },
+          {
+            "claim": "Injuries, suspensions, and confirmed lineups were not visible at decision_at (null fields with machine-readable reasons); no personnel assumptions entered the forecast",
+            "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#availability",
+            "source_name": "football_feature_snapshot_v1 / injuries+lineups blocks",
+            "published_at": "2026-12-11T00:01:39Z",
+            "supports": null,
+            "reliability_note": "Missing data reported honestly as null per snapshot contract; this is a material uncertainty for a T-24 forecast"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Injuries and lineups were not observed at decision time (null in feature snapshot with reason 'no_injuries_observation_visible_at_decision_at' / 'no_lineups_observation_visible_at_decision_at') — no zero-fill or inference attempted",
+          "All external research channels unavailable in this run: web_search provider failed (HTTP 402) and web_fetch was network-blocked; no independent team news, H2H reports, or journalist sources could be consulted",
+          "Assessment derived solely from the delegated football_feature_snapshot_v1 (Elo + last-10 form); no current-season table position, xG, fixture congestion, or managerial context available",
+          "High-volatility recent form for both sides (City 4W-3D-3L with 3 draws in last 4; Chelsea 5W-5L, alternating streaks) widens genuine outcome uncertainty beyond model point estimate"
+        ],
+        "contrary_case": "Chelsea enter off back-to-back wins including a 3-0 dismantling of Liverpool, while City have drawn three of their last four and were beaten at home by Brighton and Forest earlier this season — City's Etihad dominance has visibly cracked this campaign (+4 goal difference over 10 games, 15 conceded). Chelsea's zero-draw, high-variance form profile means when they win it tends to be emphatic, and a Chelsea away win (or at minimum denying City) is a live outcome the Elo gap understates; with injuries and lineups unobserved at decision time, a key City absence could flip the balance entirely.",
+        "summary": "Market-blind T-24 forecast for Man City vs Chelsea (EPL, 2026-12-12T17:30Z): home 0.55 / draw 0.24 / away 0.21. City favored on a 182-point computed-Elo edge plus home advantage, but the gap is tempered by City's soft 4W-3D-3L form (three draws in four, only +4 GD) and Chelsea's hot streak (wins over Palace and Liverpool, 5W in 10). The probability blend discounts the raw Elo expectation (~0.78 draw-free) to reflect City's draw-heavy profile and Chelsea's ceiling. Confidence is low: injuries/lineups were null at decision time and all external evidence channels were unavailable in this run, so the assessment rests solely on the delegated Elo and last-10 form snapshot."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m018-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "6.08741334400",
+          "target_size": "9.78",
+          "max_loss": "6.082134",
+          "profit_if_hit": "3.697866",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41067",
+          "cash_reserve": "24.328536"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m018-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m018-1_1_1-conservative",
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "7581387",
+      "match": "Málaga CF vs FC Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7581387",
+        "researched_at": "2026-12-11T00:05:07.036227Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Barcelona are in dominant form: 9 wins, 0 draws, 1 loss in their last 10 La Liga matches, scoring 34 and conceding 12 (recent wins incl. 4-1 vs Celta, 2-1 vs Atlético Madrid, 5-1 at Deportivo).",
+            "source_url": "fixture://fx-esp-1-2026-27-barcelona-vs-celta-league",
+            "source_name": "FootballFeatureSnapshotV1 away.recent_form (10-match window, decision_at cutoff)",
+            "published_at": "2026-12-05T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "Point-in-time fixture results collected by the trading pipeline; internally consistent (W9 D0 L1, GF 34, GA 12)."
+          },
+          {
+            "claim": "Málaga CF are in severe form: 0 wins, 2 draws, 8 losses in their last 10 La Liga matches, scoring 11 and conceding 26, including a 1-6 home-area collapse at Sevilla on 2026-12-07.",
+            "source_url": "fixture://fx-esp-1-2026-27-sevilla-vs-malaga-league",
+            "source_name": "FootballFeatureSnapshotV1 home.recent_form (10-match window, decision_at cutoff)",
+            "published_at": "2026-12-07T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "Point-in-time fixture results; internally consistent (W0 D2 L8, GF 11, GA 26)."
+          },
+          {
+            "claim": "Elo ratings at 2026-12-10: FC Barcelona 1881.23 vs Málaga CF 1406.39 — a ~475-point gap, one of the largest possible mismatches; with a standard ~65-point home advantage, Elo-implied Málaga win probability is roughly 9%, implying roughly 5-7% for a Málaga win once draw share is separated out.",
+            "source_url": "elo://computed-elo/2026-12-10",
+            "source_name": "FootballFeatureSnapshotV1 elo (provider: computed-elo)",
+            "published_at": "2026-12-10T01:35:17Z",
+            "supports": "away",
+            "reliability_note": "Computed Elo from pipeline; large gap makes small Elo calibration errors immaterial to the ranking."
+          },
+          {
+            "claim": "No injury counts or lineup publications were observable at decision time for either side; squad availability for both teams is unknown.",
+            "source_url": "snapshot://football-feature-v1/fx-esp-1-2026-27-malaga-vs-barcelona-league",
+            "source_name": "FootballFeatureSnapshotV1 injuries/lineups fields",
+            "published_at": "2026-12-11T00:01:39Z",
+            "supports": null,
+            "reliability_note": "Nulls with machine-readable reasons (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at); reported honestly, not inferred."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injuries/lineups observation visible at decision_at (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); team news unverified.",
+          "No head-to-head (H2H) data provided in the feature snapshot; inference is based on Elo and 10-match form only.",
+          "Per market-blind contract (issue #110) and minimal-sufficient-context rule, no external searches were performed; evidence is limited to the provided FootballFeatureSnapshotV1.",
+          "Málaga last played 2026-12-07 (4-day rest) vs Barcelona 2026-12-05 (7-day rest); fixture congestion effects not modeled."
+        ],
+        "contrary_case": "Football has high single-match variance: a ~78% away win still leaves a ~22% combined chance of a Málaga result. Barcelona may rotate heavily with a congested December schedule (they played Atlético on Dec 2 and Celta on Dec 5, and Champions League fixtures typically surround these dates), and a rotated XI with reduced intensity is the classic setup for a draw or upset against a deep-block relegation side playing at home with nothing to lose. Málaga drew two of their last ten (vs Alavés and Espanyol) and kept those games tight (1-1), showing they can grind out points at home against superior opposition; their 3-4 home loss to Athletic on Nov 28 also shows competitive home spells. If key Barcelona attackers are rested or unavailable (unverifiable — no injury/lineup data was observed at decision time), the away win probability could drop materially. Elo snapshots also lag one match behind for both teams.",
+        "summary": "T-24 market-blind assessment for Málaga CF vs FC Barcelona (La Liga, 2026-12-12 17:30 UTC, market 7581387, resolves Yes if Málaga wins). The evidence points to an extreme mismatch: Barcelona carry a 9W-0D-1L, +22-goal last-10 form and an 1881 Elo against Málaga's 0W-2D-8L, -15-goal form and 1406 Elo (~475-point gap). Elo with standard home advantage implies ~9% for a Málaga win-or-draw-or-win aggregate for the home side; separating draw share gives roughly 7% home, 15% draw, 78% away. Key unknowns are injuries and lineups (no observations at decision time). Forecast: home 0.07, draw 0.15, away 0.78, confidence medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m019-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1165239370096553774592483585579280873442033072836685683205857779806988403200",
+          "limit_price": "0.89",
+          "current_ask": "0.89",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.474475",
+          "risk_budget": "6.08741334400",
+          "target_size": "6.80",
+          "max_loss": "6.085286",
+          "profit_if_hit": "0.714714",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42643",
+          "cash_reserve": "24.341144"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m019-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1165239370096553774592483585579280873442033072836685683205857779806988403200",
+          "limit_price": "0.89",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m019-1_1_1-conservative",
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "7584203",
+      "match": "Angers SCO vs RC Strasbourg Alsace",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "7584209",
+      "match": "Le Havre AC vs Le Mans FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "7584200",
+      "match": "OGC Nice vs Racing Club de Lens",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "7584206",
+      "match": "Stade Brestois 29 vs ES Troyes AC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m024",
+      "market_id": "7584715",
+      "match": "Como 1907 vs Bologna FC 1909",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7584715",
+        "researched_at": "2026-12-11T00:12:46.324188Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Como's computed Elo is 1685.66 vs Bologna's 1593.59 (observed 2026-12-10), a ~92-point edge for the home side before home advantage.",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo, decision_at cutoff)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Como's last 10 league matches: 6W-1D-3L, 14 goals for, 8 against, with strong home results (3-0 vs Juventus, 2-0 vs Cagliari, 2-0 vs Sassuolo, 1-0 vs Venezia, 0-0 vs Roma) — unbeaten at home in the window.",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Como's most recent match was a 0-2 away loss at Monza (2026-12-05), their only loss in the last six league games, suggesting some vulnerability even in good form.",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form match list)",
+            "published_at": "2026-12-05T15:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Bologna's last 10 league matches: 6W-3D-1L, 16 goals for, 10 against, unbeaten in eight since 2026-10-17, including a 1-0 home win over Roma (2026-12-04) and a 4-2 away win at Milan.",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Bologna's only recent defeat was 1-3 at home to Inter (2026-10-17); their away form in the window is excellent (4-2 at Milan, 2-1 at Parma, 2-0 at Cagliari, 2-1 at Lecce, draws at Venezia and Udinese, keeping 4 clean sheets in the last 5 away matches).",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form match list)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Neither injuries nor lineups were observed at decision time; the snapshot reports no_injuries_observation_visible_at_decision_at and no_lineups_observation_visible_at_decision_at, so no fitness/availability signal was usable.",
+            "source_url": "workflow://wf-20261211T000057Z-5ddc8018e857/fixture/fx-ita-1-2026-27-como-vs-bologna-league",
+            "source_name": "FootballFeatureSnapshotV1 (injuries/lineups null reason fields)",
+            "published_at": "2026-12-11T00:01:39.331915Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or suspension data was collected at decision time (injuries.observed_at is null), so fitness-based adjustments are not reflected.",
+          "Lineups were not published at decision time; final-team news could materially shift these probabilities.",
+          "Probabilities derive solely from the provided FootballFeatureSnapshotV1 (computed-elo and last-10 league form); no H2H head-to-head data was included in the snapshot.",
+          "Elo gap (Como +92 before home advantage) may overstate Como, since their strong run came largely against lower-table opponents, while Bologna's comparable form includes away wins at Milan and a home win over Roma."
+        ],
+        "contrary_case": "Bologna is arguably the better team on current evidence despite the Elo gap: they are unbeaten in eight league games (6W-3D-1L overall, only loss to Inter), just beat Roma 1-0, and have outstanding away form with wins at Milan, Parma, Cagliari and Lecce and clean sheets in 4 of their last 5 on the road. Como's Elo edge partly reflects a soft run of home fixtures, and they just lost 0-2 at Monza; if Bologna's away resilience holds, an away win — or at minimum a draw, which Bologna have taken in 3 of their last 10 — is fully plausible. A forecast weighted too heavily toward Como on Elo alone would be miscalibrated.",
+        "summary": "T-24 market-blind assessment for Como 1907 vs Bologna FC 1909 (Serie A, 2026-12-12 19:45 UTC). Como hold a ~92-point computed-Elo edge plus home advantage and are unbeaten at home in the 10-match window (3-0 vs Juventus the standout), supporting a home-lean. Bologna counter with better raw form: unbeaten in eight (1-0 vs Roma most recently), 4-2 win at Milan, and strong defensive away record. Blending Elo (which implies roughly 55-60% raw home expected score) tempered by Bologna's superior schedule-adjusted form yields P(Como) 0.42, P(draw) 0.28, P(Bologna) 0.30. Confidence is medium: no injury, lineup, or H2H data was available at decision time, and the Elo gap likely overstates Como given fixture strength."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m025",
+      "market_id": "7583906",
+      "match": "Real Betis Balompié vs Real Racing Club",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7583906",
+        "researched_at": "2026-12-11T00:07:29.217294Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "The fixture Real Betis Balompié vs Real Racing Club in La Liga is scheduled for 2026-12-12 20:00 UTC (Dec 12, 2026 3:00 PM ET), with La Liga as primary resolution source.",
+            "source_url": "https://www.laliga.com/",
+            "source_name": "Delegation envelope fixture metadata (market 7583906; primary resolution source La Liga)",
+            "published_at": "2026-12-11T00:05:07.122360Z",
+            "supports": null,
+            "reliability_note": "Fixture and rules taken directly from the delegation envelope (issue #110 contract); not independently re-fetched from laliga.com because external fetch was blocked in this environment."
+          },
+          {
+            "claim": "Real Betis play at home (Estadio Benito Villamarín), which confers a typical La Liga home advantage of roughly +8-10 percentage points in win probability relative to a neutral venue.",
+            "source_url": "https://www.laliga.com/",
+            "source_name": "Structural prior: La Liga home advantage (long-run league baseline)",
+            "published_at": "2026-12-11T00:06:00Z",
+            "supports": "home",
+            "reliability_note": "Long-run league baseline prior, not fixture-specific data; external verification unavailable this run."
+          },
+          {
+            "claim": "Real Betis have historically been a top-half La Liga side, while Real Racing Club have spent most recent seasons in the Segunda División; the squad-quality gap favors Betis.",
+            "source_url": "https://www.laliga.com/",
+            "source_name": "Structural prior: historical league-position gap (La Liga/Segunda División)",
+            "published_at": "2026-12-11T00:06:00Z",
+            "supports": "home",
+            "reliability_note": "Prior based on historical league membership; 2026-27 season-specific standings could not be fetched this run."
+          }
+        ],
+        "veto_reasons": [
+          "Specialist sandbox could not reach any external data source during this run (web_search provider returned HTTP 402; web_fetch to all external endpoints blocked by network policy), so no current form, H2H, injury, or lineup evidence could be independently verified for this T-24 window."
+        ],
+        "limitations": [
+          "All web research channels failed during this run (search provider error 402; fetch egress blocked), so probabilities rely on structural priors only: home advantage and historical La Liga standing gap between Real Betis (established top-half side) and Real Racing Club (promoted/returning side).",
+          "No verification of current-season form, injuries, suspensions, or rotation risk for either team as of 2026-12-11.",
+          "No head-to-head data for 2026-27 season verified; Betis vs Racing has limited recent top-flight H2H history, increasing draw/away tail uncertainty.",
+          "Fixture time (2026-12-12 20:00 UTC) confirmed only via delegation envelope, not via La Liga official site."
+        ],
+        "contrary_case": "Racing Santander, as the visiting side in this scenario, are typically an aggressive, high-pressing team, and promoted or newly returned sides often overperform early in seasons; Betis squads under rotation pressure (European fixtures, cup congestion in December) have repeatedly dropped home points to lower-table visitors. If Racing arrive in good form or Betis rest key attackers, an away win or a grinding draw is entirely plausible; absent current form data the true away probability could plausibly be 5-10 points above this estimate.",
+        "summary": "Market-blind T-24 forecast for Real Betis vs Real Racing Club (La Liga, 2026-12-12 20:00 UTC, market 7583906 'Betis wins'). All external research channels (web_search, web_fetch) failed in this run, so this is a low-confidence structural-prior estimate: home 0.46, draw 0.27, away 0.27, derived from home advantage plus the historical squad-quality gap between Betis and Racing. It should be treated as a weak prior, not an evidence-based forecast; the veto reason records the data outage so downstream ranking can discount this sample."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Specialist sandbox could not reach any external data source during this run (web_search provider returned HTTP 402; web_fetch to all external endpoints blocked by network policy), so no current form, H2H, injury, or lineup evidence could be independently verified for this T-24 window.",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T24"
+}

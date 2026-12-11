@@ -1,0 +1,37 @@
+{
+  "market_id": "7487241",
+  "researched_at": "2026-12-10T18:43:55.132143Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.28,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision_at (2026-12-10T18:30:42Z) contains no completed-form, Elo, injury, or lineup observations for either team (all fields null with machine-readable reasons) — probabilities rely on structural priors only.",
+    "External evidence collection failed: web_search provider returned HTTP 402 (quota/config error) and web_fetch requests to all public sources (Wikipedia, Bing, Ecosia, DuckDuckGo) were blocked by network policy; no independent H2H, form, or injury evidence could be gathered.",
+    "Research regime B with a ~90-minute pre-kickoff window; late team news and confirmed lineups unavailable.",
+    "Lech Poznań and Ferencváros are of broadly comparable European tier; without form data the home advantage estimate is generic, not team-calibrated."
+  ],
+  "evidence": [
+    {
+      "claim": "The decision-time feature snapshot for fixture fx-uel-2026-27-lech-poznan-vs-ferencvaros-league-phase recorded no usable quantitative signals: recent form (10-match windows) empty, Elo null, injuries null, lineups unpublished for both KKS Lech Poznań and Ferencvárosi TC, each with machine-readable absence reasons (no_completed_match_visible_at_decision_at, no_elo_observation_visible_at_decision_at, etc.).",
+      "published_at": "2026-12-10T18:30:42.491774+00:00",
+      "source_name": "Delegation feature snapshot (FootballFeatureSnapshotV1, payload sha256:aac4fe88a412fa58fd3ecb5bc64f13363781c7d6d38d49c4229f7c09e811d3e0)",
+      "source_url": "urn:fixture:fx-uel-2026-27-lech-poznan-vs-ferencvaros-league-phase",
+      "reliability_note": "Machine-generated point-in-time snapshot; confirms data absence rather than supporting any outcome.",
+      "supports": null
+    },
+    {
+      "claim": "This is a UEFA Europa League league-phase fixture at Lech Poznań's home venue (home team listed as KKS Lech Poznań), giving the Polish side standard home advantage (crowd, familiarity, no travel), the only structural signal available at decision time.",
+      "published_at": "2026-12-10T18:30:42+00:00",
+      "source_name": "Delegation envelope candidate fixture metadata",
+      "source_url": "urn:delegation:20261209T120147Z-t24-v2-m014",
+      "reliability_note": "Fixture metadata from the delegation envelope itself; venue/home assignment is reliable, but no team-strength data accompanies it.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The away side could easily win or draw: Ferencváros has a stronger recent European pedigree than Lech Poznań, having regularly reached Europa League knockout rounds in recent seasons, while Lech Poznań's continental form has been less consistent. With no form, Elo, injury, or lineup data available at decision time, the probabilities here are near-coin-flip structural priors; a confident Ferencváros performance on the road would flip this market, and even a single-goal swing in expected quality would make the away side the more likely winner.",
+  "summary": "T-24 market-blind assessment for Lech Poznań vs Ferencvárosi TC (UEL league phase, kickoff 2026-12-10T20:00Z). Decision-time feature snapshot is empty (no form/Elo/injuries/lineups) and all external evidence-gathering tools failed (web_search 402, web_fetch blocked), so the forecast rests purely on structural priors: home advantage for Lech Poznań offset by Ferencváros's typically stronger European level, yielding home 0.36 / draw 0.28 / away 0.36 with low confidence. Deliberately avoided any market price or live-match information."
+}

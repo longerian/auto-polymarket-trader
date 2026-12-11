@@ -1,0 +1,63 @@
+{
+  "market_id": "7479321",
+  "researched_at": "2026-12-10T16:10:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh (Dutch local, 2026-12-09): All nineteen NEC players who traveled to Yerevan are fit and available; head coach Dick Schreuder, initially left behind for private reasons, has rejoined the squad in Yerevan and will lead the match. Only five defenders are in the squad (defensive thinness), with Kaplan and Fonville certainties, Gabriel Bras probable at right back.",
+      "source_url": "https://www.gld.nl/sport/8556316/nec-klaar-voor-de-kou-chery-wil-nog-veel-persconferenties-doen",
+      "source_name": "Omroep Gelderland (liveblog, 9 Dec, updated 20:33)",
+      "published_at": "2026-12-09T18:33:00Z",
+      "supports": "away",
+      "reliability_note": "Regional Dutch broadcaster with direct on-site training/press-conference coverage in Yerevan; primary local beat reporting for NEC."
+    },
+    {
+      "claim": "T-2 refresh: NEC captain Tjaronn Chery confirmed the squad is ready; the pitch was cleared of snow, training passed without incident, and around -6C is forecast at kickoff (17:45 local). No new injuries among the traveling party.",
+      "source_url": "https://www.gld.nl/sport/8556316/nec-klaar-voor-de-kou-chery-wil-nog-veel-persconferenties-doen",
+      "source_name": "Omroep Gelderland",
+      "published_at": "2026-12-09T18:33:00Z",
+      "supports": "away",
+      "reliability_note": "Same on-site liveblog; weather and pitch condition verified from venue observation and forecast."
+    },
+    {
+      "claim": "T-2 refresh (UK preview, published 8 Dec, team-news section current): Ararat-Armenia have a nearly full squad; goalkeeper Joao Bravim returns from the suspension served at Salzburg. NEC remain without centre-backs Sandler, Schuurs, Nuytinck and (likely) Storm — not registered Bakker/Tahaui/Hansen-Aaroen — but top European scorer Linssen (5 goals in 5 UEL games) is available. Probable lineups: Ararat (Bravim; Oliveira, Wilson, Malis, Grigoryan; Balanta, Carlier, Muradyan; Serobyan, Ndour, Shaghoyan) vs NEC (Crettaz; Kabar, Kaplan, Fonville; Kers, Nejasmic, Lebreton, Bischoff; Chery, Tadic, Linssen). Sports Mole predicts 1-3.",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-nijmegen-prediction-team-news-lineups_610794.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T23:41:06Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet; lineups consistent with the on-site Dutch liveblog (Kabar/Kaplan/Fonville back line, Crettaz in goal, Chery/Tadic/Linssen up front)."
+    },
+    {
+      "claim": "League-phase context from official results (BetExplorer/Flashscore feed): Ararat-Armenia have lost all five UEL games (1-4 Sparta, 1-3 Jagiellonia, 0-4 AZ, 2-3 Torreense, 0-2 Salzburg); NEC won 4-2 at Dinamo Zagreb, 3-1 vs Omonia and 3-1 vs Rennes after the opening 5-0 loss at Juventus and 1-1 vs Levski.",
+      "source_url": "https://www.betexplorer.com/football/europe/europa-league/results/",
+      "source_name": "BetExplorer (official UEL results aggregation)",
+      "published_at": "2026-12-10T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "Results aggregator of official competition results; independently corroborated by the Flashscore Europa League feed."
+    },
+    {
+      "claim": "T-2 refresh on NEC stakes and travel: with a win NEC secure an automatic round-of-16 place (8th on 10 points); the 3,000+ km trip to Yerevan and severe cold are the main compression risks; Schreuder's arrival after the private matter removed the coach-absence uncertainty reported on 8 Dec.",
+      "source_url": "https://www.eurosport.nl/voetbal/uefa-europa-league/2026-2027/europa-league-20262027-nec-zonder-dick-schreuder-naar-armenie-trainer-mist-duel-met-ararat-armenia-door-priveomstandigheden_sto23362708/story.shtml",
+      "source_name": "Eurosport NL (8 Dec) + Omroep Gelderland liveblog (9 Dec, coach rejoined)",
+      "published_at": "2026-12-08T06:38:00Z",
+      "supports": "draw",
+      "reliability_note": "Corroborated by two Dutch outlets (AD, Nieuws.nl) that Schreuder rejoined the squad on Wednesday; only supports a modest discount for motivation/travel, not a home case."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "bet365's 'vermoedelijke opstellingen' article (10 Dec) was blocked by Cloudflare; probable lineups were instead cross-validated by Sports Mole (8 Dec) and the on-site Omroep Gelderland liveblog (9 Dec), which agree.",
+    "No Armenian-language or official Ararat-Armenia/FFA source was directly reachable; Ararat team news relies on Sports Mole's report of a nearly full squad plus Bravim's return from suspension.",
+    "Official UEFA lineup confirmation is not published yet at T-2; lineups remain probable.",
+    "Sports Mole (UK) 1-3 and Football Whispers 1-3 predictions agree, but both are prediction outlets; medium confidence per contract."
+  ],
+  "contrary_case": "NEC are missing at least four centre-backs (Sandler, Schuurs, Nuytinck, probably Storm) and traveled with only five defenders, three of whom are inexperienced (Moslih, Kabar error-prone, Bras); a 3,000+ km trip, -6C kickoff cold and a thin back line could compress the gap enough for a draw — Ararat's 2-1 lead at 10-man Torreense and NEC conceding in all five UEL games show the home side can score. Ararat themselves unraveled late in every game, so a home win remains unlikely, but the draw is live.",
+  "summary": "T-2 refresh confirms the T-24 away case: no new injuries on either side (all 19 NEC travelers fit, Bravim back from suspension), coach Schreuder has rejoined NEC in Yerevan, and probable lineups from two independent outlets agree with Linssen (5 UEL goals) starting. Ararat remain pointless (0 pts, -12 GD) with five straight UEL defeats; NEC have three straight UEL wins and need a win for the automatic R16 place. Travel, cold and NEC's defensive injuries keep draw probability material, so away first at medium confidence, ranking away > draw > home.",
+  "confirmation_conditions": []
+}

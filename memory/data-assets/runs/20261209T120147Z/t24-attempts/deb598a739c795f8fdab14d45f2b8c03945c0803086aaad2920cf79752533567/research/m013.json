@@ -1,0 +1,29 @@
+{
+  "market_id": "7487332",
+  "researched_at": "2026-12-10T12:38:54.163420Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot is entirely null at decision_at: no Elo observations, no recent-form matches, no injury counts, no lineup observations were collected for either team (machine-readable reasons: no_*_observation_visible_at_decision_at).",
+    "External research unavailable at research time: web search provider returned persistent HTTP 402 (provider outage/quota) and web_fetch DNS resolution was blocked for uefa.com, flashscore.com, sofascore.com, wikipedia.org and other data sources; no fixture-specific or form evidence could be retrieved.",
+    "Probabilities are a market-blind structural prior (home advantage in European club competition) with no team-specific conditioning; uncertainty is high.",
+    "T-24 market-blind regime: no market price, orderbook, or odds information was used or consulted."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture FC Red Bull Salzburg (home) vs AC Sparta Praha (away) is scheduled in the UEFA Europa League league phase for 2026-12-10T20:00:00Z, per the delegation envelope and its point-in-time FootballFeatureSnapshotV1 (payload sha256:46a2ed726e6cae604b8422581f148ce8b31200bf59c35419f81945ef1c3f4fb4), which contains no completed-match, Elo, injury, or lineup observations for either team at decision_at 2026-12-10T12:01:26Z.",
+      "source_name": "Delegation input_refs: football_feature_snapshot_v1 (fx-uel-2026-27-rb-salzburg-vs-sparta-prague-league-phase)",
+      "source_url": "https://www.uefa.com/",
+      "published_at": "2026-12-10T12:01:26.151110+00:00",
+      "reliability_note": "Point-in-time machine snapshot supplied by the parent orchestrator; confirms fixture scheduling and the complete absence of collected quantitative features at decision time. No independent external corroboration was possible due to search/fetch outage.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The headline forecast leans home, but the lean is purely structural (home advantage) and could easily be wrong: Salzburg sides in this era have repeatedly underperformed at continental level relative to domestic dominance, selling key players mid-cycle and struggling against organized mid-blocks, while Sparta Praha travel well in Europe with physical, transition-heavy football that has historically punished high defensive lines at Red Bull Arena. With zero form, Elo, injury, or lineup data available at decision time, an away win or draw is at least as plausible as a home win; a Sparta victory (approx. 1-in-3 under this prior) would not be an upset of any analytical significance.",
+  "summary": "Market-blind T-24 assessment for UEL league-phase fixture RB Salzburg vs Sparta Praha (2026-12-10T20:00Z, market 7487332, home-win market). The point-in-time feature snapshot contains no observable quantitative features (Elo, form, injuries, lineups all null with machine-readable reasons), and external research channels were unavailable (search provider 402; fetch DNS-blocked). Forecast is therefore an unconditioned structural prior with standard home advantage in European club football: home 0.40, draw 0.28, away 0.32. Confidence is low and the distribution should be treated as minimally informative."
+}

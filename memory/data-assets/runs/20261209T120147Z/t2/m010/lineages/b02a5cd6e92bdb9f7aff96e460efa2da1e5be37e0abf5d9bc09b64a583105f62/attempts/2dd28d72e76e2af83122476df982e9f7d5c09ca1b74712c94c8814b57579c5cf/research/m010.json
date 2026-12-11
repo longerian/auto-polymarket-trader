@@ -1,0 +1,70 @@
+{
+  "market_id": "7487321",
+  "researched_at": "2026-12-10T18:12:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Milan in-form domestically, beat Olympiacos 4-2 away in last European outing; bookmakers price Milan ~1.81 (≈55%), draw ≈28%, Sunderland 4.30 (≈12%); Sunderland sit 13th with 8pts, Milan 20th with 6pts needing a win for qualification",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/ac-milan-vs-sunderland-prediction-lineups-odds-2026-12-10",
+      "source_name": "SportsGambler",
+      "published_at": "2026-12-09T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview aggregating bookmaker odds; market-level odds data usable for alignment; prediction text alone insufficient"
+    },
+    {
+      "claim": "Yahoo Sports preview: in-form Milan seek much-needed Europa League win at San Siro; Milan 6 pts/20th vs Sunderland 8 pts/13th; Milan lost to Bournemouth, Benfica, Ferencvaros but won 4-2 at Olympiacos last; home advantage could prove decisive vs opponents who struggled in front of goal",
+      "source_url": "https://sports.yahoo.com/soccer/articles/europa-league-preview-milan-vs-114500245.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-09T11:45:00Z",
+      "supports": "home",
+      "reliability_note": "Major outlet match preview with standings/form; cross-checks odds data"
+    },
+    {
+      "claim": "Amorim rotates: Modric likely rested (full 90 vs Parma, Napoli next), Jashari+Musah midfield, Pavlovic possibly benched; Milan absentees: Rabiot (hamstring, ~1 month), Gabbia, Loftus-Cheek, Saelemaekers, Chukwueze, Gila, P.Terracciano injured, Perera suspended; De Winter one booking from ban",
+      "source_url": "https://m.dongqiudi.com/en/news/369594",
+      "source_name": "All Football / MilanNews (probable formation)",
+      "published_at": "2026-12-09T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "Italian beat report (MilanNews original) on probable XI; moderate rotation tempers but does not flip home edge given squad depth"
+    },
+    {
+      "claim": "Sunderland absentee list: Le Fee (knee, expected 13 Dec), Xhaka (calf), Brobbey (muscular 50%), Meunier (suspended to 20 Dec), Ballard (hamstring), Mundle (knee), Diarra (muscular 50%), Alderete (illness 75% doubt)",
+      "source_url": "https://touchlinewire.com/sunderland/injuries",
+      "source_name": "TouchlineWire / FPL injury tracker",
+      "published_at": "2026-12-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "FPL-derived tracker last changed 6 Dec, cross-checked with footballedgelab.com; availability risks not all confirmed absences"
+    },
+    {
+      "claim": "Sunderland beat 10-man Newcastle 1-0 away in the derby on 6 Dec (Hume penalty, third straight derby win) but remain in the Premier League relegation zone; both teams played 6 Dec so rest is equal (~3 days)",
+      "source_url": "https://www.cbs17.com/sports/ap-sunderland-beats-newcastle-on-a-day-of-derbies-in-the-premier-league-ahead-of-spurs-arsenal",
+      "source_name": "AP via CBS17",
+      "published_at": "2026-12-06T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "AP wire report, highly reliable; morale boost for away side but equal rest neutralises fatigue angle"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "publisher timestamps for aggregator/preview items approximate to the day; exact page timestamps not always displayed",
+    "no dedicated venue weather article found; no material weather signal surfaced in previews (December Milan); not verified from a dedicated forecast source within this tick",
+    "official confirmed lineups (~1h pre-kickoff) not yet available at research time; probable XIs from beat reporting only",
+    "required T-2 refresh of late injuries/suspensions/lineups was completed from beat/injury-tracker sources; no later-than-9-Dec material change found"
+  ],
+  "contrary_case": "Sunderland arrive off a morale-boosting derby win at Newcastle, sit higher in the league phase (8pts vs 6pts), and have conceded few goals; Milan rotate (Modric rested, Pavlovic possibly benched) with 7 injuries plus a suspension, and Milan have already suffered two scoreless home defeats in Europe this season (per xG/prediction commentary) — a rotated Milan could be held at home.",
+  "summary": "Market 7487321 (AC Milan to win vs Sunderland). Milan are clear bookmaker favourites (~55% vs ~28% draw / ~12% away), in-form domestically, at San Siro, and need a win to rejoin automatic qualification places; Sunderland travel with 5+ injuries/suspensions (Le Fee, Xhaka, Brobbey, Meunier, Ballard, Mundle, Diarra doubt, Alderete doubt) despite derby momentum. Milan's own rotation (Modric rested, Rabiot out) tempers the edge, so medium confidence: home > draw > away.",
+  "confirmation_conditions": [
+    {
+      "condition_id": "no-new-key-absence",
+      "description": "no new injury or suspension vs this report for the preferred side's expected XI",
+      "severity": "downgrade",
+      "evidence_key": "injuries"
+    }
+  ]
+}

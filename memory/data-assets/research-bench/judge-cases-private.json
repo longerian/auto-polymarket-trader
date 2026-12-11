@@ -1,130 +1,95 @@
 {
-  "daily-20261008T120115Z-m001-t2-95958304d9aa": {
-    "case_hash": "sha256:0a9f4b8e4ba5e5a4",
-    "case_id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
-    "confidence": "medium",
-    "contrary_case": "Arsenal 国际比赛日前刚 0-3 惨败布莱顿，暴露无 Saliba 时防守问题；核心中卫 Saliba 缺阵、Havertz/Konsa 存疑、多名主力国际比赛日带伤；Leeds 本赛季联赛不败（5轮9分），防守型打法（Trafford 场均4扑救）+ 3中卫体系有能力摆大巴抢分，Contrary 情形为 Arsenal 疲惫残阵被拖入平局",
-    "created_at": "2026-10-10T09:32:00.518328Z",
-    "cutoff_at": "2026-10-10T09:33:00+00:00",
-    "evidence": [
-      {
-        "claim": "Arsenal（卫冕冠军，联赛第2，5轮12分）虽在国际比赛日前 0-3 负于布莱顿，但此前各赛事7连胜，本赛季整体强势；Leeds 升班后5轮不败（第5名，9分）但其中3场平局，客场攻坚能力有限",
-        "published_at": "2026-10-09T00:00:00Z",
-        "reliability_note": "大型足球媒体赛前预览，含双方近期战绩与积分数据，与 Sports Mole 交叉一致",
-        "source_name": "Goal.com",
-        "source_url": "https://www.goal.com/en/news/arsenal-leeds-united-premier-league-preview/blt3f30026d4fcbc53e",
-        "supports": "home"
-      },
-      {
-        "claim": "H2H 压倒性：Arsenal 对 Leeds 近6次英超交锋全胜（总比分20-3），上赛赛季双杀 Leeds 合计9-0（含酋长球场5-0）；本次预测首发 Gyökeres 瑞典国家队连续6场破门状态火热",
-        "published_at": "2026-10-09T00:00:00Z",
-        "reliability_note": "独立体育媒体预览，H2H 数据与 Goal.com 交叉一致；覆盖教练 H2H 必查项（Farke 的 Leeds 对 Arteta 的 Arsenal 交锋记录显著劣势）",
-        "source_name": "Last Word on Sports",
-        "source_url": "https://lastwordonsports.com/football/2026/10/09/arsenal-vs-leeds-united",
-        "supports": "home"
-      },
-      {
-        "claim": "Arsenal 赛前伤情（T-2 刷新）：Saliba（背伤）与 Tzolis（腿筋）确定缺阵；Havertz（德国队期间腿筋伤）与 Konsa（死腿）为重大疑问，周五 Arteta 发布会称『明天再看』；Rice 为负荷管理退出英格兰队但预计首发，White/Mosquera/Hincapie 可用",
-        "published_at": "2026-10-09T00:00:00Z",
-        "reliability_note": "伦敦本地权威媒体，引用 Arteta 周五发布会原话，伤情信息与 Yahoo 转载及 Short Fuse 交叉一致",
-        "source_name": "Evening Standard（Matt Verri）",
-        "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1300196.html",
-        "supports": "home"
-      },
-      {
-        "claim": "Leeds 赛前伤情（T-2 刷新）：Mateo Joseph（ACL）、Joe Rodon（腘绳肌/膝）缺阵，Harry Wilson（大腿）恢复合练需评估，Bahoya（法国U21期间踝伤）有出场可能；无停赛",
-        "published_at": "2026-10-08T00:00:00Z",
-        "reliability_note": "Sports Mole 常规伤停清单栏目，逐人列明伤型与归期，可信度高",
-        "source_name": "Sports Mole（Matt Law）",
-        "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/rodon-wilson-latest-leeds-injury-suspension-list-vs-arsenal_606374.html",
-        "supports": "home"
-      }
-    ],
-    "id": "daily-20261008T120115Z-m001-t2-95958304d9aa",
-    "limitations": [
-      "开赛约2小时前官方首发未公布，Havertz/Konsa/White 等疑问名单需临近开赛才能确认；若多名防线疑问齐缺，Arsenal 防守稳定性受损",
-      "国际比赛日导致双方均无周中欧战体能负荷，但 Arsenal 多名国脚带伤回归（Rice/Konsa/Havertz/Dowman/Tzolis 均退出国家队），疲劳累积难以量化"
-    ],
-    "market_consistency": "aligned",
-    "market_id": "5009005",
-    "phase": "T2",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "researched_at": "2026-10-10T09:33:00Z",
-    "status": "PENDING",
-    "summary": "Arsenal 主场对 Leeds 的 H2H 压倒性优势（近6次全胜、上赛季主场5-0）+ 卫冕冠军整体实力与 Gyökeres/Saka 状态支撑 home 排序第一；Leeds 虽不败但3平且客场对强队攻坚乏力。风险点是 Arsenal 国际比赛日后伤兵满营（Saliba/Tzolis 缺阵、Havertz/Konsa 存疑）与布莱顿惨败后的状态波动，故 confidence 取 medium 而非 high。市场价 home≈0.68 与评估 aligned。missing-signals 必查项已刷新：教练 H2H（已覆盖）、双方近况信号（已入 contrary_case）、周中欧战负荷（本次为国际比赛日窗口，无周中欧战，已确认）。",
-    "template_version": "1",
-    "veto_reasons": []
-  },
-  "daily-20261009T000502Z-m013": {
-    "case_hash": "sha256:cdc8cc7d0c1c6366",
-    "case_id": "daily-20261009T000502Z-m013",
+  "daily-20261009T000502Z-m016": {
+    "case_hash": "sha256:b81ba941a25a111a",
+    "case_id": "daily-20261009T000502Z-m016",
     "confidence": "high",
-    "contrary_case": "Inter face this match off an international break with a depleted midfield: Jones (out ~3 weeks), Stones and Spence out, Çalhanoğlu questionable and Dimarco doubtful. Post-break first matches after international windows are a classic upset spot — rhythm disruption, late-returning internationals, and Inter conceding 6 goals in 4 league games (1.5/match) shows defensive vulnerability despite the perfect record. Parma's only win this season came in their most recent outing (2-1 vs Genoa), a potential momentum sign, and the H2H home record still contains 11 draws in 27 meetings (~41% draw rate at San Siro), so a stalemate is the most live upset scenario.",
+    "contrary_case": "Getafe's low-block under Bordalas is specifically designed to frustrate possession-dominant sides like Barcelona. Barcelona will be missing Raphinha (14 goals), De Jong, and potentially Joan García in goal, which could reduce fluency. Getafe have drawn 2 of their 7 league matches and their defensive structure has kept them in games against stronger opposition. If Barcelona's attack misfires early and Getafe survive the first half without conceding, the match could settle into a 0-0 or 1-1 draw. Additionally, Barcelona's perfect start creates psychological pressure, and the post-international-break timing (players returning from national team duty) can produce sluggish performances. However, Getafe's away scoring record (0.7 goals/game) and historical inability to win at Camp Nou (0 wins in 23 attempts) make an away win extremely unlikely.",
     "created_at": "2026-10-09T00:16:42.696819Z",
-    "cutoff_at": "2026-10-09T00:16:27.607678+00:00",
+    "cutoff_at": "2026-10-09T00:07:45.816178+00:00",
     "evidence": [
       {
-        "claim": "Inter Milan have a perfect start to the 2026-27 Serie A season: 4 played, 4 wins, 0 draws, 0 losses, scoring 13 and conceding 6, most recently winning 5-3 at home to Udinese on 14 September 2026.",
-        "published_at": "2026-09-16T00:00:00Z",
-        "reliability_note": "Stats aggregator, snapshot as of 14 Sep 2026 (pre-break); corroborated by tips.gg noting Inter 2.17 points-per-game this season",
-        "source_name": "scoresandstats.com",
-        "source_url": "https://www.scoresandstats.com/teams/soccer/serie-a/inter-milan",
-        "supports": null
+        "claim": "Barcelona have won all 8 competitive matches in 2026-27 (7 La Liga + 1 UCL), scoring 36 goals and conceding 8, setting a club record for best start to a season.",
+        "published_at": "2026-09-25T00:00:00Z",
+        "reliability_note": "Major sports outlet; corroborated by multiple sources (AllFootball, Yahoo Sports, Daily Star).",
+        "source_name": "ESPN",
+        "source_url": "https://www.espn.com/soccer/story/_/id/50004145/why-barcelona-start-season-laliga-champions-league-best-europe-top-5-leagues-almost-100-years",
+        "supports": "home"
       },
       {
-        "claim": "Parma have won just 1 of their opening Serie A matches (1W-1D-3L per Lega Serie A results feed: 0-1 Cagliari, 2-0 Juventus, 0-2 Cremonese, 1-1 Monza, 2-1 Como, then 2-1 win vs Genoa), with recent form described as L-L-L-D-L-W and only 0.67 points-per-game vs Inter's 2.17.",
-        "published_at": "2026-10-08T00:00:00Z",
-        "reliability_note": "Two independent sources agree on Parma's poor form; minor discrepancy in match-count framing between feeds",
-        "source_name": "Lega Serie A / tips.gg",
-        "source_url": "https://en.legaseriea.it/team/parma",
-        "supports": null
+        "claim": "Barcelona have never lost a competitive home match against Getafe: 19 wins and 4 draws in 23 encounters at Camp Nou, including each of the last 7 home H2H meetings.",
+        "published_at": "2026-04-25T00:00:00Z",
+        "reliability_note": "Reputable football news site; H2H record consistent with FotMob (23W-2L-7D overall).",
+        "source_name": "Sports Mole",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/barcelona-vs-getafe-head-to-head-record-and-past-meetings_553687.html",
+        "supports": "home"
       },
       {
-        "claim": "Head-to-head strongly favors Inter: the most recent meeting was Inter 2-0 Parma on 3 May 2026, and across the last 27 Inter home meetings Inter won 14, drew 11, lost 2 (goal difference 54-28).",
+        "claim": "Most recent meeting April 25, 2026: Getafe 0-2 Barcelona at Coliseum Alfonso Pérez (Fermín López and Marcus Rashford scored); last 4 H2H meetings produced 7 Barcelona goals vs 1 Getafe goal.",
+        "published_at": "2026-04-25T00:00:00Z",
+        "reliability_note": "Match report from major sports outlet.",
+        "source_name": "ESPN",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/748460/barcelona-getafe",
+        "supports": "home"
+      },
+      {
+        "claim": "Getafe sit 11th in La Liga 2026-27 with 8 points from 7 matches (2W 2D 3L), scoring only 4 goals and conceding 7; away scoring average is 0.7 goals/game.",
         "published_at": "2026-10-06T00:00:00Z",
-        "reliability_note": "H2H window varies slightly between aggregators (18W-6D overall vs 20W-9D-7L all-time), but direction is consistent",
-        "source_name": "sportsdunia.com / sportytrader.com",
-        "source_url": "https://www.sportsdunia.com/football-analysis/inter-vs-parma-timeline",
-        "supports": null
+        "reliability_note": "Statistical aggregation site; consistent with mylineups.app and gambling.com team pages.",
+        "source_name": "Football Charts",
+        "source_url": "https://www.football-charts.com/leagues/spain/laliga/teams/getafe",
+        "supports": "home"
       },
       {
-        "claim": "Inter midfield setback: Curtis Jones (adductor myofascial strain, right thigh) is ruled out for around three weeks and will miss the Parma match; Çalhanoğlu, Stones and Spence are also listed out or doubtful, with Dimarco a fitness doubt, though Calhanoglu and Dimarco had been targeting a return for this game.",
-        "published_at": "2026-10-08T11:34:00Z",
-        "reliability_note": "Multiple credible outlets (Gazzetta dello Sport, Goal.com, inter.it official statement, sempreinter.com); injuries slightly reduce Inter's midfield depth but core (Thuram, Lautaro, Barella, Bastoni) remains available",
-        "source_name": "Gazzetta dello Sport / inter.it",
-        "source_url": "https://www.inter.it/en/news/curtis-jones-condition-injury-october-2026",
-        "supports": null
+        "claim": "Elo gap of ~358 points (Barcelona 1844.9 vs Getafe 1486.5) implies approximately 85-90% expected win probability for Barcelona at home.",
+        "published_at": "2026-09-13T03:24:18Z",
+        "reliability_note": "Computed-elo provider; snapshot observed 2026-09-13, may understate current gap given Barcelona's perfect start.",
+        "source_name": "FootballFeatureSnapshotV1",
+        "source_url": "https://feature-snapshot.internal/fx-esp-1-2026-27-barcelona-vs-getafe-league",
+        "supports": "home"
       },
       {
-        "claim": "Previews uniformly frame the match as Inter (reigning champions, aiming to reclaim top spot) hosting lowly Parma at San Siro, with predicted Inter wins by 2-3 goals; Inter average 2.33 goals scored per match vs Parma's 0.67.",
-        "published_at": "2026-10-08T16:44:00Z",
-        "reliability_note": "Editorial previews (Sports Mole, tips.gg, sportytrader, khelnow) — consensus view, moderate independent weight",
-        "source_name": "Sports Mole / tips.gg / sportytrader",
-        "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-parma-prediction-team-news-lineups_606482.html",
-        "supports": null
+        "claim": "Barcelona injury concerns: Raphinha (hamstring, doubtful), Frenkie de Jong (unlikely), Joan García (knee, needs assessment), Christensen and Bardghji out; Eric García suspended. Getafe missing Abqar and Uche.",
+        "published_at": "2026-10-07T00:00:00Z",
+        "reliability_note": "Injury news is inherently uncertain until lineups confirmed; multiple key absences could marginally reduce Barcelona dominance.",
+        "source_name": "Sports Mole",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/injuries-and-suspensions/raphinha-de-jong-garcia-updates-barcelona-injury-suspension-list-vs-getafe_606373.html",
+        "supports": "draw"
+      },
+      {
+        "claim": "Getafe under Bordalas employ a compact low-block defensive structure, aggressive pressing in pockets, and absorb pressure before counterattacking; they keep matches tight against top-six sides.",
+        "published_at": "2026-10-08T00:00:00Z",
+        "reliability_note": "Tactical analysis consistent with known Bordalas style; explains why Getafe rarely get blown out despite poor away attack.",
+        "source_name": "SoccerPunter",
+        "source_url": "https://www.soccerpunter.com/news/fc-barcelona-vs-getafe-match-analysis-betting-breakdown/",
+        "supports": "draw"
+      },
+      {
+        "claim": "Barcelona's attack is led by Raphinha (14 goals), Lamine Yamal (8 goals, youngest to 50 senior club goals), and Fermín López (4 goals); 36 goals in 8 games is best in Europe's top 5 leagues in nearly 100 years.",
+        "published_at": "2026-09-29T00:00:00Z",
+        "reliability_note": "Premium sports journalism; Raphinha's injury is a partial counterweight but squad depth remains exceptional.",
+        "source_name": "The Athletic",
+        "source_url": "https://www.nytimes.com/athletic/7629646/2026/09/29/barcelona-attack-raphinha-yamal-analysed/",
+        "supports": "home"
       }
     ],
-    "id": "daily-20261009T000502Z-m013",
+    "id": "daily-20261009T000502Z-m016",
     "limitations": [
-      "Direct team-page fetches (Sofascore, FBref, FootyStats, Gazzetta, Sports Mole) were blocked at network level; team-form and injury claims rely on search-snippet excerpts from those sources rather than full-page verification",
-      "Exact current Serie A table position for Inter could not be independently confirmed from a full standings page; form figures come from a stats aggregator (scoresandstats.com) accurate as of ~14 Sep 2026 plus a newer tips.gg form note",
-      "Final confirmed lineups unavailable pre-match; Lautaro Martinez's fitness status not explicitly verified in retrieved sources"
+      "Injury data from feature snapshot is null (no_injuries_observation_visible_at_decision_at); external search confirms multiple Barcelona absentees (Raphinha, De Jong, Joan Garcia, Christensen, Bardghji; Eric Garcia suspended) but exact availability for October 10 is uncertain.",
+      "Lineups not published at decision_at; predicted XIs are speculative.",
+      "Getafe's low-block defensive style under Bordalas can produce tighter-than-expected scorelines against top sides, increasing variance in margin (though not necessarily in outcome).",
+      "Elo values in feature snapshot observed at 2026-09-13, nearly one month stale; Barcelona's perfect start may understate current strength gap."
     ],
     "market_consistency": "aligned",
-    "market_id": "5003798",
+    "market_id": "5015038",
     "phase": "T24",
     "ranking": [
       "home",
       "draw",
       "away"
     ],
-    "researched_at": "2026-10-09T00:16:27.607678Z",
+    "researched_at": "2026-10-09T00:07:45.816178Z",
     "status": "PENDING",
-    "summary": "Reigning champions Inter Milan (4W-0D-0L, 13:6, 2.17 PPG) host struggling Parma (1W-1D-3L, 0.67 PPG) at San Siro on Matchday 6. Inter combine a perfect league start, a dominant H2H record (last meeting Inter 2-0, May 2026; 14W-11D-2L in last 27 home meetings), far superior attacking output (2.33 vs 0.67 goals/match), and a fit core of Thuram/Lautaro/Barella/Bastoni. Midfield injuries (Jones, Stones, Spence out; Çalhanoğlu/Dimarco doubts) and post-break disruption are the main caveats, tilting some probability toward a draw. Market-blind forecast: home 0.76 / draw 0.16 / away 0.08, high confidence.",
+    "summary": "Barcelona are overwhelming favorites against Getafe at Camp Nou. Barcelona have won all 8 competitive matches in 2026-27 (club record 36 goals), hold a perfect 19W-4D-0L home record against Getafe in 23 competitive meetings, and possess a ~358-point Elo advantage. Getafe sit 11th with a 2-2-3 record, score only 0.7 goals/game away, and have never won at Camp Nou. Barcelona's injury list (Raphinha, De Jong, Joan García, Christensen, Bardghji; Eric García suspended) is the main risk factor, but squad depth and tactical superiority should prevail. Getafe's low-block may keep the scoreline respectable but is unlikely to produce a draw against this Barcelona attack. Estimated: Barcelona 78%, Draw 15%, Getafe 7%.",
     "template_version": "1",
     "veto_reasons": []
   },
@@ -239,133 +204,322 @@
     "template_version": "1",
     "veto_reasons": []
   },
-  "daily-20261009T000502Z-m004-t2-a998ca56a0e1": {
-    "case_hash": "sha256:d72792e862a76f7b",
-    "case_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
-    "confidence": "high",
-    "contrary_case": "Augsburg 上赛季客胜拜仁 2-1（拜仁当季唯一联赛败仗），且主场自 2026 年 3 月不败、本季主场 1胜1平；若 Saibari 顶替 Musiala 的 10 号位磨合不佳、Augsburg 利用主场紧凑防反，平局或小冷门存在尾部可能（市场 draw 0.10、home 0.06 定价该尾部）",
-    "created_at": "2026-10-10T11:47:19.933275Z",
-    "cutoff_at": "2026-10-10T11:52:00+00:00",
+  "daily-20261009T000502Z-m021": {
+    "case_hash": "sha256:30d79b3577882471",
+    "case_id": "daily-20261009T000502Z-m021",
+    "confidence": "medium",
+    "contrary_case": "Frosinone are the form side: five matches unbeaten (W3 D2), 10 points vs Napoli's 7, sitting above Napoli in the table, with strong away numbers this season (2.0 scored / 0.5 conceded per away game per Soccerway). Napoli's campaign is undermined by a severe injury crisis (Buongiorno, Anguissa, Alisson Santos, Favasuli out; McTominay, Olivera, Meret doubtful) and a striking 6% shot-conversion rate, and the most recent H2H meeting finished 2-2. If Napoli's finishing woes persist and the patched back line concedes first, a draw or an away upset is a live outcome.",
+    "created_at": "2026-10-09T00:16:42.696819Z",
+    "cutoff_at": "2026-10-09T00:16:29.741662+00:00",
     "evidence": [
       {
-        "claim": "Kompany 赛前发布会确认国际比赛日全员健康归队、不会对 Augsburg 进行轮换，仅 Musiala（右大腿肌纤维撕裂，国家队集训受伤）缺阵，Saibari/Gnabry 顶替 10 号位；首发预计 Neuer–Laimer, Upamecano, Tah, Davies–Kimmich, Pavlovic–Olise, Saibari, Diaz–Kane",
-        "published_at": "2026-10-09T14:00:00Z",
-        "reliability_note": "德语本地足球媒体，直接引用拜仁官方赛前发布会（Bild 转述同源），覆盖轮换/首发/伤停三项必查",
-        "source_name": "absolutfussball.com（德语，引 Kompany 周五新闻发布会）",
-        "source_url": "https://www.absolutfussball.com/deutschland/fc-bayern-muenchen/die-voraussichtliche-bayern-aufstellung-gegen-den-fc-augsburg-94532656.html",
+        "claim": "Elo gap of ~229 points (Napoli 1686.76 vs Frosinone 1458.08) plus home advantage at Stadio Maradona favors Napoli; Napoli last five: W2 D2 L1 with 3 clean sheets in last six, Frosinone last five W3 D2 L0 unbeaten",
+        "published_at": "2026-10-09T00:06:03Z",
+        "reliability_note": "internal point-in-time feature snapshot (payload sha256:6f74bf4f...); Elo observed_at 2026-09-13",
+        "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1",
+        "source_url": "file://runs/20261009T000502Z/feature_snapshot/fx-ita-1-2026-27-napoli-vs-frosinone-league",
+        "supports": "home"
+      },
+      {
+        "claim": "Napoli hit by major injury crisis: Buongiorno, Anguissa, Alisson Santos, Favasuli, Vergara confirmed out; McTominay (post cardiac-ablation recovery) and Olivera doubtful; Meret also reported injured/unavailable",
+        "published_at": "2026-10-08T00:00:00Z",
+        "reliability_note": "aggregated across fotmob and whoscored statistical previews; status may change before kickoff",
+        "source_name": "WhoScored statistical preview / FotMob match page",
+        "source_url": "https://www.whoscored.com/matches/1980997/preview/italy-serie-a-2026-2027-napoli-frosinone",
         "supports": "away"
       },
       {
-        "claim": "拜仁本季联赛不败（3胜1平、14:2，第2），赛前 7-0 Union Berlin，Olise 近3场5球2助、Kane 状态火热；球队本季联赛从未落后",
-        "published_at": "2026-10-09T00:00:00Z",
-        "reliability_note": "独立预览媒体，近况/状态数据与 ESPN 官方积分榜交叉一致；预测 1-3 客胜",
-        "source_name": "Sports Mole（Anthony Nolan 赛前预览）",
-        "source_url": "https://www.sportsmole.co.uk/football/augsburg/bundesliga-title-race/preview/augsburg-vs-bayern-prediction-team-news-lineups_606491.html",
+        "claim": "Serie A standings after MD5: Napoli only 9th with 7 points (W2 D1 L2), while newly promoted Frosinone sit 6th/7th with 10 points including a 2-0 home win over Como and a 3-0 win at Fiorentina",
+        "published_at": "2026-10-08T19:00:00Z",
+        "reliability_note": "consistent across OneFootball/Yahoo/forebet previews",
+        "source_name": "OneFootball match preview",
+        "source_url": "https://onefootball.com/en/news/preview-napoli-vs-frosinone-team-news-lineups-predictions-serie-a-1010-43580722",
         "supports": "away"
       },
       {
-        "claim": "Augsburg 伤停严重：Mounié、Breithaupt、Banks、Sakar、Suso 确认缺阵，Kade（肌肉伤）出场存疑/部分来源称刚复出但状态存疑；且近两轮连续丢分（2-2 Leverkusen 被 89 分钟绝平、2-3 被 Werder 逆转两球领先），连续3场丢球",
-        "published_at": "2026-10-09T12:00:00Z",
-        "reliability_note": "德甲垂直媒体，伤停名单与 FotMob/365Scores 伤停库交叉一致；含主队主帅赛前发布会动机表态",
-        "source_name": "bulinews（Bundesliga 专业预览，含 Baum 发布会引语）",
-        "source_url": "https://bulinews.com/news/38771/augsburg-fc-bayern",
-        "supports": "away"
+        "claim": "Napoli finishing has been poor: 32 shots in their last five matches converted into just 2 goals (~6% conversion), suppressing their early-season results despite shot volume",
+        "published_at": "2026-10-08T13:00:00Z",
+        "reliability_note": "tipster stat; shot conversion tends to regress toward mean, could break either way",
+        "source_name": "Tips.GG match preview",
+        "source_url": "https://tips.gg/article/napoli-vs-frosinone-10-10-2026/",
+        "supports": "draw"
       },
       {
-        "claim": "Bayern 客场为市场强侧（Polymarket away 0.83/0.84 vs home 0.06-0.07、draw 0.10-0.11），与博彩公司约 80% 客胜概率一致；两队 H2H 拜仁 27 胜 5 负 2 平占绝对优势",
-        "published_at": "2026-10-10T11:45:00Z",
-        "reliability_note": "聚合数据与链上盘口实时快照，非预测站点",
-        "source_name": "Sofascore + Polymarket 盘口快照（本 run candidates.json quotes）",
-        "source_url": "https://www.sofascore.com/football/match/fc-bayern-munchen-fc-augsburg/acbsxdb",
-        "supports": "away"
+        "claim": "Model simulation (100k runs): Napoli win 61.3%, draw 20.4%, Frosinone 18.3%; xG 2.18 vs 1.10, most likely score 2-1",
+        "published_at": "2026-10-08T08:00:00Z",
+        "reliability_note": "xG-based simulation model, independent of this assessment; close to our point estimate",
+        "source_name": "OddAlerts simulation preview",
+        "source_url": "https://www.oddalerts.com/simulations/napoli-vs-frosinone-prediction/420669040",
+        "supports": "home"
+      },
+      {
+        "claim": "Head-to-head strongly favors Napoli historically (e.g. FBref: Napoli 5W 1D 1L in meetings tracked; AiScore all-time 9W 3D 1L), though the most recent meeting ended 2-2 and Frosinone's current five-match unbeaten run is their best form line",
+        "published_at": "2026-10-08T00:00:00Z",
+        "reliability_note": "H2H sample small and partly stale (2023-24 era); last meeting 2-2 shows competitiveness",
+        "source_name": "FBref / AiScore / FootyStats H2H pages",
+        "source_url": "https://fbref.com/en/stathead/matchup/teams/d48ad4ff/6a7ad59d/Napoli-vs-Frosinone-History",
+        "supports": "home"
       }
     ],
-    "id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1",
+    "id": "daily-20261009T000502Z-m021",
     "limitations": [
-      "Kade 是否进入大名单各源略有分歧（bulinews 称已复出、FotMob/Yahoo 列存疑），非决定性轮换级别差异，不影响排序",
-      "天气：Augsburg 周六晴到多云（FOX 预报 partly cloudy），无风雨极端条件，不构成实质影响",
-      "国际比赛日后首战存在节奏恢复不确定性（两队同受影响，拜仁阵容深度占优）"
+      "feature_snapshot injuries/lineups fields null at decision_at; injury picture reconstructed from post-cutoff-but-pre-kickoff news sources (fotmob/whoscored/diretta), which may shift before kickoff (McTominay and Olivera doubtful rather than confirmed out)",
+      "Elo observation dated 2026-09-13, roughly one month stale relative to decision_at",
+      "direct page fetches of fotmob/whoscored/oddalerts blocked; claims rely on search-snippet excerpts of those sources",
+      "no access to training-ground reports for Frosinone squad status"
     ],
     "market_consistency": "aligned",
-    "market_id": "5009049",
-    "phase": "T2",
+    "market_id": "5003802",
+    "phase": "T24",
     "ranking": [
-      "away",
+      "home",
       "draw",
-      "home"
+      "away"
     ],
-    "researched_at": "2026-10-10T11:52:00Z",
+    "researched_at": "2026-10-09T00:16:29.741662Z",
     "status": "PENDING",
-    "summary": "T-2 复核确认：拜仁近全员健康、Kompany 明确不轮换，仅 Musiala 缺阵；Augsburg 6 人伤停+连续两轮丢分（两球领先被逆转），H2H 与近况均一边倒。预测首发与 T-24 一致（Saibari 顶 10 号位）。无 Bundesliga 命中的未查类 missing-signal；轮换/伤停/首发/发布会/天气必查项均已刷新。away 第一、draw 第二、home 第三，与市场 0.83 客胜定价一致，high confidence。",
+    "summary": "Market-blind T-24 assessment for Napoli vs Frosinone (Serie A, 2026-10-10). Base rates (Elo gap ~229 + home advantage), dominant historical H2H, and xG-based simulations (~61/20/18) all point to a Napoli home win, and we set home 0.60 / draw 0.22 / away 0.18. However, confidence is only medium: Napoli sit 9th with a heavy injury list and 6% shot conversion, while newly promoted Frosinone are unbeaten in five and ahead of Napoli in the table, which materially raises draw/away tails relative to a pure Elo prior.",
     "template_version": "1",
     "veto_reasons": []
   },
-  "daily-20261009T000502Z-m005-t2-03d69a321d46": {
-    "case_hash": "sha256:341067321aa95c42",
-    "case_id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
-    "confidence": "medium",
-    "contrary_case": "Stuttgart are unbeaten in 5 H2H meetings with a vastly more valuable squad, and their away matches averaged ~4.8 goals with both teams scoring last season - Paderborn's home momentum (3-1 vs Hoffenheim) plus Stuttgart's 4 defensive absences keep the hosts live, but the quality gap still favors the visitors",
-    "created_at": "2026-10-10T12:30:11.222648Z",
-    "cutoff_at": "2026-10-10T12:33:30+00:00",
+  "daily-20261009T000502Z-m022": {
+    "case_hash": "sha256:ab53beb70b062d55",
+    "case_id": "daily-20261009T000502Z-m022",
+    "confidence": "high",
+    "contrary_case": "Villarreal's 5-1 demolition of Atlético Madrid in May 2026 demonstrates their ceiling when clicking. Real Madrid's most recent match was a 2-1 loss to Atlético, potentially indicating vulnerability to high-pressing organized sides or early-season tactical adjustments under pressure. If Villarreal can replicate their peak pressing game and exploit Madrid's defensive transitions—as they did in their 5-goal outburst—they could secure an upset. Additionally, Madrid's 0-1 loss to Betis and 2-3 loss to Atlético show they are not invincible against well-organized defensive blocks that can counter-attack efficiently.",
+    "created_at": "2026-10-09T00:16:42.696819Z",
+    "cutoff_at": "2026-10-09T00:09:41.570333+00:00",
     "evidence": [
       {
-        "claim": "Stuttgart head coach Sebastian Hoeneß confirmed in the pre-match press conference that Dennis Seimen (returning from a thigh injury, Bundesliga debut) starts in goal ahead of Fabian Bredlow; regular #1 restored but debut at former loan club adds variance",
-        "published_at": "2026-10-08T16:00:00Z",
-        "reliability_note": "kicker is a leading German football authority reporting direct press-conference quotes",
-        "source_name": "kicker.de",
-        "source_url": "https://www.kicker.de/hoeness-legt-sich-fest-seimen-rueckt-ins-stuttgarter-tor-1259288/artikel",
-        "supports": "away"
-      },
-      {
-        "claim": "VfB Stuttgart travel with significant personnel problems: Al-Dakhil (knee), Zagadou (thigh), Jaquez (adductor) out and Nartey doubtful (muscular); only 3 points from 4 matches (15th place) after 0-1 loss to Dortmund",
-        "published_at": "2026-10-08T04:00:00Z",
-        "reliability_note": "German-language match preview aggregating official injury status; consistent with sportsgambler/fotmob injury tables",
-        "source_name": "absolutfussball.com",
-        "source_url": "https://www.absolutfussball.com/deutschland/vfb-stuttgart/sc-paderborn-gegen-vfb-stuttgart-live-im-tv-und-stream-hier-sehen-sie-die-bundesliga-94530130.html",
+        "claim": "Real Madrid holds a significant Elo advantage (1773.82 vs 1618.22, ~156 point gap) indicating superior overall team strength",
+        "published_at": "2026-09-13T03:24:18Z",
+        "reliability_note": "Elo ratings computed from match results, last updated 2026-09-13",
+        "source_name": "computed-elo",
+        "source_url": "internal://elo/computed-elo",
         "supports": "home"
       },
       {
-        "claim": "Paderborn come in with momentum after 3-1 over Hoffenheim (first Bundesliga win of the season, 12th place, 4 pts); no new injuries or suspensions, Kettemann likely fields the same XI that beat Hoffenheim; coach praised the week's training quality",
-        "published_at": "2026-10-09T06:30:00Z",
-        "reliability_note": "preview with explicit team-news section; corroborated by absolutfussball.com and wettbasis predicted XI",
-        "source_name": "Yahoo Sports (syndicated preview)",
-        "source_url": "https://sports.yahoo.com/articles/sc-paderborn-vs-vfb-stuttgart-063000350.html",
+        "claim": "Real Madrid has won 8 of last 10 matches (8W-0D-2L) with 25 goals scored and only 10 conceded, demonstrating strong attacking and defensive form",
+        "published_at": "2026-09-20T15:15:00Z",
+        "reliability_note": "Last 10 matches including 2025-26 season finale; most recent match 2026-09-20 loss to Atlético Madrid",
+        "source_name": "recent_form",
+        "source_url": "internal://form/real-madrid",
         "supports": "home"
       },
       {
-        "claim": "Head-to-head strongly favors Stuttgart: unbeaten in all 5 competitive meetings (W4 D1), including the 2023 DFB-Pokal tie; squad market value ~399M vs ~54M EUR",
-        "published_at": "2026-10-10T09:00:00Z",
-        "reliability_note": "German betting preview; H2H facts cross-checked against Transfermarkt match data",
-        "source_name": "wettbasis.com (with Transfermarkt data)",
-        "source_url": "https://www.wettbasis.com/sportwetten-tipps/paderborn-vs-stuttgart-tipp-ki-prognose-quoten-10-10-2026",
+        "claim": "Villarreal has lost 5 of last 10 matches (3W-2D-5L) with 18 goals conceded, showing defensive vulnerabilities against organized sides",
+        "published_at": "2026-09-20T17:30:00Z",
+        "reliability_note": "Losses to Betis, Alavés, Deportivo, Rayo Vallecano, and Sevilla indicate inconsistency",
+        "source_name": "recent_form",
+        "source_url": "internal://form/villarreal",
+        "supports": "home"
+      },
+      {
+        "claim": "Real Madrid's home form is dominant: 4-0 vs Málaga, 4-1 vs Rayo Vallecano, 4-1 vs Real Sociedad at the Bernabéu",
+        "published_at": "2026-08-30T16:00:00Z",
+        "reliability_note": "Three most recent home matches all won by 3+ goal margins",
+        "source_name": "recent_form",
+        "source_url": "internal://form/real-madrid-home",
+        "supports": "home"
+      },
+      {
+        "claim": "Villarreal showed high ceiling with 5-1 win over Atlético Madrid in May 2026, demonstrating ability to dominate strong opposition",
+        "published_at": "2026-05-24T20:00:00Z",
+        "reliability_note": "Single high-end result; recent form does not sustain this level",
+        "source_name": "recent_form",
+        "source_url": "internal://form/villarreal-high",
         "supports": "away"
       },
       {
-        "claim": "Late availability refresh: Jaquez and Hendriks returned to full training and are back in contention for Stuttgart; Paderborn long-term absentees remain Gayret (ACL), Awortwie-Grant, Hoffmeier, Klaas/Michel unfit - no material late changes beyond the goalkeeper switch",
-        "published_at": "2026-10-10T08:00:00Z",
-        "reliability_note": "independent statistics site lineup/availability preview, consistent with SWR report on Jaquez return",
-        "source_name": "WhoScored match preview",
-        "source_url": "https://www.whoscored.com/articles/SD_wVvVHG0KjEVXT1SdYrQ/show/cng111-20261010-paderborn-vs-vfb-stuttgart-prediction-1791610563",
-        "supports": "away"
+        "claim": "Real Madrid lost 2-1 to Atlético Madrid on 2026-09-20, showing vulnerability to organized pressing and counter-attacking sides",
+        "published_at": "2026-09-20T15:15:00Z",
+        "reliability_note": "Most recent match; potential fatigue or tactical adjustment period",
+        "source_name": "recent_form",
+        "source_url": "internal://form/real-madrid-atletico-loss",
+        "supports": "draw"
       }
     ],
-    "id": "daily-20261009T000502Z-m005-t2-03d69a321d46",
+    "id": "daily-20261009T000502Z-m022",
     "limitations": [
-      "Conflicting German reports on Luca Jaquez (absolutfussball lists him out with adductor problems; SWR/WhoScored report him back in full training) - defender availability not fully resolved",
-      "Seimen's Bundesliga debut introduces goalkeeper variance despite being the established #1",
-      "Away price ~0.60 already prices in Stuttgart's squad-quality and H2H edge; no evidence of material market mispricing"
+      "No injury or lineup data available at decision time (2026-10-09T00:06:03Z)",
+      "Elo ratings last updated 2026-09-13, may not capture recent form shifts",
+      "Villarreal showing inconsistent early-season form with 5 losses in 10 matches"
     ],
     "market_consistency": "aligned",
-    "market_id": "5009030",
-    "phase": "T2",
+    "market_id": "5015068",
+    "phase": "T24",
     "ranking": [
-      "away",
       "home",
-      "draw"
+      "draw",
+      "away"
     ],
-    "researched_at": "2026-10-10T12:33:30Z",
+    "researched_at": "2026-10-09T00:09:41.570333Z",
     "status": "PENDING",
-    "summary": "T-2 refresh confirms market alignment: away first. Stuttgart restore #1 GK Seimen (debut variance) and get Jaquez/Hendriks back in contention but remain without Al-Dakhil, Zagadou, Malanga, Tomás and sit 15th with 3 pts from 4; Paderborn are injury-free up top, beat Hoffenheim 3-1 and are strong at home. H2H (VfB W4 D1) and squad value support Stuttgart as clear favorite at 0.60, with home slightly preferred over draw given both sides' scoring profiles. Medium confidence - no Bundesliga-specific missing-signal register hits; injury/lineup refresh completed via press-conference confirmations.",
+    "summary": "Real Madrid enters as strong favorite with a 156-point Elo advantage, superior recent form (8W-2L vs 3W-5L), and dominant home performances (three consecutive 4+ goal wins at the Bernabéu). Villarreal's inconsistent early-season form—5 losses in 10 matches including defeats to mid-table sides—suggests defensive fragility against elite attacking units. While Villarreal has demonstrated a high ceiling (5-1 vs Atlético), their inability to sustain that level against organized pressing makes an upset unlikely. Madrid's recent loss to Atlético introduces some uncertainty, but their overall quality and home advantage should prevail. Forecast: 72% home win, 18% draw, 10% away win. High confidence despite absence of injury/lineup data.",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "edge-sized-v2:20261009T000502Z:5015038": {
+    "case_hash": "sha256:377d94831913669c",
+    "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+    "confidence": "high",
+    "contrary_case": "Getafe's low-block under Bordalas is specifically designed to frustrate possession-dominant sides like Barcelona. Barcelona will be missing Raphinha (14 goals), De Jong, and potentially Joan García in goal, which could reduce fluency. Getafe have drawn 2 of their 7 league matches and their defensive structure has kept them in games against stronger opposition. If Barcelona's attack misfires early and Getafe survive the first half without conceding, the match could settle into a 0-0 or 1-1 draw. Additionally, Barcelona's perfect start creates psychological pressure, and the post-international-break timing (players returning from national team duty) can produce sluggish performances. However, Getafe's away scoring record (0.7 goals/game) and historical inability to win at Camp Nou (0 wins in 23 attempts) make an away win extremely unlikely.",
+    "created_at": "2026-10-09T00:16:42.696819Z",
+    "cutoff_at": "2026-10-09T00:07:45.816178+00:00",
+    "evidence": [
+      {
+        "claim": "Barcelona have won all 8 competitive matches in 2026-27 (7 La Liga + 1 UCL), scoring 36 goals and conceding 8, setting a club record for best start to a season.",
+        "published_at": "2026-09-25T00:00:00Z",
+        "reliability_note": "Major sports outlet; corroborated by multiple sources (AllFootball, Yahoo Sports, Daily Star).",
+        "source_name": "ESPN",
+        "source_url": "https://www.espn.com/soccer/story/_/id/50004145/why-barcelona-start-season-laliga-champions-league-best-europe-top-5-leagues-almost-100-years",
+        "supports": "home"
+      },
+      {
+        "claim": "Barcelona have never lost a competitive home match against Getafe: 19 wins and 4 draws in 23 encounters at Camp Nou, including each of the last 7 home H2H meetings.",
+        "published_at": "2026-04-25T00:00:00Z",
+        "reliability_note": "Reputable football news site; H2H record consistent with FotMob (23W-2L-7D overall).",
+        "source_name": "Sports Mole",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/barcelona-vs-getafe-head-to-head-record-and-past-meetings_553687.html",
+        "supports": "home"
+      },
+      {
+        "claim": "Most recent meeting April 25, 2026: Getafe 0-2 Barcelona at Coliseum Alfonso Pérez (Fermín López and Marcus Rashford scored); last 4 H2H meetings produced 7 Barcelona goals vs 1 Getafe goal.",
+        "published_at": "2026-04-25T00:00:00Z",
+        "reliability_note": "Match report from major sports outlet.",
+        "source_name": "ESPN",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/748460/barcelona-getafe",
+        "supports": "home"
+      },
+      {
+        "claim": "Getafe sit 11th in La Liga 2026-27 with 8 points from 7 matches (2W 2D 3L), scoring only 4 goals and conceding 7; away scoring average is 0.7 goals/game.",
+        "published_at": "2026-10-06T00:00:00Z",
+        "reliability_note": "Statistical aggregation site; consistent with mylineups.app and gambling.com team pages.",
+        "source_name": "Football Charts",
+        "source_url": "https://www.football-charts.com/leagues/spain/laliga/teams/getafe",
+        "supports": "home"
+      },
+      {
+        "claim": "Elo gap of ~358 points (Barcelona 1844.9 vs Getafe 1486.5) implies approximately 85-90% expected win probability for Barcelona at home.",
+        "published_at": "2026-09-13T03:24:18Z",
+        "reliability_note": "Computed-elo provider; snapshot observed 2026-09-13, may understate current gap given Barcelona's perfect start.",
+        "source_name": "FootballFeatureSnapshotV1",
+        "source_url": "https://feature-snapshot.internal/fx-esp-1-2026-27-barcelona-vs-getafe-league",
+        "supports": "home"
+      },
+      {
+        "claim": "Barcelona injury concerns: Raphinha (hamstring, doubtful), Frenkie de Jong (unlikely), Joan García (knee, needs assessment), Christensen and Bardghji out; Eric García suspended. Getafe missing Abqar and Uche.",
+        "published_at": "2026-10-07T00:00:00Z",
+        "reliability_note": "Injury news is inherently uncertain until lineups confirmed; multiple key absences could marginally reduce Barcelona dominance.",
+        "source_name": "Sports Mole",
+        "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/injuries-and-suspensions/raphinha-de-jong-garcia-updates-barcelona-injury-suspension-list-vs-getafe_606373.html",
+        "supports": "draw"
+      },
+      {
+        "claim": "Getafe under Bordalas employ a compact low-block defensive structure, aggressive pressing in pockets, and absorb pressure before counterattacking; they keep matches tight against top-six sides.",
+        "published_at": "2026-10-08T00:00:00Z",
+        "reliability_note": "Tactical analysis consistent with known Bordalas style; explains why Getafe rarely get blown out despite poor away attack.",
+        "source_name": "SoccerPunter",
+        "source_url": "https://www.soccerpunter.com/news/fc-barcelona-vs-getafe-match-analysis-betting-breakdown/",
+        "supports": "draw"
+      },
+      {
+        "claim": "Barcelona's attack is led by Raphinha (14 goals), Lamine Yamal (8 goals, youngest to 50 senior club goals), and Fermín López (4 goals); 36 goals in 8 games is best in Europe's top 5 leagues in nearly 100 years.",
+        "published_at": "2026-09-29T00:00:00Z",
+        "reliability_note": "Premium sports journalism; Raphinha's injury is a partial counterweight but squad depth remains exceptional.",
+        "source_name": "The Athletic",
+        "source_url": "https://www.nytimes.com/athletic/7629646/2026/09/29/barcelona-attack-raphinha-yamal-analysed/",
+        "supports": "home"
+      }
+    ],
+    "forecast_probabilities": {
+      "away": "0.07",
+      "draw": "0.15",
+      "home": "0.78"
+    },
+    "id": "edge-sized-v2:20261009T000502Z:5015038",
+    "limitations": [
+      "Injury data from feature snapshot is null (no_injuries_observation_visible_at_decision_at); external search confirms multiple Barcelona absentees (Raphinha, De Jong, Joan Garcia, Christensen, Bardghji; Eric Garcia suspended) but exact availability for October 10 is uncertain.",
+      "Lineups not published at decision_at; predicted XIs are speculative.",
+      "Getafe's low-block defensive style under Bordalas can produce tighter-than-expected scorelines against top sides, increasing variance in margin (though not necessarily in outcome).",
+      "Elo values in feature snapshot observed at 2026-09-13, nearly one month stale; Barcelona's perfect start may understate current strength gap."
+    ],
+    "market_id": "5015038",
+    "phase": "T24",
+    "researched_at": "2026-10-09T00:07:45.816178Z",
+    "status": "PENDING",
+    "summary": "Barcelona are overwhelming favorites against Getafe at Camp Nou. Barcelona have won all 8 competitive matches in 2026-27 (club record 36 goals), hold a perfect 19W-4D-0L home record against Getafe in 23 competitive meetings, and possess a ~358-point Elo advantage. Getafe sit 11th with a 2-2-3 record, score only 0.7 goals/game away, and have never won at Camp Nou. Barcelona's injury list (Raphinha, De Jong, Joan García, Christensen, Bardghji; Eric García suspended) is the main risk factor, but squad depth and tactical superiority should prevail. Getafe's low-block may keep the scoreline respectable but is unlikely to produce a draw against this Barcelona attack. Estimated: Barcelona 78%, Draw 15%, Getafe 7%.",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20261010T000328Z-m006": {
+    "case_hash": "sha256:76b622c0dad921c8",
+    "case_id": "daily-20261010T000328Z-m006",
+    "confidence": "high",
+    "contrary_case": "Monza enters off a 2-1 home win over Sassuolo (2026-09-18) showing recent attacking improvement, and earlier earned an away draw at Parma; newly-promoted sides on an upward tick can steal points. Lazio's only dropped home points this season came in the 2-2 draw vs Milan, showing the defense can be opened at home, and Lazio's form window includes cross-season staleness (their two most recent losses were at home-quality opponents). No injury or lineup data was visible at decision time, so an undisclosed Lazio rotation or key absence (e.g., European-match congestion in early October) cannot be ruled out and would compress the home edge. A draw remains a live outcome if Monza parks deep and Lazio's home finishing (three narrow 1-0/2-0 wins) stays modest.",
+    "created_at": "2026-10-10T00:24:14.151370Z",
+    "cutoff_at": "2026-10-10T00:19:14.324253+00:00",
+    "evidence": [
+      {
+        "claim": "Elo gap strongly favors Lazio: Lazio 1608.91 vs Monza 1324.56 (computed-elo, observed 2026-09-13), a ~284-point differential implying dominant home-win expectation (~0.85 expected-score share before draw-share adjustment)",
+        "published_at": "2026-09-13T03:24:18.411642Z",
+        "reliability_note": "computed-elo provider, point-in-time value; snapshot-internal, no external cross-check available this run",
+        "source_name": "feature_snapshot.elo (input_refs, fx-ita-1-2026-27-lazio-vs-monza-league)",
+        "source_url": "openclaw://runs/20261010T000328Z/feature_snapshot/lazio",
+        "supports": "home"
+      },
+      {
+        "claim": "Lazio current-season form: 4 wins and 1 draw in 5 Serie A matches (W W W W D incl. 2-0 at Venezia on 2026-09-19, 2-2 vs Milan, 2-1 at Udinese, 1-0 vs Genoa, 1-0 at Bologna) — unbeaten, only 3 goals conceded in 5 matches",
+        "published_at": "2026-09-19T19:45:00Z",
+        "reliability_note": "last-match observation timestamp used as published_at; official league results recorded in feature snapshot",
+        "source_name": "feature_snapshot.recent_form (input_refs, home=lazio)",
+        "source_url": "openclaw://runs/20261010T000328Z/feature_snapshot/lazio/form",
+        "supports": "home"
+      },
+      {
+        "claim": "Monza current-season form: 1 win, 1 draw, 3 losses in 5 Serie A matches (W vs Sassuolo 2-1 on 2026-09-18, L 2-3 at Lecce, D 1-1 at Parma, L vs Udinese, L 1-4 at Inter), 8 goals for / 12 against in that window",
+        "published_at": "2026-09-18T19:45:00Z",
+        "reliability_note": "last-match observation timestamp used as published_at; the 2-1 win over Sassuolo shows Monza capable of an away positive result",
+        "source_name": "feature_snapshot.recent_form (input_refs, away=monza)",
+        "source_url": "openclaw://runs/20261010T000328Z/feature_snapshot/monza/form",
+        "supports": "home"
+      },
+      {
+        "claim": "Monza 10-match window is 2W-1D-7L with 11 goals for and 24 against, including heavy losses to top sides (1-4 Inter, 0-4 Atalanta, 0-2 Juventus, 0-2 Milan) — pattern of conceding multiple goals to stronger opponents",
+        "published_at": "2026-09-18T19:45:00Z",
+        "reliability_note": "aggregate over mixed 2024-25/2026-27 windows; cross-season staleness noted",
+        "source_name": "feature_snapshot.recent_form aggregate (input_refs, away=monza)",
+        "source_url": "openclaw://runs/20261010T000328Z/feature_snapshot/monza/form",
+        "supports": "home"
+      },
+      {
+        "claim": "Lazio 10-match window is 6W-2D-2L, 15 goals for / 13 against; both losses came against top-tier opponents (Roma derby 0-2, Inter 0-3) in May 2026",
+        "published_at": "2026-09-19T19:45:00Z",
+        "reliability_note": "aggregate over mixed 2025-26/2026-27 windows; cross-season staleness noted",
+        "source_name": "feature_snapshot.recent_form aggregate (input_refs, home=lazio)",
+        "source_url": "openclaw://runs/20261010T000328Z/feature_snapshot/lazio/form",
+        "supports": "home"
+      }
+    ],
+    "id": "daily-20261010T000328Z-m006",
+    "limitations": [
+      "injuries/suspensions data not observed at decision_at (null per snapshot) — no lineup or availability information was available to the producer",
+      "lineups not published at decision_at; projected XI unknown",
+      "no H2H-specific observation in the input_refs snapshot beyond Elo and 10-match form; probability is anchored on Elo gap and current-season form",
+      "Lazio's recent form window mixes 2026-27 season (5 matches) with late 2025-26 matches; staleness of cross-window form is a mild uncertainty",
+      "external news verification unavailable during this run; all evidence derives solely from the delegated feature snapshot (issue #110 minimal-sufficient-context rule)"
+    ],
+    "market_consistency": "aligned",
+    "market_id": "5057111",
+    "phase": "T24",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "researched_at": "2026-10-10T00:19:14.324253Z",
+    "status": "PENDING",
+    "summary": "Market-blind T-24 assessment for SS Lazio vs AC Monza (Serie A, 2026-10-11). Evidence from the delegated feature snapshot points decisively to a Lazio home win: ~284-point Elo gap (1608.91 vs 1324.56), Lazio unbeaten this season (4W-1D, 3 GA in 5), Monza 1W-1D-3L with a pattern of multi-goal concessions to stronger sides (1-4 Inter, 0-4 Atalanta). Probabilities: home 0.68 / draw 0.19 / away 0.13, high confidence. No vetoes. Key limitations: no injuries/lineups observed at decision_at, no external news verification this run (snapshot-only evidence per minimal-sufficient-context rule), and cross-season form-window staleness on both aggregates. Contrary case: Monza's recent attacking uptick plus unknown Lazio availability/rotation keeps draw and away tails non-trivial.",
     "template_version": "1",
     "veto_reasons": []
   }

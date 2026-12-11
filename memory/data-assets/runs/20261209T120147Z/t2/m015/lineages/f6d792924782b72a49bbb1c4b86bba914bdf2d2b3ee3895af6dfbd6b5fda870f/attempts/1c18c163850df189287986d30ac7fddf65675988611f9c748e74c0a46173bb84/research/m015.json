@@ -1,0 +1,61 @@
+{
+  "market_id": "7487282",
+  "researched_at": "2026-12-10T19:52:30Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "Official confirmed lineups (published ~75min before kickoff): Lyon field a heavily rotated 'equipe B' 5-4-1 (Descamps in goal, Tagliafico/Abner/Niakhate/Kluivert/Athekame, youngsters Boudache/Himbert, Tolisso, Nartey; Tiago Gonçalves, Nuamah, Nakamura, Greif all on bench). Live reporter: 'Lyon avec une equipe B — plusieurs titulaires blesses et Vicens laisse plusieurs forces vives au repos pour le choc de dimanche contre Marseille'.",
+      "source_url": "https://www.walfoot.be/news/2026-12-10/match-live-lunion-saint-gilloise-avec-son-equipe-type-a-lyon-direct-commente",
+      "source_name": "Walfoot.be (Belgian football, live match coverage with official lineups)",
+      "published_at": "2026-12-10T18:45:00Z",
+      "supports": "away",
+      "reliability_note": "Belgian beat outlet carrying the official confirmed lineups for both sides ~75 minutes before kickoff; corroborated independently by L'Équipe and ol.fr"
+    },
+    {
+      "claim": "Lyon are missing eight injured players including Loïs Openda, Clinton Mata and Julien Duranville (coach Carlos Vicens confirmed in his pre-match press conference); reserves/fringe players promoted, headline 'Lyon diminué sans Openda ni Duranville face à l'Union'.",
+      "source_url": "https://www.walfoot.be/news/2026-12-10/match-live-lunion-saint-gilloise-avec-son-equipe-type-a-lyon-direct-commente",
+      "source_name": "Walfoot.be live coverage citing Vicens press conference",
+      "published_at": "2026-12-10T16:43:00Z",
+      "supports": "away",
+      "reliability_note": "Direct quote of the coach's pre-match press conference; injury list cross-confirmed by French media headlines (L'Équipe, MadeInGones)"
+    },
+    {
+      "claim": "Second independent confirmation of the rotated OL XI: 'Composition de l'OL : Rémy Descamps et Rémi Himbert titulaires contre l'Union Saint-Gilloise' — backup goalkeeper and a reserve forward start, while Union SG line up their full-strength ('équipe type') usual XI (Kricfalusi, Chibani, Zorgane, Van de Perre, Patris, Mofokeng, Zeneli...).",
+      "source_url": "https://www.lequipe.fr/Football/Actualites/Composition-de-l-OL-Lyon-Union-Saint-Gilloise/",
+      "source_name": "L'Équipe",
+      "published_at": "2026-12-10T18:59:02Z",
+      "supports": "away",
+      "reliability_note": "Leading French sports daily's official lineup bulletin, published pre-kickoff, independently corroborating the Walfoot lineups"
+    },
+    {
+      "claim": "Union Saint-Gilloise are unbeaten in the Europa League league phase while Lyon have struggled to win at home in the competition ('Lyon ne parvient pas à gagner à domicile, tandis que l'Union reste invaincue'), with Union travelling with 1,300 supporters and full-strength squad.",
+      "source_url": "https://dailysports.net/",
+      "source_name": "Dailysports preview (aggregator, French)",
+      "published_at": "2026-12-10T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator preview consistent with competition context; used only as supporting, not primary, evidence"
+    },
+    {
+      "claim": "Contrary view: some previews expect a low-scoring shared-spoils outcome ('Honours look set to be shared'), reflecting Lyon's residual home quality even with a rotated XI; market prices home 0.38/0.39 vs away 0.32/0.33 and draw 0.27/0.28.",
+      "source_url": "https://www.squawka.com/",
+      "source_name": "Squawka (English preview)",
+      "published_at": "2026-12-10T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent English preview; prediction-only site, used solely for the contrary case, not as primary evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lyon's rotated XI still contains experienced internationals (Tolisso, Tagliafico, Niakhate, Kluivert), so the strength gap is real but not extreme; single-match variance remains high",
+    "Exact UEL league-phase standings/points for both teams could not be fetched from UEFA pages (JS-rendered); competition context inferred from previews only",
+    "Aggregator and prediction sites used only as corroborating/contrary leads, not as primary evidence, per source ladder"
+  ],
+  "contrary_case": "Lyon remain at home at Groupama Stadium with ~30,000 fans, and even a rotated XI retains quality (Tolisso, Tagaliafico, Niakhate); several previews (Squawka, bookmaker consensus) lean toward a draw, and the market still prices Lyon as favourite (0.38 vs 0.32 away) — if Union's fringe defenders underperform or Lyon's youngsters play without pressure, a draw is the most likely failure mode for an away pick.",
+  "summary": "T-2 refresh of late signals found decisive team news: Lyon's confirmed XI is a heavily rotated B team (backup GK Descamps, multiple academy players; 8 injured incl. Openda/Mata/Duranville; Vicens openly resting regulars ahead of Sunday's Marseille clash), while Union Saint-Gilloise start their full-strength 'équipe type' and are unbeaten in the competition. This flips the away side to favourite despite market pricing Lyon first (divergent). Ranking: away > draw > home, medium confidence (strong, multi-publisher pre-kickoff lineup evidence, but market divergence and draw risk cap confidence)."
+}

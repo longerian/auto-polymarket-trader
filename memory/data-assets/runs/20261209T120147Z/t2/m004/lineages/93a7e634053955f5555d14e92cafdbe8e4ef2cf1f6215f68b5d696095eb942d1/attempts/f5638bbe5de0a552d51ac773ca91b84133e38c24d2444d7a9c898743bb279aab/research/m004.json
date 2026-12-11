@@ -1,0 +1,61 @@
+{
+  "market_id": "7479315",
+  "researched_at": "2026-12-10T15:47:31Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "contradicted",
+  "evidence": [
+    {
+      "claim": "水晶宫核心攻击手 Yéremy Pino 因欧联杯累积四张黄牌停赛（本赛季欧战 3 球、队内最高 Sofascore 评分 7.64），Sarr（腹股沟）、Riad（膝）、Tomiyasu（小腿）伤缺，Mitchell 存疑——Palace 进攻端显著削弱",
+      "source_url": "https://www.sofascore.com/news/jagiellonia-bialystok-vs-crystal-palace-can-the-hosts-make-it-four-wins-in-a-row",
+      "source_name": "Sofascore news preview",
+      "published_at": "2026-12-10T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据平台官方编辑预览，逐项列出停赛/伤停与预计首发，10日当天发布"
+    },
+    {
+      "claim": "Jagiellonia 三连胜状态（Radomiak 2-1、Polish Cup 3-0、Piast 1-0）、主场三连胜且主场近三战仅丢 0.33 球/场；Siemieniec 通报无新增伤停（仅 Sylla 存疑、Cirkovic 待评估）",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-crystal-palace-prediction-team-news-lineups_610730.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-08T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛前预览，伤停清单与状态线均与其他源交叉一致"
+    },
+    {
+      "claim": "水晶宫英超垫底（20th），换帅 Thomas Frank 后 5 场仅 1 胜，周六 3-3 被维拉连追三球；防守端近 5 场场场失球、其中 4 场丢 2+，欧洲五大联赛仅好于曼联；客战近 9 场仅 1 胜且连续 4 个客场不胜",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/jagiellonia-vs-crystal-palace-prediction-tips-and-odds-10-12-26",
+      "source_name": "TNT Sports (UK)",
+      "published_at": "2026-12-08T22:33:26Z",
+      "supports": "home",
+      "reliability_note": "转播方官方博彩预览，状态与赛程数据可与其他源互证"
+    },
+    {
+      "claim": "主客状态分化：Jagiellonia 近 10 场 6 胜 2 平 2 负且近 6 场 4-1-1（进 1.5 失 0.83），Palace 则是跨近 8 场丢球不断；两队历史首次交锋无 H2H 先验",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-jagiellonia-bialystok-vs-crystal-172500581.html",
+      "source_name": "Yahoo Sports statistical preview",
+      "published_at": "2026-12-08T17:25:00Z",
+      "supports": "home",
+      "reliability_note": "聚合统计预览，状态序列与多家一致"
+    },
+    {
+      "claim": "波兰语本地源：Eurosport TVN24 确认 Pino 停赛、Sarr 伤缺、Tomiyasu/Mitchell 存疑、Wharton 解禁复出；Palace 12月11日主场对曼联、12月16日联赛杯 1/4 决赛对桑德兰，Frank 存在轮换动机",
+      "source_url": "https://eurosport.tvn24.pl/zaklady/typy-dnia/jagiellonia-vs-crystal-palace-typy-kursy-i-zaklady-10-12-26",
+      "source_name": "Eurosport TVN24.pl (波兰语本地)",
+      "published_at": "2026-12-08T22:18:23Z",
+      "supports": "home",
+      "reliability_note": "波兰本地权威体育媒体（主队所在联赛语言），伤停与赛程情报详尽"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 1 小时未见官方确认首发（各源均为 projected XI，Jagiellonia 主帅 Siemieniec 习惯轮换）",
+    "场地天气为湿雪/薄雾（约 -1°C、微风），非极端条件，无独立天气报道佐证材质影响",
+    "博彩赔率仍偏 away（Palace ~1.66-1.71），研究结论与市场方向相反属主动背离"
+  ],
+  "contrary_case": "Palace 欧联杯 league phase 积分（8 分 vs 4 分）、进失球（11:7 vs 5:8）、xG（1.5 vs 0.9/场）全面优于 Jagiellonia，且近期对 Real Sociedad 2-1 取胜、场场进球；多家预览（Sports Mole、Last Word、Tips.GG、Dailysports）均预测 Palace 2-1 客胜，博彩定价 Palace ~57% 胜率。",
+  "summary": "T-2 复核显示多源一致的关键变化：Palace 欧战头号得分手 Pino 累黄停赛，Sarr/Riad/Tomiyasu 伤缺、Mitchell 存疑，进攻端四位可用性缺口叠加英超垫底、5 场 1 胜、客场近 9 场仅 1 胜的糟糕状态；Jagiellonia 则三连胜、主场三连胜且阵容近乎完整（仅 Sylla 存疑）。据此把 T-24 依据市场方向的外推修正为主队不败倾向，排序 home>draw>away，confidence medium——但市场赔率与多数预览仍偏 away，主动背离市场，不足 high。"
+}

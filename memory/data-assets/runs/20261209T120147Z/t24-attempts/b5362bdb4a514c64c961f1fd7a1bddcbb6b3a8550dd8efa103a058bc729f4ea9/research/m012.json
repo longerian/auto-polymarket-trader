@@ -1,0 +1,78 @@
+{
+  "market_id": "7487257",
+  "researched_at": "2026-12-10T12:07:15.895691Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.21,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Point-in-time snapshot records Bayer Leverkusen computed Elo of 1688.54 (observed 2026-12-10T01:35:17Z) and a 7W-1D-2L last-10 Bundesliga run (23 goals for, 16 against), including four consecutive league wins: 2-1 at FC Koln, 4-0 vs Paderborn, 2-1 at Borussia Dortmund, and 3-1 vs Borussia Monchengladbach.",
+      "source_url": "urn:football-feature-snapshot-v1:fx-uel-2026-27-leverkusen-vs-besiktas-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo and league recent_form)",
+      "published_at": "2026-12-10T12:01:26Z",
+      "supports": "home",
+      "reliability_note": "Authoritative point-in-time structured input (payload sha256:a1ddb593d05eb5f3697489d96183800405ccb4e28a1590dc8c16cc5ce7dcfd2a). Away Elo, away recent_form, injuries, and lineups were null at decision_at; no values were inferred or zero-filled."
+    },
+    {
+      "claim": "Official UEFA match preview lists Bayer Leverkusen 4th in the Europa League league phase on 12 points and Besiktas 7th on 10 points ahead of Matchday 6, leaving both sides actively competing for a top-eight automatic Round-of-16 qualification place.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050147--leverkusen-vs-besiktas/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-12-10T11:13:33Z",
+      "supports": "home",
+      "reliability_note": "Official competition organizer standings; independently corroborated by Goal.com (2026-12-09) and AS (2026-12-10)."
+    },
+    {
+      "claim": "Bayer Leverkusen have conceded just once in five Europa League league-phase matches (10 scored, 1 conceded, four clean sheets, including a 2-0 away win at Dinamo Zagreb on Matchday 5), whereas Besiktas have scored 13 goals in the same five-match span.",
+      "source_url": "https://roundtable.io/sports/soccer/bundesliga/bayer-leverkusen/news/bayer-leverkusen-vs-besiktas-preview-europes-best-defence-faces-one-of-the-europa-leagues-most-dangerous-attacks",
+      "source_name": "Roundtable Sports",
+      "published_at": "2026-12-09T22:38:03Z",
+      "supports": "home",
+      "reliability_note": "Statistical match preview; the 1-goal-conceded UEL defensive record is independently corroborated by SoccerNews (2026-12-09), Squawka (2026-12-10), and 7msport (2026-12-09). Only factual team statistics were used."
+    },
+    {
+      "claim": "Besiktas lead striker Dusan Vlahovic and starting right-back Amir Murillo were ruled out of full training and sidelined for the away clash at Bayer Leverkusen after sustaining thigh injuries against Samsunspor.",
+      "source_url": "https://turkish-football.com/besiktas-dealt-double-injury-blow-as-dusan-vlahovic-and-amir-murillo-sidelined-ahead-of-bayer-leverkusen-clash/",
+      "source_name": "Turkish Football",
+      "published_at": "2026-12-08T13:30:09Z",
+      "supports": "home",
+      "reliability_note": "Specialist Turkish football outlet; independently corroborated by Kantan.News (2026-12-09), KhelNow (2026-12-08), and 7msport (2026-12-09)."
+    },
+    {
+      "claim": "Besiktas defender Emmanuel Agbadou is also sidelined with injury alongside Vlahovic and Murillo. Leverkusen are without Robert Andrich (calf injury, not expected back until the new year) and Martin Terrier, while Facundo Medina is reported suspended.",
+      "source_url": "https://khelnow.com/football/bayer-leverkusen-vs-besiktas-preview-europa-league-202612",
+      "source_name": "KhelNow",
+      "published_at": "2026-12-08T17:29:22Z",
+      "supports": "home",
+      "reliability_note": "Andrich and Terrier absences corroborated by WhoScored (2026-12-10) and Sports Mole (2026-12-08); Agbadou absence corroborated by Briev (2026-12-09); Medina suspension is single-sourced and treated as unconfirmed pending official lineups."
+    },
+    {
+      "claim": "Besiktas enter Matchday 6 with a 3W-1D-1L Europa League record (13 goals for, 9 against) and potent recent attacking form across competitions: 6-2 home win vs Samsunspor (Dec 6), 1-1 home draw vs Galatasaray (Nov 30), 2-1 home win vs Hapoel Beer-Sheva (Nov 26), 4-2 away win at Konyaspor (Nov 22), and 3-0 home win vs Genclerbirligi (Nov 8), preceded by a 2-3 away loss at Celtic (Nov 5).",
+      "source_url": "https://www.goal.com/en/news/bayer-leverkusen-besiktas-uefa-europa-league-preview/blt9a38fb8a197965a9",
+      "source_name": "Goal.com",
+      "published_at": "2026-12-09T07:30:28Z",
+      "supports": "away",
+      "reliability_note": "UEL goals and form table corroborated by statz.ai fixtures (2026-12-06), Goal.com Samsunspor preview (2026-12-05), and FotMob team results."
+    },
+    {
+      "claim": "With Robert Andrich sidelined long-term, Leverkusen are expected to rely on Ezequiel Fernandez and Aleix Garcia as their central midfield pairing, leaving a potentially less physically dominant screen against transition attacks.",
+      "source_url": "https://www.whoscored.com/matches/2029646/preview/europe-europa-league-2026-2027-bayer-leverkusen-besiktas",
+      "source_name": "WhoScored",
+      "published_at": "2026-12-10T07:28:01Z",
+      "supports": "away",
+      "reliability_note": "Data-driven statistical preview; aligns with Sports Mole and 7msport team news on Andrich's calf injury sustained against Dinamo Zagreb. Represents the main tactical counter-signal to a comfortable home win."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Snapshot away Elo and away recent_form for Besiktas were absent/null; away form, goals, and league-phase standings were reconstructed from pre-match public reports (UEFA, Goal.com, statz.ai, FotMob) rather than structured snapshot fields.",
+    "Snapshot injuries and lineups were null at decision_at (2026-12-10T12:01:26Z) with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at; availability assessment relies on media reports published Dec 8-10, and official starting lineups are not yet published at research time.",
+    "Facundo Medina's reported suspension for Leverkusen is single-sourced (KhelNow) and unconfirmed by an official club or UEFA team sheet.",
+    "Cross-league strength calibration (Bundesliga vs Super Lig) relies on Leverkusen's snapshot computed Elo (1688.54) and European results without a comparable snapshot Elo for Besiktas.",
+    "External page fetches were blocked by network policy, so verification relied on search result snippets across multiple independent outlets within the 8-round retrieval budget."
+  ],
+  "contrary_case": "Besiktas possess one of the most productive attacks in the league phase (13 goals in 5 UEL matches) and arrive on a high-scoring run (6-2 vs Samsunspor, 4-2 at Konyaspor, 2-1 vs Hapoel Beer-Sheva, 1-1 vs Galatasaray). Even without Dusan Vlahovic, their transition pace can target Leverkusen's own absences: Robert Andrich is out until the new year (leaving Ezequiel Fernandez and Aleix Garcia as a makeshift double pivot) and Facundo Medina is reportedly suspended, while Leverkusen conceded 16 goals in their last 10 Bundesliga matches, including 0-3 at Hoffenheim and 2-4 vs Stuttgart. Sitting 7th on 10 points and needing points to protect a top-eight direct qualification spot, a compact counter-attacking Besiktas performance could plausibly secure a 1-1 draw or an away upset.",
+  "summary": "Bayer Leverkusen (4th in UEL, 12 pts, only 1 goal conceded in 5 league-phase matches; snapshot Elo 1688.54; four straight Bundesliga wins) host Besiktas (7th, 10 pts, 13 GF / 9 GA in UEL) at BayArena on Matchday 6, with both clubs pushing for top-eight automatic qualification. Besiktas bring genuine attacking threat but travel without lead striker Dusan Vlahovic and defenders Amir Murillo and Emmanuel Agbadou, while Leverkusen miss Robert Andrich and Martin Terrier (plus reportedly Facundo Medina). Leverkusen's elite UEL defensive record, home advantage, and superior squad depth make a home win the clear modal outcome (0.62), tempered by a live draw (0.21) and away-win tail (0.17) given Besiktas's scoring form and Leverkusen's midfield absences. Confidence is medium due to missing snapshot away Elo/form and unpublished official lineups."
+}

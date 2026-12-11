@@ -1,0 +1,29 @@
+{
+  "snapshot_id": "evo-f193d48bb6b86edb",
+  "synthesis": {
+    "persistent_patterns": [
+      {
+        "description": "中低概率带（minimum_top_probability 0.42–0.55 附近）miss 密集在 9/5、9/12、9/21 批次反复出现，但每次都伴随同带命中反例（Bournemouth 0.43 ✅、Getafe 0.48 ✅、Levante 0.84/RSociedad 0.45 ✅），lessons #2 已裁定该观察进入 shadow v1.3.0（minimum_top_gap 0.10→0.12）与 v1.4.0（0.42→0.45），即该模式已被现有 shadow 实验吸收，不是新信号。"
+      },
+      {
+        "description": "shadow 版本跨版本命中率对比（live 1.1.1 = 0.603/759；retired 1.2.0 = 0.634/112；retired 1.3.0 = 0.686/207；shadow 1.4.0 = 0.535/71）方向不一致：1.2.0/1.3.0 高于 live，而 1.4.0（提门槛 0.45+0.12）反而显著低于 live，样本窗口互不重叠且未配对，无法归因于参数本身。"
+      },
+      {
+        "description": "hindsight attribution 持续由数据覆盖缺口主导：79 个 attribution 中 33 个为「未查」（research 未执行）、5 个「被淹没」、1 个「源质量」，leagues 全部 unknown——这是 research 覆盖问题而非策略参数模式。"
+      },
+      {
+        "description": "高概率带（0.79–0.88）欧战豪门 miss（Inter-Brugge、Viking-Bayern、Augsburg-Bayern）已逐条 drain 并归因 match_variance / 轮换场景（lesson #4/#7），无赛前可知参数信号。"
+      }
+    ],
+    "known_confounders": [
+      "跨版本 hit_rate 对比未配对：各版本样本窗口与联赛构成不同（paired_evaluations 中 candidate_eval 与 baseline_eval 均为 null，evidence_gaps 含 candidate_eval_missing/baseline_eval_missing），任何版本间差异不能归因参数变更",
+      "CLV 状态 unavailable/not_authoritative，命中率提升不等于期望价值提升（total_pnl 全为 0.0，executed_samples 全为 0）",
+      "live DB 2026-08-28 重置导致统计基准清零（lesson #11），历史与 live 口径混杂",
+      "1.4.0 shadow 仅 71 样本（刚过 min_new_samples_required=30 不远），0.535 命中率置信区间宽，无法区分参数效应与抽样噪声",
+      "hindsight 归因 33/79 为「未查」，归因数据本身存在覆盖偏倚",
+      "validated_lessons 中唯一条目 L005 为 process invariant（PIT provenance 契约，n=24198 但 effect_estimate/p_value 均 null，role=proposal_evidence_eligibility_only），不携带任何参数效应估计"
+    ],
+    "expected_effect": "当前证据不足以对任何单一 allowlist 参数给出方向或幅度有依据的变更：中低带 miss 模式已被 v1.3.0/v1.4.0 shadow 吸收且 v1.4.0 初步结果（0.535 vs 0.603）与提门槛方向相反；已验证经验（L005）是过程不变量而非参数效应。任何新的参数 proposal 在现有证据下既无法给出机制性因果假设，也无法设定可证伪的改善预期。建议先补齐 paired eval 与 research 覆盖（未查 33 例），待 v1.4.0 累积 ≥150 配对样本后再评估。"
+  },
+  "proposal": null
+}

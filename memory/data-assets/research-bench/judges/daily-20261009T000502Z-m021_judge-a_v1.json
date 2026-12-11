@@ -1,20 +1,22 @@
 {
   "case_id": "daily-20261009T000502Z-m021",
   "judge_id": "judge-a",
-  "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
   "label": "CLEAR",
-  "confidence": 0.72,
+  "confidence": 0.78,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-4"
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
   ],
-  "rationale": "The assessment is internally coherent and market-blind compliant. The home-side conclusion rests on convergent, independent evidence: a ~229-point Elo gap plus home advantage (evidence-0), an xG-based 100k-run simulation at ~61/20/18 closely matching the point estimate (evidence-4), and dominant historical H2H (evidence-5). Importantly, the reasoning does not ignore the contrary case: Frosinone's table position and form (evidence-2), Napoli's injury crisis (evidence-1), and poor shot conversion (evidence-3) were explicitly weighed, resulting in a tempered medium confidence rather than an overconfident Elo-only prior. Limitations are candidly disclosed (stale Elo dated 2026-09-13, injury status reconstructed from pre-kickoff news snippets with blocked direct fetches, null lineup fields in the feature snapshot), and these are flagged rather than hidden. The evidence set covers both sides of the proposition, sources are plausible and cross-attested where possible (standings consistent across OneFootball/Yahoo/forebet), and the 0.60/0.22/0.18 ranking is defensible given the inputs. Weaknesses are real (snippet-level reliance on fotmob/whoscored/oddalerts, one-month-old Elo, tipster-grade conversion stat) but they are disclosed and do not undermine the reasoning's adequacy. No veto grounds present.",
+  "rationale": "The research is internally coherent and adequately sourced. The home-side case rests on multiple independent lines — a ~229-point Elo gap plus home advantage (evidence-0, internal snapshot), dominant historical H2H (evidence-5, FBref/AiScore, with an honest caveat that the sample is small and partly stale and the most recent meeting was 2-2), and an xG-based 100k-run simulation (evidence-4) whose 61/20/18 split closely matches the assessment's own 0.60/0.22/0.18 probabilities. The contrary case is not ignored: it is explicitly articulated (Frosinone unbeaten in five, 10 points vs Napoli's 7, injury crisis, 6% shot conversion) and is backed by standings evidence (evidence-2, corroborated across OneFootball/Yahoo/forebet), injury-report evidence (evidence-1, aggregated from fotmob/whoscored), and a finishing stat (evidence-3). Ranking (home/draw/away), medium confidence, and the modest down-weighting of home vs a pure Elo prior are all consistent with this evidence. The limitations section is candid and material: injuries were reconstructed from post-cutoff pre-kickoff news with doubtful statuses (McTominay, Olivera), the Elo observation is ~1 month stale, direct fetches of fotmob/whoscored/oddalerts were blocked (reliance on search snippets), and Frosinone squad news is absent. These weaken individual evidence items but do not break the reasoning chain; the 0.60/0.22/0.18 point estimate is corroborated by the independent simulation and plausibly shaded toward draw/away on form and injuries. No fabricated-looking evidence, no veto triggers, market-consistency is declared aligned. No material flaw sufficient for WATCH or VETO; case is CLEAR with solid but not airtight confidence given snippet-level sourcing and stale Elo.",
+  "packet_digest": "sha256:ef7a38a0cf5035fe34f0147b3682524389769ed8aec7247e7f7bdacb1097532b",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:64bafb27-630e-4b7f-99fa-7d84cbd3f3f9",
-    "run_id": "64bafb27-630e-4b7f-99fa-7d84cbd3f3f9",
+    "session_key": "agent:polymarket-judge-a:subagent:593e4df5-a2ea-4569-8900-88b20f8dd8b7",
+    "run_id": "593e4df5-a2ea-4569-8900-88b20f8dd8b7",
     "model": "glm-5.2"
   }
 }

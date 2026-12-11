@@ -1,0 +1,7 @@
+任务完成。m019 (Málaga CF vs FC Barcelona, market 7581387) 的 T-24 market-blind 研究内容已写入到 staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/research/.staging/m019.json`（权威路径未改动）。
+
+要点：
+- **预测结果**: 主场 0.07 / 平局 0.15 / 客场 0.78 (总和为 1，仅来自功能快照证据)
+- **置信度**: 中等
+- **关键证据**: 巴塞罗那 9W-0D-1L，近 10 场进球 34:12，Elo 1881 vs 马拉加 0W-2D-8L，进球 11:26，Elo 1406（差距约 475）；所有 4 条证据项均带有带时区的 ISO-8601 `published_at` 时间戳，以及非空的 `contrary_case`、`limitations`、空 `veto_reasons`
+- **如实报告缺失数据**: 伤停/阵容为空，并注明了机器可读的原因；没有虚构数据，没有进行外部/市场搜索

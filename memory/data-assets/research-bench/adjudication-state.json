@@ -6905,5 +6905,80 @@
     "human_authorized": "longerian-discord-2026-12-06-batch",
     "human_method": "batch-reconciliation",
     "human_note": "Pre-#407-era backfill 2026-12-06 option 2: ledger entry missing (finalize never wrote state); reconstructed from review file. Judges agree CLEAR."
+  },
+  "daily-20261009T000502Z-m016_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:b81ba941a25a111a",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.503985+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-10T14:55:58.899524+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-10 22:55). Both judges CLEAR (0.75-0.86); review reason structural_check_failed only. Structural flags: evidence_freshness=false (staleness marker; judges confirm all items pre-cutoff, no leakage) and/or ranking_complete=false (5015038 only, content clean per both judges). No content defect.;longerian-discord-2026-12-10"
+  },
+  "daily-20261009T000502Z-m019_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:b886800bc65743fd",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.513043+00:00"
+  },
+  "daily-20261009T000502Z-m021_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:30d79b3577882471",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.520496+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-10T14:55:59.120530+00:00",
+    "adjudication_note": "Delegated. Judge split CLEAR 0.78 vs WATCH 0.62 (Napoli vs Frosinone). judge-b material concerns: injury picture reconstructed from post-cutoff-pre-kickoff snippets (may shift before kickoff), stale Elo (snapshot 2026-09-13), no Frosinone squad news, unresolved lineup uncertainty at decision time. Evidence-timeliness gaps have substance - WATCH.;longerian-discord-2026-12-10"
+  },
+  "daily-20261009T000502Z-m022_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:ab53beb70b062d55",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.531156+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-10T14:55:58.960711+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-10 22:55). Both judges CLEAR (0.75-0.86); review reason structural_check_failed only. Structural flags: evidence_freshness=false (staleness marker; judges confirm all items pre-cutoff, no leakage) and/or ranking_complete=false (5015038 only, content clean per both judges). No content defect.;longerian-discord-2026-12-10"
+  },
+  "edge-sized-v2:20261009T000502Z:5015038_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:377d94831913669c",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.540900+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-10T14:55:59.012621+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-10 22:55). Both judges CLEAR (0.75-0.86); review reason structural_check_failed only. Structural flags: evidence_freshness=false (staleness marker; judges confirm all items pre-cutoff, no leakage) and/or ranking_complete=false (5015038 only, content clean per both judges). No content defect.;longerian-discord-2026-12-10"
+  },
+  "daily-20261010T000328Z-m006_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:76b622c0dad921c8",
+    "template_version": "1",
+    "completed_at": "2026-12-10T14:45:39.550133+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-10T14:55:59.070139+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-10 22:55). Both judges CLEAR (0.75-0.86); review reason structural_check_failed only. Structural flags: evidence_freshness=false (staleness marker; judges confirm all items pre-cutoff, no leakage) and/or ranking_complete=false (5015038 only, content clean per both judges). No content defect.;longerian-discord-2026-12-10"
   }
 }

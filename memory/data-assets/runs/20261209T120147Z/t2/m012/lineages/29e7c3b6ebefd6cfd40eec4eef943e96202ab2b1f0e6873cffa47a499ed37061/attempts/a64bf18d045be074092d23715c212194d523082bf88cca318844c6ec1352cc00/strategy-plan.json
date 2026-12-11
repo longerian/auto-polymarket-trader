@@ -1,0 +1,127 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T18:02:45.000934Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "7487257",
+      "match": "Bayer 04 Leverkusen vs Beşiktaş JK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487257",
+        "researched_at": "2026-12-10T18:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Beşiktaş official 25-man camp squad for the Leverkusen trip excludes three starters: striker Dušan Vlahović and right-back Amir Murillo (left inner-thigh muscle strain with edem, confirmed by club MRI) and centre-back Emmanuel Agbadou (right ankle medial malleolus fracture after a home accident on Dec 8); Oh Hyeon-gyu leads the line with Trossard and Černý wide; Trossard is available in Europe since his yellow-card suspension only covers the Süper Lig trip to Gaziantep (Dec 14).",
+            "source_url": "https://www.sozcu.com.tr/besiktas-leverkusen-macinin-kadrosunu-acikladi-uc-isim-yok-p388142",
+            "source_name": "Sözcü",
+            "published_at": "2026-12-09T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Turkish national daily publishing the officially announced squad list verbatim; identical squad and injury details corroborated by Cumhuriyet and Fotomac."
+          },
+          {
+            "claim": "Leverkusen miss only Andrich (calf, out until January) and Terrier (hamstring, no return date) from their first-choice XI; Facundo Medina is available in the Europa League because his six-match ban after the Leipzig red card applies to Bundesliga/DFB-Pokal only (club has appealed); expected XI around Schick, who comes off a hat-trick vs Gladbach.",
+            "source_url": "https://www.eurosport.de/wetten/prognosen/bayer-leverkusen-vs-besiktas-istanbul-prognose-wett-tipps-und-quoten",
+            "source_name": "Eurosport Germany",
+            "published_at": "2026-12-10T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "German-language preview from a major sports publisher covering the home side's team news and the suspension scope detail; consistent with English-language team news."
+          },
+          {
+            "claim": "Leverkusen sit 4th in the UEL league phase with 12 points (4 wins in 5, 2-0 at Dinamo Zagreb in the last UEL round; only UEL loss at home to Marseille), while Beşiktaş sit 7th on 10 points (3W-1D-1L, only loss at Celtic, 21 goals in 11 European matches this season including 4 vs Marseille).",
+            "source_url": "https://www.whoscored.com/articles/I34w2EeQAESu98yL8TChQA/show/cng111-20261210-bayer-leverkusen-vs-besiktas-prediction-1796904686",
+            "source_name": "WhoScored",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics-based preview; standings and form cross-checked against the Eurosport.de form check."
+          },
+          {
+            "claim": "English-language availability report matches the same picture: Andrich and Terrier out for Leverkusen; Vlahović, Agbadou and Murillo out for Beşiktaş, forcing a rebuilt away back line (Topçu/Djaló, Taylan Bulut at right-back) and Oh up front; Trossard's suspension is domestic-league only.",
+            "source_url": "https://www.actionnetwork.com/europa-game/besiktas-bayer-leverkusen-score-odds-december-10-2026/297098",
+            "source_name": "Action Network",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent English publisher whose injury list matches the Turkish squad announcement and German preview; single aggregator used only as corroboration."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official starting XI published yet (kickoff 2026-12-10T20:00Z); expected lineups come from previews, so late changes are possible on either side.",
+          "Medina's UEL availability rests on the suspension-scope reading reported by Eurosport.de (domestic ban only) and was not confirmed against an official UEFA disciplinary page within the search budget.",
+          "BayArena weather (~4°C, light intermittent rain, SW wind ~14 km/h) is unremarkable and not expected to be materially decisive; not verified from a dedicated forecast source."
+        ],
+        "contrary_case": "Beşiktaş are a capable away side in this UEL campaign (beat Hoffenheim 3-2 in Germany) and Trossard, Černý, Poku and Olaitan give Italiano real attacking quality even without Vlahović; Leverkusen's only UEL defeat this season came at the BayArena against Marseille, and Andrich's absence thins the midfield base, so the rebuilt Beşiktaş attack could take a point from a relatively open game.",
+        "summary": "Leverkusen at home with a near first-choice XI (only Andrich/Terrier out; Medina eligible in Europe) face a Beşiktaş side officially missing Vlahović, Murillo and Agbadou. Form, venue and confirmed away absences support the market's home leadership (~0.68); confidence is medium rather than high because expected lineups are not yet official and the Medina eligibility detail is single-German-source corroborated."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m012-t2-a64bf18d045b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83425814119694330020432560556931544387779089276995418005477348445027436666858",
+          "limit_price": "0.69",
+          "current_ask": "0.69",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.503475",
+          "risk_budget": "6.08741334400",
+          "target_size": "8.68",
+          "max_loss": "6.082033",
+          "profit_if_hit": "2.597967",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.410165",
+          "cash_reserve": "24.328132"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m012-t2-a64bf18d045b-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83425814119694330020432560556931544387779089276995418005477348445027436666858",
+          "limit_price": "0.69",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261209T120147Z-m012-t2-a64bf18d045b-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

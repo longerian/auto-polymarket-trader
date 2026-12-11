@@ -1,0 +1,1314 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T19:35:11.253202Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7479309",
+      "match": "AS Omónoia Leukosías vs Celtic FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479309",
+        "researched_at": "2026-12-10T12:38:54.156138Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Omonia entered the Celtic match amid a major injury crisis affecting almost half the team, with key Slovakian international centre-back Lubomir Satka ruled out through injury.",
+            "source_url": "https://www.thenational.scot/sport/26793984.celtic-handed-major-europa-league-boost-omonia-hit-injury-crisis/",
+            "source_name": "The National",
+            "published_at": "2026-12-07T10:53:53Z",
+            "supports": "away",
+            "reliability_note": "Established Scottish sports news outlet; timestamp from UTC search index prior to decision_at. Corroborated by Daily Record (2026-12-07T11:00:40Z)."
+          },
+          {
+            "claim": "Omonia manager Henning Berg was without Florin Tanase, Luuk Brouwers, Andreas Christou, Lubomir Satka and Mihlali Mayambela due to injury, while Jaden Montnor was suspended (yellow-card accumulation) and Fotios Kitsos ineligible.",
+            "source_url": "https://thecelticbhoys.com/omonia-vs-celtic-europa-league-preview-predictions-team-news-tv-channel-and-live-stream",
+            "source_name": "The Celtic Bhoys",
+            "published_at": "2026-12-09T17:00:12Z",
+            "supports": "away",
+            "reliability_note": "Club-focused outlet; five-man injury list aligns with The National/Daily Record, while Montnor's suspension and Kitsos's ineligibility were independently listed by Yahoo Sports/Playmaker (2026-12-08T17:19:25Z)."
+          },
+          {
+            "claim": "Omonia's injury-hit side still showed domestic attacking threat by thrashing Cypriot First Division derby rivals Omonia 29is Maiou 6-1 on Monday 7 December; defender Senou Coulibaly also returned from suspension.",
+            "source_url": "https://www.bbc.com/sport/articles/c6jrep3yjyvyo",
+            "source_name": "BBC Sport",
+            "published_at": "2026-12-08T11:13:31Z",
+            "supports": "home",
+            "reliability_note": "High-reliability national broadcaster; timestamp from UTC search index prior to decision_at. Coulibaly's availability reported by Celtic Shorts (2026-12-08T07:15:56Z) and Yahoo Sports (2026-12-07)."
+          },
+          {
+            "claim": "Celtic received a timely attacking boost in Cyprus with Kasper Hogh and Haissem Hassan returning to the squad, while right-back Alistair Johnston and forward Callum Osmand remained sidelined with hamstring injuries.",
+            "source_url": "https://thefootballfaithful.com/omonia-nicosia-vs-celtic-match-preview/",
+            "source_name": "The Football Faithful",
+            "published_at": "2026-12-10T05:48:58Z",
+            "supports": "away",
+            "reliability_note": "Football news outlet; timestamp from UTC search index prior to decision_at. Hogh/Hassan return also reported by LiveScore (2026-12-10T07:00:19Z) and Daily Record (2026-12-09T20:12:01Z)."
+          },
+          {
+            "claim": "Celtic defender Cameron Carter-Vickers trained in Nicosia after missing Saturday's win over St Johnstone with a minor groin strain, putting him in contention for the match.",
+            "source_url": "https://thefootballfaithful.com/celtic-xi-vs-omonia-predicted-lineup/",
+            "source_name": "The Football Faithful",
+            "published_at": "2026-12-10T05:48:56Z",
+            "supports": "away",
+            "reliability_note": "Football news outlet; timestamp from UTC search index prior to decision_at. Lineups remain predicted rather than official."
+          },
+          {
+            "claim": "Celtic earned a comfortable 5-1 Scottish Premiership victory over St Johnstone on Saturday 5 December with five second-half goals, continuing a strong run of domestic scoring form.",
+            "source_url": "https://www.bbc.co.uk/sport/football/teams/celtic",
+            "source_name": "BBC Sport",
+            "published_at": "2026-12-10T00:29:22Z",
+            "supports": "away",
+            "reliability_note": "High-reliability national broadcaster team feed; timestamp from UTC search index prior to decision_at."
+          },
+          {
+            "claim": "Celtic won 2-1 away to Torreense in the UEFA Europa League on 26 November and 4-1 at home to St Mirren on 21 November; they also beat Besiktas 3-2 on 5 November for back-to-back European wins.",
+            "source_url": "https://www.67hailhail.com/results/",
+            "source_name": "67 Hail Hail",
+            "published_at": "2026-12-06T15:18:04Z",
+            "supports": "away",
+            "reliability_note": "Celtic results archive; timestamp from UTC search index prior to decision_at. Besiktas 3-2 result corroborated by Born Celtic (2026-12-03T16:26:25Z)."
+          },
+          {
+            "claim": "Omonia lost three consecutive Europa League league-phase matches, including 1-3 away to NEC Nijmegen on 6 November and 1-4 away to Juventus on 26 November, leaving them 26th on six points (2W-0D-3L, 7 goals for, 11 against).",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50077--omonia/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-01T08:49:22Z",
+            "supports": "away",
+            "reliability_note": "Official competition organizer; timestamp from UTC search index prior to decision_at. Juventus 4-1 score corroborated by BBC Sport and World Soccer Data (2026-11-26); 26th-place standing and goal record corroborated by Goal.com and Archysport (2026-12-10T08:38:36Z)."
+          },
+          {
+            "claim": "Both Celtic (25th) and Omonia (26th) sit on six points from five Europa League matches just outside the top-24 knockout playoff places, and Celtic manager Martin O'Neill promised to throw everything at the Nicosia clash.",
+            "source_url": "https://www.thenational.scot/sport/26804729.martin-oneill-makes-celtic-european-vow-ahead-omonia/",
+            "source_name": "The National",
+            "published_at": "2026-12-09T20:15:32Z",
+            "supports": null,
+            "reliability_note": "Established Scottish sports news outlet; timestamp from UTC search index prior to decision_at. Standings (25th vs 26th, 6 pts each) corroborated by Archysport (2026-12-10T08:38:36Z) and Celtic Quick News (2026-12-02T16:18:50Z)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Point-in-time FootballFeatureSnapshotV1 at decision_at (2026-12-10T12:01:26Z) contained null values for Elo, recent_form, injuries, and lineups for both clubs; no point-in-time Elo rating could be independently verified, so Elo was not used quantitatively.",
+          "Confirmed starting lineups were not yet published at research time (roughly 5.5 hours before kickoff). Celtic centre-back Cameron Carter-Vickers (minor groin strain) trained in Nicosia but his match fitness, and the minutes available to returning attackers Kasper Hogh and Haissem Hassan, remain uncertain.",
+          "Direct full-page fetching was blocked by the runtime network guard and the search provider returned HTTP 402 (quota exhausted) after the initial queries; findings therefore rely on timestamped search-index snippets from reputable outlets rather than complete match-event, domestic table, or xG datasets.",
+          "Exact current domestic league positions for both clubs and underlying shot/xG metrics were not verified; Omonia's 6-1 weekend win came against local Cypriot rivals Omonia 29is Maiou, a substantially weaker opponent than Celtic.",
+          "Strict market-blind protocol followed: no betting odds, handicaps, prediction-market prices, or implied probabilities were consulted or used."
+        ],
+        "contrary_case": "The case against an away win (combined 52% probability of home win or draw) rests on home advantage and Celtic's own European volatility. Omonia play at the Neo GSP in Nicosia and just thrashed local rivals Omonia 29is Maiou 6-1 on Monday despite their absentees, proving their domestic attack and confidence remain intact, with Senou Coulibaly back to shore up defense. Celtic have lost three of five Europa League matches this season (including 1-4 at Benfica), traveled roughly 4,000 km after Saturday's league game, are missing first-choice right-back Alistair Johnston, and may not have Cameron Carter-Vickers at full fitness. With both sides level on six points (25th and 26th) and needing a win to reach the top-24 playoffs, a high-intensity home performance could expose Celtic's transition defense and produce an Omonia win or a draw.",
+        "summary": "Market-blind 90-minute 1X2 forecast for AS Omonoia Leukosias vs Celtic FC (UEL Matchday 6, Neo GSP, 2026-12-10 17:45 UTC): Home 0.25, Draw 0.27, Away 0.48 (sum = 1.00), medium confidence. Celtic are modest favorites despite travel: Martin O'Neill's side have won back-to-back UEL games (3-2 Besiktas, 2-1 at Torreense) and scored freely domestically (5-1 vs St Johnstone, 4-1 vs St Mirren), with attackers Kasper Hogh and Haissem Hassan returning and Cameron Carter-Vickers training. Omonia lost three straight UEL fixtures (conceding 11 goals against Benfica, NEC Nijmegen and Juventus) and face a severe availability crisis: Satka, Tanase, Brouwers, Christou and Mayambela injured, Montnor suspended, and Kitsos ineligible. Omonia's home advantage, Coulibaly's return, and Monday's 6-1 Cypriot derby win keep the contest competitive, justifying substantial draw (0.27) and home-win (0.25) probabilities."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "7479318",
+      "match": "AZ vs SK Puntigamer Sturm Graz",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479318",
+        "researched_at": "2026-12-09T12:24:12.797260Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sturm Graz arrive in poor recent form, having lost two of their last five matches with only a single victory in that span, weakening the away case.",
+            "source_url": "https://www.toffeeweb.com/int/az-alkmaar-vs-sturm-graz-predictions-picks-odds-10-12-2026/",
+            "source_name": "ToffeeWeb",
+            "published_at": "2026-12-08T19:19:23Z",
+            "supports": "home",
+            "reliability_note": "Betting-oriented preview site; form claim plausible but not cross-verified against official results."
+          },
+          {
+            "claim": "AZ have multiple players unavailable for the match: Jeroen Zoet (unknown injury), Kees Smit (groin), Jizz Hornkamp (unknown injury), Lewis Schouten (hamstring).",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-az-alkmaar-vs-sturm-165000213.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-08T16:50:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregated preview content; injury statuses not confirmed via club medical bulletins."
+          },
+          {
+            "claim": "Sturm Graz's Stije Resink remains a long-term absentee with a knee injury and is not expected back until the new year.",
+            "source_url": "https://www.whoscored.com/matches/2029585/preview/europe-europa-league-2026-2027-az-alkmaar-sturm-graz",
+            "source_name": "WhoScored",
+            "published_at": "2026-12-09T07:43:03Z",
+            "supports": "home",
+            "reliability_note": "Established stats/preview provider; single-source team news."
+          },
+          {
+            "claim": "There is no head-to-head history between AZ and Sturm Graz; both coaches must work from current form alone.",
+            "source_url": "https://tips.gg/article/az-alkmaar-vs-sturm-graz-10-12-2026/",
+            "source_name": "Tips.GG",
+            "published_at": "2026-12-08T12:17:52Z",
+            "supports": null,
+            "reliability_note": "Contextual claim consistent with fixture novelty; limits use of H2H priors."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot (FootballFeatureSnapshotV1 at decision_at 2026-12-09T12:02:14Z) contains no Elo, recent-form, injury, or lineup observations for either side; probabilities rest on pre-match preview reporting only.",
+          "AZ have at least four reported absentees (Zoet, Smit, Hornkamp, Schouten); exact severity and lineup impact unverified.",
+          "No prior competitive head-to-head between the clubs exists, so no H2H signal is available.",
+          "Single-match cup context (UEL league phase) increases variance versus domestic-league baselines."
+        ],
+        "contrary_case": "The away case is live: AZ are missing at least four players including keeper Jeroen Zoet and midfielder Lewis Schouten, which can destabilize their buildup and defensive structure, while Sturm Graz remain an organized Austrian Bundesliga side that can sit deep and counter at the AFAS Stadion. If Sturm score first, AZ's patched-up lineup could struggle to break them down, pushing the match toward a draw or narrow away win.",
+        "summary": "Market-blind T-24 assessment for AZ vs Sturm Graz (UEL, 2026-12-10 17:45 UTC). With no Elo/form/lineup data in the feature snapshot, the estimate leans on preview reporting: AZ hold home advantage and Sturm arrive in weak form (one win in five), but AZ carry multiple defensive/midfield absentees and there is no H2H baseline. Net: modest home edge (home 0.47 / draw 0.27 / away 0.26), medium confidence, no veto. Key risks are AZ's injury-depleted squad and single-match cup variance."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "7479321",
+      "match": "Ararat-Armenia FA vs NEC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479321",
+        "researched_at": "2026-12-09T12:25:19.467926Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ararat-Armenia have lost all five of their Europa League matches this season (form L L L L L), while NEC's league-phase form reads L D W W W and they are unbeaten in the competition since a 5-0 opening defeat to Juventus.",
+            "source_url": "https://footballwhispers.com/blog/ararat-armenia-vs-nec-nijmegen-prediction-10-12-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-12-09T06:42:27Z",
+            "supports": "away",
+            "reliability_note": "Prediction outlet quoting season form strings; direction corroborated by Sportskeeda's NEC-unbeaten-since-opener report."
+          },
+          {
+            "claim": "NEC are unbeaten in the Europa League since their campaign-opening 5-0 defeat to Juventus, including a 3-1 comeback win over Omonia Nicosia on matchday four with Bryan Linssen scoring twice.",
+            "source_url": "https://www.sportskeeda.com/football/nec-nijmegen-vs-rennes-prediction-betting-tips-november-26th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-11-26T05:31:16Z",
+            "supports": "away",
+            "reliability_note": "Match-preview journalism; consistent with Whoscored's matchday-four account of the Omonia result."
+          },
+          {
+            "claim": "NEC have no new absentees for this match, but defenders Perr Schuurs and Philippe Sandler remain sidelined with ongoing issues, mildly weakening their defensive depth.",
+            "source_url": "https://footballwhispers.com/blog/ararat-armenia-vs-nec-nijmegen-prediction-10-12-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-12-09T06:42:27Z",
+            "supports": "home",
+            "reliability_note": "Team-news report; supports a small discount to the away side rather than a home win per se."
+          },
+          {
+            "claim": "Multiple independent model previews project an NEC win, most commonly by a 1-2 scoreline, reflecting a clear but not overwhelming favorite.",
+            "source_url": "https://statz.ai/news/19873814-ararat-vs-nec-nijmegen-predictions-betting-tips",
+            "source_name": "Statz.ai",
+            "published_at": "2026-12-08T07:02:12Z",
+            "supports": "away",
+            "reliability_note": "Model-based prediction site; a 1-2 scoreline implies meaningful draw/one-goal-game probability, so favored away probability is kept at ~0.62 rather than higher."
+          },
+          {
+            "claim": "Sports Mole's preview highlights the gulf in current European form between the sides and treats NEC as the side more likely to control the match.",
+            "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-nijmegen-prediction-team-news-lineups_610794.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T23:41:06Z",
+            "supports": "away",
+            "reliability_note": "Established UK preview outlet; qualitative team-news and form assessment."
+          },
+          {
+            "claim": "Ararat-Armenia's probable XI vs Pyunik on 2026-12-05 (Nersisyan; Oliveira, Wilson, Malis, Grigoryan, etc.) shows a settled domestic side, but results have not translated to Europe.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-fc-ararat-armenia-vs-173000987.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-08T17:30:00Z",
+            "supports": "draw",
+            "reliability_note": "Suggests organizational stability at home that could keep the game tight even if a win is unlikely."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot at decision_at is entirely null: no Elo, no recent-form record, no injury count, no published lineups were visible; probabilities lean on external preview media instead of structured data.",
+          "Evidence comes from prediction/preview outlets rather than official UEFA statistics; some outlet model picks disagree with each other.",
+          "NEC's long-term absentees (Schuurs, Sandler) are known, but same-day squad rotation for a mid-table Eredivisie side traveling to Armenia is uncertain.",
+          "Home crowd/travel factors in Yerevan are not quantified in any cited source."
+        ],
+        "contrary_case": "Ararat-Armenia play at home in Yerevan, where travel and conditions typically compress the gap between teams, and at least one independent model (Fipster) gives Ararat-Armenia the slight edge precisely on home advantage and NEC's away rotation risk. NEC are missing defenders Perr Schuurs and Philippe Sandler, and an Eredivisie side with little to play for in a dead-rubber away fixture could underperform; Ararat's 0-5-in-5 European run flatters opponents while hiding a settled domestic side. A low-scoring draw or a 1-0 home upset is live, which is why the draw is held at 0.23 and the away win is not pushed beyond ~0.62.",
+        "summary": "Market-blind T-24 assessment for Ararat-Armenia vs NEC (UEL league phase, 2026-12-10 17:45 UTC). The feature snapshot is fully null, so this rests on external previews: Ararat-Armenia are winless in the Europa League (LLLLL) while NEC are unbeaten since their opener (L D W W W, including a 3-1 comeback over Omonia). NEC have no new injuries but are without Schuurs and Sandler. Most independent models favor an NEC win, commonly 1-2. Forecast: home 0.15 / draw 0.23 / away 0.62, medium confidence; main risks are Yerevan home advantage, NEC's defensive absentees, and away-fixture rotation."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "7479315",
+      "match": "Jagiellonia Białystok vs Crystal Palace FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479315",
+        "researched_at": "2026-12-10T12:16:10.479574Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Point-in-time FootballFeatureSnapshotV1 at decision_at 2026-12-10T12:01:26Z records Crystal Palace computed Elo at 1450.45 and a 1W-2D-7L last-10 Premier League run (12 goals for, 24 against, latest a 3-3 draw at Aston Villa on 2026-12-05); Jagiellonia Elo, home recent form, injuries, and lineups are null with explicit missing-data reasons.",
+            "source_url": "urn:openclaw:football-feature-snapshot:sha256:7045afee40223e2e0c9f9d1db295cdc5fa1008312f7fcd93b877148864fb0844",
+            "source_name": "FootballFeatureSnapshotV1 (inline PIT snapshot)",
+            "published_at": "2026-12-10T12:01:26Z",
+            "supports": null,
+            "reliability_note": "Authoritative task-supplied PIT snapshot; null fields reported honestly as missing rather than inferred or zero-filled."
+          },
+          {
+            "claim": "UEFA's official match page lists Crystal Palace 12th in the 2026/27 Europa League league phase on 8 points and Jagiellonia Bialystok 30th on 4 points ahead of their December 10 meeting.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050160--jagiellonia-vs-crystal-palace/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-10T11:30:18Z",
+            "supports": "away",
+            "reliability_note": "Official UEFA competition match page; pre-cutoff search index timestamp."
+          },
+          {
+            "claim": "Jagiellonia Bialystok beat Piast Gliwice 1-0 away on 2026-12-06 (Kajetan Szmyt goal), extending their strong domestic run to five wins in six Ekstraklasa matches.",
+            "source_url": "https://ekstraklasa.org/en/news/highlights-piast-01-jagiellonia-jagas-raid/",
+            "source_name": "PKO BP Ekstraklasa (official)",
+            "published_at": "2026-12-07T13:44:25Z",
+            "supports": "home",
+            "reliability_note": "Official league report, corroborated by Piast Gliwice's official match report (2026-12-06, 1-0 Szmyt)."
+          },
+          {
+            "claim": "Jagiellonia Bialystok drew 1-1 away at Sunderland in the Europa League on 2026-11-26, with Kamil Jozwiak scoring the equalizer.",
+            "source_url": "https://www.theguardian.com/football/2026/nov/26/sunderland-jagiellonia-bialystok-europa-league-match-report",
+            "source_name": "The Guardian",
+            "published_at": "2026-11-27T21:58:52Z",
+            "supports": "home",
+            "reliability_note": "Established professional media match report, corroborated by TNT Sports live commentary."
+          },
+          {
+            "claim": "Jagiellonia hold a 5W-0D-3L home record in eight Ekstraklasa matches (15 home points) and were 9th in the table with 21 points from 14 matches (7W-0D-7L) prior to the December 6 win at Piast.",
+            "source_url": "https://news.7msport.com/news/newsdata/20261209/277342.shtml",
+            "source_name": "7M Sport / FotMob",
+            "published_at": "2026-12-09T07:16:18Z",
+            "supports": "home",
+            "reliability_note": "Secondary stats preview corroborated by FotMob team overview (2026-11-26 index); used only for domestic home split missing from snapshot."
+          },
+          {
+            "claim": "Crystal Palace's 2026/27 Europa League results are W 2-1 Real Sociedad (H, Nov 26), D 1-1 Hoffenheim (H, Nov 5), D 2-2 Besiktas (A, Oct 22), and L 2-3 Lyon (A, Oct 15) — competitive in Europe but conceding in every league-phase match and winless in two away European ties.",
+            "source_url": "https://www.101greatgoals.com/football/europa-league/crystal-palace-europa-league-fixtures-results-squad-schedule/",
+            "source_name": "101 Great Goals / Yahoo Sports",
+            "published_at": "2026-12-02T00:13:23Z",
+            "supports": "away",
+            "reliability_note": "Results corroborated by Guardian (2-1 Real Sociedad), Dongqiudi (2-2 Besiktas), and Yahoo Sports/ESPN (3-2 Lyon)."
+          },
+          {
+            "claim": "Crystal Palace are without Ismaila Sarr (groin), Chadi Riad (knee), and Takehiro Tomiyasu (calf), with Yeremy Pino suspended and Adam Wharton returning from a European ban; Jagiellonia striker Youssuf Sylla is an injury doubt after missing the Piast win, and Aleksandar Cirkovic requires a pre-kickoff fitness assessment.",
+            "source_url": "https://www.101greatgoals.com/match-previews/europa-league-matches/jagiellonia-v-crystal-palace-preview-expected-line-ups-stats-and-where-to-watch/",
+            "source_name": "101 Great Goals / Sports Mole",
+            "published_at": "2026-12-09T16:08:53Z",
+            "supports": null,
+            "reliability_note": "Corroborated across Sports Mole (2026-12-10T09:46:51Z), The Hard Tackle (2026-12-09), and Dongqiudi (2026-12-08); mixed impact on both attacks."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "PIT feature snapshot has null home Elo (no_elo_observation_visible_at_decision_at), null home recent form (no_completed_match_visible_at_decision_at), null injury counts, and unpublished lineups at decision_at 2026-12-10T12:01:26Z; nulls were not zero-filled or invented.",
+          "External retrieval was used only to fill missing home form/European context and team news; full-page web_fetch was blocked by host network policy (private/internal IP resolution guard), so external claims rely on pre-cutoff search snippets from official and secondary sources.",
+          "One of Jagiellonia's four Europa League league-phase match results was not individually retrieved in snippets (aggregate 4 points from 4 matches confirmed by UEFA.com); Palace's sharp domestic vs European form divergence adds model uncertainty.",
+          "Confirmed starting lineups and late fitness tests (Sylla, Cirkovic) were not available before the decision cutoff; rotation or late absences could shift probabilities materially."
+        ],
+        "contrary_case": "The main case against the away-win lean is that Crystal Palace's domestic collapse (1 win in 10 league games, 24 goals conceded) and depleted attack/defense (Sarr, Riad, Tomiyasu out; Pino suspended) make their Premier League squad advantage far less reliable than raw Elo suggests, especially away in Bialystok. Jagiellonia have won five of their last six league matches, boast a 5W-0D-3L home record, and just held Sunderland 1-1 in England; if Sylla or Cirkovic is fit enough to feature, a home win (0.31) or draw (0.28) is highly plausible. Conversely, the case against a home result is Jagiellonia's lowly 30th-place UEL standing (4 points), Sylla's injury doubt, and Palace's much stronger European level (8 points, win over Real Sociedad) with Wharton back in midfield.",
+        "summary": "Market-blind 1X2 forecast for Jagiellonia Bialystok vs Crystal Palace (UEL league phase, 2026-12-10 17:45 UTC): home 0.31, draw 0.28, away 0.41 (confidence: low). Crystal Palace's superior baseline squad quality (Elo 1450.45) and stronger Europa League campaign (8 pts, 12th vs Jagiellonia's 4 pts, 30th) keep the away win narrowly ahead, despite Palace's poor Premier League run (1W-2D-7L in last 10) and absences (Sarr, Riad, Tomiyasu out; Pino suspended; Wharton returns). Jagiellonia's strong recent form (5 wins in 6 league games, 1-0 at Piast) and 5W-0D-3L home league record keep home/draw probabilities substantial, tempered by Youssuf Sylla's injury doubt. Missing home Elo/form in the PIT snapshot was partially supplemented via pre-cutoff web sources; low confidence reflects missing snapshot baseline, unconfirmed lineups, and Palace's domestic/European split."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "7479302",
+      "match": "MH Hapoel Be'er Sheva vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479302",
+        "researched_at": "2026-12-09T12:22:56.984235Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Point-in-time feature snapshot (decision_at 2026-12-09T12:02:14Z, payload sha256:d11375e6...) records Juventus Elo 1651.55 (computed-elo) and last-10 form of 5W-2D-3L with 17 GF / 11 GA, including a 4-0 win over Udinese on 2026-12-06 and heavy losses to Como (0-3), Genoa (0-2) and Lazio (0-3); home-side Elo/form fields are null with machine-readable reasons.",
+            "source_url": "internal://feature_snapshot/fx-uel-2026-27-hapoel-be-er-vs-juventus-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (internal point-in-time feature pipeline)",
+            "published_at": "2026-12-09T01:35:21Z",
+            "supports": "away",
+            "reliability_note": "Authoritative internal structured features at decision cutoff; home-side fields honestly null, not zero-filled."
+          },
+          {
+            "claim": "In the 2026/27 Europa League league phase Juventus are unbeaten after five matches (4 wins, 1 draw, 15 GF / 5 GA, 13 points), positioned to advance as a seeded round-of-16 team.",
+            "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Juventus_FC_season",
+            "source_name": "Wikipedia - 2026-27 Juventus FC season",
+            "published_at": "2026-12-06T18:52:07Z",
+            "supports": "away",
+            "reliability_note": "Aggregated season statistics consistent with multiple table providers (Goal.com shows same W4 D1 L0, 13 pts); possible lag vs official UEFA table."
+          },
+          {
+            "claim": "Juventus travel to Israel with an extensive injury list: striker Nick Woltemade is out with a left knee injury suffered against Udinese, and Spalletti is also without Kenan Yildiz, Manuel Locatelli, Khephren Thuram, Kamil Grabara and Juan Cabal; Randal Kolo Muani returns from a ban.",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-juventus-prediction-team-news-lineups_610779.html",
+            "source_name": "Sports Mole - Hapoel Be'er Sheva vs Juventus preview",
+            "published_at": "2026-12-08T16:33:42Z",
+            "supports": "home",
+            "reliability_note": "Established UK sports preview outlet; corroborated independently by Archynewsy and Dongqiudi/All Football reports."
+          },
+          {
+            "claim": "Nick Woltemade is ruled out of Juventus' Hapoel Be'er Sheva trip with a left knee injury sustained in the Udinese display.",
+            "source_url": "https://m.dongqiudi.com/en/news/358259",
+            "source_name": "Dongqiudi (All Football) - Woltemade knee injury",
+            "published_at": "2026-12-07T11:21:14Z",
+            "supports": "home",
+            "reliability_note": "Sports news aggregator; injury detail consistent with Sports Mole team news."
+          },
+          {
+            "claim": "Hapoel Be'er Sheva enter the fixture after a 2-0 away win over Beitar Jerusalem on December 6, which halted a six-match winless run across all competitions; their Europa League campaign includes a 0-2 home loss to OFI Crete and a 1-2 loss to Besiktas.",
+            "source_url": "https://world-today-journal.com/hapoel-beer-sheva-faces-juventus-in-europa-league-on-december-10/",
+            "source_name": "World Today Journal - Hapoel Be'er Sheva faces Juventus preview",
+            "published_at": "2026-12-08T23:01:02Z",
+            "supports": "draw",
+            "reliability_note": "Regional news outlet citing Betmines data; UEL results corroborated by UEFA.com (H. Beer-Sheva 0-2 OFI Crete highlights page, 2026-11-26)."
+          },
+          {
+            "claim": "Hapoel Be'er Sheva have their own absences: head coach Ran Kozuch navigates goalkeeper Ofir Marciano (calf injury) and midfielder Lucas Ventura (hamstring) being out.",
+            "source_url": "https://www.freetips.com/football/uefa-europa-league/hapoel-beer-sheva-vs-juventus-tips-20261208-0017/",
+            "source_name": "Freetips - Hapoel Beer Sheva vs Juventus tips & predictions",
+            "published_at": "2026-12-08T12:25:00Z",
+            "supports": "away",
+            "reliability_note": "Betting-adjacent outlet; used only for injury facts, not for any odds or price information (market-blind)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Home team feature data absent from point-in-time snapshot: no Elo observation and no completed-match form visible at decision_at (reasons: no_elo_observation_visible_at_decision_at / no_completed_match_visible_at_decision_at); home-side assessment relies on media reports rather than structured features.",
+          "No injury or lineup observations visible at decision_at in the snapshot; team news is taken from pre-match media reports and is subject to late change.",
+          "Juventus Europa League rotation under Spalletti is a material unknown: Juve are already strong in the league phase (4W-1D), so squad selection intensity for this away trip is uncertain.",
+          "Market-blind contract: no odds/prices were consulted, so probabilities are pure model estimates and carry the usual single-match variance.",
+          "Long-haul away fixture (Israel) with a hostile home environment historically compresses favorites' win rates; sample-size and travel effects are only partially captured."
+        ],
+        "contrary_case": "Juventus are badly depleted for this trip: Woltemade (knee), Yildiz, Locatelli, Thuram, Grabara and Cabal are all out, forcing Spalletti toward a patched-up or rotated XI in a competition where Juve (13 pts from 5) have little left to prove in the league phase. Juventus' away form in Serie A is genuinely erratic — 0-3 losses at Como and Lazio plus a 0-2 loss at Genoa inside the snapshot window — and a long trip to Turner Stadium, where Hapoel are traditionally awkward hosts, compresses the gap further. Hapoel just beat Beitar Jerusalem 2-0 to end a six-match winless slide and will treat a home date with Juventus as their fixture of the season; a low-scoring draw (or even a smash-and-grab home win against a rotated side) is a live scenario, which is why draw+home combine for roughly 38% of the distribution despite Juventus' clearly superior baseline strength.",
+        "summary": "Juventus are the rightful favorites on a large quality gap — Elo 1651.55, an unbeaten Europa League league phase (4W-1D, 15:5 GD) and far greater squad depth than Hapoel Be'er Sheva, whose own UEL campaign is struggling (home loss to OFI, loss at Besiktas) and who are missing GK Marciano and midfielder Ventura. However, Juventus arrive with an unusually long injury list (Woltemade, Yildiz, Locatelli, Thuram, Grabara, Cabal) and a rotation question in a competition they have all but banked, and their recent away league form is poor. Net assessment: away win 0.62, draw 0.24, home win 0.14; confidence medium, mainly limited by absent home-side features in the snapshot and Juventus' selection uncertainty."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "7479299",
+      "match": "NK Celje vs Olympiakós SFP",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7479299",
+        "researched_at": "2026-12-10T12:04:41.876397Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Task-bound FootballFeatureSnapshotV1 reference (fixture_id fx-uel-2026-27-nk-celje-vs-olympiacos-league-phase, payload_hash sha256:ac2747226301766ba2c92eab227be8b388eb68f89b9cf1f4179ee22147ee461a) binds NK Celje vs Olympiakos SFP at decision_at 2026-12-10T12:01:26.151110+00:00 with kickoff 2026-12-10T17:45:00+00:00. The delivered feature_snapshot block contained identity metadata only; Elo, recent_form, injuries, and lineups values were not present in the producer context and are treated as unknown (null).",
+            "source_url": "urn:polymarket:football_feature_snapshot_v1:fx-uel-2026-27-nk-celje-vs-olympiacos-league-phase",
+            "source_name": "Delegation envelope input_refs (FootballFeatureSnapshotV1)",
+            "published_at": "2026-12-10T12:01:26.151110Z",
+            "supports": null,
+            "reliability_note": "Authoritative task input reference; feature values absent from the inline block, so no team-specific statistics were inferred, zero-filled, or fabricated."
+          },
+          {
+            "claim": "Pre-match external verification of 2026-27 form, standings, injuries, suspensions, and press-conference news was attempted but unavailable: web_search (Brave) returned provider_error on every query and web_fetch failed with a private/special-use IP resolution block on every attempted URL.",
+            "source_url": "urn:openclaw:tool_audit:20261209T120147Z-t24-v2-m006",
+            "source_name": "OpenClaw specialist tool execution audit",
+            "published_at": "2026-12-10T12:14:00Z",
+            "supports": null,
+            "reliability_note": "Direct record of retrieval failure during this task; explains the absence of external pre-match citations and caps confidence at low."
+          }
+        ],
+        "veto_reasons": [
+          "Missing verified point-in-time team features: the delivered FootballFeatureSnapshotV1 block carried metadata only, leaving Elo, recent form, injuries, and lineup status unknown at decision time.",
+          "External research channels failed (Brave web_search provider_error; web_fetch blocked by private-IP SSRF guard), so no independent pre-match reports could verify team state.",
+          "Forecast is prior-dominated rather than evidence-backed; confidence is low and the assessment should not authorize an automated trade."
+        ],
+        "limitations": [
+          "No Elo, recent-form, xG, injury, suspension, or lineup values were available in the inline feature_snapshot block; per contract they are reported honestly as missing/null rather than estimated.",
+          "Retrieval budget discipline: 3 external retrieval rounds were attempted and stopped once both Brave search and direct URL fetch were confirmed unavailable in this environment.",
+          "Probabilities (0.35 / 0.28 / 0.37) reflect generic football structural priors only: standard home advantage for NK Celje offset modestly against Olympiakos's broader historical European pedigree, with high uncertainty across all three outcomes.",
+          "Strict market-blind compliance: no market prices, quotes, odds, implied probabilities, or market rankings were received, accessed, or inferred."
+        ],
+        "contrary_case": "Because no 2026-27 form, squad, or injury data could be verified, the slight away lean is fragile: NK Celje enjoys home advantage in Slovenia and could enter with strong domestic/European momentum, a settled lineup, or a favorable matchup against a rotated or depleted Olympiakos side. Conversely, if Celje's current form is weak, Olympiacos's edge could be substantially larger than the prior suggests. A draw also remains a major live possibility (~28%). Any evidence-based update from confirmed lineups or team news could shift the distribution materially.",
+        "summary": "Low-confidence, prior-dominated 1X2 assessment for NK Celje vs Olympiakos SFP (UEL, kickoff 2026-12-10T17:45:00Z): home 0.35, draw 0.28, away 0.37. The bound FootballFeatureSnapshotV1 input arrived with identity metadata only (no feature values), and both web_search (Brave provider_error) and web_fetch (private-IP block) were unavailable, preventing verification of current form, injuries, or lineups. Confidence is explicitly low with veto_reasons recorded; no market data was seen or inferred."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Missing verified point-in-time team features: the delivered FootballFeatureSnapshotV1 block carried metadata only, leaving Elo, recent form, injuries, and lineup status unknown at decision time.",
+        "External research channels failed (Brave web_search provider_error; web_fetch blocked by private-IP SSRF guard), so no independent pre-match reports could verify team state.",
+        "Forecast is prior-dominated rather than evidence-backed; confidence is low and the assessment should not authorize an automated trade."
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "7479296",
+      "match": "Olympique de Marseille vs RC Celta de Vigo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "7479312",
+      "match": "RSC Anderlecht vs TSG 1899 Hoffenheim",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "7479306",
+      "match": "Stade Rennais FC 1901 vs GNK Dinamo Zagreb",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479306",
+        "researched_at": "2026-12-10T12:23:52.576740Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Rennes interim coach Sebastien Tambouret confirmed four absentees for the Europa League Matchday 6 visit of Dinamo Zagreb: goalkeeper Brice Samba, left-back Quentin Merlin, Henrick Do Marcolino, and Mahdi Camara.",
+            "source_url": "https://www.lequipe.fr/Football/Actualites/Ligue-europa-quatre-absents-pour-rennes-contre-le-dinamo-zagreb/1749587",
+            "source_name": "L'Equipe",
+            "published_at": "2026-12-09T16:23:12+01:00",
+            "supports": "away",
+            "reliability_note": "High reliability; confirmed by the head coach at the pre-match press conference and corroborated by Ouest-France and Foot-National."
+          },
+          {
+            "claim": "Ouest-France's probable Rennes lineup (4-2-3-1) has young goalkeeper Kilian Belazzoug (#60) starting in place of the injured Samba, with Valentin Rongier captaining a depleted side.",
+            "source_url": "https://www.ouest-france.fr/sport/football/stade-rennais/stade-rennais-dinamo-zagreb-les-compositions-probables-et-les-absents-de-cette-affiche-de-ligue-europa-80d02dee-f3ec-11f1-9da8-b471bf7a4477",
+            "source_name": "Ouest-France",
+            "published_at": "2026-12-10T05:58:27+01:00",
+            "supports": "draw",
+            "reliability_note": "High reliability local beat reporting; probable lineup subject to final team selection."
+          },
+          {
+            "claim": "Tambouret named a 23-man Rennes squad without Jordanian forward Mousa Al-Tamari, while Issa Soumare returned to the group for the Dinamo Zagreb fixture.",
+            "source_url": "https://www.ouest-france.fr/sport/football/stade-rennais/stade-rennais-dinamo-zagreb-un-groupe-rennais-sans-moussa-al-tamari-en-ligue-europa-eb2d6748-f486-11f1-af69-3079f260c458",
+            "source_name": "Ouest-France / MadeInFoot",
+            "published_at": "2026-12-10T11:07:25+01:00",
+            "supports": null,
+            "reliability_note": "High reliability; based on the club's official matchday squad announcement."
+          },
+          {
+            "claim": "Rennes defeated Stade Brestois 4-3 in a chaotic Ligue 1 home derby on December 6 under interim coach Sebastien Tambouret, ending a six-match winless run across all competitions.",
+            "source_url": "https://www.archysport.com/2026/12/rennes-ends-winless-run-in-chaotic-4-3-derby-win-over-brest-tambouret-interim-for-zagreb-and-monaco-fixtures/",
+            "source_name": "Archysport",
+            "published_at": "2026-12-07T19:42:20Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by ESPN match records showing a brace from Esteban Lepaul and goals from Mayenda and Nordin; conceding three at home also highlights defensive vulnerability."
+          },
+          {
+            "claim": "Before beating Brest, Rennes lost 3-2 away at Toulouse on November 29 in Tambouret's first match after Franck Haise's departure, prolonging their winless crisis to six games.",
+            "source_url": "https://www.ouest-france.fr/sport/football/ligue-1/direct/ligue-1-le-stade-rennais-paye-son-reveil-tardif-a-toulouse-et-prolonge-la-crise-964b578d-3935-43f5-ab3d-8067a0d93e3d",
+            "source_name": "Ouest-France",
+            "published_at": "2026-11-30T06:28:53+01:00",
+            "supports": "draw",
+            "reliability_note": "High reliability; illustrates recent defensive instability and late-game fightback under the interim coach."
+          },
+          {
+            "claim": "Rennes also lost 1-2 at home to Lille on November 8, showing that Roazhon Park is not impregnable against organized opposition.",
+            "source_url": "https://www.bbc.com/sport/football/live/ckjwe539v682t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-11-09T02:23:04Z",
+            "supports": "away",
+            "reliability_note": "High reliability official match result."
+          },
+          {
+            "claim": "Heading into Matchday 6, Dinamo Zagreb sit 17th in the Europa League league phase on 7 points while Rennes sit 22nd on 6 points, with both clubs inside the top-24 playoff places.",
+            "source_url": "https://www.bbc.com/sport/football/live/cw23jz2kvrkjt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-12-10T06:19:22Z",
+            "supports": "draw",
+            "reliability_note": "High reliability; confirms a one-point gap and high stakes for both sides to secure knockout-phase qualification."
+          },
+          {
+            "claim": "Rennes lost 3-1 away to N.E.C. Nijmegen in their Europa League Matchday 5 fixture on November 26, leaving them with one win, three draws and one loss in the league phase.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050145--n-e-c-vs-rennes/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-27T23:38:04Z",
+            "supports": "away",
+            "reliability_note": "Primary governing-body source; confirms Rennes' European struggles away from home."
+          },
+          {
+            "claim": "Dinamo Zagreb beat Sunderland 2-0 away at the Stadium of Light on November 5 in Europa League Matchday 4, with Luka Stojkovic and Dion Beljo scoring.",
+            "source_url": "https://www.bbc.com/sport/football/live/cr78pyje5052t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-11-05T22:07:00Z",
+            "supports": "away",
+            "reliability_note": "High reliability; demonstrates Dinamo's ability to win away against English opposition."
+          },
+          {
+            "claim": "Dinamo Zagreb lost 0-2 at home to Bayer Leverkusen in Europa League Matchday 5 on November 26, their second defeat in five league-phase matches.",
+            "source_url": "https://www.vavel.com/en/football/2026/11/26/1280847-dinamo-zagreb-vs-bayer-leverkusen-live-latest-score-goals-and-europa-league-updates.html",
+            "source_name": "VAVEL",
+            "published_at": "2026-11-26T19:50:01Z",
+            "supports": "home",
+            "reliability_note": "Consistent with ESPN and UEFA records; Dinamo have kept clean sheets in both UEL away matches (0-0 Hapoel Be'er Sheva, 2-0 Sunderland)."
+          },
+          {
+            "claim": "Dinamo Zagreb thrashed ten-man Osijek 7-0 at Maksimir on December 6, moving two points clear at the top of the Croatian HNL.",
+            "source_url": "https://www.nacionale.com/en/articles/dinamo-osijek-7-0-dinamo-zagreb-top-of-hnl-beljo-topic-heister-red-card",
+            "source_name": "Nacionale",
+            "published_at": "2026-12-07T01:24:27Z",
+            "supports": "away",
+            "reliability_note": "Corroborated by HRT and Sportske novosti (33 shots to 3); Osijek played with ten men from the 23rd minute."
+          },
+          {
+            "claim": "Dinamo captain Josip Misic and center-back Sergi Dominguez are carrying minor injuries and are expected to start on the bench against Rennes, prompting two forced changes (Kravtsov and Niko Galesic expected to step in).",
+            "source_url": "https://sportklub.hr/nogomet/europa-league/leko-sprema-dvije-prisilne-promjene-ovo-je-ocekivani-sastav-dinama-za-rennes/",
+            "source_name": "Sportklub.hr",
+            "published_at": "2026-12-10T07:31:26+01:00",
+            "supports": "home",
+            "reliability_note": "Reputable Croatian sports outlet citing Germanijak; also reported as doubts by 24sata.hr and Večernji.hr, pending official teamsheet."
+          },
+          {
+            "claim": "Veteran Dinamo backup goalkeeper Danijel Zagorac (39) suffered a serious knee injury in training in Rennes on December 9, with Croatian media fearing a cruciate ligament rupture.",
+            "source_url": "https://www.jutarnji.hr/sportske/nogomet/uzasna-vijest-za-dinamova-vratara-iz-rennesa-snasla-ga-je-teska-ozljeda-upitan-i-nastavak-karijere-15773320",
+            "source_name": "Jutarnji.hr",
+            "published_at": "2026-12-09T22:39:02+01:00",
+            "supports": null,
+            "reliability_note": "High reliability for the training injury; first-choice goalkeeper Dominik Kotarski is expected to start, limiting direct impact on the starting XI."
+          },
+          {
+            "claim": "Dinamo striker Dion Beljo travels to Rennes as one of Europe's most in-form scorers, having already reached roughly 20 goals across all competitions this season.",
+            "source_url": "https://www.archysport.com/2026/12/rennes-face-dinamo-zagreb-in-europa-league-must-win-as-beljo-leads-europes-top-scorers/",
+            "source_name": "Archysport",
+            "published_at": "2026-12-10T07:32:41Z",
+            "supports": "away",
+            "reliability_note": "Corroborated by match reports of his goals against Sunderland and Anderlecht in the Europa League."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "The delegation envelope reported feature_snapshot_status 'build_failed:fixture_unresolved' and supplied no pre-built statistical snapshot or input_refs; assessment relies on live public sports reporting.",
+          "The runtime web_fetch tool was blocked for external hosts (network special-use IP restriction), so evidence was extracted from search-engine snippets and metadata from established outlets (L'Equipe, Ouest-France, UEFA, BBC, ESPN, Sportklub, Jutarnji.hr) rather than full-page text.",
+          "Official starting lineups are not yet released at research time (roughly five hours before kickoff); Dinamo's Josip Misic and Sergi Dominguez are reported as minor-injury doubts likely to be benched, and probable Rennes XIs vary slightly across French and English sources.",
+          "Strict market-blind protocol followed: no bookmaker odds, betting lines, or prediction-market prices were consulted, received, or used in forming the probability distribution."
+        ],
+        "contrary_case": "The case against a Rennes home win (0.45) is substantial, leaving a combined 0.55 probability on draw (0.27) or Dinamo Zagreb win (0.28). Rennes are missing first-choice goalkeeper Brice Samba (hip surgery), first-choice left-back Quentin Merlin, and midfielders Mahdi Camara and Henrick Do Marcolino, while Mousa Al-Tamari was left out of the 23-man European squad. Young academy goalkeeper Kilian Belazzoug is expected to start behind a backline that has conceded at least twice in each of Rennes' last four matches (1-2 vs Lille, 1-3 at N.E.C., 2-3 at Toulouse, 4-3 vs Brest). Rennes only just ended a six-match winless run under interim coach Sébastien Tambouret, whose long-term future remains unresolved with Walid Regragui still favored for the permanent job. Conversely, Jerko Leko's Dinamo Zagreb lead the Croatian HNL after a 7-0 rout of Osijek on December 6, have won three straight domestic away matches, and kept clean sheets in both Europa League away fixtures (0-0 at Hapoel Be'er Sheva and 2-0 at Sunderland). Dion Beljo (around 20 goals in all competitions this season) gives Dinamo an elite penalty-box threat against Rennes' depleted defense, and if doubtful captain Josip Misic and center-back Sergi Dominguez are fit enough to feature, the visitors have the midfield control and counter-attacking quality to take at least a point at Roazhon Park.",
+        "summary": "Market-blind 1X2 assessment for UEFA Europa League Matchday 6 at Roazhon Park (2026-12-10 17:45 UTC): Rennes 45%, Draw 27%, Dinamo Zagreb 28%. Rennes hold a moderate home edge backed by strong domestic home form (six Ligue 1 home wins in seven, including a 4-3 bounce-back derby win over Brest that ended a six-match winless run) and superior individual attacking quality in Ligue 1 (Esteban Lepaul, Boulaye Dia, Eliezer Mayenda, Valentin Rongier). However, the edge is tempered by four confirmed first-team absentees (GK Brice Samba, LB Quentin Merlin, Mahdi Camara, Henrick Do Marcolino), recent defensive fragility, and an unsettled interim coaching situation. Dinamo Zagreb arrive in excellent domestic form (top of HNL after a 7-0 win over Osijek) with prolific striker Dion Beljo and clean sheets in both UEL away games, though captain Josip Misic and CB Sergi Dominguez are minor-injury doubts expected to start on the bench. Both sides sit just inside the top-24 playoff cutoff (Dinamo 17th on 7 points, Rennes 22nd on 6 points) with identical 5-6 goal records in Europe, making a closely contested match with goals at both ends the most likely scenario."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T15:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "7487321",
+      "match": "AC Milan vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487321",
+        "researched_at": "2026-12-10T12:19:59.014601Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Point-in-time snapshot shows AC Milan at 1693.32 Elo vs Sunderland at 1491.25 (+202.07 home edge), with Milan 8W-1D-1L (23 goals for, 10 against) and Sunderland 2W-2D-6L (7 for, 16 against) over their last 10 domestic league matches.",
+            "source_url": "urn:openclaw:football-feature-snapshot:fx-uel-2026-27-milan-vs-sunderland-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo and recent_form)",
+            "published_at": "2026-12-10T01:35:17Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time structured snapshot bound to decision_at 2026-12-10T12:01:26Z (payload sha256:7acdebff...); covers domestic league matches only."
+          },
+          {
+            "claim": "Sunderland travel without captain Granit Xhaka, Enzo Le Fee, Romaine Mundle and Dan Ballard through injury, plus Omar Alderete, Brian Brobbey and Habib Diarra, who did not travel; AC Milan coach Ruben Amorim confirmed rotation plans ahead of the Napoli league match.",
+            "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-team-news-ac-milan-team-news-9496896",
+            "source_name": "Sunderland Echo",
+            "published_at": "2026-12-10T08:12:39Z",
+            "supports": "home",
+            "reliability_note": "Established regional beat outlet reporting pre-match press conference and travel squad details on matchday morning."
+          },
+          {
+            "claim": "AC Milan midfielder Adrien Rabiot is sidelined by injury and Luka Modric is widely expected to be rested as Amorim manages a congested schedule.",
+            "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-ac-milan-news-europa-league-9496584",
+            "source_name": "Sunderland Echo",
+            "published_at": "2026-12-09T17:01:16Z",
+            "supports": "draw",
+            "reliability_note": "Pre-match press conference report; Modric rest is described as widely expected rather than officially confirmed."
+          },
+          {
+            "claim": "Milan's rotation is constrained by an injury list that reportedly rules out Pietro Terracciano, Matteo Gabbia, Mario Gila, Alexis Saelemaekers and Samuel Chukwueze alongside Rabiot for the Sunderland fixture.",
+            "source_url": "https://milanreports.com/2026/12/09/milan-injury-crisis-rotation-plans/",
+            "source_name": "MilanReports",
+            "published_at": "2026-12-09T17:31:10Z",
+            "supports": "draw",
+            "reliability_note": "Dedicated Milan news aggregator; individual absences beyond Rabiot await official team-sheet confirmation."
+          },
+          {
+            "claim": "In the UEFA Europa League league phase, Milan sit 20th on six points from five matches (four points behind the automatic top-eight places) while Sunderland sit 13th on eight points.",
+            "source_url": "https://www.goal.com/en-gb/news/watch-milan-vs-sunderland-live-today-tv-channel-and-live-stream-details/blt09db8872e4e73915",
+            "source_name": "Goal.com",
+            "published_at": "2026-12-09T20:23:04Z",
+            "supports": "draw",
+            "reliability_note": "Major sports outlet matchday guide; standings consistent across BBC Sport and AC Milan official preview."
+          },
+          {
+            "claim": "AC Milan's official preview confirms this is the first-ever European meeting between the clubs and notes Sunderland sit 13th in the league phase after drawing 0-0 at home to Jagiellonia in their previous European fixture.",
+            "source_url": "https://www.acmilan.com/en/news/articles/europa-league/2026-12-10/ac-milan-vs-sunderland-match-preview",
+            "source_name": "AC Milan Official Website",
+            "published_at": "2026-12-10T10:03:01Z",
+            "supports": null,
+            "reliability_note": "Primary club source for fixture context, historical H2H and official league-phase table position."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official starting lineups were not published at the decision cutoff (lineups.home_published and lineups.away_published are null); both teams are expected to rotate.",
+          "Snapshot injury fields were unobserved (no_injuries_observation_visible_at_decision_at), so availability assessments rely on pre-match press reports and may differ from final UEFA team sheets.",
+          "Feature snapshot recent_form covers domestic league matches only and omits Europa League league-phase results, where Milan (6 pts in 5) and Sunderland (8 pts in 5) have diverged from domestic trends.",
+          "No prior head-to-head meetings exist between the clubs, increasing reliance on cross-league Elo and current squad availability."
+        ],
+        "contrary_case": "Against a home win (favoring draw or Sunderland): Milan have underperformed in the Europa League with just 6 points from 5 matches (20th, four points off the top eight), whereas Sunderland sit 13th on 8 points and held Jagiellonia to a 0-0 draw in their previous European fixture. Ruben Amorim has confirmed rotation with Napoli looming, Adrien Rabiot is injured, Luka Modric is expected to be rested, and five further defenders/wingers (Gabbia, Gila, Saelemaekers, Chukwueze, Terracciano) are reported unavailable, disrupting Milan's spine and wide play. Sunderland have already shown they can win tough away matches without their absentees—beating Newcastle 1-0 on December 6 with four clean sheets in their last six domestic outings—so a disciplined low block and set-piece/transition threat could plausibly produce a 0-0/1-1 draw or a narrow away upset.",
+        "summary": "AC Milan are clear but not overwhelming favorites at San Siro (home 0.60, draw 0.23, away 0.17). Milan hold a +202 Elo edge (1693.32 vs 1491.25), elite recent domestic form (8W-1D-1L, 23 goals for and 10 against, four straight wins conceding just once), and home advantage against a Sunderland side missing seven first-team players including Xhaka, Le Fee, Diarra, Brobbey, Mundle, Ballard and Alderete. However, Milan's own European struggles (6 points from 5 UEL matches, 20th), significant absences (Rabiot out; Gabbia, Gila, Saelemaekers, Chukwueze and Terracciano reported out) and planned rotation ahead of Napoli temper the home-win probability and keep draw risk elevated against Sunderland's compact, low-scoring setup."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T18:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "7487336",
+      "match": "AFC Bournemouth vs FC Viktoria Plzeň",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7487336",
+        "researched_at": "2026-12-09T12:20:20.367213Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bournemouth carry a computed Elo of 1618.93 observed about 10.5 hours before decision time; this is the only quantitative team-strength signal available in the snapshot.",
+            "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.elo",
+            "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+            "published_at": "2026-12-09T01:35:21Z",
+            "supports": "home",
+            "reliability_note": "Machine-computed Elo from the point-in-time feature snapshot (payload sha256:c896e96ccd33f14c); single provider, market-blind input, pre-cutoff."
+          },
+          {
+            "claim": "Bournemouth's last 10 league matches: 6 wins, 1 draw, 3 losses, 14 scored / 10 conceded, including a 3-0 win at Manchester United and five wins to nil; the most recent match was a 2-0 home loss to Hull.",
+            "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.recent_form",
+            "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+            "published_at": "2026-12-05T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "10-match window with per-match observed_at timestamps, latest observation 2026-12-05T17:00Z, all pre-cutoff."
+          },
+          {
+            "claim": "Bournemouth show defensive volatility in the same window: a 1-5 loss at Chelsea and a 2-0 loss to Hull in their latest match, showing the strong aggregate form is not uniform.",
+            "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.recent_form.matches",
+            "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+            "published_at": "2026-12-05T17:00:00Z",
+            "supports": null,
+            "reliability_note": "Draws from the same observed match list; counterweights the home-favored base rate."
+          },
+          {
+            "claim": "No Elo, recent-form, injury, or lineup observations for Viktoria Plzen were visible at decision time; the away side's strength is unquantified in this snapshot and reported as null rather than zero-filled.",
+            "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#away",
+            "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+            "published_at": "2026-12-09T12:02:14Z",
+            "supports": null,
+            "reliability_note": "Machine-readable reason fields on every null; honesty constraint honored per feature_snapshot_note."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Viktoria Plzen away-side data is entirely absent from the decision-time snapshot: no Elo, no recent form, no injury count, no published lineups (machine-readable reasons: no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at, no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at). Away probability rests on league-strength priors, not observed form.",
+          "Bournemouth Elo (1618.93) comes from a single computed-elo provider observation; no cross-provider confirmation available.",
+          "No H2H history, rest-day differential, or squad-rotation signals are present in the input snapshot; December fixture congestion and possible Europa League rotation are unquantified.",
+          "Market-blind regime: no prices/odds informed or validated this assessment; ranking is derived deterministically downstream by the validator.",
+          "Forecast covers the first 90 minutes plus stoppage time only, per market rules."
+        ],
+        "contrary_case": "Plzen are a seasoned Europa League campaigner and Bournemouth's form is not bulletproof: they were beaten 2-0 by Hull in their most recent outing and conceded five at Chelsea earlier in the window, so a home off-day or heavy squad rotation in a congested December schedule could easily produce a draw or an away win. Because the snapshot contains zero observations for Plzen (no Elo, form, injuries, or lineups), the away side's true strength is essentially unknown; the 0.21 away / 0.25 draw probabilities are prior-driven and could understate Plzen if their underlying level is near Bournemouth's computed 1619 Elo.",
+        "summary": "Market-blind T-24 assessment for AFC Bournemouth vs FC Viktoria Plzen (UEL, 2026-12-10T20:00Z), based solely on the provided FootballFeatureSnapshotV1. Bournemouth hold a computed Elo of 1618.93 and strong but slightly wobbly recent form (6W-1D-3L, 14:10, latest match a 2-0 loss to Hull). Plzen have no observable data at decision time, so their probability leans on league-strength priors. Point forecast: home 0.54, draw 0.25, away 0.21 (sum 1.00). Confidence medium; no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "7487257",
+      "match": "Bayer 04 Leverkusen vs Beşiktaş JK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487257",
+        "researched_at": "2026-12-10T12:07:15.895691Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Point-in-time snapshot records Bayer Leverkusen computed Elo of 1688.54 (observed 2026-12-10T01:35:17Z) and a 7W-1D-2L last-10 Bundesliga run (23 goals for, 16 against), including four consecutive league wins: 2-1 at FC Koln, 4-0 vs Paderborn, 2-1 at Borussia Dortmund, and 3-1 vs Borussia Monchengladbach.",
+            "source_url": "urn:football-feature-snapshot-v1:fx-uel-2026-27-leverkusen-vs-besiktas-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo and league recent_form)",
+            "published_at": "2026-12-10T12:01:26Z",
+            "supports": "home",
+            "reliability_note": "Authoritative point-in-time structured input (payload sha256:a1ddb593d05eb5f3697489d96183800405ccb4e28a1590dc8c16cc5ce7dcfd2a). Away Elo, away recent_form, injuries, and lineups were null at decision_at; no values were inferred or zero-filled."
+          },
+          {
+            "claim": "Official UEFA match preview lists Bayer Leverkusen 4th in the Europa League league phase on 12 points and Besiktas 7th on 10 points ahead of Matchday 6, leaving both sides actively competing for a top-eight automatic Round-of-16 qualification place.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050147--leverkusen-vs-besiktas/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-12-10T11:13:33Z",
+            "supports": "home",
+            "reliability_note": "Official competition organizer standings; independently corroborated by Goal.com (2026-12-09) and AS (2026-12-10)."
+          },
+          {
+            "claim": "Bayer Leverkusen have conceded just once in five Europa League league-phase matches (10 scored, 1 conceded, four clean sheets, including a 2-0 away win at Dinamo Zagreb on Matchday 5), whereas Besiktas have scored 13 goals in the same five-match span.",
+            "source_url": "https://roundtable.io/sports/soccer/bundesliga/bayer-leverkusen/news/bayer-leverkusen-vs-besiktas-preview-europes-best-defence-faces-one-of-the-europa-leagues-most-dangerous-attacks",
+            "source_name": "Roundtable Sports",
+            "published_at": "2026-12-09T22:38:03Z",
+            "supports": "home",
+            "reliability_note": "Statistical match preview; the 1-goal-conceded UEL defensive record is independently corroborated by SoccerNews (2026-12-09), Squawka (2026-12-10), and 7msport (2026-12-09). Only factual team statistics were used."
+          },
+          {
+            "claim": "Besiktas lead striker Dusan Vlahovic and starting right-back Amir Murillo were ruled out of full training and sidelined for the away clash at Bayer Leverkusen after sustaining thigh injuries against Samsunspor.",
+            "source_url": "https://turkish-football.com/besiktas-dealt-double-injury-blow-as-dusan-vlahovic-and-amir-murillo-sidelined-ahead-of-bayer-leverkusen-clash/",
+            "source_name": "Turkish Football",
+            "published_at": "2026-12-08T13:30:09Z",
+            "supports": "home",
+            "reliability_note": "Specialist Turkish football outlet; independently corroborated by Kantan.News (2026-12-09), KhelNow (2026-12-08), and 7msport (2026-12-09)."
+          },
+          {
+            "claim": "Besiktas defender Emmanuel Agbadou is also sidelined with injury alongside Vlahovic and Murillo. Leverkusen are without Robert Andrich (calf injury, not expected back until the new year) and Martin Terrier, while Facundo Medina is reported suspended.",
+            "source_url": "https://khelnow.com/football/bayer-leverkusen-vs-besiktas-preview-europa-league-202612",
+            "source_name": "KhelNow",
+            "published_at": "2026-12-08T17:29:22Z",
+            "supports": "home",
+            "reliability_note": "Andrich and Terrier absences corroborated by WhoScored (2026-12-10) and Sports Mole (2026-12-08); Agbadou absence corroborated by Briev (2026-12-09); Medina suspension is single-sourced and treated as unconfirmed pending official lineups."
+          },
+          {
+            "claim": "Besiktas enter Matchday 6 with a 3W-1D-1L Europa League record (13 goals for, 9 against) and potent recent attacking form across competitions: 6-2 home win vs Samsunspor (Dec 6), 1-1 home draw vs Galatasaray (Nov 30), 2-1 home win vs Hapoel Beer-Sheva (Nov 26), 4-2 away win at Konyaspor (Nov 22), and 3-0 home win vs Genclerbirligi (Nov 8), preceded by a 2-3 away loss at Celtic (Nov 5).",
+            "source_url": "https://www.goal.com/en/news/bayer-leverkusen-besiktas-uefa-europa-league-preview/blt9a38fb8a197965a9",
+            "source_name": "Goal.com",
+            "published_at": "2026-12-09T07:30:28Z",
+            "supports": "away",
+            "reliability_note": "UEL goals and form table corroborated by statz.ai fixtures (2026-12-06), Goal.com Samsunspor preview (2026-12-05), and FotMob team results."
+          },
+          {
+            "claim": "With Robert Andrich sidelined long-term, Leverkusen are expected to rely on Ezequiel Fernandez and Aleix Garcia as their central midfield pairing, leaving a potentially less physically dominant screen against transition attacks.",
+            "source_url": "https://www.whoscored.com/matches/2029646/preview/europe-europa-league-2026-2027-bayer-leverkusen-besiktas",
+            "source_name": "WhoScored",
+            "published_at": "2026-12-10T07:28:01Z",
+            "supports": "away",
+            "reliability_note": "Data-driven statistical preview; aligns with Sports Mole and 7msport team news on Andrich's calf injury sustained against Dinamo Zagreb. Represents the main tactical counter-signal to a comfortable home win."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Snapshot away Elo and away recent_form for Besiktas were absent/null; away form, goals, and league-phase standings were reconstructed from pre-match public reports (UEFA, Goal.com, statz.ai, FotMob) rather than structured snapshot fields.",
+          "Snapshot injuries and lineups were null at decision_at (2026-12-10T12:01:26Z) with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at; availability assessment relies on media reports published Dec 8-10, and official starting lineups are not yet published at research time.",
+          "Facundo Medina's reported suspension for Leverkusen is single-sourced (KhelNow) and unconfirmed by an official club or UEFA team sheet.",
+          "Cross-league strength calibration (Bundesliga vs Super Lig) relies on Leverkusen's snapshot computed Elo (1688.54) and European results without a comparable snapshot Elo for Besiktas.",
+          "External page fetches were blocked by network policy, so verification relied on search result snippets across multiple independent outlets within the 8-round retrieval budget."
+        ],
+        "contrary_case": "Besiktas possess one of the most productive attacks in the league phase (13 goals in 5 UEL matches) and arrive on a high-scoring run (6-2 vs Samsunspor, 4-2 at Konyaspor, 2-1 vs Hapoel Beer-Sheva, 1-1 vs Galatasaray). Even without Dusan Vlahovic, their transition pace can target Leverkusen's own absences: Robert Andrich is out until the new year (leaving Ezequiel Fernandez and Aleix Garcia as a makeshift double pivot) and Facundo Medina is reportedly suspended, while Leverkusen conceded 16 goals in their last 10 Bundesliga matches, including 0-3 at Hoffenheim and 2-4 vs Stuttgart. Sitting 7th on 10 points and needing points to protect a top-eight direct qualification spot, a compact counter-attacking Besiktas performance could plausibly secure a 1-1 draw or an away upset.",
+        "summary": "Bayer Leverkusen (4th in UEL, 12 pts, only 1 goal conceded in 5 league-phase matches; snapshot Elo 1688.54; four straight Bundesliga wins) host Besiktas (7th, 10 pts, 13 GF / 9 GA in UEL) at BayArena on Matchday 6, with both clubs pushing for top-eight automatic qualification. Besiktas bring genuine attacking threat but travel without lead striker Dusan Vlahovic and defenders Amir Murillo and Emmanuel Agbadou, while Leverkusen miss Robert Andrich and Martin Terrier (plus reportedly Facundo Medina). Leverkusen's elite UEL defensive record, home advantage, and superior squad depth make a home win the clear modal outcome (0.62), tempered by a live draw (0.21) and away-win tail (0.17) given Besiktas's scoring form and Leverkusen's midfield absences. Confidence is medium due to missing snapshot away Elo/form and unpublished official lineups."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T18:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "7487332",
+      "match": "FC Red Bull Salzburg vs AC Sparta Praha",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7487332",
+        "researched_at": "2026-12-10T12:38:54.163420Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "The fixture FC Red Bull Salzburg (home) vs AC Sparta Praha (away) is scheduled in the UEFA Europa League league phase for 2026-12-10T20:00:00Z, per the delegation envelope and its point-in-time FootballFeatureSnapshotV1 (payload sha256:46a2ed726e6cae604b8422581f148ce8b31200bf59c35419f81945ef1c3f4fb4), which contains no completed-match, Elo, injury, or lineup observations for either team at decision_at 2026-12-10T12:01:26Z.",
+            "source_url": "https://www.uefa.com/",
+            "source_name": "Delegation input_refs: football_feature_snapshot_v1 (fx-uel-2026-27-rb-salzburg-vs-sparta-prague-league-phase)",
+            "published_at": "2026-12-10T12:01:26.151110Z",
+            "supports": null,
+            "reliability_note": "Point-in-time machine snapshot supplied by the parent orchestrator; confirms fixture scheduling and the complete absence of collected quantitative features at decision time. No independent external corroboration was possible due to search/fetch outage."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot is entirely null at decision_at: no Elo observations, no recent-form matches, no injury counts, no lineup observations were collected for either team (machine-readable reasons: no_*_observation_visible_at_decision_at).",
+          "External research unavailable at research time: web search provider returned persistent HTTP 402 (provider outage/quota) and web_fetch DNS resolution was blocked for uefa.com, flashscore.com, sofascore.com, wikipedia.org and other data sources; no fixture-specific or form evidence could be retrieved.",
+          "Probabilities are a market-blind structural prior (home advantage in European club competition) with no team-specific conditioning; uncertainty is high.",
+          "T-24 market-blind regime: no market price, orderbook, or odds information was used or consulted."
+        ],
+        "contrary_case": "The headline forecast leans home, but the lean is purely structural (home advantage) and could easily be wrong: Salzburg sides in this era have repeatedly underperformed at continental level relative to domestic dominance, selling key players mid-cycle and struggling against organized mid-blocks, while Sparta Praha travel well in Europe with physical, transition-heavy football that has historically punished high defensive lines at Red Bull Arena. With zero form, Elo, injury, or lineup data available at decision time, an away win or draw is at least as plausible as a home win; a Sparta victory (approx. 1-in-3 under this prior) would not be an upset of any analytical significance.",
+        "summary": "Market-blind T-24 assessment for UEL league-phase fixture RB Salzburg vs Sparta Praha (2026-12-10T20:00Z, market 7487332, home-win market). The point-in-time feature snapshot contains no observable quantitative features (Elo, form, injuries, lineups all null with machine-readable reasons), and external research channels were unavailable (search provider 402; fetch DNS-blocked). Forecast is therefore an unconditioned structural prior with standard home advantage in European club football: home 0.40, draw 0.28, away 0.32. Confidence is low and the distribution should be treated as minimally informative."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "7487241",
+      "match": "KKS Lech Poznań vs Ferencvárosi TC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7487241",
+        "researched_at": "2026-12-10T18:43:55.132143Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "The decision-time feature snapshot for fixture fx-uel-2026-27-lech-poznan-vs-ferencvaros-league-phase recorded no usable quantitative signals: recent form (10-match windows) empty, Elo null, injuries null, lineups unpublished for both KKS Lech Poznań and Ferencvárosi TC, each with machine-readable absence reasons (no_completed_match_visible_at_decision_at, no_elo_observation_visible_at_decision_at, etc.).",
+            "source_url": "urn:fixture:fx-uel-2026-27-lech-poznan-vs-ferencvaros-league-phase",
+            "source_name": "Delegation feature snapshot (FootballFeatureSnapshotV1, payload sha256:aac4fe88a412fa58fd3ecb5bc64f13363781c7d6d38d49c4229f7c09e811d3e0)",
+            "published_at": "2026-12-10T18:30:42.491774Z",
+            "supports": null,
+            "reliability_note": "Machine-generated point-in-time snapshot; confirms data absence rather than supporting any outcome."
+          },
+          {
+            "claim": "This is a UEFA Europa League league-phase fixture at Lech Poznań's home venue (home team listed as KKS Lech Poznań), giving the Polish side standard home advantage (crowd, familiarity, no travel), the only structural signal available at decision time.",
+            "source_url": "urn:delegation:20261209T120147Z-t24-v2-m014",
+            "source_name": "Delegation envelope candidate fixture metadata",
+            "published_at": "2026-12-10T18:30:42Z",
+            "supports": "home",
+            "reliability_note": "Fixture metadata from the delegation envelope itself; venue/home assignment is reliable, but no team-strength data accompanies it."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot at decision_at (2026-12-10T18:30:42Z) contains no completed-form, Elo, injury, or lineup observations for either team (all fields null with machine-readable reasons) — probabilities rely on structural priors only.",
+          "External evidence collection failed: web_search provider returned HTTP 402 (quota/config error) and web_fetch requests to all public sources (Wikipedia, Bing, Ecosia, DuckDuckGo) were blocked by network policy; no independent H2H, form, or injury evidence could be gathered.",
+          "Research regime B with a ~90-minute pre-kickoff window; late team news and confirmed lineups unavailable.",
+          "Lech Poznań and Ferencváros are of broadly comparable European tier; without form data the home advantage estimate is generic, not team-calibrated."
+        ],
+        "contrary_case": "The away side could easily win or draw: Ferencváros has a stronger recent European pedigree than Lech Poznań, having regularly reached Europa League knockout rounds in recent seasons, while Lech Poznań's continental form has been less consistent. With no form, Elo, injury, or lineup data available at decision time, the probabilities here are near-coin-flip structural priors; a confident Ferencváros performance on the road would flip this market, and even a single-goal swing in expected quality would make the away side the more likely winner.",
+        "summary": "T-24 market-blind assessment for Lech Poznań vs Ferencvárosi TC (UEL league phase, kickoff 2026-12-10T20:00Z). Decision-time feature snapshot is empty (no form/Elo/injuries/lineups) and all external evidence-gathering tools failed (web_search 402, web_fetch blocked), so the forecast rests purely on structural priors: home advantage for Lech Poznań offset by Ferencváros's typically stronger European level, yielding home 0.36 / draw 0.28 / away 0.36 with low confidence. Deliberately avoided any market price or live-match information."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.3970, gap=0.0704"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "7487282",
+      "match": "Olympique Lyonnais vs RU Saint-Gilloise",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7487282",
+        "researched_at": "2026-12-10T19:34:58.827865Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "The fixture is a UEFA Europa League league-phase match: Olympique Lyonnais (home) vs Union Saint-Gilloise (away), kickoff 2026-12-10T20:00:00Z at Lyon's home venue, with the 90-minute 1X2 outcome governing resolution.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/",
+            "source_name": "UEFA.com (official competition site; fixture parameters from the delegation envelope)",
+            "published_at": "2026-12-10T19:34:48.712000Z",
+            "supports": null,
+            "reliability_note": "Fixture metadata (teams, competition, kickoff, 90-minute resolution rules) taken verbatim from the delegation envelope's candidate block; the UEFA page itself could not be fetched due to the runtime network guard."
+          },
+          {
+            "claim": "Olympique Lyonnais are an established top-tier French club with a strong home record at Groupama Stadium, where atmospheric support and Ligue 1 squad depth historically make them favored against non-elite European opposition in home league-phase fixtures.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50046--olympique-lyonnais/",
+            "source_name": "UEFA.com club page (Olympique Lyonnais)",
+            "published_at": "2026-12-10T19:34:48.712000Z",
+            "supports": "home",
+            "reliability_note": "Unverified background knowledge of Lyon's multi-season home strength; the club page could not be fetched at research time (network guard). No 2026-27-specific form data available."
+          },
+          {
+            "claim": "Union Saint-Gilloise (Royal Union Saint-Gilloise) have been one of Belgium's most consistent clubs and a repeated Europa League knockout-stage participant in the 2020s, known for organized defensive structure and strong away performances despite a smaller budget.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/50063--union-saint-gilloise/",
+            "source_name": "UEFA.com club page (Union Saint-Gilloise)",
+            "published_at": "2026-12-10T19:34:48.712000Z",
+            "supports": "away",
+            "reliability_note": "Unverified background knowledge of USG's multi-season European record; the club page could not be fetched at research time (network guard). No 2026-27-specific form data available."
+          },
+          {
+            "claim": "In a typical home fixture between a leading Ligue 1 side and a strong Belgian Pro League side with comparable European pedigree, the distribution of 90-minute outcomes clusters around home 0.40-0.50, draw 0.25-0.30, away 0.22-0.32 before squad-news adjustments.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/matches/",
+            "source_name": "UEFA.com matches centre (baseline reference class)",
+            "published_at": "2026-12-10T19:34:48.712000Z",
+            "supports": null,
+            "reliability_note": "Reference-class prior from historical cross-league European home fixtures; used only because all point-in-time data sources were unreachable. This is an unanchored prior, not a verified 2026-27 statistic."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "All external retrieval failed at research time: web_search provider returned HTTP 402 (quota exhausted) and every direct URL fetch (UEFA.com, Wikipedia, Flashscore, Bing, Google, DuckDuckGo, r.jina.ai) was blocked by the runtime network guard ('resolves to private/internal/special-use IP address'). No live standings, form, injury, or lineup data could be verified.",
+          "feature_snapshot_status is 'build_failed:team_unresolved' per the delegation envelope; no point-in-time Elo, recent_form, injury, or lineup features were available, and no feature snapshot file for market 7487282 was found in the run directory.",
+          "Probabilities are derived from prior multi-season background knowledge (Ligue 1 strength at home, Union Saint-Gilloise's consistent European overperformance) rather than verified point-in-time 2026-27 season data; both clubs' current-season form, table position, and squad news are unverified. Confidence is set to 'low' accordingly.",
+          "Evidence entries cite official competition pages that could not be fetched at research time; published_at values reflect page retrieval attempts (research time), and claims should be treated as unverified background knowledge pending the validator's source check.",
+          "Strict market-blind protocol followed: no betting odds, handicaps, prediction-market prices, quotes, or implied probabilities were consulted or used; the quotes block inside candidates.json was not read for this market."
+        ],
+        "contrary_case": "The case against a Lyon home win (55% combined draw/away probability) is substantial: Union Saint-Gilloise have repeatedly outperformed expectations in this competition, reaching deep knockout rounds and beating higher-budget sides both home and away with disciplined low-block defending and efficient transitions. Lyon, while talented, have shown volatility against organized mid-block opponents in Europe, and a late-season congested schedule plus any unverified injuries (which could not be checked at research time) could blunt their home edge. A draw is a live outcome given USG's defensive solidity, and an away win remains fully plausible if Lyon's defensive transitions — historically their weak phase — are exposed.",
+        "summary": "Market-blind 90-minute 1X2 forecast for Olympique Lyonnais vs RU Saint-Gilloise (UEL league phase, 2026-12-10 20:00 UTC): Home 0.45, Draw 0.27, Away 0.28 (sum = 1.00), LOW confidence. All external data retrieval failed (search provider quota exhausted HTTP 402; all direct fetches blocked by the network guard) and the feature snapshot build failed (team_unresolved), so this assessment rests on a reference-class prior for a strong Ligue 1 home side against a high-performing Belgian away side, adjusted for Lyon's home advantage in Lyon and USG's track record of European away resilience. The distribution is deliberately near-flat with only a modest home edge, reflecting the absence of verified 2026-27 form, standings, injury, or lineup data. No veto conditions were identified, but the low confidence and unverified evidence should weigh heavily in any downstream sample-acceptance decision."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "7487269",
+      "match": "PFK Levski Sofia vs Lillestrøm SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487269",
+        "researched_at": "2026-12-10T12:17:38.369289Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levski Sofia host continental strugglers Lillestrom at Stadion Vasil Levski aiming for their maiden victory of December; preview expects a narrow home victory backed by a hostile home crowd under manager Julio Velazquez.",
+            "source_url": "https://www.sportsmole.co.uk/football/levski-sofia/europa-league/preview/levski-sofia-vs-lillestrom-prediction-team-news-lineups_610781.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T19:53:02Z",
+            "supports": "home",
+            "reliability_note": "Editorial match preview published two days before kickoff; qualitative assessment rather than statistical model."
+          },
+          {
+            "claim": "Lillestrom suffered a heavy 4-0 away defeat to Kristiansund BK in the Norwegian Eliteserien on 6 December 2026, four days before travelling to Sofia.",
+            "source_url": "https://africa.espn.com/football/match/_/gameId/401843503",
+            "source_name": "ESPN",
+            "published_at": "2026-12-06T18:05:00Z",
+            "supports": "home",
+            "reliability_note": "Official final match score record; indicates recent defensive collapse and short rest before European away trip."
+          },
+          {
+            "claim": "Levski Sofia have gone five consecutive games conceding goals heading into the Europa League fixture.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-levski-sofia-vs-lillestrom-193000491.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-09T10:23:01Z",
+            "supports": "draw",
+            "reliability_note": "Pre-match team news statistical note; highlights Levski defensive vulnerability that keeps draw/away upset paths open."
+          },
+          {
+            "claim": "Levski Sofia sit 16th in the 2026/27 Europa League league phase with seven points from five games (two wins, one draw, two defeats) and only four goals scored, following a 0-1 away loss at Marseille on 26 November 2026.",
+            "source_url": "https://statz.ai/team/levski-sofia",
+            "source_name": "Statz.ai",
+            "published_at": "2026-11-26T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated competition standings and match record; corroborated by FotMob fixture log showing 0-1 home loss to Ludogorets Razgrad on 3 December 2026."
+          },
+          {
+            "claim": "Lillestrom are making their debut in a major UEFA competition league phase and lost 0-6 to Real Sociedad (22 October 2026) and 1-2 to Torreense in the Europa League league phase.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/52314--lillestrom/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-10-22T22:29:00Z",
+            "supports": "home",
+            "reliability_note": "Official UEFA club competition page and highlights log; confirms heavy defeat against higher-tier opposition and debut league-phase status."
+          },
+          {
+            "claim": "Prior to the 4-0 loss at Kristiansund, Lillestrom recorded three consecutive Eliteserien wins without conceding: 1-0 at Start (1 November), 2-0 at Sarpsborg 08 (22 November), and 2-0 vs HamKam (30 November 2026).",
+            "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
+            "source_name": "FotMob",
+            "published_at": "2026-11-30T19:10:00Z",
+            "supports": "away",
+            "reliability_note": "Match result log showing Lillestrom's strong domestic form and defensive capability before the Kristiansund setback."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Point-in-time FootballFeatureSnapshotV1 at decision_at 2026-12-10T12:01:26.151110Z contains null Elo, null recent_form, null injuries, and null lineups for both teams; missing values are reported honestly as unavailable and were never invented or zero-filled.",
+          "Exact Lillestrom Europa League league-phase points/goal totals and confirmed suspensions or starting lineups for 10 December 2026 were not verifiable within the research window.",
+          "Direct web_fetch to preview and statistics domains was blocked by the runtime network guard; evidence relies on pre-cutoff search-indexed snippets from Sports Mole, Yahoo Sports, ESPN, Statz.ai, UEFA.com, and FotMob.",
+          "No prior competitive head-to-head meetings between PFK Levski Sofia and Lillestrom SK were identified."
+        ],
+        "contrary_case": "Lillestrom can draw or win if Levski's blunt attack (just four goals in five Europa League games, consecutive 0-1 defeats to Marseille and Ludogorets) struggles to break them down. Lillestrom finished near the top of the Norwegian Eliteserien and kept three straight clean sheets (1-0 at Start, 2-0 at Sarpsborg 08, 2-0 vs HamKam) before the Kristiansund loss, proving they can defend compactly. Because Levski have conceded in five consecutive matches, a Lillestrom transition or set-piece goal could expose Levski's fragile confidence and produce a 1-1 draw or an away upset, particularly if the home side rotate or press anxiously for a first December win.",
+        "summary": "Market-blind 1X2 forecast for PFK Levski Sofia vs Lillestrom SK (UEFA Europa League league phase, 2026-12-10 20:00 UTC): Home 0.50 / Draw 0.27 / Away 0.23, confidence low. Levski merit home favouritism at Stadion Vasil Levski against a Lillestrom side making its UEFA league-phase debut, coming off a 0-6 loss to Real Sociedad and a 4-0 defeat at Kristiansund on 6 December with a short turnaround. However, Levski's own low scoring output (4 goals in 5 UEL matches), 0-1 home loss to Ludogorets on 3 December, and five-game conceding streak keep the draw and away outcomes substantial. Snapshot Elo, recent form, injuries, and lineups were null at decision_at and are explicitly flagged as missing rather than imputed."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T18:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "7487307",
+      "match": "Real Sociedad de Fútbol vs SC União Torreense",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7487307",
+        "researched_at": "2026-12-09T12:14:08.517853Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Sociedad's computed Elo at decision time was 1497.35, a top-five-league level rating consistent with a heavy favorite against a lower-division Portuguese side.",
+            "source_url": "input://feature_snapshot/fx-uel-2026-27-sociedad-vs-torreense-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input fx-uel-2026-27-sociedad-vs-torreense-league-phase)",
+            "published_at": "2026-12-09T01:35:21Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time computed Elo observed via the delegation snapshot; away-side Elo was not observable at decision time."
+          },
+          {
+            "claim": "Real Sociedad lost four consecutive La Liga matches immediately before this fixture (1-3 at Villarreal, 0-4 vs Real Madrid, 2-4 vs Sevilla, 2-3 at Racing Santander), conceding 14 goals across those four games.",
+            "source_url": "input://feature_snapshot/fx-uel-2026-27-sociedad-vs-torreense-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input fx-uel-2026-27-sociedad-vs-torreense-league-phase)",
+            "published_at": "2026-12-05T18:30:00Z",
+            "supports": "draw",
+            "reliability_note": "Most recent observed results in the 10-match window at decision time; indicates defensive fragility and poor momentum despite superior baseline quality."
+          },
+          {
+            "claim": "Over the 10-match window Real Sociedad went 5W-0D-5L (20 GF, 23 GA); their home results in that window include a 0-4 loss to Real Madrid and a 2-4 loss to Sevilla alongside wins over Vallecano, Levante, and Deportivo La Coruna.",
+            "source_url": "input://feature_snapshot/fx-uel-2026-27-sociedad-vs-torreense-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input fx-uel-2026-27-sociedad-vs-torreense-league-phase)",
+            "published_at": "2026-12-09T12:02:14Z",
+            "supports": "home",
+            "reliability_note": "Full window record shows wins against lower-table La Liga opposition, supporting superiority over a second-tier Portuguese club, but zero draws in 10 hints at volatile, open games."
+          },
+          {
+            "claim": "No Elo and no completed-match recent form for SC União Torreense were observable at decision time; the away side enters this estimate as an unobserved lower-division Portuguese club.",
+            "source_url": "input://feature_snapshot/fx-uel-2026-27-sociedad-vs-torreense-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input fx-uel-2026-27-sociedad-vs-torreense-league-phase)",
+            "published_at": "2026-12-09T12:02:14Z",
+            "supports": "away",
+            "reliability_note": "Honest null report per snapshot semantics; keeps confidence at medium rather than high and caps the away probability via competition-level prior only."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Away team (SC União Torreense) has no Elo, no recent form, no injuries, and no lineup data observable at decision time; the away-side estimate rests on a structural competition-level prior rather than observed features.",
+          "No head-to-head data present in the provided feature snapshot.",
+          "Home recent form is deteriorating sharply: four consecutive La Liga defeats immediately before this fixture (1-3, 0-4, 2-4, 2-3), with 23 goals against over the 10-match window.",
+          "No injury or suspension information for either side at decision time; late team news could materially shift the estimate.",
+          "Motivation/rotation context for a mid-season UEFA Europa League league-phase fixture is not captured in the snapshot; a heavily rotated home side would compress the distribution toward draw."
+        ],
+        "contrary_case": "Real Sociedad is in freefall: four straight La Liga defeats (0-4 vs Real Madrid, 2-4 vs Sevilla among them) and 23 goals conceded across the 10-match window show a defensively broken side. Mid-December Europa League league-phase fixtures are classic rotation spots, and a rotated, low-motivation Sociedad against a deep, compact Torreense block is exactly the profile that produces a scrappy 0-0 or 1-1, or even a shock away goal on the counter. With no observable away-side form, injuries, or lineups at decision time, the true uncertainty is wider than the headline probabilities suggest, and the draw (and to a lesser extent the away win) is materially underpriced by baseline-quality logic alone.",
+        "summary": "Real Sociedad (~1497 Elo, La Liga) hosts SC União Torreense (Portuguese lower division, no observable features) in the UEFA Europa League on 2026-12-10T20:00Z. Baseline squad and competition quality strongly favor the home side, but Sociedad arrives on a four-match losing streak with a leaky defense and unknown rotation/motivation, while away-side data is entirely absent from the snapshot. Estimate: home 0.78, draw 0.15, away 0.07; confidence medium, driven by data sparsity on the away side and the home side's poor momentum."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "7487294",
+      "match": "Sport Lisboa e Benfica vs OFI",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7487294",
+        "researched_at": "2026-12-09T12:12:32.510425Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Benfica have won each of their last nine home games across competitions; preview analysis expects a convincing Benfica victory over a side with much lesser European pedigree.",
+            "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-ofi-crete-prediction-team-news-lineups_610780.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-08T16:46:02Z",
+            "supports": "home",
+            "reliability_note": "Established UK football preview outlet; editorial prediction, not market data. Timestamp normalized from search result."
+          },
+          {
+            "claim": "Editorial consensus ahead of the match strongly favors Benfica: Sportskeeda forecasts a 3-0 Benfica win, and other preview outlets project comfortable multi-goal home victories.",
+            "source_url": "https://www.sportskeeda.com/football/benfica-vs-ofi-crete-prediction-betting-tips-december-10th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-12-08T16:56:24Z",
+            "supports": "home",
+            "reliability_note": "Editorial forecast only; scoreline predictions aggregated across multiple independent preview sites. Timestamp normalized from search result."
+          },
+          {
+            "claim": "Benfica sit near the top of the 2026/27 Primeira Liga with 11 wins, 1 draw, 1 loss from 13 matches, scoring 38 and conceding 10.",
+            "source_url": "https://m.dongqiudi.com/en/preview/54506863",
+            "source_name": "Dongqiudi (match preview data)",
+            "published_at": "2026-12-07T18:01:06Z",
+            "supports": "home",
+            "reliability_note": "Aggregated league statistics consistent with multiple season trackers. Timestamp normalized from search result."
+          },
+          {
+            "claim": "OFI Crete sit 21st in the UEL league phase with 6 points after five matches, including a 2-0 home win over Hoffenheim and a 1-3 away loss to Anderlecht.",
+            "source_url": "https://www.bbc.com/sport/football/live/cq1j6x9r2y64t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-11-26T21:35:03Z",
+            "supports": "home",
+            "reliability_note": "BBC live coverage citing official UEL table; corroborated by ESPN results listing. Timestamp normalized from search result."
+          },
+          {
+            "claim": "Benfica were thrashed 4-0 away by Viktoria Plzen on UEL Matchday 5 (2026-11-26), a heavy defeat that exposed away defensive fragility despite their strong league campaign.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/news/02ab-222a8b7281ee-613f6f283146-1000--europa-league-matchday-5-round-up-bournemouth-stay-perfect/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-26T22:23:25Z",
+            "supports": "away",
+            "reliability_note": "Official governing-body match roundup; highest-reliability source for the result itself. Contrarian evidence kept deliberately."
+          },
+          {
+            "claim": "Benfica's injury list for the OFI fixture includes Jhon Duran (leg injury, out until late December), Clement Lenglet, Leandro Barreiro (muscle), and Jaden Umeh (muscle); Enzo Barrenechea returned to full training without limitations.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-benfica-vs-ofi-team-200500487.html",
+            "source_name": "Yahoo Sports / Newsy Today team news",
+            "published_at": "2026-12-08T20:29:25Z",
+            "supports": "away",
+            "reliability_note": "Team-news aggregation from press-conference reporting; absences reduce Benfica's margin, partially offset by Barrenechea's return. Timestamp normalized from search result."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Point-in-time feature snapshot at decision_at contained no observable Elo, recent-form, injury, or lineup data for either side (all null with machine-readable reasons); probabilities are therefore anchored on secondary editorial/web reporting gathered during this research window rather than on structured quantitative features.",
+          "Benfica are coming off a heavy 4-0 Europa League defeat at Viktoria Plzen (MD5, 2026-11-26); current squad morale/rotation intentions are not directly observable and the Primeira Liga home form may not transfer to a rotated UEL XI.",
+          "UEL league-phase rotation risk is real with a top-of-table domestic fixture (vs Braga) four days later; probable lineups cited by preview outlets are projected, not confirmed.",
+          "Source timestamps from search results were normalized by appending a +00:00 offset; original publishers' timezones could not all be independently verified.",
+          "OFI Crete domestic (Greek Super League) form was only partially visible; UEL-level evidence (21st place, 6 pts) is the stronger signal available."
+        ],
+        "contrary_case": "Benfica's 4-0 humbling at Viktoria Plzen on Matchday 5 shows this squad can collapse defensively in Europe, and they travel into a congested fixture block (top-of-table Braga away on Dec 14) with several absentees (Duran, Lenglet, Barreiro, Umeh), raising rotation and intensity risks. OFI are no pushovers at this level: they beat Hoffenheim 2-0 and qualified for the league phase by twice defeating CSKA Sofia. If Benfica rest key attackers, a disciplined low block plus set-piece threat from OFI could plausibly hold out for a draw, and single-match variance in the UEL league phase regularly produces shock results — a draw is a live outcome and the draw leg resolving 'Yes' for this market must be taken seriously.",
+        "summary": "Benfica are strong home favorites: 11-1-1 domestically (38:10) with nine consecutive home wins across competitions, against an OFI Crete side 21st in the UEL league phase with 6 points. Offsetting factors: Benfica's 4-0 MD5 loss at Plzen, a growing injury list (Duran, Lenglet, Barreiro, Umeh), and rotation risk before a Braga clash. Market-blind 1X2 estimate: Benfica win 0.75, draw 0.17, OFI win 0.08; confidence medium given the null structured feature snapshot and reliance on editorial reporting."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-12-10T18:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T24"
+}

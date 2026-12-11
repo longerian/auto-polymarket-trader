@@ -3,23 +3,23 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:8722bb0d9e0278f93d30a92bd83708f397f2cbc4e262b046de88191837069445",
   "label": "CLEAR",
-  "confidence": 0.9,
+  "confidence": 0.78,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
     "evidence-3",
     "evidence-4",
+    "evidence-5",
     "evidence-6",
     "evidence-7",
     "evidence-9"
   ],
-  "rationale": "The research is well-structured and internally consistent. Evidence quality: multiple independent sources (Tips.GG, AiScore, Sports Mole, Sportskeeda, Football Whispers, GFFN) cover complementary angles — H2H (evidence-0/1, minor 10 vs 11 win discrepancy acknowledged but immaterial to direction), squad quality gap via promotion context (evidence-2), current form/table positions (evidence-3/4), attacking volume (evidence-6), and team news for both sides (evidence-7/9). All published dates precede the cutoff; all claims align with the home-favored conclusion, with the single draw-supporting item (evidence-8) properly retained as contrary context. Reasoning adequacy: the summary's 78/15/7 forecast is coherent with the stated evidence (massive quality gap, home advantage, H2H dominance, Le Mans absences), limitations are candid (PSG's patchy form, fixture_snapshot build failure forcing qualitative-only reliance), the contrary case is presented fairly, and the ranking matches the confidence ordering. No market inconsistency, no veto triggers, no fabricated or unverifiable claims in the evidence set. The acknowledged gap in structured feature data is the main weakness, but it is disclosed and the qualitative evidence is sufficient to support a high-confidence home-favor call. Material evidence includes the core H2H, squad-quality, form, team-news, and shot-volume items; evidence-5 (81 vs 23 shots) was excluded from material as a volume stat whose source lacks reliability notes and whose magnitude is less decision-critical, while evidence-8 is contrary rather than supporting. Overall: CLEAR.",
-  "packet_digest_copy_note": null,
+  "rationale": "The packet presents a coherent, well-sourced case for a PSG home win. H2H dominance is corroborated by two independent sources (Tips.GG: evidence-0; AiScore: evidence-1; the 10-vs-11 win discrepancy is trivial and does not change direction). Squad-quality gap is grounded in the promotion fact (evidence-2, GFFN, a credible France-specific outlet) and the table context (evidence-3). Recent form and shot-volume asymmetry (evidence-4, evidence-5) and team news from two outlets (evidence-6, evidence-7) are consistent and pre-cutoff. The contrary case is acknowledged honestly, limitations are explicit (including the fixture_snapshot build failure, meaning the assessment is qualitative-only), and the probability allocation (~78/15/7) is a defensible expert-style prior for a heavy favorite with the noted caveats. No hindsight contamination, no fabrication signals, sources are typical mid-tier sports outlets but cross-corroborated. Minor deduction: no single high-authority source (official league data) and the draw-side evidence (evidence-8) is thin, keeping confidence below 0.85; nothing rises to WATCH-level concern.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:372ba31f-60a3-44ab-89ec-75d0e957c228",
-    "run_id": "372ba31f-60a3-44ab-89ec-75d0e957c228",
+    "session_key": "agent:polymarket-judge-b:subagent:951602f1-5b7f-4eeb-804a-66d698ce64d5",
+    "run_id": "951602f1-5b7f-4eeb-804a-66d698ce64d5",
     "model": "glm-5.2"
   }
 }

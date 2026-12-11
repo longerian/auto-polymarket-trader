@@ -1,0 +1,54 @@
+{
+  "market_id": "7487336",
+  "researched_at": "2026-12-09T12:20:20.367213Z",
+  "forecast_probabilities": {
+    "home": 0.54,
+    "draw": 0.25,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Viktoria Plzen away-side data is entirely absent from the decision-time snapshot: no Elo, no recent form, no injury count, no published lineups (machine-readable reasons: no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at, no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at). Away probability rests on league-strength priors, not observed form.",
+    "Bournemouth Elo (1618.93) comes from a single computed-elo provider observation; no cross-provider confirmation available.",
+    "No H2H history, rest-day differential, or squad-rotation signals are present in the input snapshot; December fixture congestion and possible Europa League rotation are unquantified.",
+    "Market-blind regime: no prices/odds informed or validated this assessment; ranking is derived deterministically downstream by the validator.",
+    "Forecast covers the first 90 minutes plus stoppage time only, per market rules."
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth carry a computed Elo of 1618.93 observed about 10.5 hours before decision time; this is the only quantitative team-strength signal available in the snapshot.",
+      "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.elo",
+      "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+      "published_at": "2026-12-09T01:35:21+00:00",
+      "supports": "home",
+      "reliability_note": "Machine-computed Elo from the point-in-time feature snapshot (payload sha256:c896e96ccd33f14c); single provider, market-blind input, pre-cutoff."
+    },
+    {
+      "claim": "Bournemouth's last 10 league matches: 6 wins, 1 draw, 3 losses, 14 scored / 10 conceded, including a 3-0 win at Manchester United and five wins to nil; the most recent match was a 2-0 home loss to Hull.",
+      "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+      "published_at": "2026-12-05T17:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "10-match window with per-match observed_at timestamps, latest observation 2026-12-05T17:00Z, all pre-cutoff."
+    },
+    {
+      "claim": "Bournemouth show defensive volatility in the same window: a 1-5 loss at Chelsea and a 2-0 loss to Hull in their latest match, showing the strong aggregate form is not uniform.",
+      "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#home.recent_form.matches",
+      "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+      "published_at": "2026-12-05T17:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Draws from the same observed match list; counterweights the home-favored base rate."
+    },
+    {
+      "claim": "No Elo, recent-form, injury, or lineup observations for Viktoria Plzen were visible at decision time; the away side's strength is unquantified in this snapshot and reported as null rather than zero-filled.",
+      "source_url": "input://football_feature_snapshot_v1/fx-uel-2026-27-bournemouth-vs-viktoria-plzen-league-phase#away",
+      "source_name": "FootballFeatureSnapshotV1 (parent_run 20261209T120147Z)",
+      "published_at": "2026-12-09T12:02:14+00:00",
+      "supports": null,
+      "reliability_note": "Machine-readable reason fields on every null; honesty constraint honored per feature_snapshot_note."
+    }
+  ],
+  "contrary_case": "Plzen are a seasoned Europa League campaigner and Bournemouth's form is not bulletproof: they were beaten 2-0 by Hull in their most recent outing and conceded five at Chelsea earlier in the window, so a home off-day or heavy squad rotation in a congested December schedule could easily produce a draw or an away win. Because the snapshot contains zero observations for Plzen (no Elo, form, injuries, or lineups), the away side's true strength is essentially unknown; the 0.21 away / 0.25 draw probabilities are prior-driven and could understate Plzen if their underlying level is near Bournemouth's computed 1619 Elo.",
+  "summary": "Market-blind T-24 assessment for AFC Bournemouth vs FC Viktoria Plzen (UEL, 2026-12-10T20:00Z), based solely on the provided FootballFeatureSnapshotV1. Bournemouth hold a computed Elo of 1618.93 and strong but slightly wobbly recent form (6W-1D-3L, 14:10, latest match a 2-0 loss to Hull). Plzen have no observable data at decision time, so their probability leans on league-strength priors. Point forecast: home 0.54, draw 0.25, away 0.21 (sum 1.00). Confidence medium; no vetoes."
+}

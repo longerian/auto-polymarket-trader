@@ -1,0 +1,9 @@
+T-24 research task 20261211T000057Z-t24-v2-m025 completed.
+
+**Deliverable**: research v2 JSON written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/research/.staging/m025.json` (market_id `7583906` matches expected, forbidden authoritative path untouched, no market data accessed — fully market-blind).
+
+**Result**:
+- forecast_probabilities: home 0.46 / draw 0.27 / away 0.27 (sums to 1.000), confidence: **low**
+- Evidence (3 items, all with timezone-aware `published_at`), limitations, veto reasons, contrary case, summary — all schema-required fields present.
+
+**Key caveat (recorded in `veto_reasons`)**: every external research channel failed in this run — `web_search` provider returned HTTP 402, and `web_fetch` to all endpoints (Wikipedia, Sofascore API, Bing, Google, DDG, Flashscore) was blocked by network policy ("resolves to private/internal/special-use IP address"). No current-season form, injuries, lineups, or H2H could be verified. The probabilities are structural priors only (La Liga home advantage + historical Betis–Racing squad gap, both flagged in reliability notes as unverified this run). Downstream ranking should treat this as a weak prior; the data outage is explicitly recorded so the validator can discount this sample.

@@ -1,0 +1,141 @@
+{
+  "run_id": "20261209T120147Z",
+  "created_at": "2026-12-10T16:17:05.741391Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7479309",
+      "match": "AS Omónoia Leukosías vs Celtic FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7479309",
+        "researched_at": "2026-12-10T16:17:02.421000Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Omonia will be without Florin Tănase, Luuk Brouwers, Andreas Christou, Ľubomír Šatka and Mihlali Mayambela due to injury; Kaminski expected in goal and Diony (12 goals, 5 in Europe) leads the line",
+            "source_url": "https://www.livescore.com/en/news/football/scottish-premiership/omonia-vs-celtic-europa-league-preview-predictions-team-news-tv-channel-and-live-stream-the-celtic-bhoys",
+            "source_name": "LiveScore / The Celtic Bhoys preview",
+            "published_at": "2026-12-09T17:18:23Z",
+            "supports": "away",
+            "reliability_note": "Established sports media matchday preview with detailed injury list consistent with other outlets"
+          },
+          {
+            "claim": "Celtic are without Alistair Johnston, Callum Osmand, Kasper Høgh and Mika Baur; Joël van den Berg is not in the Europa League squad; Jota added to squad after Baur injury; Durán (19 goals) expected to start",
+            "source_url": "https://www.livescore.com/en/news/football/scottish-premiership/omonia-vs-celtic-europa-league-preview-predictions-team-news-tv-channel-and-live-stream-the-celtic-bhoys",
+            "source_name": "LiveScore / The Celtic Bhoys preview",
+            "published_at": "2026-12-09T17:18:23Z",
+            "supports": "away",
+            "reliability_note": "Detailed Celtic squad availability including UEL registration rules"
+          },
+          {
+            "claim": "Jaden Montnor suspended (yellow-card accumulation) for Omonia; Omonia beat Omonia 29is Maiou 6-1 on 2026-12-07; Celtic won 5-1 at St Johnstone; Celtic unbeaten in 7 (1 loss), only 1 draw in 26, scored in 7 straight but conceded in 6 straight away; Omonia unbeaten in last 3 but without a home win in last 2",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-omonia-vs-celtic-team-171500389.html",
+            "source_name": "Yahoo Sports statistical preview",
+            "published_at": "2026-12-08T17:15:00Z",
+            "supports": "away",
+            "reliability_note": "Major aggregator with quantified form streaks and suspension info, published two days pre-match"
+          },
+          {
+            "claim": "Cameron Carter-Vickers (groin strain) and Dane Murray (muscle) doubtful for Celtic, Scales and Trusty expected as centre-back pairing; Kasper Högh still a doubt with head injury with Durán likely to lead the attack; Alistair Johnston a doubt; Omonia have no fresh injury concerns, Kakoullis expected to lead the line supported by Tănase/Tankovic/Montnor per their preview",
+            "source_url": "https://www.whoscored.com/matches/2029595/preview/europe-europa-league-2026-2027-omonia-nicosia-celtic",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-12-10T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics site with matchday-of lineup and injury projections; note internal inconsistency on Tănase/Montnor vs other outlets"
+          },
+          {
+            "claim": "Martin O'Neill confirmed Carter-Vickers is nursing a groin strain and Høgh was also missing from the St Johnstone matchday squad; Celtic still won 5-1",
+            "source_url": "https://onefootball.com/en/news/oneills-injury-update-on-carter-vickers-and-hogh-after-celtic-beat-st-johnstone-43907934",
+            "source_name": "OneFootball (via 67 Hail Hail, quoting O'Neill)",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Direct manager quotes on injury status of two key Celtic players"
+          },
+          {
+            "claim": "Celtic's Europa League campaign has recovered with back-to-back wins (3-2 vs Beşiktaş, 2-0 vs Torreense), lifting them to 25th and needing results to reach the play-off places; motivation high for matchday six",
+            "source_url": "https://talksport.com/betting/4755391/omonia-nicosia-vs-celtic-tips-predictions-2026",
+            "source_name": "talkSPORT betting preview",
+            "published_at": "2026-12-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "National sports broadcaster preview establishing competitive context; not used as sole evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No officially confirmed starting lineups published at research time; lineups remain predicted and differ between sources (e.g. WhoScored lists Tănase/Montnor for Omonia while other outlets rule Tănase out and Montnor suspended)",
+          "Celtic's Carter-Vickers and Högh were described as doubts rather than ruled out; their late fitness could change away strength",
+          "venue weather non-material: broken clouds, ~15°C, dry, light wind in Nicosia on match evening"
+        ],
+        "contrary_case": "Celtic are missing at least four players (Johnston, Osmand, Högh, Baur) with centre-backs Carter-Vickers and Murray doubtful, forcing an improvised defensive line away from home where Celtic have conceded in six consecutive games; Omonia are unbeaten in their last three at home with only one defeat in eight, and a draw or narrow home result remains live given Celtic's away defensive fragility",
+        "summary": "T-2 refresh confirms market direction: away (Celtic) first. Celtic carry superior squad quality, strong momentum (unbeaten in 7, back-to-back UEL wins, high qualification motivation) and are expected to field Durán up front despite defensive absences. Omonia have significant attacking absences (Tănase, Mayambela, Montnor suspended) limiting their goal threat, though their home form keeps home ahead of draw. Ranking away>home>draw aligns with market prices; confidence medium due to unresolved late Celtic centre-back fitness and conflicting lineup projections."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261209T120147Z-m001-t2-1f807e489789-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18234639142422397861583607063802620257673924894957508746529335248544019208267",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.04370667200",
+          "target_size": "6.72",
+          "max_loss": "3.039591",
+          "profit_if_hit": "3.680409",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197955",
+          "cash_reserve": "12.158364"
+        },
+        {
+          "strategy_id": "daily-20261209T120147Z-m001-t2-1f807e489789-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261209T120147Z-m001-t2-1f807e489789-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

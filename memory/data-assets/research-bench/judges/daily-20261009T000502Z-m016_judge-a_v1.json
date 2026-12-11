@@ -3,19 +3,20 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:7468f5651f975cfc0c62487aabf72f3befb239035c85c551dc26e1e36d8e0abd",
   "label": "CLEAR",
-  "confidence": 0.88,
+  "confidence": 0.85,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-3",
     "evidence-4",
-    "evidence-5"
+    "evidence-5",
+    "evidence-7"
   ],
-  "rationale": "The research is well-constructed for a strong home favorite case. Material evidence: evidence-0 (ESPN, corroborated club-record 8/8 start with 36 goals), evidence-1 (19W-4D-0L home H2H record over 23 meetings, cross-checked with FotMob), evidence-3 (Getafe 11th, 2W-2D-3L, 0.7 goals/game away, multi-source consistent), evidence-4 (358-point Elo gap implying 85-90% home win probability, from an internal feature snapshot, acknowledged as ~1 month stale which is a conservative caveat), and evidence-5 (injury report from Sports Mole, supports 'draw', showing the research engaged with contrary factors rather than only confirmatory ones). evidence-2 and evidence-7 are corroborative/tactical color and not decisive on their own; evidence-8 overlaps evidence-0. Reasoning adequacy is strong: a genuine contrary_case is articulated (low-block, injuries, post-break timing), limitations honestly flag null injury data in the snapshot, speculative lineups, and Elo staleness, and the 78/15/7 estimate is a sensible conservative adjustment from the raw Elo 85-90%. Source reliability is good overall (ESPN, The Athletic, Sports Mole, cross-corroborated stat sites); the internal feature-snapshot Elo is the weakest source but is flagged as such and its use is conservative. Ranking [home, draw, away] is coherent with the evidence. No hindsight contamination, no market-blindness violation, market_id binding consistent. Minor weakness: Elo snapshot staleness and unconfirmed lineups slightly raise variance, but these are disclosed and do not rise to WATCH level.",
+  "rationale": "The assessment is well-constructed within cutoff constraints. Evidence quality is strong: evidence-0 (ESPN, corroborated) establishes Barcelona's perfect 8-match start with 36 goals scored; evidence-1 (Sports Mole, consistent with FotMob) documents a 19W-4D-0L home H2H record across 23 meetings; evidence-3 quantifies Getafe's weak attack (4 goals in 7 matches, 0.7/game away); evidence-4 provides a ~358-point Elo gap implying 85-90% home win probability; evidence-5 (Sports Mole, close to cutoff) flags the injury risk, and evidence-7 (The Athletic) substantiates attacking depth. Reasoning is balanced: the summary's 78/15/7 estimate is more conservative than the raw Elo-derived 85-90%, appropriately discounting for injuries, post-international-break timing, and Getafe's low-block style. Limitations are honestly disclosed (stale Elo snapshot from 2026-09-13, unconfirmed lineups, uncertain injury availability). Contrary-case reasoning is present and plausible but correctly weighted as low-probability. Source reliability notes are credible for each item, with major outlets (ESPN, The Athletic, Sports Mole) carrying the load. Ranking (home > draw > away) is consistent with the evidence. No red flags, no veto grounds, no schema or consistency violations. Deduction from full confidence only for the stale Elo snapshot and inherently uncertain injury status — both disclosed in limitations and mitigated by cross-referencing multiple sources.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:e6a9a125-04e4-4076-a7aa-c526ebc05999",
-    "run_id": "e6a9a125-04e4-4076-a7aa-c526ebc05999",
+    "session_key": "agent:polymarket-judge-a:subagent:6b6b0b48-7387-407b-9b83-56dd280580cc",
+    "run_id": "6b6b0b48-7387-407b-9b83-56dd280580cc",
     "model": "glm-5.2"
   }
 }

@@ -5,35 +5,35 @@
       {
         "judge_id": "judge-a",
         "label": "CLEAR",
-        "confidence": 0.72,
-        "material_evidence_ids": [
-          "evidence-0",
-          "evidence-1",
-          "evidence-2",
-          "evidence-4"
-        ]
-      },
-      {
-        "judge_id": "judge-b",
-        "label": "CLEAR",
         "confidence": 0.78,
         "material_evidence_ids": [
           "evidence-0",
           "evidence-1",
           "evidence-2",
+          "evidence-3",
           "evidence-4",
           "evidence-5"
         ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-1",
+          "evidence-2",
+          "evidence-4"
+        ]
       }
     ],
-    "reason": "low_confidence",
+    "reason": "judge_disagreement",
     "adjudication": {
       "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-07T14:39:05.282050+00:00",
-      "final_label": "CLEAR",
+      "adjudicated_at": "2026-12-10T14:55:59.120530+00:00",
+      "final_label": "WATCH",
       "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-07",
-      "note": "Delegated (user authorized 2026-12-07 22:38). Both judges CLEAR (0.72-0.88); review reason structural/low_confidence only. Structural checks: evidence_freshness=false is staleness flag (judges confirm all items pre-cutoff, no leakage); ranking_complete intact (except noted). No content defect."
+      "authorized": "longerian-discord-2026-12-10",
+      "note": "Delegated. Judge split CLEAR 0.78 vs WATCH 0.62 (Napoli vs Frosinone). judge-b material concerns: injury picture reconstructed from post-cutoff-pre-kickoff snippets (may shift before kickoff), stale Elo (snapshot 2026-09-13), no Frosinone squad news, unresolved lineup uncertainty at decision time. Evidence-timeliness gaps have substance - WATCH."
     }
   }
 ]
