@@ -43,7 +43,6 @@ def test_auto_trading_defaults_to_disabled_one_percent_policy() -> None:
     assert policy.max_trade_fraction == Decimal("0.01")
     assert policy.daily_fraction == Decimal("0.03")
     assert policy.unresolved_fraction == Decimal("0.03")
-    assert policy.max_orders_per_day == 3
 
 
 def test_production_config_enables_bounded_auto_pilot() -> None:
@@ -55,7 +54,6 @@ def test_production_config_enables_bounded_auto_pilot() -> None:
     assert config.auto_trading.hard_trade_fraction == Decimal("0.02")
     assert config.auto_trading.daily_fraction == Decimal("0.03")
     assert config.auto_trading.unresolved_fraction == Decimal("0.03")
-    assert config.auto_trading.max_orders_per_day == 10  # paper mode
 
 
 def test_auto_trading_rejects_inverted_trade_limits() -> None:

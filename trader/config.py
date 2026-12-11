@@ -65,15 +65,6 @@ class AutoTradingConfig(BaseModel):
     # additive fail-closed: never looser than the existing budgets).
     per_market_fraction: UnitFraction = Decimal("0.02")
     per_market_cap_usd: PositiveDecimal = Decimal("16")
-    # R4 (#110 acceptance 7): demoted — order count is NO LONGER a
-    # normal economic eligibility gate. The amount-based budgets above
-    # (daily/unresolved/hard limits, plus the cumulative
-    # daily-originated-risk authority) are the economic gate; a count
-    # far above them is an operational anomaly handled by the order
-    # circuit breaker (trader.risk_v2). The field is retained as the
-    # conservative lower bound the breaker reads until operators
-    # remove it from config.toml.
-    max_orders_per_day: PositiveInt = 3
     max_preflight_age_seconds: PositiveInt = 120
 
     @model_validator(mode="after")

@@ -165,7 +165,7 @@ def _write_valid_config(tmp_path: Path, db_path: Path) -> Path:
         'daily_cap_usd = "24"\n'
         'unresolved_fraction = "0.03"\n'
         'unresolved_cap_usd = "24"\n'
-        "max_orders_per_day = 10\n"
+
         "max_preflight_age_seconds = 120\n"
         "\n"
         "[competitions]\n"
