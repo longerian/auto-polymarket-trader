@@ -1,0 +1,85 @@
+{
+  "market_id": "7578709",
+  "researched_at": "2026-12-11T13:13:43.860629Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.28,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Evidence timestamps reflect retrieval time (2026-12-11) rather than each page's original publication date where the source did not expose one.",
+    "Lineups unconfirmed until ~1 hour before kickoff; suspension/injury status of Mac Allister, Barcola, Gravenberch, Gakpo and Okafor could shift actual team strength materially.",
+    "Aggregated third-party preview sites were used; no direct access to club medical bulletins or official Premier League match preview for final team news.",
+    "H2H sample is small (last 3 competitive meetings) and includes only the 2025-26 season pairings."
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League table after MW14: Liverpool 3rd with 25 points (7W-4D-3L), Leeds 5th/7th in snapshots with 20-23 points; Liverpool hold a modest table edge.",
+      "source_name": "Premier League / NBC Sports",
+      "source_url": "https://www.premierleague.com/en/clubs/14/liverpool/overview",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Official PL site snapshot; secondary standings cross-checked via NBC Sports (2026-12-11 retrieval).",
+      "supports": "home"
+    },
+    {
+      "claim": "Liverpool form: last 6 league games W-L (W 2-1 v Sunderland, D 1-1 at Everton, W 4-0 v Man Utd, L 0-3 at Chelsea on Dec 5); winless in last two in all competitions.",
+      "source_name": "LiverpoolFCStats / FotMob",
+      "source_url": "http://www.liverpoolfcstats.co.uk/2026/06/liverpool-fc-2026-2027-premier-league_01675200784.html",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Independent stats tracker consistent with FotMob and NamuWiki match logs.",
+      "supports": null
+    },
+    {
+      "claim": "Liverpool absences: Mac Allister and Barcola suspended for Dec 12; Ekitike (Achilles), Gakpo (muscle), Gravenberch (heel) injured; Bradley and Leoni long-term doubts.",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/leeds-united-vs-liverpool/2f6tdb",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Aggregated injury/suspension listing; suspensions not confirmed in club statements, moderate confidence.",
+      "supports": "away"
+    },
+    {
+      "claim": "Leeds form: 4 wins in last 5 (W L W W W per tracker; 3-match winning streak including 4-1 away at Chelsea and 3-0 v Coventry per another source) — sources disagree on exact streak, but Leeds are clearly in strong form.",
+      "source_name": "MyFootballTracker / Footballmeister",
+      "source_url": "https://myfootballtracker.com/match/liverpool-leeds-1557514",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Two aggregators conflict on streak detail (fixture list ambiguity); both agree Leeds have won 4 of last 5.",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: last two competitive PL meetings were draws — Liverpool 0-0 Leeds (Anfield, 1 Jan 2026) and Leeds 3-3 Liverpool (6 Dec 2025); Leeds also beat Liverpool 4-2 in an August 2026 'Summer Series' friendly.",
+      "source_name": "Starting11 / FootballDatabase",
+      "source_url": "https://starting11.com/fixtures/liverpool-vs-leeds",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Consistent across multiple trackers; the 4-2 result is a non-competitive friendly and weighted lightly.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Dominic Calvert-Lewin (Leeds top scorer, 6 goals) has scored in two of Leeds' last three league games including two v Ipswich on Dec 5, giving Leeds an in-form focal point.",
+      "source_name": "OG.com preview",
+      "source_url": "https://og.com/learn/liverpool-vs-leeds-united-prediction-lineups-26-12-12",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Preview site; goal tally corroborated by betwayscores listing DCL as Leeds top scorer.",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool at Anfield this season: strong overall home record (3 wins from last 5 home league games) with high shot volume (27 shots v Sunderland, 21 at Everton), but defensive wobbles (~1.4 goals conceded per game recently).",
+      "source_name": "Football Prediction AI / OG.com",
+      "source_url": "https://www.footballprediction.ai/previews/premier-league/2026/liverpool-vs-leeds-united-premier-league-preview-2026-12-12",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Preview aggregators; shot-volume claims plausible but unverified against primary data.",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds near fully fit: Farke said before Coventry everyone was available; Mateo Joseph out, Okafor minor calf knock doubtful, Bogle back from suspension.",
+      "source_name": "Twinqo preview",
+      "source_url": "https://blog.twinqo.io/football/premier-league/liverpool-vs-leeds-united-prediction",
+      "published_at": "2026-12-11T12:00:00+00:00",
+      "reliability_note": "Cites Farke press quotes; single-source, moderate confidence.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Leeds have won 4 of their last 5, are near fully fit, and bring the division's in-form striker in Calvert-Lewin. Liverpool are winless in two, were beaten 0-3 at Chelsea on Dec 5, and are missing Mac Allister and Barcola to suspension plus Ekitike, Gakpo and Gravenberch to injury — a materially weakened spine. The last two competitive meetings both ended level (0-0, 3-3), and Leeds won the most recent on-pitch encounter 4-2 (albeit a friendly). An away win or another draw is a fully live outcome.",
+  "summary": "Market-blind T-24 forecast for Liverpool (home) vs Leeds (away), PL MW15, Anfield, 2026-12-12 15:00 UTC. Liverpool sit 3rd (25 pts) vs Leeds mid-table (~20-23 pts) and have been strong at home with high shot volume, so they remain favourites. However, Liverpool's form has dipped (no win in two, 0-3 at Chelsea), they lose Mac Allister and Barcola to suspension with Gakpo/Ekitike/Gravenberch injured, while Leeds arrive in strong form, near full fitness, with the last two competitive H2Hs both drawn. Net: Liverpool edge trimmed well below a typical big-club home favourite — home 0.47, draw 0.28, away 0.25, medium confidence."
+}
