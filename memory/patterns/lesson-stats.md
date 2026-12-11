@@ -4,7 +4,7 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-12-07 21:2x 北京时间（21:00 run：当日窗口 43 行新 resolved（9 distinct miss 市场：7401816/7401305 昨日遗留 + 7421801/7421667/7423679/7424899/7421798/7424956/7430553 当日新增，paper 6 笔结算 3 中 3 错 净 -3.0208）；canonical 542 市场/328 命中 60.5%，paper 424 笔 +68.38 USD；Hindsight K3 drain 3/3 全链成功（7401816/7401305 match_variance、7421801 match_variance，input_refs null×2 fail closed；missing-signals +0；pending 9→6）；T-2 容量 suggest_scale_up（17:45Z slot drain 150.3min>90）；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp）
+> 最近更新：2026-12-11 21:xx 北京时间（21:00 run：当日窗口 39 行新 resolved（3 distinct miss 市场：7479299 Celje-Olympiakós draw、7487269 Levski-Lillestrøm draw、7487336 Bournemouth-Plzeň away；paper 10 笔结算 8 中 2 错 净 +5.0475）；canonical 570 市场/345 命中 60.5%，paper 446 笔 +55.65 USD；Hindsight K3 drain 3/3 全链成功（7424956 research_gap、7431438 research_gap、7431432 match_variance，missing-signals +2；pending 11→8）；T-2 容量 suggest_scale_up（slot peak 9>8 + drain 109.9min>90）；evolution paired eval evo-20261108-001 READY_FOR_HUMAN_REVIEW（90 对样本 delta 0.0）；超额 +0.2pp）
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
@@ -72,3 +72,7 @@
 - 2026-12-05 证据：周六批 2 错中 1 个 draw miss（Alavés-Espanyol 2-2，90+4 点球扳平 + VAR 取消 97' 绝杀）——#12 周末平局集中风险再现；另一 miss 为方向性爆冷（Bologna 1-0）
 
 - 2026-12-07 证据：周日晚-周一跨日批 6 miss 中 3 draw（Everton-Fulham 2-2、Lazio-Atalanta、Athletic-Real Madrid、Tottenham-Arsenal——#12 周末平局集中风险再现（research 均列 draw 第二概率，属已知风险下注非研究缺口）；另 3 场方向爆冷（Newcastle-Sunderland away、Elversberg-Stuttgart home、Atlético-Betis away）；K3 drain 3/3 match_variance
+
+| 2026-12-11 | 551→570 | 60.5% | -9.5pp | → | 周四欧战批（UEL/UCL）16 unique 市场 13 中 3 错（81.3%，2 draw miss + 1 爆冷方向 miss）；仓位维持 0.008；Hindsight K3 drain 3/3 全链成功（Elversberg-Stuttgart research_gap 伤停未查 + Villa-PSG research_gap 伤停未查 + Bayern-Slavia match_variance），missing-signals +2，pending 11→8；evolution：evo-20261108-001 paired eval READY_FOR_HUMAN_REVIEW（90 对，hit/return/drawdown 全 delta 0.0，同市场同方向），新 proposal evo-20261211-001 被 #39 拦（active shadow 已存在）；T-2 suggest_scale_up（slot 18:00Z peak 9 + drain 109.9min）；paper_cash +5.05 至约 77.74 |
+
+- 2026-12-11 证据：周四欧战批 3 错中 2 个 draw miss（Celje-Olympiakós、Levski-Lillestrøm 均欧联杯客场斯堪的纳维亚/巴尔干中立场要素，非周末联赛批形态；#12 定性维持周末联赛批为主）

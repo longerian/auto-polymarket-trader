@@ -1,0 +1,60 @@
+{
+  "market_id": "7565135",
+  "researched_at": "2026-12-11T13:11:19.747269Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were absent at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); personnel risk unquantified.",
+    "Evidence limited to the provided feature snapshot (Elo + last-10 league form); no H2H history or rest/schedule context available in input_refs.",
+    "Elo values are provider-computed and may lag recent form; probabilities are model estimates, not calibrated against market data (market-blind contract)."
+  ],
+  "evidence": [
+    {
+      "claim": "Sevilla's computed Elo (1516.6) is ~75 points above Elche's (1441.57), indicating a materially stronger side on rating.",
+      "source_name": "computed-elo (feature_snapshot_v1, fx-esp-1-2026-27-elche-vs-sevilla-league)",
+      "source_url": "openclaw://runs/20261211T000057Z/feature_snapshot/fx-esp-1-2026-27-elche-vs-sevilla-league",
+      "published_at": "2026-12-11T01:35:17.561160Z",
+      "supports": "away",
+      "reliability_note": "Point-in-time computed rating; not an official source."
+    },
+    {
+      "claim": "Sevilla took 10 points from their last 4 league matches (W 6-1 vs Malaga 2026-12-07, W 4-2 at Sociedad, D 1-1 vs Betis, D 0-0 vs Alaves) with 13 goals scored in that span.",
+      "source_name": "recent_form (feature_snapshot_v1, window=10)",
+      "source_url": "openclaw://runs/20261211T000057Z/feature_snapshot/fx-esp-1-2026-27-elche-vs-sevilla-league",
+      "published_at": "2026-12-11T13:07:47.163463Z",
+      "supports": "away",
+      "reliability_note": "Fixture-level results from snapshot; aggregated by window=10."
+    },
+    {
+      "claim": "Elche have lost 4 of their last 5 league matches (L 0-2 at Osasuna 2026-12-06, L 2-3 vs Atletico Madrid, D 1-1 at Levante, L 0-2 vs Betis, L 0-1 vs Valencia) with 2 goals scored across those five.",
+      "source_name": "recent_form (feature_snapshot_v1, window=10)",
+      "source_url": "openclaw://runs/20261211T000057Z/feature_snapshot/fx-esp-1-2026-27-elche-vs-sevilla-league",
+      "published_at": "2026-12-11T13:07:47.163463Z",
+      "supports": "away",
+      "reliability_note": "Fixture-level results from snapshot."
+    },
+    {
+      "claim": "Elche's last-10 record includes 3 draws and only 2 wins; Sevilla's includes 3 draws and 4 wins, with a comparable draw frequency that leaves a meaningful draw probability.",
+      "source_name": "recent_form (feature_snapshot_v1, window=10)",
+      "source_url": "openclaw://runs/20261211T000057Z/feature_snapshot/fx-esp-1-2026-27-elche-vs-sevilla-league",
+      "published_at": "2026-12-11T13:07:47.163463Z",
+      "supports": "draw",
+      "reliability_note": "Both teams draw frequently; draw share not negligible."
+    },
+    {
+      "claim": "Elche's 3 league wins in the window (W 3-0 at Vallecano, D 0-0 at Villarreal, W 3-1 at Espanol) all came away from home; their home form in the window is winless with 2 goals scored.",
+      "source_name": "recent_form (feature_snapshot_v1, window=10)",
+      "source_url": "openclaw://runs/20261211T000057Z/feature_snapshot/fx-esp-1-2026-27-elche-vs-sevilla-league",
+      "published_at": "2026-12-11T13:07:47.163463Z",
+      "supports": "away",
+      "reliability_note": "Home/away split of snapshot fixtures; small sample (5 home matches)."
+    }
+  ],
+  "contrary_case": "Elche are the home side and home advantage in La Liga historically adds roughly 0.15-0.20 to home win expectation before adjusting for quality. Sevilla's away record in the window is mixed (L 3-1 at Getafe, L 4-1 at Real Madrid, D 3-3 at Levante, W at Sociedad/La Coruna), and their 3 draws in 10 matches show a tendency to drop points. Elche have been competitive in narrow defeats (2-3 vs Atletico, 2-3 vs Real Madrid) and kept clean sheets at home vs Celta and Villarreal, suggesting a defensively organized side that can hold a superior visitor to a draw, particularly if Sevilla rotate after a 6-1 win played only 4 days before kickoff.",
+  "summary": "Sevilla enter with a ~75-point Elo edge and strong recent form (W6-1 midweek, 10 points from 4), while Elche have lost 4 of 5 scoring twice and are winless at home in the window. Model estimate: Elche 0.22, Draw 0.28, Sevilla 0.50. Confidence is medium rather than high because injury/lineup data was unavailable at decision time and Sevilla's away form is inconsistent, which is why the draw probability remains substantial."
+}

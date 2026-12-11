@@ -1,0 +1,77 @@
+{
+  "market_id": "7565594",
+  "researched_at": "2026-12-11T13:07:47.173157Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.31,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data conflicted across sources (e.g. Okoye reported out by footballbetbuilder.co.uk but listed in predicted XI by sportsmole/sportsgambler); no official lineups published at decision time",
+    "No decision-time injury counts or confirmed lineups in feature snapshot (null observations)",
+    "Frosinone's strong overall form is home-skewed; their away sample this season is small and poor, adding model variance",
+    "H2H sample (2 recent meetings) too small to weight heavily"
+  ],
+  "evidence": [
+    {
+      "claim": "Frosinone sit 6th in Serie A 2026/27 with 24 points from 14 games (7W-3D-4L, 32:24), while Udinese are second from bottom with one win in their last 10 (6 goals scored, 20 conceded).",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Aggregated league table; consistent across multiple sources",
+      "source_name": "VAVEL / All Football (dongqiudi) / soccervital",
+      "source_url": "https://www.vavel.com/en-us/data/frosinone-calcio",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese lost 0-4 at Juventus on 6 Dec 2026 and have 1 win in their last 10 (1W-2D-7L, 6:20), including a 0-4 defeat and only one clean-sheet win vs Fiorentina.",
+      "published_at": "2026-12-06T00:00:00Z",
+      "reliability_note": "Matches feature snapshot recent_form exactly",
+      "source_name": "Feature snapshot (recent_form) / kickoffreport.com",
+      "source_url": "https://kickoffreport.com/udinese-calcio-frosinone-calcio-serie-a-2026-preview",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone drew 4-4 with Inter and beat Parma 3-0 in their last two home games, but their away form is weak: 1W-3D-3L in away games this season, no away league win in five, with 1-5 and 0-1 losses at Milan and Cagliari.",
+      "published_at": "2026-12-05T00:00:00Z",
+      "reliability_note": "Venue split from statz.ai and footballbetbuilder; away weakness is the main contrary signal",
+      "source_name": "statz.ai / footballbetbuilder.co.uk",
+      "source_url": "https://statz.ai/team/frosinone",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese are missing several players: Bertola, Zanoli, Piotrowski long-term, plus doubts over Davis, Gueye, Kvernadze (away) and Birligea (away); Frosinone striker Tomas Bobcek has 4 goals in his first two Serie A starts.",
+      "published_at": "2026-12-08T00:00:00Z",
+      "reliability_note": "Team news from preview sites; conflict on Okoye availability noted across sources",
+      "source_name": "Sports Mole / WhoScored",
+      "source_url": "https://www.sportsmole.co.uk/football/udinese/preview/udinese-vs-frosinone-prediction-team-news-lineups_610840.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone's Elo (1518.4) is 66.4 points above Udinese's (1451.9); Udinese's home advantage roughly offsets the gap, leaving the match near even with a slight away tilt.",
+      "published_at": "2026-12-11T01:35:17Z",
+      "reliability_note": "Computed Elo from feature snapshot, point-in-time",
+      "source_name": "Feature snapshot (computed-elo)",
+      "source_url": "internal:feature_snapshot",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Udinese won the last meeting; overall record ~4 Udinese wins, 2 draws, 1 Frosinone win in 7 recorded meetings.",
+      "published_at": "2026-12-08T00:00:00Z",
+      "reliability_note": "Small sample; low weight",
+      "source_name": "starting11.com",
+      "source_url": "https://starting11.com/fixtures/udinese-vs-frosinone",
+      "supports": "home"
+    },
+    {
+      "claim": "Ekkelenkamp leads Udinese with 3 goals; a low-event, scrappy match is plausible given Udinese's compact deep-block style under Runjaić and their relegation pressure at home.",
+      "published_at": "2026-12-08T00:00:00Z",
+      "reliability_note": "Qualitative preview analysis",
+      "source_name": "kickoffreport.com / sportsmole.co.uk",
+      "source_url": "https://kickoffreport.com/udinese-calcio-frosinone-calcio-serie-a-2026-preview",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Udinese's only recent positive result was a 1-0 home win over Fiorentina built on a compact deep block, and they won the last H2H; Frosinone have no away league win in five (1W-3D-3L away, outscored 10:15 on the road), conceded 4 twice in recent away/date fixtures, and their front-foot style has repeatedly collapsed away from Stadio Stirpe. If Udinese sit deep and Frosinone's open approach leaves space for counters (Kamara/Zaniolo), a home draw or narrow Udinese win — like the Fiorentina game — is a live outcome; Sports Mole predicts 1-1.",
+  "summary": "Market-blind T-24 assessment for Udinese vs Frosinone (Serie A, 2026-12-11 19:45 UTC). Frosinone are clearly superior on season-long evidence: 6th vs second-from-bottom, 1.7 PPG vs ~0.6, +66 Elo edge, and Udinese's 1W-2D-7L / 6:20 last-10 form plus multiple absences. However, Frosinone's form is heavily home-skewed (poor away record, no away win in five) and their high-variance attacking style has produced blowout away losses. Net: near-even match with a modest away lean — home 0.30, draw 0.31, away 0.39. Medium confidence; unvetoed. Key risks: away-form split, conflicting injury reports (Okoye), no confirmed lineups at decision time."
+}

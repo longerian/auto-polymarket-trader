@@ -1,0 +1,52 @@
+{
+  "market_id": "7424956",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "VfB Stuttgart's makeshift defense collapsed in a 5-2 defeat: besides Jeff Chabot, Maximilian Mittelstädt and Finn Jeltsch also dropped out shortly before kick-off with muscular problems, leaving a makeshift back line that conceded 3 goals before half-time",
+      "post_match_source_url": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/rueckblick-sv-elversberg-gegen-vfb-stuttgart",
+      "post_match_source_name": "VfB Stuttgart official club match review (Rückblick SV Elversberg gegen VfB Stuttgart)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-07T10:00:00+01:00",
+      "reliability_note": "First-party official club site post-match review quoting head coach Sebastian Hoeneß directly; confirms Chabot plus short-notice Mittelstädt and Jeltsch muscular absences and early-goal destabilization. vfb.de URL has no Wayback snapshot, so the timestamp is estimated from next-match (Lille, Wednesday) preview context; claim substance cross-confirmed by SWR Sport and Goal.com Deutschland.",
+      "observed_match_fact": "Elversberg 5-2 Stuttgart (HT 3-0); Stuttgart without Chabot, Mittelstädt, Jeltsch; makeshift back three Hendriks/Al-Dakhil/Jaquez; Seimen error-prone"
+    },
+    {
+      "post_match_claim": "Pre-match SWR Sport reported Stuttgart's defensive crisis: Chabot out until year-end and Finn Jeltsch a major doubt, forcing Hoeneß to solve a defensive puzzle with a makeshift back line; the early deficit then unsettled the side",
+      "post_match_source_url": "https://www.swr.de/sport/fussball/vfb-stuttgart-defensivsorgen-must-win-elversberg-100.html",
+      "post_match_source_name": "SWR Sport — Zwischen Säulenbruch und Siegesdruck: Die Sorgenfalten des VfB Stuttgart",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T16:00:00+01:00",
+      "reliability_note": "German public broadcaster (ARD) regional sports desk covering VfB Stuttgart; Wayback CDX confirms the exact article was live by 2026-12-05T15:53:38Z (https://web.archive.org/web/20261205155338/...), before the decision cutoff of 2026-12-06T01:11:31Z.",
+      "observed_match_fact": "Chabot out until year-end; Jeltsch doubtful; Hoeneß faced an Abwehrpuzzle (defensive puzzle)"
+    },
+    {
+      "post_match_claim": "Match data shows the result was not pure variance: Elversberg out-shot Stuttgart 24-21 (10-4 on target) with xG 3.81-2.94, dominating in transition despite 35% possession; Stuttgart's second-half goals came from substitutes after the game was 4-0",
+      "post_match_source_url": "https://allsportdaily.com/football/bundesliga/elversberg-vs-stuttgart-2026-12-06",
+      "post_match_source_name": "AllSportDaily match analysis (aggregating WhoScored/Sofascore structured data)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-07T00:00:00+01:00",
+      "reliability_note": "Structured match data (shots, on target, xG) cross-consistent across WhoScored, Sofascore and dongqiudi match pages; aggregator used as retrieval entry point only, underlying figures verified against at least two independent structured-data pages.",
+      "observed_match_fact": "Shots 24-21 (10-4 on target), xG 3.81-2.94, possession 35-65, big chances 5-4; Elversberg 5-2 (HT 3-0)"
+    },
+    {
+      "post_match_claim": "Hoeneß's post-match presser: early 2-0 deficit shaped a 'very bitter evening'; team lost the ball too easily and defended poorly as a unit, with individual errors (including keeper Seimen) contributing to the collapse",
+      "post_match_source_url": "https://www.goal.com/de/meldungen/schonungslose-analyse-vfb-stuttgart-will-nach-klatsche-gegen-elversberg-nichts-schoenreden/bltd778428c3b384d4b",
+      "post_match_source_name": "Goal.com Deutschland — Schonungslose Analyse (post-match presser quotes)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-06T21:00:00+01:00",
+      "reliability_note": "Direct Hoeneß press-conference quotes via Goal Germany, consistent with the official post-match presser video (YouTube 7cXzKrtnVKE) and the vfb.de review; no blame deflected to individuals.",
+      "observed_match_fact": "Hoeneß: 'in einigen Situationen den Ball zu leicht verlor und insgesamt als Mannschaft nicht gut verteidigte'"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Pre-match SWR Sport reported Stuttgart's defensive crisis: Chabot out until year-end and Finn Jeltsch a major doubt, forcing Hoeneß to solve a defensive puzzle with a makeshift back line; the early deficit then unsettled the side",
+      "pre_match_source_url": "https://www.swr.de/sport/fussball/vfb-stuttgart-defensivsorgen-must-win-elversberg-100.html",
+      "pre_match_published_at": "2026-12-05T15:53:38Z",
+      "decision_cutoff_at": "2026-12-06T01:11:31Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent (research artifact evidence[4] 'Stuttgart also depleted: Jeff Chabot (thigh) sidelined, Noah Darvich (muscle) a doubt; but core remains intact' — OneFootball 2026-12-05T15:13:03Z — treated the absences as minor; the SWR Säulenbruch article with Jeltsch doubtful and 'Abwehrpuzzle' was never searched or cited)"
+    }
+  ]
+}

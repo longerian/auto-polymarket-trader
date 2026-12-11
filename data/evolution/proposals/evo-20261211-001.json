@@ -1,0 +1,22 @@
+{
+  "proposal_schema_version": 1,
+  "proposal_id": "evo-20261211-001",
+  "strategy_key": "football_1x2_bounded_loss",
+  "base_version": "1.1.1",
+  "hypothesis": "Requiring a pre-decision injury/availability observation step in the research contract (non-null injuries field with per-club latest official bulletins, at minimum season-ending or multi-week absences) addresses the recurring research-gap class: 6+ registered missing-signal rows since 2026-11-01 where public season-ending/multi-week injury announcements (Leverkusen 11-01, PSG 11-25, Bayern 11-25, Betis 11-28, Liverpool 12-05, PSG 12-08) predated the decision cutoff but were never collected, inflating leading-outcome point estimates (e.g. Villa-PSG away 0.60 on a decimated PSG, 1-1).",
+  "falsification": "Reject if paired decision hit rate regresses vs baseline 1.1.1 over the required shadow sample window (>=30 new paired samples), or if injury-observation coverage audit shows the field remains null in >20% of new research artifacts after 30 samples (contract non-enforcement).",
+  "changes": {
+    "research_contract_injury_observation": "required_non_null_with_official_bulletins"
+  },
+  "evidence": {
+    "resolved_sample_count": 779,
+    "references": [
+      "strategy_performance:football_1x2_bounded_loss:1.1.1:779",
+      "evolution:evidence-latest.json:2026-12-11",
+      "missing-signals register: 2026-11-01..2026-12-11 injury-未查 rows (7390951, 7431438 et al.)",
+      "reviews:2026-12-11_daily.md (3a: Villa-PSG research_gap, injuries=null)"
+    ]
+  },
+  "created_at": "2026-12-11T13:15:00Z",
+  "source": "openclaw-daily-review"
+}

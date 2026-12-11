@@ -1,0 +1,112 @@
+{
+  "market_id": "7431438",
+  "task_id": "2026-12-08-hindsight-7431438-a1",
+  "reviewed_at": "2026-12-11T13:05:00Z",
+  "fixture": {
+    "home_team": "Aston Villa FC",
+    "away_team": "Paris Saint-Germain FC",
+    "kickoff_at": "2026-12-08T20:00:00Z",
+    "competition": "UEFA Champions League 2026/27, league phase matchday 6",
+    "final_score": "1-1",
+    "winning_outcome": "draw"
+  },
+  "settlement": {
+    "resolved_at": "2026-12-08T22:08:38Z",
+    "source": "gamma",
+    "score": "1-1"
+  },
+  "decision_context": {
+    "researched_at": "2026-12-07T00:16:31.830093Z",
+    "decision_cutoff_at": "2026-12-07T00:16:31.830093Z",
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/m005.json",
+    "run_id": "20261207T000123Z",
+    "candidate_key": "m005",
+    "forecast_probabilities": {
+      "home": 0.19,
+      "draw": 0.21,
+      "away": 0.6
+    },
+    "top_ranked_outcome": "away",
+    "confidence": "medium",
+    "limitations_noted_pre_match": [
+      "No injuries observation visible at decision_at; squad availability unknown for both teams.",
+      "No lineup observations visible at decision_at (expected at T-24).",
+      "PSG form window entirely Ligue 1; Villa form window entirely Premier League; no UCL fixtures in either sample.",
+      "Elo is a single computed-elo provider estimate, no cross-validation.",
+      "Snapshot decision_at is ~44h before kickoff; late team news, rotation or travel factors cannot be reflected."
+    ],
+    "contrary_case_present": true,
+    "contrary_case_summary": "Villa home resilience (1 loss in ten, beat Man City 2-1 at home), 50% draw rate, PSG's Ligue-1-only form sample with a home defeat to Monaco, unobserved injuries/lineups, and draw-inflated teams compressing favorite win probabilities."
+  },
+  "attribution_class": "research_gap",
+  "attribution_rationale": "The away 0.60 point estimate materially overstated PSG's true strength: publicly verifiable pre-cutoff injury news (Kvaratskhelia ACL confirmed 2026-10-22, Doué ACL confirmed 2026-11-22, both season-ending; Fabián Ruiz also absent on matchday) was never ingested because the injuries observation was null (reason: no_injuries_observation_visible_at_decision_at). The forecast was therefore built on a PSG squad at full attacking strength that did not exist. Execution and match logic were otherwise coherent: PSG remained nominal favorites, and the drawn 1-1 landed inside the contrary case (elevated draw branch 0.21 from Villa's 50% draw rate). Missing squad-availability context is an information-collection gap, not a variance-only outcome nor purely post-decision information, because the injury confirmations predate the cutoff by 16+ days.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "PSG played without key attackers Kvaratskhelia, Doué and Fabián Ruiz at Villa Park; a much-weakened selection contributed to one of PSG's worst performances of the Luis Enrique era.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915286",
+      "post_match_source_name": "ESPN (match report)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T22:30:00Z",
+      "reliability_note": "Professional mainstream media match report; injury absence facts cross-confirmed by ESPN Brazil article, Skysports report and Al Jazeera report; published within ~30 minutes of the final whistle per match report convention.",
+      "observed_match_fact": "Villa led 1-0 (Goretzka 35'); Pacho equalized 88' from Vitinha's set-piece cross — PSG's first and only shot on target; xG Villa 1.82 vs PSG 1.72."
+    },
+    {
+      "post_match_claim": "Luis Enrique called it 'one of PSG's worst matches' of his reign, with PSG outfought and outplayed by Villa for long periods and unable to string four or five passes together.",
+      "post_match_source_url": "https://www.aljazeera.com/sports/2026/12/9/psg-endure-one-of-their-worst-matches-says-luis-enrique-after-villa-draw",
+      "post_match_source_name": "Al Jazeera (post-match presser coverage)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Coach press-conference statements relayed by professional media; cross-confirmed by Sportstar and roundtable.io reports of the same presser."
+    },
+    {
+      "post_match_claim": "Kvaratskhelia ruptured his ACL on 2026-10-20 vs Barcelona and was ruled out for the season; PSG confirmed the diagnosis on 2026-10-21.",
+      "post_match_source_url": "https://africa.espn.com/football/story/_/id/50235833/khvicha-kvaratskhelia-ruptured-acl-paris-saint-germain-confirm",
+      "post_match_source_name": "ESPN (injury confirmation)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-10-22T00:00:00Z",
+      "reliability_note": "Cross-confirmed by PSG official statement (carried by footballtransfers.com), Sports Chosun, and livescore.com. All pre-date the decision cutoff by 46 days."
+    },
+    {
+      "post_match_claim": "Désiré Doué ruptured his ACL at Nice on 2026-11-21; PSG confirmed the season-threatening injury on 2026-11-22.",
+      "post_match_source_url": "https://www.nacionale.com/en/articles/how-long-will-desire-doue-be-out-acl-knee-injury-psg",
+      "post_match_source_name": "nacionale.com (aggregating PSG club medical statement carried by Goal/beIN Sports/FIFA)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-11-22T12:00:00Z",
+      "reliability_note": "Relays the PSG club medical statement of Sunday 2026-11-22; independently corroborated by Yahoo Sports, OhMyFootball, Tribuna (PSG confirmed successful ACL surgery on 2026-11-30), and FIFA's report. Published 15 days before the decision cutoff."
+    },
+    {
+      "post_match_claim": "The match itself was tight and within normal model variance: xG 1.82 (Villa) vs 1.72 (PSG), Pacho's 88th-minute header was PSG's only shot on target, and the draw preserved PSG's unbeaten run.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401915286/paris-saint-germain-aston-villa",
+      "post_match_source_name": "ESPN live commentary (final stats)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-08T22:15:00Z",
+      "reliability_note": "Structured match data from a mainstream professional provider; xG figures quoted verbatim in ESPN's final commentary."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "PSG played without key attackers Kvaratskhelia, Doué and Fabián Ruiz at Villa Park; a much-weakened selection contributed to one of PSG's worst performances of the Luis Enrique era.",
+      "pre_match_source_url": "https://www.nacionale.com/en/articles/how-long-will-desire-doue-be-out-acl-knee-injury-psg",
+      "pre_match_published_at": "2026-11-22T12:00:00Z",
+      "decision_cutoff_at": "2026-12-07T00:16:31.830093Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m005.json evidence[4]: 'No injury or lineup observations were visible at decision time: injuries home_count/away_count are null (reason: no_injuries_observation_visible_at_decision_at)'"
+    },
+    {
+      "post_match_claim": "Kvaratskhelia ruptured his ACL on 2026-10-20 vs Barcelona and was ruled out for the season; PSG confirmed the diagnosis on 2026-10-21.",
+      "pre_match_source_url": "https://africa.espn.com/football/story/_/id/50235833/khvicha-kvaratskhelia-ruptured-acl-paris-saint-germain-confirm",
+      "pre_match_published_at": "2026-10-22T00:00:00Z",
+      "decision_cutoff_at": "2026-12-07T00:16:31.830093Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m005.json evidence[4]: 'No injury or lineup observations were visible at decision time: injuries home_count/away_count are null (reason: no_injuries_observation_visible_at_decision_at)'"
+    },
+    {
+      "post_match_claim": "Désiré Doué ruptured his ACL at Nice on 2026-11-21; PSG confirmed the season-threatening injury on 2026-11-22.",
+      "pre_match_source_url": "https://www.nacionale.com/en/articles/how-long-will-desire-doue-be-out-acl-knee-injury-psg",
+      "pre_match_published_at": "2026-11-22T12:00:00Z",
+      "decision_cutoff_at": "2026-12-07T00:16:31.830093Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m005.json evidence[4]: 'No injury or lineup observations were visible at decision time: injuries home_count/away_count are null (reason: no_injuries_observation_visible_at_decision_at)'"
+    }
+  ]
+}

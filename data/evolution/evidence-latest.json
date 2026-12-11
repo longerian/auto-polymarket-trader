@@ -34,21 +34,21 @@
       }
     ],
     "eval_failures_is_new": true,
-    "hindsight_pattern_fingerprint": "11f38c06ade9330a33020f5567be89b56729d59db696f629faeb10ef131ca878",
+    "hindsight_pattern_fingerprint": "ce55f754a17094b1be1a74f81e82c0e5c9d69df0b1f5c2849862bd172da08359",
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 75,
+    "new_samples_since_last": 95,
     "recommendation": "evidence_sufficient",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "23b5960ec86381a29fe334233fd74eebc98364401786f64857162d58f6846f6d",
+    "researchbench_fingerprint": "d6efd2ca593573d9734b6a60713e49c6a32914221868c308e6071696ecd7a0cd",
     "researchbench_is_new": true,
-    "resolved_sample_count": 759,
+    "resolved_sample_count": 779,
     "sufficient_evidence": true,
     "trigger_reason": [
-      "75 new resolved samples since last similar proposal (need \u226530)"
+      "95 new resolved samples since last similar proposal (need \u226530)"
     ],
     "trigger_sources": [
       "new_resolved_samples",
@@ -58,17 +58,17 @@
     ]
   },
   "hindsight_patterns": {
-    "attribution_count": 79,
+    "attribution_count": 82,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
       "\u672a\u67e5": {
-        "count": 33,
-        "distinct_markets": 17,
+        "count": 37,
+        "distinct_markets": 19,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
-        "last_decision_cutoff_at": "2026-12-06T01:12:12.788422+00:00",
+        "last_decision_cutoff_at": "2026-12-07T00:16:31.830093+00:00",
         "leagues": {
-          "unknown": 33
+          "unknown": 37
         },
         "market_ids": [
           "3989310",
@@ -87,7 +87,9 @@
           "6757504",
           "7196186",
           "7390951",
-          "7424899"
+          "7424899",
+          "7424956",
+          "7431438"
         ]
       },
       "\u6e90\u8d28\u91cf": {
@@ -120,7 +122,7 @@
     "win_loss_correlation": {
       "\u672a\u67e5": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 17,
+        "unknown_outcome_markets": 19,
         "win_markets": 0
       },
       "\u6e90\u8d28\u91cf": {
@@ -4618,19 +4620,19 @@
         "id": "daily-20261009T000502Z-m006_v1"
       },
       {
-        "content_hash": "0b24869f27120cbb",
+        "content_hash": "30dc7273b8138ca1",
         "id": "daily-20261009T000502Z-m016_v1"
       },
       {
-        "content_hash": "2a7f9cb00fcc3c4f",
+        "content_hash": "44c21e432a5d1b13",
         "id": "daily-20261009T000502Z-m021_v1"
       },
       {
-        "content_hash": "eb891b9a74f68b53",
+        "content_hash": "e5e283d50e0d0ffd",
         "id": "daily-20261009T000502Z-m022_v1"
       },
       {
-        "content_hash": "01483a8e4c29de50",
+        "content_hash": "4d281df1baf8cb5e",
         "id": "daily-20261010T000328Z-m006_v1"
       },
       {
@@ -4722,7 +4724,7 @@
         "id": "edge-sized-v2:20260920T000421Z:4319506_v1"
       },
       {
-        "content_hash": "7c75d89006c8ccce",
+        "content_hash": "a08e402b8cac976b",
         "id": "edge-sized-v2:20261009T000502Z:5015038_v1"
       },
       {
@@ -5334,7 +5336,7 @@
         "id": "daily-20261009T000502Z-m013_v1"
       },
       {
-        "content_hash": "38cf1131777d5405",
+        "content_hash": "5ca13e61a3456cc0",
         "id": "daily-20261009T000502Z-m019_v1"
       },
       {
@@ -5344,7 +5346,7 @@
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 759,
+  "resolved_sample_count": 779,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -5382,8 +5384,8 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.603426,
-      "hits": 458,
+      "hit_rate": 0.608472,
+      "hits": 474,
       "league_breakdown": {
         "bra": 28,
         "bun": 79,
@@ -5395,10 +5397,10 @@
         "mls": 34,
         "sea": 103,
         "ucl": 105,
-        "uel": 93
+        "uel": 113
       },
       "lifecycle": "live",
-      "samples": 759,
+      "samples": 779,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -5445,18 +5447,19 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.535211,
-      "hits": 38,
+      "hit_rate": 0.588889,
+      "hits": 53,
       "league_breakdown": {
         "bun": 8,
         "epl": 11,
         "fl1": 6,
         "lal": 12,
         "sea": 11,
-        "ucl": 23
+        "ucl": 23,
+        "uel": 19
       },
       "lifecycle": "shadow",
-      "samples": 71,
+      "samples": 90,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,

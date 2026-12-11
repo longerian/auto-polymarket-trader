@@ -1,0 +1,52 @@
+{
+  "market_id": "7565269",
+  "researched_at": "2026-12-11T13:11:19.746485Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.29,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data was not observed at decision time (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at), so squad availability for both teams is unaccounted for",
+    "Only computed Elo (1470.15 home vs 1552.88 away) and last-10-match league form were available; no H2H, xG, or motivational context was provided in the feature snapshot",
+    "T-24 regime B: forecast derived solely from the point-in-time feature snapshot, no external verification possible within the market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at decision time: Toulouse 1552.88 vs Auxerre 1470.15, an ~83-point away edge that a typical Ligue 1 home advantage only partially offsets, leaving Toulouse roughly even-to-slightly-favored after home adjustment",
+      "source_name": "computed-elo via FootballFeatureSnapshotV1",
+      "source_url": "https://www.ligue1.com/",
+      "published_at": "2026-12-11T01:35:17.561160+00:00",
+      "supports": "away",
+      "reliability_note": "Internally computed Elo from the feature snapshot; no external cross-check available under market-blind contract"
+    },
+    {
+      "claim": "Toulouse's last 10 league matches: 4W-4D-2L, 17 goals for, 14 against, including a 3-2 away win at Rennes and a 3-1 win over Strasbourg; losses only to PSG (0-2) and Marseille (0-2)",
+      "source_name": "recent_form via FootballFeatureSnapshotV1",
+      "source_url": "https://www.ligue1.com/",
+      "published_at": "2026-12-04T20:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot form window; most recent match is a 0-2 loss to PSG"
+    },
+    {
+      "claim": "Auxerre's last 10 league matches: 3W-3D-4L, 11 goals for, 17 against; recent form 1 draw at Lille, then losses to Marseille (0-2) and Paris FC (0-1), with a 1-5 defeat at Strasbourg in the window",
+      "source_name": "recent_form via FootballFeatureSnapshotV1",
+      "source_url": "https://www.ligue1.com/",
+      "published_at": "2026-12-05T17:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Snapshot form window; Auxerre has drawn 3 of last 10, supporting a meaningful draw share"
+    },
+    {
+      "claim": "Auxerre at home in the window beat Le Havre 3-1, Brest 2-1 and Nice 1-0 but lost home matches to Marseille and Paris FC, scoring 0 in both; modest home attacking output (11 goals in 10 overall)",
+      "source_name": "recent_form via FootballFeatureSnapshotV1",
+      "source_url": "https://www.ligue1.com/",
+      "published_at": "2026-11-29T15:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Home subset of the 10-match form window; supports a non-trivial draw/home-share floor"
+    }
+  ],
+  "contrary_case": "Auxerre are unbeaten in 2 of their last 3 (draw at Lille, draw vs Monaco) and their three wins in the window all came at home, while Toulouse just lost 0-2 to PSG and their away record includes losses at Marseille and Lens; if Auxerre's compact home defense (only 3 goals conceded in their last 3 matches) holds, a low-scoring draw or narrow home win is fully plausible, and Elo's ~83-point gap with home advantage already puts the teams near parity rather than a clear Toulouse edge.",
+  "summary": "Market-blind T-24 forecast for AJ Auxerre vs Toulouse FC (Ligue 1, kickoff 2026-12-11T19:45Z). Elo (home 1470.15, away 1552.88) gives Toulouse an ~83-point edge that a standard home-advantage adjustment reduces to near parity, slightly favoring the visitors; recent form also favors Toulouse (4W-4D-2L, +3 goal difference vs Auxerre's 3W-3D-4L, -6). Estimated 1X2: home 0.31, draw 0.29, away 0.40. Confidence is low because injury/lineup observations were absent at decision time and only Elo plus last-10 form were available; the draw share is supported by Auxerre's three draws and Toulouse's four draws in the window."
+}

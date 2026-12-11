@@ -1,0 +1,77 @@
+{
+  "market_id": "7431432",
+  "winning_outcome": "away",
+  "resolved_at": "2026-12-08T22:08:44Z",
+  "score": "3-5",
+  "decision_cutoff_at": "2026-12-07T00:12:20Z",
+  "research_run_id": "20261207T000123Z",
+  "research_candidate_key": "m007",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/m007.json",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "research_confidence": "medium",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "研究阶段的模型逻辑与已知风险识别均正确执行，且被本场事实部分兑现：contrary_case 明确记载拜仁严重伤病危机（Kane/Musiala/Gnabry/Davies/Neuer 缺阵，仅 Urbig/Upamecano 'hopeful'）、近 10 轮 5 平的 draw-heavy 走势，并指出 'the draw and away tails are fatter than a naive Elo read implies'——即 away 路径作为已知风险已在分布中被赋予 0.12 的尾部概率。比赛事实显示结果并非任何赛前可得信息的缺口所致：拜仁全场控球约 72%、射门 23-7、xG 1.48 对 0.98，场上结构完全符合赛前预期（home 0.68 的压制假设成立）；但 Slavia 5 次射正全部转化为进球（xGOT 2.17 对 1.83 反超）、门将 Markovič 6 次扑救、Jurásek 左路每次传/射均致命（参与 4 球）——3-5 的比分由极端终结效率 + 门将超常发挥 + 拜仁终结低效（23 射仅 3 进）共同决定，属于典型的比赛级方差落地于已识别的 away 尾部（0.12），而非 research_gap（无赛前可验证但未查的信号——Slavia 赛前 19 年无欧冠胜利、12 场客场不胜的公开记录反而支持排除 away，已被研究采纳的媒体预览亦包含该背景）、execution_of_known_risk（指执行/仓位问题，本任务无证据涉及）或 post_decision_information（无关键信息在 cutoff 后才出现——首发四轮换（Upamecano/Kimmich/Díaz/Ito）与预览的伤病方向一致）。",
+  "evidence_diff": {
+    "confirmed_pre_match_signals": [
+      "evidence[2]/[3] 拜仁伤停危机完全兑现：Kane、Musiala、Gnabry、Davies、Neuer 均未出场，Upamecano 如 'hopeful' 预测般回归首发（ESPN 赛后确认四轮换含 Upamecano）",
+      "contrary_case 预判 'away tail 比朴素 Elo 更肥'：away 胜出确实落在被赋予 0.12 概率的尾部路径内",
+      "evidence[4] Slavia 缺阵（Chory 停赛等）兑现，且不影响结果方向"
+    ],
+    "contradicted_signals": [
+      "evidence[0]/[1] 拜仁 Elo 1867 + 不败走势支持 home 0.68：场上压制确实成立（72% 控球、xG 1.48 领先），但比分层面被极端效率反转——压制逻辑未被证伪，结果被方差翻转"
+    ],
+    "unanticipated_signals": [
+      "Slavia 5 次射正 5 进球（100% 射正转化）+ Markovič 6 扑救：非系统性可预测信号",
+      "Jurásek 单人参与 4 球（2 射 2 助、Sofascore 满分 10）：个体超常发挥，纯方差事件",
+      "Slavia 打破 2007 年以来（19 年）欧冠不胜 + 客场零胜纪录：赛前公开历史记录方向恰恰相反，属极端小概率落地"
+    ]
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "官方综述：Slavia 爆冷 3-5 客胜拜仁，为其 19 年来（自 2007 年后）首场欧冠胜利；Ito 5' 先开纪录后，Jurásek 双响 + 两助攻 Kubiak 双响，Suleiman 78' 杀死比赛；Jurásek 当选全场最佳",
+      "post_match_source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-highlights-and-round-up-slavia-praha-stun-",
+      "post_match_source_name": "UEFA.com（官方 Matchday 6 综述）",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-09T00:30:00Z",
+      "reliability_note": "赛事官方赛后综述；URL 无时间戳，published_at 为 Matchday 6 当晚综述发布的近似时间（终场 2026-12-08T22:00Z 后约 2.5h，误差<2h）"
+    },
+    {
+      "post_match_claim": "ESPN 战报：拜仁欧冠史上首次主场丢 5 球、首次在 UCL 赛事主场负于客队终结 40 场 group/league phase 主场不败；首发四轮换（Upamecano、Kimmich、Díaz、Ito 来自周五胜 Paderborn 一役之外），Kane 等 Ballon d'Or 级缺阵背景为伤病危机延续",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915284",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T22:20:00Z",
+      "reliability_note": "国际主流媒体赛后战报（gameId 401915284，Dec 8, 2026）；published_at 为终场后战报发布的近似时间戳（误差<1h）"
+    },
+    {
+      "post_match_claim": "结构化数据：拜仁控球 72%、射门 23-7、xG 1.48 对 0.98 领先，但 Slavia 5 次射正全部进球、xGOT 2.17 对 1.83 反超、门将 Markovič 6 次扑救（Ulreich 0 次）——比分差异由终结效率与门将表现主导，非场上优势反转",
+      "post_match_source_url": "https://www.sofascore.com/news/david-jurasek-leads-slavia-praha-to-5-3-win-at-bayern-munich",
+      "post_match_source_name": "Sofascore（结构化比赛数据）",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-08T22:30:00Z",
+      "reliability_note": "专业数据平台赛后分析（作者 Safet Begić，标注 8 Dec 2026）；published_at 为赛后数据定稿发布近似时间戳"
+    },
+    {
+      "post_match_claim": "赛后球员表态：替补门将 Ulreich 在 Prime Video 采访中承认中场丢太多对抗、缺乏惯常侵略性，但否认轻敌——归因于强度/对抗层面而非赛前信息缺口",
+      "post_match_source_url": "https://www.tufutbolero.com/en/news/bayern-lose-3-5-to-slavia-ulreich-blames-lack-of-intensity-be0967",
+      "post_match_source_name": "TuFutbolero（转引 FCBinside 的 Prime Video 采访）",
+      "post_match_source_type": "player_interview",
+      "post_match_published_at": "2026-12-09T01:31:00Z",
+      "reliability_note": "二转载体转引一线流媒体采访，语义与比分事实一致；published_at 取页面标注的 2026-12-09 01:31"
+    },
+    {
+      "post_match_claim": "SuperSport 通稿：伤病缠身的拜仁（缺 Kane 等多名主力）主场 40 场不败被终结；Slavia 首次客场赢下欧冠正赛——赛前伤停背景与 research evidence[2] 一致，无临场新增关键信息",
+      "post_match_source_url": "https://supersport.com/football/news/118a84fe-ddc0-40e1-a9c2-92b71e5ee179/wild-upset-slavia-prague-stun-bayern-munich",
+      "post_match_source_name": "SuperSport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T23:00:00Z",
+      "reliability_note": "国际体育媒体通稿（含 Slavia 官方社帖引用）；published_at 为赛后当晚近似时间戳"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "notes": "attribution_class = match_variance：赛前信号链完整（伤停、双方缺阵、拜仁 draw-heavy 走势均已被研究纳入并写入 contrary_case），away 胜出落在研究自己标注的 'fatter away tail'（0.12）内。比赛事实（控球 72%、射门 23-7、xG 1.48-0.98 拜仁全面领先）证明模型逻辑未被证伪，3-5 比分由 Slavia 100% 射正转化、Markovič 6 扑救、Jurásek 超常发挥（参与 4 球、评分满分）等高方差事件决定。反向赛前检索未发现任何在 decision_cutoff_at（2026-12-07T00:12:20Z）前公开、且能将 away 概率显著上修的可验证信号（Slavia 公开历史为 19 年欧冠不胜 + 客场零胜，方向反而支持低概率赋值）。missing_signal_candidates 仅 research_gap 适用，本例为空数组。"
+}

@@ -1,0 +1,2241 @@
+{
+  "evidence_bundle": {
+    "baseline_strategy_version": "1.1.1",
+    "candidate_strategy_version": "1.4.0",
+    "pair_count": 90,
+    "pair_keys": [
+      "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
+      "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
+      "football_1x2_bounded_loss:6757458:T2:daily-20261124T000013Z-m017-t2-21e4d4345fe2:102685",
+      "football_1x2_bounded_loss:6757504:T2:daily-20261124T000013Z-m016-t2-04bb679ea58e:102688",
+      "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
+      "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
+      "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
+      "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+      "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+      "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+      "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+      "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+      "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+      "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896",
+      "football_1x2_bounded_loss:7356802:T2:daily-20261202T120932Z-m001-t2-71cc39354f74:102918",
+      "football_1x2_bounded_loss:7379121:T2:daily-20261203T000036Z-m001-t2-eef2da419f78:103007",
+      "football_1x2_bounded_loss:7379306:T2:daily-20261203T000036Z-m004-t2-1eba2884012c:103010",
+      "football_1x2_bounded_loss:7379432:T2:daily-20261203T000036Z-m002-t2-87049883e26e:103008",
+      "football_1x2_bounded_loss:7379772:T2:daily-20261203T000036Z-m003-t2-16550185e40a:103009",
+      "football_1x2_bounded_loss:7390951:T2:daily-20261204T000105Z-m001-t2-c80b4ab9b6ed:103011",
+      "football_1x2_bounded_loss:7394395:T2:daily-20261204T000105Z-m006-t2-a3229b0c4201:103019",
+      "football_1x2_bounded_loss:7394406:T2:daily-20261204T000105Z-m005-t2-4c4591432dc2:103012",
+      "football_1x2_bounded_loss:7395793:T2:daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5:103056",
+      "football_1x2_bounded_loss:7398269:T2:daily-20261204T000105Z-m016-t2-53c82c4c40b7:103057",
+      "football_1x2_bounded_loss:7398421:T2:daily-20261204T000105Z-m018-t2-ab2cfee18877:103059",
+      "football_1x2_bounded_loss:7401045:T2:daily-20261204T000105Z-m025-t2-a7565dd7a19d:103063",
+      "football_1x2_bounded_loss:7401305:T2:daily-20261204T000105Z-m022-t2-2aeffdc76d6b:103062",
+      "football_1x2_bounded_loss:7401308:T2:daily-20261204T000105Z-m019-t2-c0d829faff66:103060",
+      "football_1x2_bounded_loss:7401816:T2:daily-20261204T000105Z-m023-t2-2c07c8ce6edb:103061",
+      "football_1x2_bounded_loss:7417646:T2:daily-20261205T124527Z-m001-t2-457eb23c186a:103066",
+      "football_1x2_bounded_loss:7420861:T24:daily-20261205T124527Z-m004:103072",
+      "football_1x2_bounded_loss:7420861:T2:daily-20261205T124527Z-m004-t2-d9e1a9de9d62:103068",
+      "football_1x2_bounded_loss:7421667:T24:daily-20261205T124527Z-m005:103073",
+      "football_1x2_bounded_loss:7421667:T2:daily-20261205T124527Z-m005-t2-1fff286c24cc:103088",
+      "football_1x2_bounded_loss:7421798:T24:daily-20261205T124527Z-m003:103071",
+      "football_1x2_bounded_loss:7421798:T2:daily-20261205T124527Z-m003-t2-1f87d6c486c6:103071",
+      "football_1x2_bounded_loss:7421879:T24:daily-20261205T124527Z-m006:103087",
+      "football_1x2_bounded_loss:7421879:T2:daily-20261205T124527Z-m006-t2-b38a24a984ab:103087",
+      "football_1x2_bounded_loss:7423679:T24:daily-20261205T124527Z-m007-t24-90da9b6e195b:103075",
+      "football_1x2_bounded_loss:7423679:T2:daily-20261205T124527Z-m007-t2-98b9ad06d008:103090",
+      "football_1x2_bounded_loss:7424899:T24:daily-20261205T124527Z-m010-t24-90da9b6e195b:103078",
+      "football_1x2_bounded_loss:7424899:T2:daily-20261205T124527Z-m010-t2-ef99e83304e4:103091",
+      "football_1x2_bounded_loss:7424956:T24:daily-20261205T124527Z-m009-t24-90da9b6e195b:103077",
+      "football_1x2_bounded_loss:7424956:T2:daily-20261205T124527Z-m009-t2-a352b709b255:103092",
+      "football_1x2_bounded_loss:7426056:T24:daily-20261205T124527Z-m011-t24-90da9b6e195b:103079",
+      "football_1x2_bounded_loss:7426056:T2:daily-20261205T124527Z-m011-t2-282822983c14:103093",
+      "football_1x2_bounded_loss:7427108:T2:daily-20261207T000123Z-m002-t2-805d2b8a4b22:103132",
+      "football_1x2_bounded_loss:7427111:T2:daily-20261207T000123Z-m001-t2-1779da6ba0e9:103131",
+      "football_1x2_bounded_loss:7430553:T24:daily-20261205T124527Z-m015-t24-90da9b6e195b:103083",
+      "football_1x2_bounded_loss:7430553:T2:daily-20261205T124527Z-m015-t2-9f705dca7a93:103095",
+      "football_1x2_bounded_loss:7430787:T2:daily-20261205T124527Z-m013-t2-2853655b872d:103096",
+      "football_1x2_bounded_loss:7431429:T2:daily-20261207T000123Z-m008-t2-525881e8e725:103139",
+      "football_1x2_bounded_loss:7431432:T24:daily-20261207T000123Z-m007-t24-ce9162e68b53:103106",
+      "football_1x2_bounded_loss:7431432:T2:daily-20261207T000123Z-m007-t2-abfdb7db5c24:103136",
+      "football_1x2_bounded_loss:7431438:T2:daily-20261207T000123Z-m005-t2-b530b078ef04:103137",
+      "football_1x2_bounded_loss:7431441:T2:daily-20261207T000123Z-m004-t2-656ca9c20cf3:103134",
+      "football_1x2_bounded_loss:7431444:T24:daily-20261207T000123Z-m006-t24-ce9162e68b53:103105",
+      "football_1x2_bounded_loss:7431444:T2:daily-20261207T000123Z-m006-t2-a58dc10943b4:103138",
+      "football_1x2_bounded_loss:7431447:T24:daily-20261205T124527Z-m014-t24-90da9b6e195b:103082",
+      "football_1x2_bounded_loss:7431447:T2:daily-20261205T124527Z-m014-t2-482e64e863ef:103094",
+      "football_1x2_bounded_loss:7431450:T24:daily-20261207T000123Z-m009-t24-ce9162e68b53:103108",
+      "football_1x2_bounded_loss:7431450:T2:daily-20261207T000123Z-m009-t2-5e65f3ab1504:103135",
+      "football_1x2_bounded_loss:7456520:T24:daily-20261208T000720Z-m002-t24-ef0d168efade:103122",
+      "football_1x2_bounded_loss:7456520:T2:daily-20261208T000720Z-m002-t2-00a6cd0e8136:103224",
+      "football_1x2_bounded_loss:7458422:T24:daily-20261206T121452Z-m002:103085",
+      "football_1x2_bounded_loss:7458422:T2:daily-20261206T121452Z-m002-t2-7a66912a9b2c:103110",
+      "football_1x2_bounded_loss:7458424:T24:daily-20261208T000720Z-m010-t24-ef0d168efade:103130",
+      "football_1x2_bounded_loss:7458424:T2:daily-20261208T000720Z-m010-t2-3ed11a579274:103230",
+      "football_1x2_bounded_loss:7458440:T2:daily-20261208T000720Z-m007-t2-75cf1b36ec10:103231",
+      "football_1x2_bounded_loss:7458443:T24:daily-20261208T000720Z-m008-t24-ef0d168efade:103128",
+      "football_1x2_bounded_loss:7458443:T2:daily-20261208T000720Z-m008-t2-c78b2ba83533:103227",
+      "football_1x2_bounded_loss:7479299:T2:daily-20261209T120147Z-m006-t2-f65cdeca2ea3:103235",
+      "football_1x2_bounded_loss:7479302:T24:daily-20261209T120147Z-m005:103182",
+      "football_1x2_bounded_loss:7479302:T2:daily-20261209T120147Z-m005-t2-e82093e9a41e:103237",
+      "football_1x2_bounded_loss:7479306:T2:daily-20261209T120147Z-m009-t2-5c14336a2e50:103236",
+      "football_1x2_bounded_loss:7479318:T24:daily-20261209T120147Z-m002:103179",
+      "football_1x2_bounded_loss:7479318:T2:daily-20261209T120147Z-m002-t2-7b9f3cedcf35:103239",
+      "football_1x2_bounded_loss:7479321:T24:daily-20261209T120147Z-m003:103180",
+      "football_1x2_bounded_loss:7479321:T2:daily-20261209T120147Z-m003-t2-38ad18e747d2:103238",
+      "football_1x2_bounded_loss:7487257:T24:daily-20261209T120147Z-m012-t24-deb598a739c7:103189",
+      "football_1x2_bounded_loss:7487257:T2:daily-20261209T120147Z-m012-t2-a64bf18d045b:103243",
+      "football_1x2_bounded_loss:7487269:T24:daily-20261209T120147Z-m016-t24-deb598a739c7:103193",
+      "football_1x2_bounded_loss:7487269:T2:daily-20261209T120147Z-m016-t2-5f1c03df2f68:103245",
+      "football_1x2_bounded_loss:7487294:T24:daily-20261209T120147Z-m018-t24-deb598a739c7:103195",
+      "football_1x2_bounded_loss:7487294:T2:daily-20261209T120147Z-m018-t2-fc20fa8145f1:103247",
+      "football_1x2_bounded_loss:7487307:T2:daily-20261209T120147Z-m017-t2-41ec802f5e1c:103242",
+      "football_1x2_bounded_loss:7487321:T24:daily-20261209T120147Z-m010-t24-deb598a739c7:103187",
+      "football_1x2_bounded_loss:7487321:T2:daily-20261209T120147Z-m010-t2-2dd28d72e76e:103241",
+      "football_1x2_bounded_loss:7487332:T2:daily-20261209T120147Z-m013-t2-656dcf0529f9:103246",
+      "football_1x2_bounded_loss:7487336:T2:daily-20261209T120147Z-m011-t2-935347944122:103244"
+    ],
+    "paired_metrics": {
+      "strategy_key": "football_1x2_bounded_loss",
+      "baseline_version": "1.1.1",
+      "candidate_version": "1.4.0",
+      "pair_count": 90,
+      "unpaired_baseline_count": 844,
+      "unpaired_shadow_count": 0,
+      "overall": {
+        "sample_count": 90,
+        "baseline_hit_rate": 0.588889,
+        "shadow_hit_rate": 0.588889,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -3.32,
+        "shadow_cumulative_return": -3.32,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.036889,
+        "shadow_mean_return": -0.036889,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.19,
+        "shadow_median_return": 0.19,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 5.26,
+        "shadow_max_drawdown": 5.26,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 90,
+        "caliber_valid": 90,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "actual_execution": {
+        "baseline_executed_samples": 0,
+        "baseline_total_cost": 0.0,
+        "baseline_total_pnl": 0.0,
+        "baseline_roi": null,
+        "cost_available": true,
+        "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+      },
+      "subgroup_t24": {
+        "sample_count": 24,
+        "baseline_hit_rate": 0.583333,
+        "shadow_hit_rate": 0.583333,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -0.77,
+        "shadow_cumulative_return": -0.77,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.032083,
+        "shadow_mean_return": -0.032083,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.225,
+        "shadow_median_return": 0.225,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 2.8,
+        "shadow_max_drawdown": 2.8,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 24,
+        "caliber_valid": 24,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_t2": {
+        "sample_count": 66,
+        "baseline_hit_rate": 0.590909,
+        "shadow_hit_rate": 0.590909,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -2.55,
+        "shadow_cumulative_return": -2.55,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.038636,
+        "shadow_mean_return": -0.038636,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.165,
+        "shadow_median_return": 0.165,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 3.96,
+        "shadow_max_drawdown": 3.96,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 66,
+        "caliber_valid": 66,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_strong": {
+        "sample_count": 57,
+        "baseline_hit_rate": 0.684211,
+        "shadow_hit_rate": 0.684211,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -0.67,
+        "shadow_cumulative_return": -0.67,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.011754,
+        "shadow_mean_return": -0.011754,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.22,
+        "shadow_median_return": 0.22,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 3.65,
+        "shadow_max_drawdown": 3.65,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 57,
+        "caliber_valid": 57,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_standard": {
+        "sample_count": 33,
+        "baseline_hit_rate": 0.424242,
+        "shadow_hit_rate": 0.424242,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -2.65,
+        "shadow_cumulative_return": -2.65,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.080303,
+        "shadow_mean_return": -0.080303,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": -0.48,
+        "shadow_median_return": -0.48,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 4.08,
+        "shadow_max_drawdown": 4.08,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 33,
+        "caliber_valid": 33,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_leagues": {
+        "bun": {
+          "sample_count": 8,
+          "baseline_hit_rate": 0.75,
+          "shadow_hit_rate": 0.75,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 1.32,
+          "shadow_cumulative_return": 1.32,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.165,
+          "shadow_mean_return": 0.165,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.34,
+          "shadow_median_return": 0.34,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.96,
+          "shadow_max_drawdown": 0.96,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 8,
+          "caliber_valid": 8,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "epl": {
+          "sample_count": 11,
+          "baseline_hit_rate": 0.272727,
+          "shadow_hit_rate": 0.272727,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -3.21,
+          "shadow_cumulative_return": -3.21,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.291818,
+          "shadow_mean_return": -0.291818,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.5,
+          "shadow_median_return": -0.5,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 3.84,
+          "shadow_max_drawdown": 3.84,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 11,
+          "caliber_valid": 11,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "fl1": {
+          "sample_count": 6,
+          "baseline_hit_rate": 0.833333,
+          "shadow_hit_rate": 0.833333,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 1.34,
+          "shadow_cumulative_return": 1.34,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.223333,
+          "shadow_mean_return": 0.223333,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.41,
+          "shadow_median_return": 0.41,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.74,
+          "shadow_max_drawdown": 0.74,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 6,
+          "caliber_valid": 6,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "lal": {
+          "sample_count": 12,
+          "baseline_hit_rate": 0.5,
+          "shadow_hit_rate": 0.5,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -1.56,
+          "shadow_cumulative_return": -1.56,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.13,
+          "shadow_mean_return": -0.13,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.17,
+          "shadow_median_return": -0.17,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 2.62,
+          "shadow_max_drawdown": 2.62,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 12,
+          "caliber_valid": 12,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "sea": {
+          "sample_count": 11,
+          "baseline_hit_rate": 0.636364,
+          "shadow_hit_rate": 0.636364,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 0.0,
+          "shadow_cumulative_return": 0.0,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.0,
+          "shadow_mean_return": 0.0,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.23,
+          "shadow_median_return": 0.23,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 1.79,
+          "shadow_max_drawdown": 1.79,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 11,
+          "caliber_valid": 11,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "ucl": {
+          "sample_count": 23,
+          "baseline_hit_rate": 0.478261,
+          "shadow_hit_rate": 0.478261,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -3.31,
+          "shadow_cumulative_return": -3.31,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.143913,
+          "shadow_mean_return": -0.143913,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.47,
+          "shadow_median_return": -0.47,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 3.49,
+          "shadow_max_drawdown": 3.49,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 23,
+          "caliber_valid": 23,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "uel": {
+          "sample_count": 19,
+          "baseline_hit_rate": 0.789474,
+          "shadow_hit_rate": 0.789474,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 2.1,
+          "shadow_cumulative_return": 2.1,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.110526,
+          "shadow_mean_return": 0.110526,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.3,
+          "shadow_median_return": 0.3,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.89,
+          "shadow_max_drawdown": 0.89,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 19,
+          "caliber_valid": 19,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        }
+      },
+      "confidence_tier": "low_confidence",
+      "evidence_gaps": [
+        "clv_status: unavailable/not_authoritative",
+        "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+      ],
+      "sample_window_start": "2026-11-25T15:46:46.998657Z",
+      "sample_window_end": "2026-12-11T00:08:07Z",
+      "pair_keys": [
+        "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
+        "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
+        "football_1x2_bounded_loss:6757458:T2:daily-20261124T000013Z-m017-t2-21e4d4345fe2:102685",
+        "football_1x2_bounded_loss:6757504:T2:daily-20261124T000013Z-m016-t2-04bb679ea58e:102688",
+        "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
+        "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
+        "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
+        "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+        "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+        "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+        "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+        "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+        "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+        "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896",
+        "football_1x2_bounded_loss:7356802:T2:daily-20261202T120932Z-m001-t2-71cc39354f74:102918",
+        "football_1x2_bounded_loss:7379121:T2:daily-20261203T000036Z-m001-t2-eef2da419f78:103007",
+        "football_1x2_bounded_loss:7379306:T2:daily-20261203T000036Z-m004-t2-1eba2884012c:103010",
+        "football_1x2_bounded_loss:7379432:T2:daily-20261203T000036Z-m002-t2-87049883e26e:103008",
+        "football_1x2_bounded_loss:7379772:T2:daily-20261203T000036Z-m003-t2-16550185e40a:103009",
+        "football_1x2_bounded_loss:7390951:T2:daily-20261204T000105Z-m001-t2-c80b4ab9b6ed:103011",
+        "football_1x2_bounded_loss:7394395:T2:daily-20261204T000105Z-m006-t2-a3229b0c4201:103019",
+        "football_1x2_bounded_loss:7394406:T2:daily-20261204T000105Z-m005-t2-4c4591432dc2:103012",
+        "football_1x2_bounded_loss:7395793:T2:daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5:103056",
+        "football_1x2_bounded_loss:7398269:T2:daily-20261204T000105Z-m016-t2-53c82c4c40b7:103057",
+        "football_1x2_bounded_loss:7398421:T2:daily-20261204T000105Z-m018-t2-ab2cfee18877:103059",
+        "football_1x2_bounded_loss:7401045:T2:daily-20261204T000105Z-m025-t2-a7565dd7a19d:103063",
+        "football_1x2_bounded_loss:7401305:T2:daily-20261204T000105Z-m022-t2-2aeffdc76d6b:103062",
+        "football_1x2_bounded_loss:7401308:T2:daily-20261204T000105Z-m019-t2-c0d829faff66:103060",
+        "football_1x2_bounded_loss:7401816:T2:daily-20261204T000105Z-m023-t2-2c07c8ce6edb:103061",
+        "football_1x2_bounded_loss:7417646:T2:daily-20261205T124527Z-m001-t2-457eb23c186a:103066",
+        "football_1x2_bounded_loss:7420861:T24:daily-20261205T124527Z-m004:103072",
+        "football_1x2_bounded_loss:7420861:T2:daily-20261205T124527Z-m004-t2-d9e1a9de9d62:103068",
+        "football_1x2_bounded_loss:7421667:T24:daily-20261205T124527Z-m005:103073",
+        "football_1x2_bounded_loss:7421667:T2:daily-20261205T124527Z-m005-t2-1fff286c24cc:103088",
+        "football_1x2_bounded_loss:7421798:T24:daily-20261205T124527Z-m003:103071",
+        "football_1x2_bounded_loss:7421798:T2:daily-20261205T124527Z-m003-t2-1f87d6c486c6:103071",
+        "football_1x2_bounded_loss:7421879:T24:daily-20261205T124527Z-m006:103087",
+        "football_1x2_bounded_loss:7421879:T2:daily-20261205T124527Z-m006-t2-b38a24a984ab:103087",
+        "football_1x2_bounded_loss:7423679:T24:daily-20261205T124527Z-m007-t24-90da9b6e195b:103075",
+        "football_1x2_bounded_loss:7423679:T2:daily-20261205T124527Z-m007-t2-98b9ad06d008:103090",
+        "football_1x2_bounded_loss:7424899:T24:daily-20261205T124527Z-m010-t24-90da9b6e195b:103078",
+        "football_1x2_bounded_loss:7424899:T2:daily-20261205T124527Z-m010-t2-ef99e83304e4:103091",
+        "football_1x2_bounded_loss:7424956:T24:daily-20261205T124527Z-m009-t24-90da9b6e195b:103077",
+        "football_1x2_bounded_loss:7424956:T2:daily-20261205T124527Z-m009-t2-a352b709b255:103092",
+        "football_1x2_bounded_loss:7426056:T24:daily-20261205T124527Z-m011-t24-90da9b6e195b:103079",
+        "football_1x2_bounded_loss:7426056:T2:daily-20261205T124527Z-m011-t2-282822983c14:103093",
+        "football_1x2_bounded_loss:7427108:T2:daily-20261207T000123Z-m002-t2-805d2b8a4b22:103132",
+        "football_1x2_bounded_loss:7427111:T2:daily-20261207T000123Z-m001-t2-1779da6ba0e9:103131",
+        "football_1x2_bounded_loss:7430553:T24:daily-20261205T124527Z-m015-t24-90da9b6e195b:103083",
+        "football_1x2_bounded_loss:7430553:T2:daily-20261205T124527Z-m015-t2-9f705dca7a93:103095",
+        "football_1x2_bounded_loss:7430787:T2:daily-20261205T124527Z-m013-t2-2853655b872d:103096",
+        "football_1x2_bounded_loss:7431429:T2:daily-20261207T000123Z-m008-t2-525881e8e725:103139",
+        "football_1x2_bounded_loss:7431432:T24:daily-20261207T000123Z-m007-t24-ce9162e68b53:103106",
+        "football_1x2_bounded_loss:7431432:T2:daily-20261207T000123Z-m007-t2-abfdb7db5c24:103136",
+        "football_1x2_bounded_loss:7431438:T2:daily-20261207T000123Z-m005-t2-b530b078ef04:103137",
+        "football_1x2_bounded_loss:7431441:T2:daily-20261207T000123Z-m004-t2-656ca9c20cf3:103134",
+        "football_1x2_bounded_loss:7431444:T24:daily-20261207T000123Z-m006-t24-ce9162e68b53:103105",
+        "football_1x2_bounded_loss:7431444:T2:daily-20261207T000123Z-m006-t2-a58dc10943b4:103138",
+        "football_1x2_bounded_loss:7431447:T24:daily-20261205T124527Z-m014-t24-90da9b6e195b:103082",
+        "football_1x2_bounded_loss:7431447:T2:daily-20261205T124527Z-m014-t2-482e64e863ef:103094",
+        "football_1x2_bounded_loss:7431450:T24:daily-20261207T000123Z-m009-t24-ce9162e68b53:103108",
+        "football_1x2_bounded_loss:7431450:T2:daily-20261207T000123Z-m009-t2-5e65f3ab1504:103135",
+        "football_1x2_bounded_loss:7456520:T24:daily-20261208T000720Z-m002-t24-ef0d168efade:103122",
+        "football_1x2_bounded_loss:7456520:T2:daily-20261208T000720Z-m002-t2-00a6cd0e8136:103224",
+        "football_1x2_bounded_loss:7458422:T24:daily-20261206T121452Z-m002:103085",
+        "football_1x2_bounded_loss:7458422:T2:daily-20261206T121452Z-m002-t2-7a66912a9b2c:103110",
+        "football_1x2_bounded_loss:7458424:T24:daily-20261208T000720Z-m010-t24-ef0d168efade:103130",
+        "football_1x2_bounded_loss:7458424:T2:daily-20261208T000720Z-m010-t2-3ed11a579274:103230",
+        "football_1x2_bounded_loss:7458440:T2:daily-20261208T000720Z-m007-t2-75cf1b36ec10:103231",
+        "football_1x2_bounded_loss:7458443:T24:daily-20261208T000720Z-m008-t24-ef0d168efade:103128",
+        "football_1x2_bounded_loss:7458443:T2:daily-20261208T000720Z-m008-t2-c78b2ba83533:103227",
+        "football_1x2_bounded_loss:7479299:T2:daily-20261209T120147Z-m006-t2-f65cdeca2ea3:103235",
+        "football_1x2_bounded_loss:7479302:T24:daily-20261209T120147Z-m005:103182",
+        "football_1x2_bounded_loss:7479302:T2:daily-20261209T120147Z-m005-t2-e82093e9a41e:103237",
+        "football_1x2_bounded_loss:7479306:T2:daily-20261209T120147Z-m009-t2-5c14336a2e50:103236",
+        "football_1x2_bounded_loss:7479318:T24:daily-20261209T120147Z-m002:103179",
+        "football_1x2_bounded_loss:7479318:T2:daily-20261209T120147Z-m002-t2-7b9f3cedcf35:103239",
+        "football_1x2_bounded_loss:7479321:T24:daily-20261209T120147Z-m003:103180",
+        "football_1x2_bounded_loss:7479321:T2:daily-20261209T120147Z-m003-t2-38ad18e747d2:103238",
+        "football_1x2_bounded_loss:7487257:T24:daily-20261209T120147Z-m012-t24-deb598a739c7:103189",
+        "football_1x2_bounded_loss:7487257:T2:daily-20261209T120147Z-m012-t2-a64bf18d045b:103243",
+        "football_1x2_bounded_loss:7487269:T24:daily-20261209T120147Z-m016-t24-deb598a739c7:103193",
+        "football_1x2_bounded_loss:7487269:T2:daily-20261209T120147Z-m016-t2-5f1c03df2f68:103245",
+        "football_1x2_bounded_loss:7487294:T24:daily-20261209T120147Z-m018-t24-deb598a739c7:103195",
+        "football_1x2_bounded_loss:7487294:T2:daily-20261209T120147Z-m018-t2-fc20fa8145f1:103247",
+        "football_1x2_bounded_loss:7487307:T2:daily-20261209T120147Z-m017-t2-41ec802f5e1c:103242",
+        "football_1x2_bounded_loss:7487321:T24:daily-20261209T120147Z-m010-t24-deb598a739c7:103187",
+        "football_1x2_bounded_loss:7487321:T2:daily-20261209T120147Z-m010-t2-2dd28d72e76e:103241",
+        "football_1x2_bounded_loss:7487332:T2:daily-20261209T120147Z-m013-t2-656dcf0529f9:103246",
+        "football_1x2_bounded_loss:7487336:T2:daily-20261209T120147Z-m011-t2-935347944122:103244"
+      ],
+      "lineage_integrity_ok": true,
+      "mutation_performed": false
+    },
+    "baseline_eval": {
+      "passed": true,
+      "pass_rate": 1.0,
+      "veto_precision": null,
+      "veto_recall": null,
+      "false_veto_rate": null,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.1.1"
+    },
+    "candidate_eval": {
+      "passed": true,
+      "pass_rate": 1.0,
+      "veto_precision": null,
+      "veto_recall": null,
+      "false_veto_rate": null,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.4.0"
+    },
+    "researchbench_metrics": {
+      "silver_count": 150,
+      "silver_provenance": "data/research-bench/silver",
+      "silver_items": [
+        {
+          "id": "daily-20260826T000342Z-m014-t24-5af848764a68_v1",
+          "content_hash": "620ce1480a43ba6a"
+        },
+        {
+          "id": "daily-20260828T000518Z-m002_v1",
+          "content_hash": "2abf20a6f3adad96"
+        },
+        {
+          "id": "daily-20260828T000518Z-m004_v1",
+          "content_hash": "4d8458e35a88db04"
+        },
+        {
+          "id": "daily-20260828T000518Z-m007_v1",
+          "content_hash": "0ab6ffd353221db5"
+        },
+        {
+          "id": "daily-20260828T000518Z-m012_v1",
+          "content_hash": "dcc8e3e4f1eb73e5"
+        },
+        {
+          "id": "daily-20260828T000518Z-m025_v1",
+          "content_hash": "e8c743554312020a"
+        },
+        {
+          "id": "daily-20260828T000518Z-m027_v1",
+          "content_hash": "c4d66dfa5f458a6a"
+        },
+        {
+          "id": "daily-20260828T144244Z-m004-t2-58099a98ce36_v1",
+          "content_hash": "3a7c56589a903999"
+        },
+        {
+          "id": "daily-20260828T144244Z-m018-t2-9aabbd339761_v1",
+          "content_hash": "590cd81c58cc9166"
+        },
+        {
+          "id": "daily-20260828T144244Z-m020-t24-47ae7827b44b_v1",
+          "content_hash": "a9d5c74ef533e1ec"
+        },
+        {
+          "id": "daily-20260828T144244Z-m023-t2-70c17cff950a_v1",
+          "content_hash": "0ee3346bc73d28d9"
+        },
+        {
+          "id": "daily-20260828T144244Z-m024-t2-d1478d225e9c_v1",
+          "content_hash": "a1bc257489a79b82"
+        },
+        {
+          "id": "daily-20260828T144244Z-m025-t2-0a3615400f4c_v1",
+          "content_hash": "b8e46d16fda1f200"
+        },
+        {
+          "id": "daily-20260828T144244Z-m027-t2-e65d5ca1195a_v1",
+          "content_hash": "c61cd00e9c124889"
+        },
+        {
+          "id": "daily-20260829T000519Z-m002-t2-b8953db5bfaa_v1",
+          "content_hash": "6caa36ae6bd97a07"
+        },
+        {
+          "id": "daily-20260829T000519Z-m003-t2-48983b555d37_v1",
+          "content_hash": "049298f1912851d8"
+        },
+        {
+          "id": "daily-20260829T000519Z-m004-t2-c300c33e13a5_v1",
+          "content_hash": "8ac1b10a26cec8cf"
+        },
+        {
+          "id": "daily-20260829T000519Z-m007-t2-d516a52ebc00_v1",
+          "content_hash": "ece3b75b51fdbc4b"
+        },
+        {
+          "id": "daily-20260829T000519Z-m008-t2-d51f45983779_v1",
+          "content_hash": "3e1e91886eeee7ca"
+        },
+        {
+          "id": "daily-20260829T000519Z-m009-t24-b2673dd53c48_v1",
+          "content_hash": "17199b34a4b0b623"
+        },
+        {
+          "id": "daily-20260830T000603Z-m004_v1",
+          "content_hash": "54678e0a9d84995a"
+        },
+        {
+          "id": "daily-20260902T000527Z-m002-t2-59600806f2a9_v1",
+          "content_hash": "2f447eabd6c8fa44"
+        },
+        {
+          "id": "daily-20260902T000527Z-m002_v1",
+          "content_hash": "008cbb3a1c5ee63c"
+        },
+        {
+          "id": "daily-20260903T000536Z-m001-t2-2357b079d7d3_v1",
+          "content_hash": "494fa796bc0d7c2c"
+        },
+        {
+          "id": "daily-20260903T000536Z-m001_v1",
+          "content_hash": "4174bfa1f530a8d5"
+        },
+        {
+          "id": "daily-20260903T000536Z-m003-t2-10525ca343e0_v1",
+          "content_hash": "afeb03c4facd2f93"
+        },
+        {
+          "id": "daily-20260903T000536Z-m003_v1",
+          "content_hash": "cb43a39901560ef8"
+        },
+        {
+          "id": "daily-20260903T000536Z-m004-t2-f98b09445a26_v1",
+          "content_hash": "5278b23f415ef6ff"
+        },
+        {
+          "id": "daily-20260903T000536Z-m005-t2-665b30918e5e_v1",
+          "content_hash": "48e4ac3b92c39c78"
+        },
+        {
+          "id": "daily-20260903T000536Z-m005_v1",
+          "content_hash": "7904473bdaca971f"
+        },
+        {
+          "id": "daily-20260903T000536Z-m006-t2-acf57bccade4_v1",
+          "content_hash": "8680f6ded6cfee11"
+        },
+        {
+          "id": "daily-20260903T123017Z-m001-t2-7bce00dde353_v1",
+          "content_hash": "a1b83cc601252255"
+        },
+        {
+          "id": "daily-20260903T123017Z-m001_v1",
+          "content_hash": "db3d8edd17d1d0f8"
+        },
+        {
+          "id": "daily-20260904T120149Z-m001-t2-4af5b154a509_v1",
+          "content_hash": "94d85cb460cf770c"
+        },
+        {
+          "id": "daily-20260904T120149Z-m002-t2-e78a5b32a121_v1",
+          "content_hash": "335aeaa198071e44"
+        },
+        {
+          "id": "daily-20260904T120149Z-m002-t24-5e7b95136b14_v1",
+          "content_hash": "093b1c128426f8af"
+        },
+        {
+          "id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9_v1",
+          "content_hash": "3b3485e8cfbc6ef8"
+        },
+        {
+          "id": "daily-20260904T120149Z-m003-t24-5e7b95136b14_v1",
+          "content_hash": "4485a2cc089426d4"
+        },
+        {
+          "id": "daily-20260904T120149Z-m004-t2-55d6c87559d3_v1",
+          "content_hash": "fe52926393e31e55"
+        },
+        {
+          "id": "daily-20260904T120149Z-m005-t2-c1a1bde10386_v1",
+          "content_hash": "899e08ae9f98bd32"
+        },
+        {
+          "id": "daily-20260904T120149Z-m005-t24-5e7b95136b14_v1",
+          "content_hash": "e0ef450ba02cdc72"
+        },
+        {
+          "id": "daily-20260904T120149Z-m007-t2-af5328863883_v1",
+          "content_hash": "39af58983cae6a71"
+        },
+        {
+          "id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65_v1",
+          "content_hash": "c0641486e98fddd6"
+        },
+        {
+          "id": "daily-20260904T120149Z-m009-t2-cbf226d3f654_v1",
+          "content_hash": "cb64cd9d2ff19fcc"
+        },
+        {
+          "id": "daily-20260904T120149Z-m010-t2-38bec6ee0017_v1",
+          "content_hash": "a5928822363dc3f2"
+        },
+        {
+          "id": "daily-20260904T120149Z-m010-t24-5e7b95136b14_v1",
+          "content_hash": "3f25a7f5e2499c12"
+        },
+        {
+          "id": "daily-20260904T120149Z-m010_v1",
+          "content_hash": "b522ea9369a283fd"
+        },
+        {
+          "id": "daily-20260904T120149Z-m013-t24-5e7b95136b14_v1",
+          "content_hash": "da3edc9b06d8dbb1"
+        },
+        {
+          "id": "daily-20260904T120149Z-m013_v1",
+          "content_hash": "c2b61b3920fb64c7"
+        },
+        {
+          "id": "daily-20260904T120149Z-m014-t2-54128774b001_v1",
+          "content_hash": "41be68cb7cab275c"
+        },
+        {
+          "id": "daily-20260904T120149Z-m014-t24-2094f991323b_v1",
+          "content_hash": "19c12a981e0b9ebb"
+        },
+        {
+          "id": "daily-20260904T120149Z-m014-t24-5e7b95136b14_v1",
+          "content_hash": "a06cde6854b17825"
+        },
+        {
+          "id": "daily-20260904T120149Z-m014_v1",
+          "content_hash": "4eabd5f13cc42087"
+        },
+        {
+          "id": "daily-20260904T120149Z-m015-t2-1e485646825d_v1",
+          "content_hash": "9772e0b7d69c502e"
+        },
+        {
+          "id": "daily-20260904T120149Z-m015-t24-2094f991323b_v1",
+          "content_hash": "3d00cdd0434c5788"
+        },
+        {
+          "id": "daily-20260904T120149Z-m015-t24-5e7b95136b14_v1",
+          "content_hash": "1de004b67d225000"
+        },
+        {
+          "id": "daily-20260904T120149Z-m015_v1",
+          "content_hash": "ac8fdfc3fbf17064"
+        },
+        {
+          "id": "daily-20260904T120149Z-m016-t24-2094f991323b_v1",
+          "content_hash": "2019747d3e3236c0"
+        },
+        {
+          "id": "daily-20260904T120149Z-m017-t24-2094f991323b_v1",
+          "content_hash": "92202bb2cdeba7e9"
+        },
+        {
+          "id": "daily-20260904T120149Z-m019-t24-2094f991323b_v1",
+          "content_hash": "611374a7f75a5100"
+        },
+        {
+          "id": "daily-20260906T000458Z-m006-t24-139ac12f8fe2_v1",
+          "content_hash": "f8300009dd4a56cc"
+        },
+        {
+          "id": "daily-20260906T000458Z-m006_v1",
+          "content_hash": "e94eee6503883629"
+        },
+        {
+          "id": "daily-20260906T000458Z-m007-t24-139ac12f8fe2_v1",
+          "content_hash": "8ee724ec9ef842c3"
+        },
+        {
+          "id": "daily-20260906T000458Z-m007-t24-bee46c335bed_v1",
+          "content_hash": "0653c6106f629569"
+        },
+        {
+          "id": "daily-20260906T000458Z-m007_v1",
+          "content_hash": "8fb36348de470edc"
+        },
+        {
+          "id": "daily-20260906T000458Z-m009-t2-ff65a85863ab_v1",
+          "content_hash": "17f4d67ffa4d050c"
+        },
+        {
+          "id": "daily-20260906T000458Z-m009-t24-139ac12f8fe2_v1",
+          "content_hash": "6d377dfe37824b05"
+        },
+        {
+          "id": "daily-20260906T000458Z-m009-t24-bee46c335bed_v1",
+          "content_hash": "cdcf56f57dd63e68"
+        },
+        {
+          "id": "daily-20260906T000458Z-m009_v1",
+          "content_hash": "41548dd636a10cd4"
+        },
+        {
+          "id": "daily-20260906T000458Z-m011-t24-bee46c335bed_v1",
+          "content_hash": "2b561cae82031a08"
+        },
+        {
+          "id": "daily-20260906T000458Z-m019-t2-f0932ac7f3b2_v1",
+          "content_hash": "ad47aa03b97e5d92"
+        },
+        {
+          "id": "daily-20260907T000302Z-m003-t2-7e26430dc64e_v1",
+          "content_hash": "bdc84e88477f3f7e"
+        },
+        {
+          "id": "daily-20260907T000302Z-m004-t2-33458320543a_v1",
+          "content_hash": "817b12a1cf663e97"
+        },
+        {
+          "id": "daily-20260907T000302Z-m004_v1",
+          "content_hash": "a5cb2e42061a14eb"
+        },
+        {
+          "id": "daily-20260907T000302Z-m006-t2-896bec765869_v1",
+          "content_hash": "ce8738cd7e4a1e07"
+        },
+        {
+          "id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd_v1",
+          "content_hash": "dacfc1271e5264d9"
+        },
+        {
+          "id": "daily-20260908T000601Z-m001_v1",
+          "content_hash": "4403fbb1c00807ea"
+        },
+        {
+          "id": "daily-20260908T000601Z-m003_v1",
+          "content_hash": "f4f133ebe72028e0"
+        },
+        {
+          "id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6_v1",
+          "content_hash": "784909fe06697b47"
+        },
+        {
+          "id": "daily-20260908T000601Z-m005-t2-5565ddb5c37a_v1",
+          "content_hash": "c3fe4ed8dde3743c"
+        },
+        {
+          "id": "daily-20260908T000601Z-m005_v1",
+          "content_hash": "1fbff7f5d3c4b7e4"
+        },
+        {
+          "id": "daily-20260908T000601Z-m006-t2-ab072a9818eb_v1",
+          "content_hash": "074375436725d6e9"
+        },
+        {
+          "id": "daily-20260908T000601Z-m006_v1",
+          "content_hash": "d9aaec85233d9bff"
+        },
+        {
+          "id": "daily-20260909T000505Z-m002_v1",
+          "content_hash": "67a94210f1a88eda"
+        },
+        {
+          "id": "daily-20260909T000505Z-m003-t2-4c7f8985806b_v1",
+          "content_hash": "ab3fbd5ab8771e1b"
+        },
+        {
+          "id": "daily-20260909T000505Z-m003_v1",
+          "content_hash": "e1ead471cfedb10c"
+        },
+        {
+          "id": "daily-20260909T000505Z-m004-t2-384c90657d36_v1",
+          "content_hash": "0a3d690c17f43c97"
+        },
+        {
+          "id": "daily-20260909T000505Z-m004_v1",
+          "content_hash": "772f534af670ed72"
+        },
+        {
+          "id": "daily-20260909T000505Z-m005-t2-a29cfc887790_v1",
+          "content_hash": "a315cd3c90da33f3"
+        },
+        {
+          "id": "daily-20260910T000336Z-m001_v1",
+          "content_hash": "fe94011635c99015"
+        },
+        {
+          "id": "daily-20260910T000336Z-m002_v1",
+          "content_hash": "196a29c215699a65"
+        },
+        {
+          "id": "daily-20260910T000336Z-m004-t2-31c7d0e3f1fa_v1",
+          "content_hash": "1df4a4037f0a2885"
+        },
+        {
+          "id": "daily-20260910T000336Z-m004_v1",
+          "content_hash": "668aadcdf876ff40"
+        },
+        {
+          "id": "daily-20260911T000548Z-m002-t2-e530c55d477d_v1",
+          "content_hash": "894ab84a365644b8"
+        },
+        {
+          "id": "daily-20260911T000548Z-m003-t2-e29b586dfae6_v1",
+          "content_hash": "cf6fb833673992c5"
+        },
+        {
+          "id": "daily-20260911T000548Z-m004-t2-a03f98809df7_v1",
+          "content_hash": "16c2d5128390ada6"
+        },
+        {
+          "id": "daily-20260911T000548Z-m005-t2-bb13da12cb36_v1",
+          "content_hash": "61a4b4f1f38b7344"
+        },
+        {
+          "id": "daily-20260911T000548Z-m005-t24-0b33a73f69c8_v1",
+          "content_hash": "8c71bf453645c350"
+        },
+        {
+          "id": "daily-20260911T000548Z-m005_v1",
+          "content_hash": "7e780c96a2ea7658"
+        },
+        {
+          "id": "daily-20260911T000548Z-m009-t2-9829e043cfcf_v1",
+          "content_hash": "f0ee0697e9691d4c"
+        },
+        {
+          "id": "daily-20260911T000548Z-m013-t2-af935878a2de_v1",
+          "content_hash": "4b31797047d9baff"
+        },
+        {
+          "id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf_v1",
+          "content_hash": "acfaf434be8e769e"
+        },
+        {
+          "id": "daily-20260911T000548Z-m015-t2-6a135791e190_v1",
+          "content_hash": "e01b8f661c67f599"
+        },
+        {
+          "id": "daily-20260911T000548Z-m017-t2-002cc000816b_v1",
+          "content_hash": "d2b3209abe186006"
+        },
+        {
+          "id": "daily-20260911T000548Z-m022-t2-50cd638aaefe_v1",
+          "content_hash": "6d0ff891422a3997"
+        },
+        {
+          "id": "daily-20260912T120522Z-m001-t2-44c8e2a5691d_v1",
+          "content_hash": "991ec2e3acaf41fb"
+        },
+        {
+          "id": "daily-20260912T120522Z-m005-t2-e854404b3b70_v1",
+          "content_hash": "e0e3d1db259ed491"
+        },
+        {
+          "id": "daily-20260912T120522Z-m006-t2-29851c355336_v1",
+          "content_hash": "20dab59f68c1d73c"
+        },
+        {
+          "id": "daily-20260912T120522Z-m007-t2-d1f34db6b66e_v1",
+          "content_hash": "d55b022c4fa337df"
+        },
+        {
+          "id": "daily-20260912T120522Z-m008-t2-f30b3deabbb0_v1",
+          "content_hash": "c832e91a37780d52"
+        },
+        {
+          "id": "daily-20260912T120522Z-m009-t2-734e204af946_v1",
+          "content_hash": "02a66fe5dab09b46"
+        },
+        {
+          "id": "daily-20260912T120522Z-m010-t2-b99e8c23815d_v1",
+          "content_hash": "a7612a29219433d1"
+        },
+        {
+          "id": "daily-20260912T120522Z-m012-t2-cfe4e0c61f4f_v1",
+          "content_hash": "3d73f1fd7089d5a6"
+        },
+        {
+          "id": "daily-20260912T120522Z-m013-t2-56888df05433_v1",
+          "content_hash": "ffaf11a2f0336a5a"
+        },
+        {
+          "id": "daily-20260913T120153Z-m001-t2-8e69c12164ee_v1",
+          "content_hash": "38bf39d6de1a6ef4"
+        },
+        {
+          "id": "daily-20260914T000407Z-m002-t2-60811b1761c4_v1",
+          "content_hash": "12de39e0e5ed18d0"
+        },
+        {
+          "id": "daily-20260914T000407Z-m002_v1",
+          "content_hash": "480a659325b12c30"
+        },
+        {
+          "id": "daily-20260914T000407Z-m003-t2-193c748917ce_v1",
+          "content_hash": "6cb506863dfb2f87"
+        },
+        {
+          "id": "daily-20260914T000407Z-m003_v1",
+          "content_hash": "e107e36b57666ede"
+        },
+        {
+          "id": "daily-20260915T000150Z-m006-t2-adcb6b4195e8_v1",
+          "content_hash": "4211dc65d1b5396b"
+        },
+        {
+          "id": "daily-20260915T000150Z-m006_v1",
+          "content_hash": "76e630ad9daef08d"
+        },
+        {
+          "id": "daily-20260915T000150Z-m010_v1",
+          "content_hash": "aa6f45e1b1f81de2"
+        },
+        {
+          "id": "daily-20260915T000150Z-m012-t2-805d5c6db294_v1",
+          "content_hash": "4eb432dbef6a78d4"
+        },
+        {
+          "id": "daily-20260915T000150Z-m012_v1",
+          "content_hash": "b836756cc6865ed1"
+        },
+        {
+          "id": "daily-20260915T000150Z-m013-t2-11daa1496fc5_v1",
+          "content_hash": "22bcbdfe47771aa1"
+        },
+        {
+          "id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d_v1",
+          "content_hash": "b8f127f1be93ff22"
+        },
+        {
+          "id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32_v1",
+          "content_hash": "b757eb28b3db17a3"
+        },
+        {
+          "id": "daily-20260916T000325Z-m004_v1",
+          "content_hash": "fae360ef7fac278b"
+        },
+        {
+          "id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4_v1",
+          "content_hash": "031fa2fd03a02f0e"
+        },
+        {
+          "id": "daily-20260917T000347Z-m002_v1",
+          "content_hash": "620b6cfad39c5d28"
+        },
+        {
+          "id": "daily-20260918T000408Z-m007-t2-437d3fd8a221_v1",
+          "content_hash": "e11c79eee3bc339b"
+        },
+        {
+          "id": "daily-20260918T000408Z-m007_v1",
+          "content_hash": "681fee8a26971f4e"
+        },
+        {
+          "id": "daily-20260918T000408Z-m009_v1",
+          "content_hash": "c4553ea277ef7759"
+        },
+        {
+          "id": "daily-20260918T000408Z-m019-t2-dff29c596c62_v1",
+          "content_hash": "e2e001c8757e9ec9"
+        },
+        {
+          "id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491_v1",
+          "content_hash": "816b2af87fcf4f23"
+        },
+        {
+          "id": "daily-20260918T000408Z-m021_v1",
+          "content_hash": "4b82d82a06a05c3e"
+        },
+        {
+          "id": "daily-20260920T000421Z-m001_v1",
+          "content_hash": "1a7ded862fe0c78a"
+        },
+        {
+          "id": "daily-20260920T000421Z-m005_v1",
+          "content_hash": "bfebb6dc5b1fe68e"
+        },
+        {
+          "id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f_v1",
+          "content_hash": "c8f6f2550e84fcff"
+        },
+        {
+          "id": "daily-20260920T000421Z-m007_v1",
+          "content_hash": "f99d1c5f18123b45"
+        },
+        {
+          "id": "daily-20260920T000421Z-m009-t2-9d423879d730_v1",
+          "content_hash": "299961af961abd09"
+        },
+        {
+          "id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6_v1",
+          "content_hash": "488fb4816662a067"
+        },
+        {
+          "id": "daily-20260920T000421Z-m016_v1",
+          "content_hash": "e697d2f9bb6d3ba4"
+        },
+        {
+          "id": "daily-20260920T000421Z-m017-t2-6024c770853e_v1",
+          "content_hash": "1919e3d49e207eaf"
+        },
+        {
+          "id": "daily-20260920T000421Z-m018_v1",
+          "content_hash": "916f054377d3832b"
+        },
+        {
+          "id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1_v1",
+          "content_hash": "e23ff3db069f0c25"
+        },
+        {
+          "id": "daily-20261009T000502Z-m005-t2-03d69a321d46_v1",
+          "content_hash": "58c0d4d0e98b9555"
+        },
+        {
+          "id": "daily-20261009T000502Z-m013_v1",
+          "content_hash": "cc2a31718bb72d65"
+        },
+        {
+          "id": "daily-20261009T000502Z-m019_v1",
+          "content_hash": "5ca13e61a3456cc0"
+        },
+        {
+          "id": "daily-20261010T000328Z-m014_v1",
+          "content_hash": "9ff904299ced3087"
+        }
+      ],
+      "review_count": 149,
+      "review_provenance": "data/research-bench/review",
+      "review_items": [
+        {
+          "id": "daily-20260828T000518Z-m017_v1",
+          "content_hash": "0818eba01bf9ccac"
+        },
+        {
+          "id": "daily-20260828T144244Z-m017-t24-47ae7827b44b_v1",
+          "content_hash": "6031f3faf8df1c5a"
+        },
+        {
+          "id": "daily-20260828T144244Z-m017_v1",
+          "content_hash": "c2bdfd3ed75b8aa0"
+        },
+        {
+          "id": "daily-20260828T144244Z-m022-t2-8111ec816302_v1",
+          "content_hash": "2e2a966e7b77605f"
+        },
+        {
+          "id": "daily-20260828T144244Z-m024-t24-47ae7827b44b_v1",
+          "content_hash": "06459a14fa001abf"
+        },
+        {
+          "id": "daily-20260828T144244Z-m024-t24-d651210adef2_v1",
+          "content_hash": "86bd4c1dac9f2c31"
+        },
+        {
+          "id": "daily-20260828T144244Z-m029-t2-8efbdfdf92de_v1",
+          "content_hash": "3cad07b5b2ad2401"
+        },
+        {
+          "id": "daily-20260828T144244Z-m032-t2-11b893198122_v1",
+          "content_hash": "f8cc703cb9f85119"
+        },
+        {
+          "id": "daily-20260828T144244Z-m033-t2-a0eef446c248_v1",
+          "content_hash": "eb1d7fe3793015a6"
+        },
+        {
+          "id": "daily-20260828T144244Z-m033-t24-e8e177364cfa_v1",
+          "content_hash": "d42a673068ba2499"
+        },
+        {
+          "id": "daily-20260829T000519Z-m001-t2-7e966fcb8985_v1",
+          "content_hash": "6c01577e4ee735ac"
+        },
+        {
+          "id": "daily-20260829T000519Z-m003-t24-b2673dd53c48_v1",
+          "content_hash": "b8d6f5cd728bf1ae"
+        },
+        {
+          "id": "daily-20260829T000519Z-m003_v1",
+          "content_hash": "da639b6ad0c7fff9"
+        },
+        {
+          "id": "daily-20260829T000519Z-m008-t24-b2673dd53c48_v1",
+          "content_hash": "2375162be6956024"
+        },
+        {
+          "id": "daily-20260829T000519Z-m008_v1",
+          "content_hash": "ce3d3f937e6d6abe"
+        },
+        {
+          "id": "daily-20260829T000519Z-m009-t24-b2673dd53c48_v1",
+          "content_hash": "f47312746f8d7555"
+        },
+        {
+          "id": "daily-20260829T000519Z-m009_v1",
+          "content_hash": "99f9fbba87147ec4"
+        },
+        {
+          "id": "daily-20260830T000603Z-m001_v1",
+          "content_hash": "67ef4c04671030ff"
+        },
+        {
+          "id": "daily-20260902T000527Z-m001-t2-3223dc44afd6_v1",
+          "content_hash": "43fa7ed47d9dcd36"
+        },
+        {
+          "id": "daily-20260902T000527Z-m001_v1",
+          "content_hash": "b54e3a8a704951ff"
+        },
+        {
+          "id": "daily-20260903T000536Z-m002_v1",
+          "content_hash": "2f5cce25307b28c3"
+        },
+        {
+          "id": "daily-20260903T000536Z-m004_v1",
+          "content_hash": "b88e48ff88ec8b3f"
+        },
+        {
+          "id": "daily-20260903T000536Z-m006_v1",
+          "content_hash": "83410685724086af"
+        },
+        {
+          "id": "daily-20260904T120149Z-m002_v1",
+          "content_hash": "1f42399688e5709f"
+        },
+        {
+          "id": "daily-20260904T120149Z-m008-t24-5e7b95136b14_v1",
+          "content_hash": "1816f71651c6373a"
+        },
+        {
+          "id": "daily-20260904T120149Z-m013-t24-2094f991323b_v1",
+          "content_hash": "712e79789895513b"
+        },
+        {
+          "id": "daily-20260904T120149Z-m016-t2-8ffbcd71b4b3_v1",
+          "content_hash": "6ae3e00bcaaa96a5"
+        },
+        {
+          "id": "daily-20260904T120149Z-m016-t24-5e7b95136b14_v1",
+          "content_hash": "5f03591ac070358d"
+        },
+        {
+          "id": "daily-20260904T120149Z-m017-t2-6040737d450d_v1",
+          "content_hash": "8f04d9fe397f1992"
+        },
+        {
+          "id": "daily-20260904T120149Z-m019-t24-5e7b95136b14_v1",
+          "content_hash": "34603550947b6a66"
+        },
+        {
+          "id": "daily-20260904T120149Z-m020-t2-f13c3baaa177_v1",
+          "content_hash": "d2a042d63f969f6c"
+        },
+        {
+          "id": "daily-20260904T120149Z-m020-t24-2094f991323b_v1",
+          "content_hash": "e7e05a9b4c42923a"
+        },
+        {
+          "id": "daily-20260904T120149Z-m020-t24-5e7b95136b14_v1",
+          "content_hash": "370dd5c51ee1ac76"
+        },
+        {
+          "id": "daily-20260904T120149Z-m021_v1",
+          "content_hash": "768d135fde9ce55b"
+        },
+        {
+          "id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4_v1",
+          "content_hash": "1794aad0d5a08d46"
+        },
+        {
+          "id": "daily-20260906T000458Z-m001_v1",
+          "content_hash": "29aa3349e6eb0e33"
+        },
+        {
+          "id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61_v1",
+          "content_hash": "38582996a8daeca8"
+        },
+        {
+          "id": "daily-20260906T000458Z-m008-t24-139ac12f8fe2_v1",
+          "content_hash": "7d0b17f38832e967"
+        },
+        {
+          "id": "daily-20260906T000458Z-m008-t24-bee46c335bed_v1",
+          "content_hash": "bf53d6e0e3274516"
+        },
+        {
+          "id": "daily-20260906T000458Z-m008_v1",
+          "content_hash": "3b559855977030b6"
+        },
+        {
+          "id": "daily-20260906T000458Z-m010_v1",
+          "content_hash": "118976ef5925911d"
+        },
+        {
+          "id": "daily-20260906T000458Z-m013_v1",
+          "content_hash": "2e3d606f59955cdb"
+        },
+        {
+          "id": "daily-20260906T000458Z-m014-t2-13b8a29f765e_v1",
+          "content_hash": "f09bb6a7cf0cbe44"
+        },
+        {
+          "id": "daily-20260906T000458Z-m016_v1",
+          "content_hash": "fa23235dd8e9612a"
+        },
+        {
+          "id": "daily-20260907T000302Z-m003_v1",
+          "content_hash": "0fc2f4f14e910a6f"
+        },
+        {
+          "id": "daily-20260907T000302Z-m006_v1",
+          "content_hash": "bb810c52520f9adb"
+        },
+        {
+          "id": "daily-20260908T000601Z-m002_v1",
+          "content_hash": "1cbd9a94a6fa4249"
+        },
+        {
+          "id": "daily-20260909T000505Z-m002-t2-02a09879e4b1_v1",
+          "content_hash": "00e71aefe3b778f3"
+        },
+        {
+          "id": "daily-20260911T000548Z-m002-t24-0b33a73f69c8_v1",
+          "content_hash": "a19e7407e65568dd"
+        },
+        {
+          "id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8_v1",
+          "content_hash": "eea8352f05b3a436"
+        },
+        {
+          "id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8_v1",
+          "content_hash": "32a887a6ed1a551c"
+        },
+        {
+          "id": "daily-20260911T000548Z-m011_v1",
+          "content_hash": "36fc19bb10f00e56"
+        },
+        {
+          "id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8_v1",
+          "content_hash": "61d7b0ac10aca3f8"
+        },
+        {
+          "id": "daily-20260911T000548Z-m023-t24-0b33a73f69c8_v1",
+          "content_hash": "7c47e58a154fd4b8"
+        },
+        {
+          "id": "daily-20260911T000548Z-m023_v1",
+          "content_hash": "ac3fb2400e0d08bb"
+        },
+        {
+          "id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8_v1",
+          "content_hash": "77ab9acf0827420e"
+        },
+        {
+          "id": "daily-20260911T000548Z-m024_v1",
+          "content_hash": "8e152cd657d24648"
+        },
+        {
+          "id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd_v1",
+          "content_hash": "1446bbb509a3b619"
+        },
+        {
+          "id": "daily-20260912T120522Z-m003_v1",
+          "content_hash": "6c6cbc81681a53b7"
+        },
+        {
+          "id": "daily-20260912T120522Z-m005-t24-9f07e162b3dd_v1",
+          "content_hash": "c5fddf420fe69547"
+        },
+        {
+          "id": "daily-20260912T120522Z-m005_v1",
+          "content_hash": "76b2db85088156ed"
+        },
+        {
+          "id": "daily-20260912T120522Z-m006-t24-9f07e162b3dd_v1",
+          "content_hash": "6d340486b1802597"
+        },
+        {
+          "id": "daily-20260912T120522Z-m006_v1",
+          "content_hash": "397962d4fba78c2f"
+        },
+        {
+          "id": "daily-20260912T120522Z-m009-t24-93c4cf19488c_v1",
+          "content_hash": "08f4a4b0eeb3ff6b"
+        },
+        {
+          "id": "daily-20260912T120522Z-m012_v1",
+          "content_hash": "ffcbe4aa45d1e7c1"
+        },
+        {
+          "id": "daily-20260912T120522Z-m013_v1",
+          "content_hash": "f338d70cdc9428ad"
+        },
+        {
+          "id": "daily-20260912T120522Z-m014-t2-26e327ca0115_v1",
+          "content_hash": "89d52af12ce7486d"
+        },
+        {
+          "id": "daily-20260913T120153Z-m001_v1",
+          "content_hash": "3511dcd1cd3b22b9"
+        },
+        {
+          "id": "daily-20260913T120153Z-m002_v1",
+          "content_hash": "bb03600f8366a435"
+        },
+        {
+          "id": "daily-20260913T120153Z-m003_v1",
+          "content_hash": "12dd8a12c810424f"
+        },
+        {
+          "id": "daily-20260914T000407Z-m001_v1",
+          "content_hash": "553c1ee5a2621c81"
+        },
+        {
+          "id": "daily-20260915T000150Z-m001_v1",
+          "content_hash": "a898e2d80a9afde8"
+        },
+        {
+          "id": "daily-20260915T000150Z-m002_v1",
+          "content_hash": "a7bf52819e712a42"
+        },
+        {
+          "id": "daily-20260915T000150Z-m003_v1",
+          "content_hash": "c9c0668481ac8408"
+        },
+        {
+          "id": "daily-20260915T000150Z-m005-t2-d181a647cc19_v1",
+          "content_hash": "21c87ebf8afe348c"
+        },
+        {
+          "id": "daily-20260915T000150Z-m007_v1",
+          "content_hash": "18b2fdd05ddb1d2a"
+        },
+        {
+          "id": "daily-20260915T000150Z-m008_v1",
+          "content_hash": "8b284fc7dd2c0cf5"
+        },
+        {
+          "id": "daily-20260915T000150Z-m009_v1",
+          "content_hash": "e8b1d3756ca28f56"
+        },
+        {
+          "id": "daily-20260915T000150Z-m010-t2-f111f8fdf4f5_v1",
+          "content_hash": "048efb37cc61ec8d"
+        },
+        {
+          "id": "daily-20260915T000150Z-m011-t2-af059efbeb70_v1",
+          "content_hash": "1534bb93d95040ea"
+        },
+        {
+          "id": "daily-20260915T000150Z-m011_v1",
+          "content_hash": "371504dc2fb725f1"
+        },
+        {
+          "id": "daily-20260915T000150Z-m013_v1",
+          "content_hash": "cee6ac2e503279d2"
+        },
+        {
+          "id": "daily-20260916T000325Z-m001_v1",
+          "content_hash": "7a6afdf8a76f1f48"
+        },
+        {
+          "id": "daily-20260916T000325Z-m003_v1",
+          "content_hash": "1e33a8c777e3313d"
+        },
+        {
+          "id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32_v1",
+          "content_hash": "7ff1180b1c0caa57"
+        },
+        {
+          "id": "daily-20260916T000325Z-m005_v1",
+          "content_hash": "02a85b70e00c67c6"
+        },
+        {
+          "id": "daily-20260916T000325Z-m006_v1",
+          "content_hash": "a02a92a689af3434"
+        },
+        {
+          "id": "daily-20260916T000325Z-m008_v1",
+          "content_hash": "6c0cf16f47aeb893"
+        },
+        {
+          "id": "daily-20260916T000325Z-m009_v1",
+          "content_hash": "2ca83c0b91d0a564"
+        },
+        {
+          "id": "daily-20260916T000325Z-m011_v1",
+          "content_hash": "014a960d9d6e7927"
+        },
+        {
+          "id": "daily-20260917T000347Z-m001_v1",
+          "content_hash": "8942644136afbe63"
+        },
+        {
+          "id": "daily-20260917T000347Z-m005_v1",
+          "content_hash": "0979c3089fffedfd"
+        },
+        {
+          "id": "daily-20260917T120056Z-m001_v1",
+          "content_hash": "82f9cbd3f3d9d32e"
+        },
+        {
+          "id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504_v1",
+          "content_hash": "1514ecc2b87c7a58"
+        },
+        {
+          "id": "daily-20260918T000408Z-m007-t24-c729e91898a5_v1",
+          "content_hash": "680ee6194053bcd1"
+        },
+        {
+          "id": "daily-20260918T000408Z-m008_v1",
+          "content_hash": "e9d3c0edd1138d8d"
+        },
+        {
+          "id": "daily-20260918T000408Z-m009-t2-470f610c6c8b_v1",
+          "content_hash": "0c3a594c939ae96e"
+        },
+        {
+          "id": "daily-20260918T000408Z-m009-t24-c729e91898a5_v1",
+          "content_hash": "25182ba016dd084a"
+        },
+        {
+          "id": "daily-20260918T000408Z-m010_v1",
+          "content_hash": "eee7ba39464154d7"
+        },
+        {
+          "id": "daily-20260918T000408Z-m011-t2-2002ad6d1784_v1",
+          "content_hash": "ba2dc81ffafcd77a"
+        },
+        {
+          "id": "daily-20260918T000408Z-m014_v1",
+          "content_hash": "9f80758e77768e49"
+        },
+        {
+          "id": "daily-20260918T000408Z-m015_v1",
+          "content_hash": "474cd5f9b86cf898"
+        },
+        {
+          "id": "daily-20260918T000408Z-m019-t24-c729e91898a5_v1",
+          "content_hash": "20ff1494fff90fe5"
+        },
+        {
+          "id": "daily-20260918T000408Z-m019_v1",
+          "content_hash": "36638f6cd3044635"
+        },
+        {
+          "id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97_v1",
+          "content_hash": "a62c2e8ec5d20478"
+        },
+        {
+          "id": "daily-20260920T000421Z-m002_v1",
+          "content_hash": "712b30a39ba37c7f"
+        },
+        {
+          "id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2_v1",
+          "content_hash": "191591901fe1f0bd"
+        },
+        {
+          "id": "daily-20260920T000421Z-m005-t2-191fd3876896_v1",
+          "content_hash": "5f70954b59d033a0"
+        },
+        {
+          "id": "daily-20260920T000421Z-m010-t2-fe26b848c698_v1",
+          "content_hash": "c0f9ac3d64ca51bc"
+        },
+        {
+          "id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b_v1",
+          "content_hash": "467f950d3b06f9fb"
+        },
+        {
+          "id": "daily-20260920T000421Z-m012-t2-49b763a2c071_v1",
+          "content_hash": "bf0f31a6e17c4c59"
+        },
+        {
+          "id": "daily-20260920T000421Z-m014-t2-2331231fcb6e_v1",
+          "content_hash": "ef1f3820d5cd386a"
+        },
+        {
+          "id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b_v1",
+          "content_hash": "86193f676ba71012"
+        },
+        {
+          "id": "daily-20260920T000421Z-m016_v1",
+          "content_hash": "9874a90b12008e08"
+        },
+        {
+          "id": "daily-20260920T000421Z-m018_v1",
+          "content_hash": "aba5e3e06e3156d0"
+        },
+        {
+          "id": "daily-20260920T000421Z-m019_v1",
+          "content_hash": "3c9e14a85bd5736e"
+        },
+        {
+          "id": "daily-20261008T000405Z-m001_v1",
+          "content_hash": "7270dea3e90915aa"
+        },
+        {
+          "id": "daily-20261008T120115Z-m001-t2-95958304d9aa_v1",
+          "content_hash": "66c1f67085b859ff"
+        },
+        {
+          "id": "daily-20261009T000502Z-m006_v1",
+          "content_hash": "6afab5cc7a6d0130"
+        },
+        {
+          "id": "daily-20261009T000502Z-m016_v1",
+          "content_hash": "30dc7273b8138ca1"
+        },
+        {
+          "id": "daily-20261009T000502Z-m021_v1",
+          "content_hash": "44c21e432a5d1b13"
+        },
+        {
+          "id": "daily-20261009T000502Z-m022_v1",
+          "content_hash": "e5e283d50e0d0ffd"
+        },
+        {
+          "id": "daily-20261010T000328Z-m006_v1",
+          "content_hash": "4d281df1baf8cb5e"
+        },
+        {
+          "id": "daily-20261010T000328Z-m010_v1",
+          "content_hash": "bb3e64590e7c78fb"
+        },
+        {
+          "id": "daily-20261010T000328Z-m011_v1",
+          "content_hash": "908fdb6d050f6ec5"
+        },
+        {
+          "id": "daily-20261010T000328Z-m013_v1",
+          "content_hash": "e8d4254e1d2068ab"
+        },
+        {
+          "id": "daily-20261010T000328Z-m016_v1",
+          "content_hash": "3e96539206a04186"
+        },
+        {
+          "id": "edge-sized-v2:20260830T000603Z:3688206_v1",
+          "content_hash": "b97bec6e5508730f"
+        },
+        {
+          "id": "edge-sized-v2:20260903T000536Z:3772660_v1",
+          "content_hash": "f99905ce8462e005"
+        },
+        {
+          "id": "edge-sized-v2:20260903T000536Z:3772744_v1",
+          "content_hash": "99f58422fd221493"
+        },
+        {
+          "id": "edge-sized-v2:20260908T000601Z:3977532_v1",
+          "content_hash": "2d8fad5decef76e0"
+        },
+        {
+          "id": "edge-sized-v2:20260908T000601Z:3977536_v1",
+          "content_hash": "d04631c28b4f13e7"
+        },
+        {
+          "id": "edge-sized-v2:20260911T000548Z:3989338_v1",
+          "content_hash": "31b4f26e50ef9063"
+        },
+        {
+          "id": "edge-sized-v2:20260912T120522Z:4016659_v1",
+          "content_hash": "2d5f117c17ac36af"
+        },
+        {
+          "id": "edge-sized-v2:20260913T120153Z:4046412_v1",
+          "content_hash": "c080c699f01d310d"
+        },
+        {
+          "id": "edge-sized-v2:20260913T120153Z:4053133_v1",
+          "content_hash": "53e409849769ed67"
+        },
+        {
+          "id": "edge-sized-v2:20260915T000150Z:4192762_v1",
+          "content_hash": "bb6873c55846e129"
+        },
+        {
+          "id": "edge-sized-v2:20260915T000150Z:4192765_v1",
+          "content_hash": "d631bb0eb0e1ecd6"
+        },
+        {
+          "id": "edge-sized-v2:20260915T000150Z:4192768_v1",
+          "content_hash": "5dd049f5f92fbe5f"
+        },
+        {
+          "id": "edge-sized-v2:20260916T000325Z:4192793_v1",
+          "content_hash": "faa8c07c5e679e60"
+        },
+        {
+          "id": "edge-sized-v2:20260916T000325Z:4223138_v1",
+          "content_hash": "011ff06410149dd7"
+        },
+        {
+          "id": "edge-sized-v2:20260916T000325Z:4223178_v1",
+          "content_hash": "d813904b5c6a0fc0"
+        },
+        {
+          "id": "edge-sized-v2:20260917T000347Z:4237382_v1",
+          "content_hash": "805d7de86f8e2bf4"
+        },
+        {
+          "id": "edge-sized-v2:20260920T000421Z:4312337_v1",
+          "content_hash": "0619b3522edda13a"
+        },
+        {
+          "id": "edge-sized-v2:20260920T000421Z:4319506_v1",
+          "content_hash": "d8011940aa58c1ce"
+        },
+        {
+          "id": "edge-sized-v2:20261009T000502Z:5015038_v1",
+          "content_hash": "a08e402b8cac976b"
+        },
+        {
+          "id": "edge-sized-v2:20261010T000328Z:5057134_v1",
+          "content_hash": "61a8ed916c5397ff"
+        },
+        {
+          "id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490_v1",
+          "content_hash": "5842386962ce2bea"
+        },
+        {
+          "id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528_v1",
+          "content_hash": "cd78f2180e356251"
+        }
+      ],
+      "pending_judge_cases": 20,
+      "pending_provenance": "data/research-bench/pending-judge-cases.json",
+      "pending_content_hash": "e7e1cd7e9ee92ab0",
+      "_provenance": {
+        "source": "data/research-bench",
+        "exists": true
+      },
+      "_global": true
+    },
+    "evidence_gaps": [
+      "clv_status: unavailable/not_authoritative",
+      "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
+      "candidate_eval_bound",
+      "baseline_eval_bound",
+      "researchbench_global"
+    ],
+    "clv_status": "unavailable/not_authoritative",
+    "mutation_performed": false
+  },
+  "promotion_gate": {
+    "outcome": "READY_FOR_HUMAN_REVIEW",
+    "checks": {
+      "paired_sample_size": true,
+      "confidence_tier": true,
+      "lineage_integrity": true,
+      "return_caliber_complete": true,
+      "candidate_eval_present": true,
+      "baseline_eval_present": true,
+      "candidate_eval_provenance": true,
+      "baseline_eval_provenance": true,
+      "candidate_eval_hard_pass": true,
+      "eval_pass_rate_non_regression": true,
+      "paired_hit_rate_non_regression": true,
+      "paired_cumulative_return_non_regression": true,
+      "paired_drawdown_non_regression": true,
+      "coverage_evidence_available": false
+    },
+    "reasons": [],
+    "paired_evaluation": {
+      "strategy_key": "football_1x2_bounded_loss",
+      "baseline_version": "1.1.1",
+      "candidate_version": "1.4.0",
+      "pair_count": 90,
+      "unpaired_baseline_count": 844,
+      "unpaired_shadow_count": 0,
+      "overall": {
+        "sample_count": 90,
+        "baseline_hit_rate": 0.588889,
+        "shadow_hit_rate": 0.588889,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -3.32,
+        "shadow_cumulative_return": -3.32,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.036889,
+        "shadow_mean_return": -0.036889,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.19,
+        "shadow_median_return": 0.19,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 5.26,
+        "shadow_max_drawdown": 5.26,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 90,
+        "caliber_valid": 90,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "actual_execution": {
+        "baseline_executed_samples": 0,
+        "baseline_total_cost": 0.0,
+        "baseline_total_pnl": 0.0,
+        "baseline_roi": null,
+        "cost_available": true,
+        "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+      },
+      "subgroup_t24": {
+        "sample_count": 24,
+        "baseline_hit_rate": 0.583333,
+        "shadow_hit_rate": 0.583333,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -0.77,
+        "shadow_cumulative_return": -0.77,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.032083,
+        "shadow_mean_return": -0.032083,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.225,
+        "shadow_median_return": 0.225,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 2.8,
+        "shadow_max_drawdown": 2.8,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 24,
+        "caliber_valid": 24,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_t2": {
+        "sample_count": 66,
+        "baseline_hit_rate": 0.590909,
+        "shadow_hit_rate": 0.590909,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -2.55,
+        "shadow_cumulative_return": -2.55,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.038636,
+        "shadow_mean_return": -0.038636,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.165,
+        "shadow_median_return": 0.165,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 3.96,
+        "shadow_max_drawdown": 3.96,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 66,
+        "caliber_valid": 66,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_strong": {
+        "sample_count": 57,
+        "baseline_hit_rate": 0.684211,
+        "shadow_hit_rate": 0.684211,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -0.67,
+        "shadow_cumulative_return": -0.67,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.011754,
+        "shadow_mean_return": -0.011754,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": 0.22,
+        "shadow_median_return": 0.22,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 3.65,
+        "shadow_max_drawdown": 3.65,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 57,
+        "caliber_valid": 57,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_standard": {
+        "sample_count": 33,
+        "baseline_hit_rate": 0.424242,
+        "shadow_hit_rate": 0.424242,
+        "delta_hit_rate": 0.0,
+        "baseline_cumulative_return": -2.65,
+        "shadow_cumulative_return": -2.65,
+        "delta_cumulative_return": 0.0,
+        "baseline_mean_return": -0.080303,
+        "shadow_mean_return": -0.080303,
+        "delta_mean_return": 0.0,
+        "baseline_median_return": -0.48,
+        "shadow_median_return": -0.48,
+        "delta_median_return": 0.0,
+        "baseline_max_drawdown": 4.08,
+        "shadow_max_drawdown": 4.08,
+        "delta_max_drawdown": 0.0,
+        "coverage_rate": null,
+        "no_trade_rate": null,
+        "caliber_total": 33,
+        "caliber_valid": 33,
+        "caliber_invalid": 0,
+        "caliber_invalid_reasons": [],
+        "caliber_coverage": 1.0,
+        "metrics_status": "ok"
+      },
+      "subgroup_leagues": {
+        "bun": {
+          "sample_count": 8,
+          "baseline_hit_rate": 0.75,
+          "shadow_hit_rate": 0.75,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 1.32,
+          "shadow_cumulative_return": 1.32,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.165,
+          "shadow_mean_return": 0.165,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.34,
+          "shadow_median_return": 0.34,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.96,
+          "shadow_max_drawdown": 0.96,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 8,
+          "caliber_valid": 8,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "epl": {
+          "sample_count": 11,
+          "baseline_hit_rate": 0.272727,
+          "shadow_hit_rate": 0.272727,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -3.21,
+          "shadow_cumulative_return": -3.21,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.291818,
+          "shadow_mean_return": -0.291818,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.5,
+          "shadow_median_return": -0.5,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 3.84,
+          "shadow_max_drawdown": 3.84,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 11,
+          "caliber_valid": 11,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "fl1": {
+          "sample_count": 6,
+          "baseline_hit_rate": 0.833333,
+          "shadow_hit_rate": 0.833333,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 1.34,
+          "shadow_cumulative_return": 1.34,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.223333,
+          "shadow_mean_return": 0.223333,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.41,
+          "shadow_median_return": 0.41,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.74,
+          "shadow_max_drawdown": 0.74,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 6,
+          "caliber_valid": 6,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "lal": {
+          "sample_count": 12,
+          "baseline_hit_rate": 0.5,
+          "shadow_hit_rate": 0.5,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -1.56,
+          "shadow_cumulative_return": -1.56,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.13,
+          "shadow_mean_return": -0.13,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.17,
+          "shadow_median_return": -0.17,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 2.62,
+          "shadow_max_drawdown": 2.62,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 12,
+          "caliber_valid": 12,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "sea": {
+          "sample_count": 11,
+          "baseline_hit_rate": 0.636364,
+          "shadow_hit_rate": 0.636364,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 0.0,
+          "shadow_cumulative_return": 0.0,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.0,
+          "shadow_mean_return": 0.0,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.23,
+          "shadow_median_return": 0.23,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 1.79,
+          "shadow_max_drawdown": 1.79,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 11,
+          "caliber_valid": 11,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "ucl": {
+          "sample_count": 23,
+          "baseline_hit_rate": 0.478261,
+          "shadow_hit_rate": 0.478261,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": -3.31,
+          "shadow_cumulative_return": -3.31,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": -0.143913,
+          "shadow_mean_return": -0.143913,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": -0.47,
+          "shadow_median_return": -0.47,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 3.49,
+          "shadow_max_drawdown": 3.49,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 23,
+          "caliber_valid": 23,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        },
+        "uel": {
+          "sample_count": 19,
+          "baseline_hit_rate": 0.789474,
+          "shadow_hit_rate": 0.789474,
+          "delta_hit_rate": 0.0,
+          "baseline_cumulative_return": 2.1,
+          "shadow_cumulative_return": 2.1,
+          "delta_cumulative_return": 0.0,
+          "baseline_mean_return": 0.110526,
+          "shadow_mean_return": 0.110526,
+          "delta_mean_return": 0.0,
+          "baseline_median_return": 0.3,
+          "shadow_median_return": 0.3,
+          "delta_median_return": 0.0,
+          "baseline_max_drawdown": 0.89,
+          "shadow_max_drawdown": 0.89,
+          "delta_max_drawdown": 0.0,
+          "coverage_rate": null,
+          "no_trade_rate": null,
+          "caliber_total": 19,
+          "caliber_valid": 19,
+          "caliber_invalid": 0,
+          "caliber_invalid_reasons": [],
+          "caliber_coverage": 1.0,
+          "metrics_status": "ok"
+        }
+      },
+      "confidence_tier": "low_confidence",
+      "evidence_gaps": [
+        "clv_status: unavailable/not_authoritative",
+        "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+      ],
+      "sample_window_start": "2026-11-25T15:46:46.998657Z",
+      "sample_window_end": "2026-12-11T00:08:07Z",
+      "pair_keys": [
+        "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
+        "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
+        "football_1x2_bounded_loss:6757458:T2:daily-20261124T000013Z-m017-t2-21e4d4345fe2:102685",
+        "football_1x2_bounded_loss:6757504:T2:daily-20261124T000013Z-m016-t2-04bb679ea58e:102688",
+        "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
+        "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
+        "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
+        "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+        "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+        "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+        "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+        "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+        "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+        "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896",
+        "football_1x2_bounded_loss:7356802:T2:daily-20261202T120932Z-m001-t2-71cc39354f74:102918",
+        "football_1x2_bounded_loss:7379121:T2:daily-20261203T000036Z-m001-t2-eef2da419f78:103007",
+        "football_1x2_bounded_loss:7379306:T2:daily-20261203T000036Z-m004-t2-1eba2884012c:103010",
+        "football_1x2_bounded_loss:7379432:T2:daily-20261203T000036Z-m002-t2-87049883e26e:103008",
+        "football_1x2_bounded_loss:7379772:T2:daily-20261203T000036Z-m003-t2-16550185e40a:103009",
+        "football_1x2_bounded_loss:7390951:T2:daily-20261204T000105Z-m001-t2-c80b4ab9b6ed:103011",
+        "football_1x2_bounded_loss:7394395:T2:daily-20261204T000105Z-m006-t2-a3229b0c4201:103019",
+        "football_1x2_bounded_loss:7394406:T2:daily-20261204T000105Z-m005-t2-4c4591432dc2:103012",
+        "football_1x2_bounded_loss:7395793:T2:daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5:103056",
+        "football_1x2_bounded_loss:7398269:T2:daily-20261204T000105Z-m016-t2-53c82c4c40b7:103057",
+        "football_1x2_bounded_loss:7398421:T2:daily-20261204T000105Z-m018-t2-ab2cfee18877:103059",
+        "football_1x2_bounded_loss:7401045:T2:daily-20261204T000105Z-m025-t2-a7565dd7a19d:103063",
+        "football_1x2_bounded_loss:7401305:T2:daily-20261204T000105Z-m022-t2-2aeffdc76d6b:103062",
+        "football_1x2_bounded_loss:7401308:T2:daily-20261204T000105Z-m019-t2-c0d829faff66:103060",
+        "football_1x2_bounded_loss:7401816:T2:daily-20261204T000105Z-m023-t2-2c07c8ce6edb:103061",
+        "football_1x2_bounded_loss:7417646:T2:daily-20261205T124527Z-m001-t2-457eb23c186a:103066",
+        "football_1x2_bounded_loss:7420861:T24:daily-20261205T124527Z-m004:103072",
+        "football_1x2_bounded_loss:7420861:T2:daily-20261205T124527Z-m004-t2-d9e1a9de9d62:103068",
+        "football_1x2_bounded_loss:7421667:T24:daily-20261205T124527Z-m005:103073",
+        "football_1x2_bounded_loss:7421667:T2:daily-20261205T124527Z-m005-t2-1fff286c24cc:103088",
+        "football_1x2_bounded_loss:7421798:T24:daily-20261205T124527Z-m003:103071",
+        "football_1x2_bounded_loss:7421798:T2:daily-20261205T124527Z-m003-t2-1f87d6c486c6:103071",
+        "football_1x2_bounded_loss:7421879:T24:daily-20261205T124527Z-m006:103087",
+        "football_1x2_bounded_loss:7421879:T2:daily-20261205T124527Z-m006-t2-b38a24a984ab:103087",
+        "football_1x2_bounded_loss:7423679:T24:daily-20261205T124527Z-m007-t24-90da9b6e195b:103075",
+        "football_1x2_bounded_loss:7423679:T2:daily-20261205T124527Z-m007-t2-98b9ad06d008:103090",
+        "football_1x2_bounded_loss:7424899:T24:daily-20261205T124527Z-m010-t24-90da9b6e195b:103078",
+        "football_1x2_bounded_loss:7424899:T2:daily-20261205T124527Z-m010-t2-ef99e83304e4:103091",
+        "football_1x2_bounded_loss:7424956:T24:daily-20261205T124527Z-m009-t24-90da9b6e195b:103077",
+        "football_1x2_bounded_loss:7424956:T2:daily-20261205T124527Z-m009-t2-a352b709b255:103092",
+        "football_1x2_bounded_loss:7426056:T24:daily-20261205T124527Z-m011-t24-90da9b6e195b:103079",
+        "football_1x2_bounded_loss:7426056:T2:daily-20261205T124527Z-m011-t2-282822983c14:103093",
+        "football_1x2_bounded_loss:7427108:T2:daily-20261207T000123Z-m002-t2-805d2b8a4b22:103132",
+        "football_1x2_bounded_loss:7427111:T2:daily-20261207T000123Z-m001-t2-1779da6ba0e9:103131",
+        "football_1x2_bounded_loss:7430553:T24:daily-20261205T124527Z-m015-t24-90da9b6e195b:103083",
+        "football_1x2_bounded_loss:7430553:T2:daily-20261205T124527Z-m015-t2-9f705dca7a93:103095",
+        "football_1x2_bounded_loss:7430787:T2:daily-20261205T124527Z-m013-t2-2853655b872d:103096",
+        "football_1x2_bounded_loss:7431429:T2:daily-20261207T000123Z-m008-t2-525881e8e725:103139",
+        "football_1x2_bounded_loss:7431432:T24:daily-20261207T000123Z-m007-t24-ce9162e68b53:103106",
+        "football_1x2_bounded_loss:7431432:T2:daily-20261207T000123Z-m007-t2-abfdb7db5c24:103136",
+        "football_1x2_bounded_loss:7431438:T2:daily-20261207T000123Z-m005-t2-b530b078ef04:103137",
+        "football_1x2_bounded_loss:7431441:T2:daily-20261207T000123Z-m004-t2-656ca9c20cf3:103134",
+        "football_1x2_bounded_loss:7431444:T24:daily-20261207T000123Z-m006-t24-ce9162e68b53:103105",
+        "football_1x2_bounded_loss:7431444:T2:daily-20261207T000123Z-m006-t2-a58dc10943b4:103138",
+        "football_1x2_bounded_loss:7431447:T24:daily-20261205T124527Z-m014-t24-90da9b6e195b:103082",
+        "football_1x2_bounded_loss:7431447:T2:daily-20261205T124527Z-m014-t2-482e64e863ef:103094",
+        "football_1x2_bounded_loss:7431450:T24:daily-20261207T000123Z-m009-t24-ce9162e68b53:103108",
+        "football_1x2_bounded_loss:7431450:T2:daily-20261207T000123Z-m009-t2-5e65f3ab1504:103135",
+        "football_1x2_bounded_loss:7456520:T24:daily-20261208T000720Z-m002-t24-ef0d168efade:103122",
+        "football_1x2_bounded_loss:7456520:T2:daily-20261208T000720Z-m002-t2-00a6cd0e8136:103224",
+        "football_1x2_bounded_loss:7458422:T24:daily-20261206T121452Z-m002:103085",
+        "football_1x2_bounded_loss:7458422:T2:daily-20261206T121452Z-m002-t2-7a66912a9b2c:103110",
+        "football_1x2_bounded_loss:7458424:T24:daily-20261208T000720Z-m010-t24-ef0d168efade:103130",
+        "football_1x2_bounded_loss:7458424:T2:daily-20261208T000720Z-m010-t2-3ed11a579274:103230",
+        "football_1x2_bounded_loss:7458440:T2:daily-20261208T000720Z-m007-t2-75cf1b36ec10:103231",
+        "football_1x2_bounded_loss:7458443:T24:daily-20261208T000720Z-m008-t24-ef0d168efade:103128",
+        "football_1x2_bounded_loss:7458443:T2:daily-20261208T000720Z-m008-t2-c78b2ba83533:103227",
+        "football_1x2_bounded_loss:7479299:T2:daily-20261209T120147Z-m006-t2-f65cdeca2ea3:103235",
+        "football_1x2_bounded_loss:7479302:T24:daily-20261209T120147Z-m005:103182",
+        "football_1x2_bounded_loss:7479302:T2:daily-20261209T120147Z-m005-t2-e82093e9a41e:103237",
+        "football_1x2_bounded_loss:7479306:T2:daily-20261209T120147Z-m009-t2-5c14336a2e50:103236",
+        "football_1x2_bounded_loss:7479318:T24:daily-20261209T120147Z-m002:103179",
+        "football_1x2_bounded_loss:7479318:T2:daily-20261209T120147Z-m002-t2-7b9f3cedcf35:103239",
+        "football_1x2_bounded_loss:7479321:T24:daily-20261209T120147Z-m003:103180",
+        "football_1x2_bounded_loss:7479321:T2:daily-20261209T120147Z-m003-t2-38ad18e747d2:103238",
+        "football_1x2_bounded_loss:7487257:T24:daily-20261209T120147Z-m012-t24-deb598a739c7:103189",
+        "football_1x2_bounded_loss:7487257:T2:daily-20261209T120147Z-m012-t2-a64bf18d045b:103243",
+        "football_1x2_bounded_loss:7487269:T24:daily-20261209T120147Z-m016-t24-deb598a739c7:103193",
+        "football_1x2_bounded_loss:7487269:T2:daily-20261209T120147Z-m016-t2-5f1c03df2f68:103245",
+        "football_1x2_bounded_loss:7487294:T24:daily-20261209T120147Z-m018-t24-deb598a739c7:103195",
+        "football_1x2_bounded_loss:7487294:T2:daily-20261209T120147Z-m018-t2-fc20fa8145f1:103247",
+        "football_1x2_bounded_loss:7487307:T2:daily-20261209T120147Z-m017-t2-41ec802f5e1c:103242",
+        "football_1x2_bounded_loss:7487321:T24:daily-20261209T120147Z-m010-t24-deb598a739c7:103187",
+        "football_1x2_bounded_loss:7487321:T2:daily-20261209T120147Z-m010-t2-2dd28d72e76e:103241",
+        "football_1x2_bounded_loss:7487332:T2:daily-20261209T120147Z-m013-t2-656dcf0529f9:103246",
+        "football_1x2_bounded_loss:7487336:T2:daily-20261209T120147Z-m011-t2-935347944122:103244"
+      ],
+      "lineage_integrity_ok": true,
+      "mutation_performed": false
+    },
+    "baseline_eval": {
+      "passed": true,
+      "pass_rate": 1.0,
+      "veto_precision": null,
+      "veto_recall": null,
+      "false_veto_rate": null,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.1.1"
+    },
+    "candidate_eval": {
+      "passed": true,
+      "pass_rate": 1.0,
+      "veto_precision": null,
+      "veto_recall": null,
+      "false_veto_rate": null,
+      "strategy_key": "football_1x2_bounded_loss",
+      "version": "1.4.0"
+    },
+    "mutation_performed": false
+  }
+}
