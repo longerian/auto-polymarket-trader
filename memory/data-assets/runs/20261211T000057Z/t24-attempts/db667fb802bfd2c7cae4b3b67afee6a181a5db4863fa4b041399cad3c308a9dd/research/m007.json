@@ -1,0 +1,69 @@
+{
+  "market_id": "7577202",
+  "researched_at": "2026-12-11T13:13:43.905833Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to market data by contract (market-blind); probabilities derived only from public sporting evidence.",
+    "Feature snapshot reported build_failed:fixture_unresolved; no model feature vector available, so this is a qualitative estimate.",
+    "Leipzig played a Champions League fixture at Manchester United on 8 Dec 2026; fatigue/rotation impact for 12 Dec is unquantified.",
+    "Final lineups not yet published; injury statuses (Lukeba doubtful for Leipzig, Dallinga/Skhiri out for Köln) may change."
+  ],
+  "evidence": [
+    {
+      "claim": "After Matchday 12, RB Leipzig sit 5th with 7W-1D-4L (22 pts, +16 GD) while 1. FC Köln are 13th with 3W-4D-5L (13 pts, -1 GD).",
+      "source_name": "TheDatabetics Bundesliga table (pre-Matchday 13)",
+      "source_url": "https://thedatabetics.com/football-predictions/germany-bundesliga/fc-augsburg-vs-1-fc-koln-5-december-2026",
+      "published_at": "2026-12-05T00:00:00Z",
+      "reliability_note": "Aggregated table data; cross-checked against multiple sources.",
+      "supports": "away"
+    },
+    {
+      "claim": "Köln lost their last two matches: 0-2 at Augsburg (Bundesliga, 5 Dec) and 2-5 at Holstein Kiel (DFB Pokal, 1 Dec).",
+      "source_name": "VAVEL — 1. FC Köln results 2026/27",
+      "source_url": "https://www.vavel.com/en-us/data/cologne/results",
+      "published_at": "2026-12-05T00:00:00Z",
+      "reliability_note": "Fixture-result list, low ambiguity.",
+      "supports": "away"
+    },
+    {
+      "claim": "RB Leipzig lost 1-3 at home to Mainz in Matchday 12 (5 Dec), their only recent league defeat after wins over Union and Werder and a 2-2 draw with Freiburg; form W-W-D-L in last four.",
+      "source_name": "ScoreSocial — Bundesliga Matchday 13 preview",
+      "source_url": "https://scoresocial.app/guides/bundesliga-matchday-13-preview-2026-27",
+      "published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Matchday preview; result list matches other sources.",
+      "supports": "home"
+    },
+    {
+      "claim": "Köln's home matches this season have been tight and low-scoring (1-1 Bayern, 1-1 Union, 0-0 Schalke, 1-0 Frankfurt, 2-1 Gladbach, 1-2 Leverkusen), with a solid home defensive record.",
+      "source_name": "Statz.ai — FC Köln stats 2026/27 form",
+      "source_url": "https://statz.ai/team/fc-koln",
+      "published_at": "2026-12-05T00:00:00Z",
+      "reliability_note": "Game-by-game list; home/away ordering partially ambiguous for one entry.",
+      "supports": "draw"
+    },
+    {
+      "claim": "For the match against RB Leipzig, 1. FC Köln are without T. Dallinga (knee) and E. Skhiri (ankle); Leipzig are missing A. Ouédraogo (shoulder) with M. Guiu (hamstring/muscle, back January) and C. Lukeba doubtful.",
+      "source_name": "MissesNextMatch — Bundesliga injuries & suspensions December 2026",
+      "source_url": "https://missesnextmatch.com/league/bundesliga",
+      "published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Injury aggregator; reasonably current for Matchday 13.",
+      "supports": "draw"
+    },
+    {
+      "claim": "RB Leipzig played a Champions League away fixture at Manchester United on 8 Dec 2026, giving them a short turnaround before the 12 Dec kickoff in Köln.",
+      "source_name": "Numbers Game — RB Leipzig fixtures and injuries",
+      "source_url": "https://numbersgame.uk/football/teams/rb-leipzig",
+      "published_at": "2026-12-06T00:00:00Z",
+      "reliability_note": "Fixture listing; kickoff date confirmed by source.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Köln are hard to break down at home (only 5 goals conceded across recent home fixtures, holding Bayern and Union to draws), while Leipzig are winless in two league games (1-3 home loss to Mainz, 2-2 at Freiburg), are missing Ouédraogo/Guiu with Lukeba doubtful, and travel midweek from a Champions League fixture at Old Trafford — a fatigue/rotation setup that has repeatedly produced upsets for away favourites. A draw is a live outcome.",
+  "summary": "T-24 market-blind assessment for 1. FC Köln vs RB Leipzig (Bundesliga, 12 Dec 2026 14:30 UTC, market_id 7577202). Leipzig are clear favourites on class: 5th vs 13th, +16 GD vs -1, with Nkunku/Reitz/El Aynaoui additions, whereas Köln just lost 0-2 at Augsburg and 2-5 at Kiel and are without Dallinga and Skhiri. However, Leipzig's away consistency is questionable (4 losses), they just lost at home to Mainz, have several absences, and face a midweek UCL trip before this match, while Köln's compact home defence supports a meaningful draw/home-floor probability. Estimate: home 0.22, draw 0.26, away 0.52 (medium confidence). No veto: fixture is confirmed scheduled, data availability is normal, and no result-determining ambiguity exists."
+}

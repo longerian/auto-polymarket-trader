@@ -1,0 +1,82 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T12:02:01.506133Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "7576950",
+      "match": "Cagliari Calcio vs Venezia FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7576950",
+        "researched_at": "2026-12-12T12:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Cagliari missing six players: Mendy (suspended, red card), Deiola (suspended, yellows), Mina (thigh), Felici (ACL), Liteta (knee), Kofler doubtful (knee); T-2 refresh shows no new absences beyond this list",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/09/serie-a-indisponibili-infortuni-squalificati-giornata-15",
+            "source_name": "Sky Sport Italia - Serie A 15th matchday unavailable list",
+            "published_at": "2026-12-09T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major national broadcaster injury/suspension roundup, corroborated by Eurosport and tufutbolero; refreshed against same-day squad list"
+          },
+          {
+            "claim": "Cagliari official squad list (25 called up) for Venezia match includes no new absence; Cagliari in training retreat since Dec 10 to prepare, personal work for Kofler",
+            "source_url": "https://cagliaricalcio.com/news/cagliari-venezia-i-convocati-di-mister-pisacane",
+            "source_name": "Cagliari Calcio official site - convocati",
+            "published_at": "2026-12-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source published matchday; 25-man squad includes U20 striker Sugamele, consistent with expected XI"
+          },
+          {
+            "claim": "Probable lineups converge: Cagliari 4-2-3-1/4-3-2-1 Caprile; Zé Pedro, Rodríguez, Obert (+Kofler/Grandu); Romano, Winks, Adopo; Fazzini/Fadera, Maldini; Nzola/Kevin Carlos; Venezia 3-5-2 Stankovic; Halhal, Moreno, Juan Jesus; Hainaut, Kike Pérez, Sohm/Dagasso, Busio, Haps; Yeboah/Adorante, Adams",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/11/cagliari-venezia-probabili-formazioni-15-giornata",
+            "source_name": "Sky Sport - Probabili Formazioni 15a giornata (updated Dec 11)",
+            "published_at": "2026-12-11T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sky probable formations corroborated by Gazzetta dello Sport, Eurosport, Tuttosport, Corriere dello Sport, SOS Fanta - multi-publisher consensus"
+          },
+          {
+            "claim": "Venezia form improving (2W 1D in recent; beat Sassuolo 2-1 via Adorante brace; 4 points in last two matchdays) but worst attack in Serie A (10 goals) and 17th/20 with away struggles; Cagliari 16pts 12th, better squad depth at home Unipol Domus",
+            "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/12/11-153215341/cagliari-venezia_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+            "source_name": "Tuttosport - Cagliari-Venezia probabili formazioni e diretta",
+            "published_at": "2026-12-11T15:32:00Z",
+            "supports": "home",
+            "reliability_note": "Major Turin sports daily preview with full benches, referee crew, form context; corroborated by sportsgambler/sportskeeda stats"
+          },
+          {
+            "claim": "Market odds: Cagliari ~2.56-2.62 (36%), draw ~3.22 (29%), Venezia ~2.66-2.72 (34-35%); H2H: Cagliari won last Serie A meeting 3-0 (May 2025); Cagliari only 1 home defeat in this fixture in 21st century; both teams weak attacks (11 and 10 goals), model projections near-even 1.33-1.15 favoring home slightly, draw-heavy correct scores (1-1, 0-0)",
+            "source_url": "https://m.dongqiudi.com/en/news/382775",
+            "source_name": "All Football (dongqiudi) - Asian Handicap & Odds pre-match data sheet",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds aggregation cross-checked with FOX Sports, SportBot, statz.ai; market sees near-coin-flip with slight home edge"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published at research time (confirmed ~1h before 15:00 CET kickoff); probable lineups from Sky/Gazzetta/Eurosport consensus used",
+          "Polymarket market price/implied probability not directly queryable from this environment; bookmaker consensus (36/29/35) used as market proxy showing weak home edge only",
+          "Team named as home (Pisacane's Cagliari) is in poor form (1W in last 5, 3 straight losses) which trims confidence below high"
+        ],
+        "contrary_case": "Cagliari's poor form (one win in last five, three straight defeats including 3-1 at Fiorentina) with six absences vs a Venezia side unbeaten in their last two (4 points, Adorante brace vs Sassuolo); bookmaker market is near a coin flip (36% vs 35%), several models (MetaPred, Victory Picks) actually tip Venezia or draw-no-bet, and draw is the single most likely correct score (1-1 at 14%)",
+        "summary": "Serie A matchday 15, Cagliari vs Venezia at Unipol Domus (Sat Dec 12, 15:00 CET / 22:00 Beijing). T-2 refresh: no NEW injuries beyond the already-known list (Mendy, Deiola suspended; Felici, Liteta, Mina out; Kofler doubtful but training personally and likely available; club published 25-man squad with no surprise omissions). Venezia miss only Duncan, Sverko, Franjic. Weather: clear, ~15-16°C at kickoff, wind NW 15-30 km/h, no material effect. Both attacks are weak (11 vs 10 goals, worst in league), Venezia bottom-third with poor travel record but slight form edge; Cagliari at home with better league position, H2H edge (3-0 last meeting, historically dominant at home in this fixture), and deeper squad despite absences. Multi-publisher probable-lineup consensus is stable. Bookmaker market shows only a weak home lean (36% vs 35% away, 29% draw). Ranking: home, draw, away with medium confidence, aligned with a weak-consensus market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0603"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "7565269",
+  "researched_at": "2026-12-11T17:52:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Auxerre赛前伤停严重：Danois（斜肌，1月初复出）、Faivre（腘绳肌，1月中）、Sy（半月板，2月初）、Tuanzebe（红牌第二场停赛）确定缺阵；Namaso（脚踝，周四已完整合练）与Piedfort（胫骨挫伤，周四缺席训练）为临场决定，官方教练组与本地跟队均确认",
+      "source_url": "http://www.lequipe.fr/Football/Actualites/Danny-namaso-espere-etre-de-retour-pour-la-reception-de-toulouse-avec-auxerre-en-ligue-1-arthur-piedfort-incertain/1749827",
+      "source_name": "L'Équipe",
+      "published_at": "2026-12-10T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国全国性权威体育媒体，基于Will Still周四（12/10）赛前发布会的直接报道"
+    },
+    {
+      "claim": "Will Still赛前发布会（12/10）：Auxerre多名球员伤缺或在恢复阶段，L'Yonne Républicaine逐人核实（Namaso周二恢复训练、周三缺席、周四完整参加；Piedfort周三胫骨受击后周四缺训），主队阵容深度与后防（Tuanzebe停赛）受损",
+      "source_url": "https://www.lyonne.fr/auxerre-89000/sports/namaso-piedfort-sy-fofana-le-point-sur-les-blesses-a-laj-auxerre_15105759",
+      "source_name": "L'Yonne Républicaine（Auxerre本地跟队）",
+      "published_at": "2026-12-10T15:30:00Z",
+      "supports": "away",
+      "reliability_note": "Auxerre本地权威跟队媒体，报道本地发布会一手信息"
+    },
+    {
+      "claim": "积分与近况：Auxerre 15名（13场12分，6场不胜、近9场均有失球、15进28失）；Toulouse 12名（17分，上一场客场前主场0-2负榜首PSG，此前客场战绩1胜4平1负为平局密集型客队）",
+      "source_url": "https://paris-sportifs.ouest-france.fr/football/ligue-1/auxerre-vs-toulouse-2026-12-11",
+      "source_name": "Ouest-France（法国地区大报）",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国主流地区大报赛前预览，积分/近况数据与Ligue1官方榜一致"
+    },
+    {
+      "claim": "Toulouse伤停相对轻微：foot-actu汇总伤停表列Toulouse 4名伤员（Odogu、Bakhouche、Messali等非核心轮换）；WhoScored预览确认Auxerre方面Tuanzebe停赛由Siwe/Diomandé顶替",
+      "source_url": "https://www.foot-actu.com/ligue-1/blessures-suspensions",
+      "source_name": "foot-actu.com / WhoScored",
+      "published_at": "2026-12-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法语法语区伤停聚合表+WhoScored统计预览交叉，非单一预测站点"
+    },
+    {
+      "claim": "近期交锋结构：两队近5次Ligue 1交锋Toulouse 2胜1负2平；最近一次（2026-02-01客场）0-0，此前两次在Auxerre主场分别1-0主胜与2-2；上上赛季以来Auxerre主场对Toulouse无明显优势",
+      "source_url": "https://www.soccervital.com/auxerre-vs-toulouse-soccer-prediction-jggaag867.html",
+      "source_name": "SoccerVital（H2H数据）",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "H2H赛果为客观历史数据，可与AiScore/dongqiudi交叉核验"
+    },
+    {
+      "claim": "Toulouse近5场联赛2胜1平2负（W3-1 Strasbourg、D1-1 Lens、W3-2 Rennes、L0-2 Marseille、L0-2 PSG后一场为12/4负榜首），对中下游对手取分能力强；Auxerre近5场0胜2平3负且进3失10",
+      "source_url": "https://www.foxsports.com/soccer/ligue1-aj-auxerre-vs-toulouse-dec-12-2026-game-boxscore-878654",
+      "source_name": "FOX Sports（赛果数据）",
+      "published_at": "2026-12-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "客观赛果统计，与elofoot/WindDrawWin近况一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Namaso/Piedfort为临场决定（game-time decision），官方首发名单开赛前约1小时才公布，可能小幅改变主队强度",
+    "Auxerre近两场对Lille/Monaco均取平局且按近xG有回升迹象（Will Still发布会称'要证明过了坎'），反弹风险未完全消除",
+    "web_fetch对whoscored/sportsmole等站点被网络策略阻断，team news依赖搜索摘要与法媒交叉，未读全文"
+  ],
+  "contrary_case": "Auxerre近两轮连续逼平Lille与Monaco（1-1），主场作战+Will Still强调强度与延续性；Toulouse是平局密集型客队（6客仅1胜4平1负），最近一次交锋正是0-0，draw（市场0.25-0.26）存在被低估空间；若Namaso与Piedfort双双及时复出，主队阵容缺口小于预期",
+  "summary": "Toulouse客胜为首选（与市场0.52一致）：Auxerre 15名、6场不胜、后防停赛+4名伤员，Toulouse 12名、阵容相对完整、对中下游稳定取分。但Toulouse客场平局率极高（6客4平）且上次交锋0-0，主队近两轮逼平强队呈回升，故只给medium置信，draw为第二顺位。",
+  "confirmation_conditions": []
+}

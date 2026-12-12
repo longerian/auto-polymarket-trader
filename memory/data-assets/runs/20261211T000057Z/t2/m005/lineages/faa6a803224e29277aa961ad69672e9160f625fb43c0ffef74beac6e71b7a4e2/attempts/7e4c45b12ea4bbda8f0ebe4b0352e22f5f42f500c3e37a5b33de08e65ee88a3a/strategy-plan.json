@@ -1,0 +1,82 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T11:06:24.345024Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "7574886",
+      "match": "Levante UD vs Deportivo Alavés",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7574886",
+        "researched_at": "2026-12-12T11:06:20Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levante confirm exactly three absences for J16 vs Alavés: MF Oriol Rey (left thigh adductor, out until late December), DF Jeremy Toljan (right hamstring, out for this match), DF Manu Sánchez (left ACL + meniscus surgery on 10 Dec, out ~June); Luís Castro confirmed Friday; no suspensions. Hugo Sotelo, Iván Romero and Petar Ratkov are available.",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/156864-posibles-alineaciones-y-previa-fantasy-del-levante-alaves",
+            "source_name": "FútbolFantasy (previa J16, citing Luís Castro Friday press conference)",
+            "published_at": "2026-12-11T00:36:00Z",
+            "supports": "away",
+            "reliability_note": "Specialist LaLiga lineup tracker aggregating the coach's own Friday confirmations; corroborated by Comuniate injury page and Levante club news feed (Manu Sánchez operated 10/12, Oriol Rey/Toljan/Manu Sánchez training apart 08-09/12)."
+          },
+          {
+            "claim": "Alavés recover striker Lucas Boyé and wing-back Hugo Novoa into the 24-man squad for the trip to Valencia (Quique Sánchez Flores; last session in Ibaia 11 Dec completed with the group); Facundo Garcés and Mikel Rodríguez (both ACL) remain the only injury absences; no suspensions; Guevara can play with a face mask (surgery planned 18 Dec).",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/157204-lucas-boye-y-hugo-novoa-vuelven-a-la-convocatoria-del-alaves-ante-el-levante",
+            "source_name": "FútbolFantasy (convocatoria report, 12 Dec 11:25 local)",
+            "published_at": "2026-12-12T11:25:00Z",
+            "supports": "away",
+            "reliability_note": "Same-day squad-list report from the specialist lineup outlet; full 24-man list published; inclusion in squad noted not to guarantee minutes, so treated as mild positive for away."
+          },
+          {
+            "claim": "Alavés probable XI (five-at-the-back repeat): Sivera; Tenaglia, Jonny Castro, Koski (Valentini alternative); Ángel Pérez RW-B, Rebbach LW-B; Blanco, Pablo Ibáñez; Denis Suárez; Toni Martínez (scored in two consecutive jornada) with Mariano Díaz, Boyé a possible starter partner. Levante probable XI: Ryan; Nacho Pérez, Marc Santos; Dela with Ndukwe (Mandi alternative); Olasagasti, Requena (Sotelo third-mid option); Brugué, Thiago Fernández; Iván Romero + Ratkov (Etta Eyong alternative).",
+            "source_url": "https://www.comuniate.com/partido/26/5/16/levante-alaves",
+            "source_name": "Comuniate (independent alineaciones probables, J16)",
+            "published_at": "2026-12-12T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Second independent publisher (comuniate) cross-confirming the same availability picture and projected elevens as FútbolFantasy; published on match day."
+          },
+          {
+            "claim": "Both sides draw-heavy: Levante drew 4 of their last 10 (0-0, 1-1, 1-1, 3-3) and sit 18th with 12 pts (2D+4L in last six); Alavés have 7 of the last 9 points (W vs Deportivo, W at Real Madrid, 2-2 vs Espanyol with a 90+ penalty) seeking a seventh match unbeaten — form gap favors away but Levante's recent home draws show draw upside at 0.27-0.28 market pricing vs T-24 0.30 estimate.",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/156864-posibles-alineaciones-y-previa-fantasy-del-levante-alaves",
+            "source_name": "FútbolFantasy previa (form/table lines)",
+            "published_at": "2026-12-11T00:36:00Z",
+            "supports": "draw",
+            "reliability_note": "Form and table lines consistent with T-24 snapshot (Flashscore/ScoreNow cross-references); used for draw-supporting context."
+          },
+          {
+            "claim": "Venue weather at Valencia (Ciutat de València) on matchday: sunny, ~10°C at 19:00 Beijing (14:00 local kickoff), 0.0 mm precipitation, wind ~8 km/h — no material weather effect; both teams played last weekend, no midweek European travel, so no material travel/rest asymmetry.",
+            "source_url": "https://wttr.in/Valencia,Spain?format=j1",
+            "source_name": "wttr.in forecast (Valencia matchday)",
+            "published_at": "2026-12-12T11:30:00Z",
+            "supports": null,
+            "reliability_note": "Forecast data verified directly; schedule context from LaLiga J16 calendar (both teams' previous matches were 5-6 Dec)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed starting lineups yet (lineups ~1h before 14:00 local kickoff); probable XIs from two independent specialist publishers agree but the two Levante internal disputes (Ndukwe vs Mandi, Ratkov vs Etta Eyong) and the Alavés striker choice (Mariano vs Boyé) remain open",
+          "Boyé/Novoa squad inclusion does not guarantee starting minutes; treated only as a mild away positive",
+          "web_fetch bridge unavailable this session; research performed via direct curl retrieval of the specialist lineup publishers (FútbolFantasy, Comuniate) and forecast service instead of general search engines"
+        ],
+        "contrary_case": "Raw Elo with home advantage rates Levante slightly ahead; Levante won the most recent H2H 2-0 (Feb 2026) and their last two home draws came with only one goal conceded; Alavés' unbeaten run includes a 90+-minute penalty rescue vs Espanyol (2-2) and they remain without two ACL defenders, with Guevara pending facial surgery and Boyé freshly back from a gracilis issue — a draw, priced 0.27-0.28 against a near-even underlying fixture, is fully within reach and is the strongest counter to an away lean.",
+        "summary": "T-2 refresh confirms the near-even picture: Levante keep exactly their three known long-term absences (no new losses, no suspensions), while Alavés get a late boost with Boyé and Novoa back in the squad and remain unbeaten in six with a repeat back-five structure. Away edge is marginal (market 0.37/0.38 vs T-24 0.37), draw frequency on both sides remains elevated, and weather/travel are immaterial. No material late change vs T-24; ranking stays away > draw > home at medium confidence with no veto, aligned with market pricing and no exploitable edge."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0302"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null,
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

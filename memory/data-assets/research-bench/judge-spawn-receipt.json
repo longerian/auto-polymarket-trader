@@ -1,68 +1,68 @@
 {
-  "plan_sha256": "38e22a1d85c1ac1280047a9916a9b8977a3634a7f2d69523fde45cb8f195f9ff",
+  "plan_sha256": "a11b627b7e5ee59c5294eb00c4670f9e5258ce55ebc08fccba01a7b047ea0ae6",
   "expected_spawn_count": 12,
   "spawned_ok": 12,
   "spawn_results": [
     {
-      "case_id": "daily-20261009T000502Z-m016",
+      "case_id": "daily-20261010T000328Z-m010",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m016",
+      "case_id": "daily-20261010T000328Z-m010",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m019",
+      "case_id": "daily-20261010T000328Z-m011",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m019",
+      "case_id": "daily-20261010T000328Z-m011",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m021",
+      "case_id": "daily-20261010T000328Z-m013",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m021",
+      "case_id": "daily-20261010T000328Z-m013",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m022",
+      "case_id": "daily-20261010T000328Z-m014",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20261009T000502Z-m022",
+      "case_id": "daily-20261010T000328Z-m014",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+      "case_id": "daily-20261010T000328Z-m016",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "edge-sized-v2:20261009T000502Z:5015038",
+      "case_id": "daily-20261010T000328Z-m016",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20261010T000328Z-m006",
+      "case_id": "edge-sized-v2:20261010T000328Z:5057134",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20261010T000328Z-m006",
+      "case_id": "edge-sized-v2:20261010T000328Z:5057134",
       "judge_id": "judge-b",
       "success": true
     }
   ],
-  "written_at": "2026-12-10T13:57:57.922Z"
+  "written_at": "2026-12-11T13:57:35.235Z"
 }

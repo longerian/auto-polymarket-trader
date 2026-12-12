@@ -2,17 +2,17 @@
   "case_id": "daily-20261010T000328Z-m013",
   "judge_id": "judge-b",
   "packet_digest": "sha256:6d243fb73f79dc113692654d8695c52ac17bc2b9978519526633f5d1a3312786",
-  "label": "WATCH",
-  "confidence": 0.6,
+  "label": "CLEAR",
+  "confidence": 0.7,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1"
   ],
-  "rationale": "The research is transparent about severe data degradation: search timeouts, blocked stats sources, and no verified 2026-27 form, standings, injury, or lineup data. Both material evidence items are reliable only for narrow facts (fixture existence, venue, ticket demand via an official club site; venue/league affiliation via Soccerway with partial rendering) — neither supports the actual probabilistic forecast. The ranking (away > draw > home) and probability estimates rest entirely on structural priors (Serie A squad-quality gap, historical H2H dominance by Milan) that are unstated and unverified in the packet. The contrary case is honestly articulated and the confidence is appropriately self-downgraded to low, which mitigates overconfidence concerns. Market consistency is reported as aligned. This is not a VETO case: no fabrication or evidence-presentation mismatch is apparent, and limitations are candidly disclosed. But the evidence-to-conclusion gap is material: the only verified facts are fixture logistics and venue, while the forecast's numerical probabilities (away ~0.55) have no evidentiary support in the packet. A prior-driven estimate explicitly flagged low-confidence deserves oversight rather than clearance or rejection.",
+  "rationale": "The research is honest about its degraded evidence base: search tools timed out, stats sites were blocked, and no current-season form, standings, injury, or lineup data were retrieved. Both evidence items are weak but legitimately sourced (official club site for fixture/ticket-demand, Soccerway for venue/league affiliation); neither verifies match-relevant performance data, and the assessment correctly self-downgrades to low confidence with a clear contrary case and explicit limitations. The ranking (away > draw > home) rests on structural priors (Serie A squad-quality gap, historical H2H) and is disclosed as such; probability values (0.55/0.26/0.19) are prior-driven but internally coherent and market-consistent. No fabrication, no unsupported claims presented as verified, and the fixture timing, market_id binding, and schema are consistent. This is a transparent, self-aware forecast under information constraints rather than a defective one, so it passes review as CLEAR, though the low evidential floor limits confidence in the forecast itself.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:1eb580b7-d14b-466f-841c-3fd2ba1daff3",
-    "run_id": "1eb580b7-d14b-466f-841c-3fd2ba1daff3",
+    "session_key": "agent:polymarket-judge-b:subagent:dd899d01-3a1e-4fd7-ba6f-1f94cede6428",
+    "run_id": "dd899d01-3a1e-4fd7-ba6f-1f94cede6428",
     "model": "glm-5.2"
   }
 }

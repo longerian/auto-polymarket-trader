@@ -1,0 +1,49 @@
+{
+  "market_id": "7564566",
+  "researched_at": "2026-12-11T12:55:47.252660Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were available at decision time (snapshot reason: no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at); probabilities do not account for late team news.",
+    "Elo values are from computed-elo provider with no H2H direct observation; H2H history was not in the snapshot.",
+    "Both teams show volatile results (Schalke 0-8 loss at Paderborn, Hamburg 0-4 at Bremen, 0-5 at Leipzig), so single-match variance is high.",
+    "Home edge modeled from generic ~+50 Elo home advantage, not stadium-specific data."
+  ],
+  "evidence": [
+    {
+      "claim": "Hamburg have a 1486.22 computed Elo vs Schalke's 1406.76, a ~79-point edge plus home advantage, implying roughly a 0.50-0.52 win share before draw adjustment.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "computed-elo via feature snapshot (observed 2026-12-11T01:35:17Z)",
+      "published_at": "2026-12-11T01:35:17Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Hamburg's last 10 league matches: 5W-1D-4L with 12 goals for and 18 against, including a 2-1 away win at Union Berlin (Dec 5) and a 0-0 draw vs Bayern Munich (Nov 28), showing competitive form.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "recent_form via feature snapshot (decision_at 2026-12-11T12:03:03Z)",
+      "published_at": "2026-12-11T12:03:03Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke's last 10 league matches: 1W-3D-6L with only 6 goals for and 17 against, including an 1-8 defeat at Paderborn and a 0-1 home loss to Dortmund, indicating weak away and overall form.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "recent_form via feature snapshot (decision_at 2026-12-11T12:03:03Z)",
+      "published_at": "2026-12-11T12:03:03Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke have kept clean sheets in 4 of their last 10 (three 0-0 draws and 0-2GA vs Hoffenheim/Leipzig), suggesting a non-trivial draw possibility if Hamburg's attack misfires (Hamburg scored 12 in 10).",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "recent_form via feature snapshot (decision_at 2026-12-11T12:03:03Z)",
+      "published_at": "2026-12-11T12:03:03Z",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Schalke's Elo gap (~79) is modest for the Bundesliga and their defensive organization in low-scoring matches (three 0-0 draws and a 0-0 vs title-chasing Dortmund in late November) could neutralize Hamburg, whose own away defeats by 4-5 goals show fragility under pressure and whose 18 goals conceded in 10 matches is worse than a typical mid-table side. If Hamburg's leaky defense concedes first, their recent pattern of narrow, high-variance results (five of ten matches decided by one goal) leaves Schalke a realistic ~22% win path and a meaningful draw share, especially if key Hamburg attackers are unavailable (no injury/lineup data was visible).",
+  "summary": "T-24 market-blind forecast for Hamburg vs Schalke (Bundesliga, kickoff 2026-12-11T19:30Z): blending Elo differential (1486 vs 1407 plus ~50 home-advantage edge) with recent-form-based Poisson scoring rates (home xG ~1.55, away xG ~0.85) yields home 0.52 / draw 0.26 / away 0.22, medium confidence. Hamburg's 5W-1D-4L form, home edge, and Schalke's 1W-3D-6L slump with only 6 goals scored drive the home tilt; Schalke's frequent clean sheets and Hamburg's defensive leakiness (18 conceded) keep the draw and away shares non-trivial. No injuries/lineups were observable at decision time, limiting confidence."
+}

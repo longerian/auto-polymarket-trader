@@ -5,7 +5,7 @@
       {
         "judge_id": "judge-a",
         "label": "CLEAR",
-        "confidence": 0.62,
+        "confidence": 0.72,
         "material_evidence_ids": [
           "evidence-0",
           "evidence-1",
@@ -16,7 +16,7 @@
       {
         "judge_id": "judge-b",
         "label": "CLEAR",
-        "confidence": 0.75,
+        "confidence": 0.72,
         "material_evidence_ids": [
           "evidence-0",
           "evidence-1",

@@ -3,7 +3,7 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:053dc5debd1bed2d92a8ed35f425e4e765b5e4a75954f61e675ebb0c0cb405db",
   "label": "CLEAR",
-  "confidence": 0.72,
+  "confidence": 0.78,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
@@ -11,12 +11,11 @@
     "evidence-3",
     "evidence-4"
   ],
-  "rationale": "The research is coherent, well-sourced, and adequately hedged. Evidence quality is reasonable for an in-season fixture: standings and form are corroborated by two independent channels (Sky Sports table/page and the internal feature snapshot) that agree with each other; the fixture (venue, date, home team) is directly confirmed. The primary uncertainty driver — the Elo gap (~211 points favoring Juventus) vs. current-season form (Cagliari 4th, 4 clean sheets, only loss to Inter; Juventus 7th with an away defeat and Europa League load) — is explicitly acknowledged, and the conclusion (modest away edge, 0.44/0.28/0.28) is a defensible blend rather than an overconfident single-factor read. Limitations are honestly disclosed: no injury/lineup data, ~4-week-stale Elo, web_search unavailable so external corroboration is limited. The contrary_case is substantive and fairly represents the home-side risk. No vetoes, and confidence is self-reported as medium, which is appropriate given the contradictory evidence families. Weaknesses keep this from full confidence: the Elo observation is dated 2026-09-13 (about a month stale), evidence breadth is thin (essentially one external outlet plus internal snapshots), and the 0.44/0.28/0.28 blend is stated without an explicit quantitative method. None of these rise to a WATCH-level integrity or reasoning concern; they are properly caveated. Verdict: CLEAR, with all five items material to the reasoned conclusion.",
-  "packet_digest_backstop_note": "verbatim digest echoed below per contract",
+  "rationale": "The research is structurally sound and honest about its weaknesses. Evidence quality: the Sky Sports league table (evidence-1) and fixture confirmation (evidence-4) are reliable external sources retrieved within minutes of the cutoff, with retrieval timestamps disclosed; the internal feature-snapshot form data (evidence-2, evidence-3) is internally consistent with the external table, giving cross-source corroboration on the central factual claim (Cagliari 4th, 4W-0D-1L, 2 goals conceded; Juventus 7th, 3W-1D-1L). The Elo evidence (evidence-0) is explicitly flagged as ~4 weeks stale, which the researcher did not hide. Reasoning adequacy: the assessment correctly identifies the central tension between the historical-class prior (Elo gap ~211) and current-season form, blends them into a modest away edge (0.44/0.28/0.28) rather than a strong favorite, and articulates a genuine contrary case instead of ignoring it. The derived probabilities sum to 1.0 and are internally coherent with the stated evidence mix. Limitations are candidly enumerated: no injury/lineup data, stale Elo, web_search unavailable so only Sky Sports pages were consulted. These limitations reduce confidence but none is a contract violation — no fabricated sources, no look-ahead information, no unsupported claims presented as fact. The 'supports: draw' tag on evidence-3 is slightly imprecise (the Juventus form data is more ambiguous than pro-draw), but it is a minor labeling quibble, not a material misrepresentation. No veto criteria are met: nothing indicates data fabrication, hindsight contamination, or market-blind violations. Minor deduct: evidence base is narrow (single external publisher, no H2H, no preview), and the home-advantage adjustment (+0.3) is asserted rather than sourced. Overall: adequate research with honest uncertainty handling; CLEAR with medium-high confidence.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:db35aa88-6079-4f9a-8c31-ef7614a23904",
-    "run_id": "db35aa88-6079-4f9a-8c31-ef7614a23904",
+    "session_key": "agent:polymarket-judge-a:subagent:52de0e9c-b9d2-4456-810f-4ee119438efa",
+    "run_id": "52de0e9c-b9d2-4456-810f-4ee119438efa",
     "model": "glm-5.2"
   }
 }

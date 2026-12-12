@@ -1,0 +1,77 @@
+{
+  "market_id": "7584206",
+  "researched_at": "2026-12-11T13:07:47.179208Z",
+  "forecast_probabilities": {
+    "home": 0.56,
+    "draw": 0.25,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data was not present in the feature snapshot (null); injury lists sourced from third-party preview sites are unconfirmed and may change before kickoff.",
+    "No head-to-head detail in snapshot; H2H figures rely on third-party previews.",
+    "Elo gap (~200 points) is from a computed provider with no source breakpoints; cross-checks unavailable.",
+    "Third-party AI predictions (e.g., 76% home) may embed odds-derived calibration and were used only qualitatively, not as probabilities input."
+  ],
+  "evidence": [
+    {
+      "claim": "Brest sit 7th in Ligue 1 2026/27 with 21 points from 13 games (6W-3D-4L, 23-16), while Troyes are 16th with 11 points (3W-2D-8L, 12-24), one point from safety.",
+      "published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "Statistical aggregation site, updated after 6 Dec matchday; consistent with the feature snapshot's form records.",
+      "source_name": "statz.ai",
+      "source_url": "https://statz.ai/team/troyes",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest won 4 of their last 5 before the Rennes defeat (W W W W then 3-4 L at Rennes), including home wins over Lyon (2-0), Paris FC (1-0) and Angers (5-1); Troyes lost their last two (1-2 vs Lyon, 1-4 at Nice).",
+      "published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "Matches the fixture list in the feature snapshot exactly.",
+      "source_name": "statz.ai / statz.ai fixtures",
+      "source_url": "https://statz.ai/team/troyes/fixtures",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes away record in 2026/27 is poor: 1 win, 1 draw, 4 losses in 6 away games, scoring 3 and conceding 10; they are on a run of five consecutive away matches without a win and two straight away defeats.",
+      "published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "Consistent across statz.ai and Yahoo preview.",
+      "source_name": "statz.ai",
+      "source_url": "https://statz.ai/team/troyes",
+      "supports": "home"
+    },
+    {
+      "claim": "At Stade Francis-Le Blé, Brest hold the H2H edge: six wins in ten home meetings with Troyes, who have never won away at Brest (four draws); overall Ligue 1 meetings: 3 Brest wins, 2 draws, 1 Troyes win.",
+      "published_at": "2026-12-10T19:00:00Z",
+      "reliability_note": "Yahoo Sports match preview; H2H aggregates generally reliable.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-brest-vs-troyes-team-184500317.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Injury picture: Brest without R. Le Guen (broken leg) and likely M. Diambou (muscle), with Bradley Locko doubtful; Troyes without Gozzi, Kone, Titi and Le Douaron listed among 7 reported absentees — slightly deeper absentee list for the visitors.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Aggregated third-party injury listings; unconfirmed vs official club channels, and snapshot injuries were null.",
+      "source_name": "footballprediction.ai / dailysportpick.com",
+      "source_url": "https://www.footballprediction.ai/previews/ligue-1/2026/brest-vs-troyes-ligue-1-preview-2026-12-12",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes show some attacking life at home (3-1 vs Le Havre, 2-0 vs Le Mans) and Mille/Diop carry goal threats, so they are not a zero-threat side despite away struggles (3 away goals all season).",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Mixed reliability; form-based reasoning from previews.",
+      "source_name": "betbrain.com",
+      "source_url": "https://www.betbrain.com/football-predictions/stade-brestois-29-vs-es-troyes-ac-ligue-1-12-12-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Troyes' recent wins came against promoted/bottom sides (Le Havre, Le Mans) while all losses came against top-half teams; Brest beat mid-table sides comfortably at home, and the fixture quality gap favors the hosts.",
+      "published_at": "2026-12-06T22:00:00Z",
+      "reliability_note": "Derived from the fixture list in the feature snapshot and statz.ai results.",
+      "source_name": "statz.ai",
+      "source_url": "https://statz.ai/team/troyes/fixtures",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Troyes have proven they can win when the pressure is off — back-to-back home wins over Le Havre (3-1) and Le Mans (2-0) show a functional counter-attacking setup under Stéphane Dumont, and Brest's last outing was a shaky 4-3 defensive collapse at Rennes where they conceded four. Brest also carry injury disruption at the back (Chardonnet, Locko doubtful, Diambou out), and their strong run has come against beatable opponents rather than a relegation side fighting for survival — Troyes are one point from safety and motivated. Troyes drew 0-0 away at Toulouse earlier this season and have never lost badly to Brest at Francis-Le Blé (four draws, zero defeats in ten visits), so a scrappy draw or narrow upset is a live outcome, not a tail risk.",
+  "summary": "Market-blind T-24 assessment for Brest vs Troyes (Ligue 1, 12 Dec 2026 19:45 UTC). Evidence strongly favors the hosts: a ~200-point computed-Elo gap (1551 vs 1352), a 10-point and 12-goal-difference league-table gap, Brest's 4 wins in their last 5 before the Rennes loss, and Troyes' dire away record (1W-1D-4L, 3 scored / 10 conceded, five away games without a win). H2H at Francis-Le Blé (six Brest wins, zero Troyes wins in ten) reinforces the home case. The main counterweights are Brest's defensive wobble at Rennes (4 conceded), multiple defensive absences, and Troyes' ability to grind out draws/winnable home matches. Forecast: home 0.56, draw 0.25, away 0.19, confidence medium — injuries and final lineups were not in the decision-time snapshot, and third-party injury reports are unconfirmed."
+}

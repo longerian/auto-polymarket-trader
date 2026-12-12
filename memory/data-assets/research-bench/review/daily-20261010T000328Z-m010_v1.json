@@ -4,12 +4,11 @@
     "judges": [
       {
         "judge_id": "judge-a",
-        "label": "WATCH",
+        "label": "CLEAR",
         "confidence": 0.72,
         "material_evidence_ids": [
           "evidence-0",
           "evidence-1",
-          "evidence-2",
           "evidence-3",
           "evidence-4",
           "evidence-5",
@@ -23,7 +22,6 @@
         "material_evidence_ids": [
           "evidence-0",
           "evidence-1",
-          "evidence-2",
           "evidence-3",
           "evidence-4",
           "evidence-5",
@@ -31,14 +29,6 @@
         ]
       }
     ],
-    "reason": "judge_disagreement",
-    "adjudication": {
-      "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-09T03:29:58.512638+00:00",
-      "final_label": "WATCH",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-09",
-      "note": "Delegated (user authorized 2026-12-09 11:29). Judge split WATCH 0.72 vs CLEAR 0.72; transcript was late-arriving (collected next morning). judge-a flags material weakness: all 7 evidence items derive from a single feature-snapshot source (Elo + form tables) - source diversity low; judge-b acknowledges same but weights triangulation. Weaker-side rationale has substance - WATCH."
-    }
+    "reason": "low_confidence"
   }
 ]

@@ -1,0 +1,69 @@
+{
+  "market_id": "7565135",
+  "researched_at": "2026-12-11T18:10:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elche 位列西甲第19（15轮11分），本赛季主场一胜未得，12-06 客负 Osasuna 0-2，联赛5轮不胜",
+      "source_url": "https://www.infobae.com/america/agencias/2026/12/10/el-elche-ya-sin-anselmi-y-con-dituro-y-redondo-en-duda-se-mide-a-un-sevilla-lanzado",
+      "source_name": "Infobae (EFE 通讯社稿)",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "EFE 通讯社通稿，本地主流西语媒体，赛前48小时发布"
+    },
+    {
+      "claim": "Elche 赛前5天刚解雇主帅 Martín Anselmí，由体育总监 Pepe Contreras 临时带队（非危机专业教练），短期难以重塑战术",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/elche-vs-sevilla-match-prediction-11-december-2026",
+      "source_name": "Telecom Asia",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 Infobae/Estadio Deportivo 报道的换帅事实独立交叉印证；分析性预览仅作佐证"
+    },
+    {
+      "claim": "Elche 伤停：Buonanotte 停赛（国王杯直红第二场）、Rubén Sánchez（内收肌）与 Yago de Santiago 伤缺、Boayar 边缘训练存疑、门将 Dituro 因流感存疑（Iturbe 将顶替）",
+      "source_url": "https://scores24.live/es/soccer/m-12-12-2026-elche-cf-sevilla-prediction",
+      "source_name": "Scores24 (西语预览汇总)",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 Estadio Deportivo 12-10 版报道（Buonanotte 停赛、Dituro 流感存疑、Boayar 存疑）交叉一致"
+    },
+    {
+      "claim": "Sevilla 位列第5（25分），两连胜（上轮胜 Málaga），主帅 Luis García Plaza 确认 Agoumé、Fofana、Guridi 均可出战（此前伤病疑虑解除），无停赛球员",
+      "source_url": "https://www.andaluciainformacion.es/sevilla/sevilla-deportes/alineacion-probable-sevilla-elche-equipo-crisis/202612101914223562482482.html",
+      "source_name": "Andalucía Información (塞维利亚本地媒体)",
+      "published_at": "2026-12-10T19:14:00Z",
+      "supports": "away",
+      "reliability_note": "引用 García Plaza 赛前发布会一手确认；与 ABC/Mundo Deportivo 报道一致"
+    },
+    {
+      "claim": "Sevilla 缺阵仅限长期伤号（Carmona 胫骨骨折、Alfon González ACL 均赛季报销、Miguel Sierra 肩伤恢复末期、Marcão 肌伤），无新增关键伤停",
+      "source_url": "https://www.infobae.com/america/agencias/2026/12/10/el-elche-ya-sin-anselmi-y-con-dituro-y-redondo-en-duda-se-mide-a-un-sevilla-lanzado",
+      "source_name": "Infobae (EFE)",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "长期缺阵信息与 FútbolFantasy（11月底发稿）一致；T-2 无新增影响首发强度"
+    },
+    {
+      "claim": "H2H：双方此前两次交手均为 2-2 平局，12 次交锋中 5 平 6 胜（塞维利亚）",
+      "source_url": "https://tips.gg/article/elche-vs-sevilla-11-12-2026",
+      "source_name": "Tips.gg",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "平局支持性证据，作为 contrary 信号记录；非首选方向"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单赛前约75分钟才公布，Dituro（流感）、Boayar 等疑虑以发布会/跟队报道为准",
+    "Contreras 承诺对首发做出调整，Elche 首发具体构成存在不确定性",
+    "未获得独立天气预报证实影响比赛（12月 Elche 气候无强风/暴雨风险报道，非实质性）"
+  ],
+  "contrary_case": "双方最近两次交锋均为 2-2 平局（平局历史权重 5/12），且新帅上任后的反弹/非常规动态（Contreras 承诺轮换首发、主场球队求变动机）历来是赛前模型难定价的平局风险来源；Elche 若弃高位逼抢转低位密集防守，塞维利亚客场攻坚慢热（客场数据样本中 BTTS 80%）可能拖入平局。",
+  "summary": "Elche 第19、主场零胜、5轮不胜，且赛前5天换帅由体育总监临时带队，叠加 Buonanotte 停赛与 Rubén Sánchez/Dituro 等伤停疑虑；Sevilla 第5、两连胜、中场三人（Agoumé/Fofana/Guridi）赛前发布会确认可用、无停赛，缺阵仅限长期伤号。T-2 复查未发现新缺阵或反转信号（T-24 级联赛/预览事实保持成立）。与市场一致排序 away > draw > home，采 medium confidence（方向与 0.50 市场定价一致，无显著价值错位，平局历史 2-2×2 风险为反面主要来源）。"
+}

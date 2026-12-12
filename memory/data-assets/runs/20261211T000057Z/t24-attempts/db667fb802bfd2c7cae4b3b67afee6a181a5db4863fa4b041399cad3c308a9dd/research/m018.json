@@ -1,0 +1,53 @@
+{
+  "market_id": "7581177",
+  "researched_at": "2026-12-11T00:11:52.312070Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.24,
+    "away": 0.21
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries and lineups were not observed at decision time (null in feature snapshot with reason 'no_injuries_observation_visible_at_decision_at' / 'no_lineups_observation_visible_at_decision_at') — no zero-fill or inference attempted",
+    "All external research channels unavailable in this run: web_search provider failed (HTTP 402) and web_fetch was network-blocked; no independent team news, H2H reports, or journalist sources could be consulted",
+    "Assessment derived solely from the delegated football_feature_snapshot_v1 (Elo + last-10 form); no current-season table position, xG, fixture congestion, or managerial context available",
+    "High-volatility recent form for both sides (City 4W-3D-3L with 3 draws in last 4; Chelsea 5W-5L, alternating streaks) widens genuine outcome uncertainty beyond model point estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City Elo rating at decision time was 1755.39 vs Chelsea 1573.23 (computed-elo), a 182-point gap in favor of City",
+      "published_at": "2026-12-10T01:35:17+00:00",
+      "source_name": "football_feature_snapshot_v1 / computed-elo (observed_at 2026-12-10T01:35:17Z, decision_at 2026-12-11T00:01:39Z)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#elo",
+      "reliability_note": "Provider 'computed-elo' with no source breakpoints; treated as reasonably reliable for relative strength but not a full team-quality model",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester City are unbeaten in their last 4 league matches (W vs Leeds, D vs Brentford, D vs Arsenal, D vs Fulham) but have only 4 wins in 10 (19 GF / 15 GA), a soft-dominance profile",
+      "published_at": "2026-12-05T22:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 / recent_form window=10 (home team matches)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#home-form",
+      "reliability_note": "Point-in-time snapshot matches list; goal difference +4 over 10 games is modest for an Elo of 1755, tempering the home case",
+      "supports": "home"
+    },
+    {
+      "claim": "Chelsea's last 10 league form is 5W-0D-5L with 17 GF / 15 GA, including heavy defeats (1-4 Leeds, 2-3 Forest) immediately before two wins (2-1 Palace, 3-0 Liverpool) — a boom-bust profile with no draws",
+      "published_at": "2026-12-05T14:30:00+00:00",
+      "source_name": "football_feature_snapshot_v1 / recent_form window=10 (away team matches)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#away-form",
+      "reliability_note": "The 3-0 win over Liverpool suggests ceiling; the zero draws in 10 matches reduces plausibility of the draw outcome relative to typical baselines",
+      "supports": "away"
+    },
+    {
+      "claim": "Injuries, suspensions, and confirmed lineups were not visible at decision_at (null fields with machine-readable reasons); no personnel assumptions entered the forecast",
+      "published_at": "2026-12-11T00:01:39+00:00",
+      "source_name": "football_feature_snapshot_v1 / injuries+lineups blocks",
+      "source_url": "fixture://fx-eng-1-2026-27-man-city-vs-chelsea-league#availability",
+      "reliability_note": "Missing data reported honestly as null per snapshot contract; this is a material uncertainty for a T-24 forecast",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Chelsea enter off back-to-back wins including a 3-0 dismantling of Liverpool, while City have drawn three of their last four and were beaten at home by Brighton and Forest earlier this season — City's Etihad dominance has visibly cracked this campaign (+4 goal difference over 10 games, 15 conceded). Chelsea's zero-draw, high-variance form profile means when they win it tends to be emphatic, and a Chelsea away win (or at minimum denying City) is a live outcome the Elo gap understates; with injuries and lineups unobserved at decision time, a key City absence could flip the balance entirely.",
+  "summary": "Market-blind T-24 forecast for Man City vs Chelsea (EPL, 2026-12-12T17:30Z): home 0.55 / draw 0.24 / away 0.21. City favored on a 182-point computed-Elo edge plus home advantage, but the gap is tempered by City's soft 4W-3D-3L form (three draws in four, only +4 GD) and Chelsea's hot streak (wins over Palace and Liverpool, 5W in 10). The probability blend discounts the raw Elo expectation (~0.78 draw-free) to reflect City's draw-heavy profile and Chelsea's ceiling. Confidence is low: injuries/lineups were null at decision time and all external evidence channels were unavailable in this run, so the assessment rests solely on the delegated Elo and last-10 form snapshot."
+}

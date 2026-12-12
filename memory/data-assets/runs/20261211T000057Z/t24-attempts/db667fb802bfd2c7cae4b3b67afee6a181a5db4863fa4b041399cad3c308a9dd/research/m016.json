@@ -1,0 +1,67 @@
+{
+  "market_id": "7580959",
+  "researched_at": "2026-12-11T13:28:31.922267Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "contrary_case": "Sassuolo, despite 18th place and a 10-game winless run, have scored more goals overall this season (17 vs Lecce's 14) and took their only clean sheet against Napoli; their league-best BTTS record and Lecce's dismal home form (one home win all season, four consecutive home defeats, conceded in every home game) mean the hosts' 4-point table cushion is fragile. A first Sassuolo away win or a draw is entirely live, and Lecce's shock win at Napoli on Dec 5 may reflect variance rather than a turnaround.",
+  "summary": "Relegation six-pointer at Via del Mare between 15th-placed Lecce (13 pts) and 18th-placed Sassuolo (9 pts). Computed Elo is nearly even (1422 vs 1418) but Lecce hold standard home advantage, are unbeaten in four league H2H meetings with Sassuolo, and just beat Napoli 1-0 away, while Sassuolo are winless in 10 league games (0W-2D-8L in the last 10 in the snapshot), have lost 5 straight away games and concede the most goals in Serie A. Both attacks average under a goal per game, pointing to a tight, low-confidence matchup. Market-blind estimate: home 0.42, draw 0.30, away 0.28.",
+  "limitations": [
+    "No injury/lineup observation was available at decision time; footballprediction.ai lists multiple absentees for both sides but that is post-hoc aggregator data, not a verified team sheet.",
+    "Serie A official source (legaseriea.it) not directly consulted; evidence comes from secondary preview/stat sites.",
+    "Both teams' extreme slump (Lecce 2W in 10, Sassuolo 0W in 10) compresses the realistic probability spread; draw and away outcomes are under-modeled by form-only methods.",
+    "No market data was consulted (market-blind contract); no odds, spreads, or price signals informed these probabilities."
+  ],
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Sassuolo are 18th with 9 points from 14 matches (17:33 goals), have 0 wins in their last 5 and have not won away this season, losing 5 away games in a row.",
+      "source_url": "https://www.windrawwin.com/us/picks/italy-serie-a/lecce-v-sassuolo/870852",
+      "source_name": "WinDrawWin",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated stats; consistent with the delegation snapshot's 0W-2D-8L away form."
+    },
+    {
+      "claim": "Lecce beat Napoli 1-0 away on 5 December 2026, their only recent win, while Lecce have lost four home matches in a row and conceded at least twice in each.",
+      "source_url": "https://statz.ai/h2h/lecce-vs-sassuolo/19713471",
+      "source_name": "Statz.ai H2H",
+      "published_at": "2026-12-03T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Mixed signal: positive away result but very poor home form."
+    },
+    {
+      "claim": "Lecce are unbeaten in four league head-to-head meetings with Sassuolo; in the last 6 meetings Lecce have won 2, Sassuolo 2, with 2 draws.",
+      "source_url": "https://footballwhispers.com/blog/lecce-vs-sassuolo-prediction-12-12-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H record; the 4-game unbeaten run supports hosts, longer 6-game split is even."
+    },
+    {
+      "claim": "Sassuolo are without a win in six, averaging 0.67 goals per match in that spell, with one draw and five defeats; their away record shows one point from six or seven away games.",
+      "source_url": "https://www.footballprediction.ai/previews/serie-a/2026/lecce-vs-sassuolo-serie-a-preview-2026-12-12",
+      "source_name": "Football Prediction AI",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Both sides average exactly a goal a game in their respective home and away fixtures and neither attack has scored twice in any of the last four rounds, making a low-scoring draw plausible.",
+      "source_url": "https://footballwhispers.com/blog/lecce-vs-sassuolo-prediction-12-12-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Sassuolo have scored 17 league goals to Lecce's 14 despite their worse record, and Sassuolo lead Serie A in both-teams-to-score games, indicating their attack can threaten Lecce's leaky home defense.",
+      "source_url": "https://www.pronocast.com/en/football/match/lecce-sassuolo-2026-12-12-1781229",
+      "source_name": "Pronocast",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Goals-scored counterargument to the form-based home lean."
+    }
+  ]
+}

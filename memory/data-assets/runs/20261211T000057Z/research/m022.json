@@ -1,0 +1,93 @@
+{
+  "market_id": "7584200",
+  "researched_at": "2026-12-11T13:23:44.947936Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/lineup observation in the feature snapshot (injuries/lineups null at decision_at); injury intel taken from public previews, may change before kickoff.",
+    "No live odds or market data were consulted (market-blind regime B).",
+    "Recent Ligue 1 H2H between these sides is sparse in the retrieved previews; venue H2H (Nice 30W/52 at Allianz Riviera) is a long-window aggregate."
+  ],
+  "evidence": [
+    {
+      "claim": "Nice are strong at home: 4 wins, 1 draw, 1 loss in their last six at Allianz Riviera, scoring 2.67 goals/match.",
+      "source_url": "https://www.footballprediction.ai/previews/ligue-1/2026/nice-vs-lens-ligue-1-preview-2026-12-12",
+      "source_name": "Football Prediction AI",
+      "published_at": "2026-12-11T13:30:00Z",
+      "reliability_note": "Aggregator stats; retrieval-time timestamp used as published date unavailable.",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens away form is weak: 2 wins, 1 draw, 3 losses in six away league games, conceding 10 goals.",
+      "source_url": "https://www.betbrain.com/football-predictions/ogc-nice-vs-rc-lens-ligue-1-12-12-2026",
+      "source_name": "BetBrain preview (non-price facts only)",
+      "published_at": "2026-12-11T13:30:00Z",
+      "reliability_note": "Only standings/form used; odds content ignored.",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens have conceded in nine consecutive away games and in all league games this season.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-nice-vs-lens-team-190000227.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice missing Diop (ankle), Abergel and Mendy (ACL), Bombito, Laarej (international duty); Lens missing Nawrocki (ACL) and Sima (muscle bruise).",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-nice-vs-lens-team-190000227.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-11T13:30:00Z",
+      "reliability_note": "Cross-checked against usmeyzieufootball.fr and Sports Pundit.",
+      "supports": "away"
+    },
+    {
+      "claim": "Nice sit 8th with 20 pts from 13 games; Lens 11th with 17 pts from 13; both mid-table, closely matched.",
+      "source_url": "https://www.windrawwin.com/tips/france-ligue-1/nice-v-lens/871671",
+      "source_name": "WinDrawWin",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical H2H is even overall (39 wins each in 105 meetings), but Nice dominate at the Allianz Riviera: 30 wins in 52 matches vs 7 for Lens.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-nice-vs-lens-team-190000227.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice have only one draw in their last 12 matches and Lens one draw in their last 14 — both sides produce decisive results, suppressing draw probability.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-nice-vs-lens-team-190000227.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": null
+    },
+    {
+      "claim": "Nice have conceded in six consecutive home games and Lens have scored in all games this season — an away goal is highly likely, keeping Lens competitive.",
+      "source_url": "https://www.windrawwin.com/tips/france-ligue-1/nice-v-lens/871671",
+      "source_name": "WinDrawWin",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo (feature snapshot): Lens 1624.2 vs Nice 1535.2 — a ~89-point gap favoring Lens, partially offset by home advantage.",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-fra-1-2026-27-nice-vs-lens-league",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-11T01:35:17Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Last meeting: Lens 3-1 Nice (Coupe de France, 22 May 2026); recent H2H fixtures have been low-scoring (~1.5 goals avg).",
+      "source_url": "https://usmeyzieufootball.fr/composition-nice-lens",
+      "source_name": "US Meyzieu Football",
+      "published_at": "2026-12-11T13:30:00Z",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lens carry the higher Elo rating (1624 vs 1535) and beat Nice 3-1 in the last direct meeting (Coupe de France, May 2026). Their attack has scored in every league game this season and their away scoring rate (~2 goals/match over six) exceeds their overall return, while Nice have conceded in six straight home games and in their last three overall. Nice also lose key attacker Diop plus Abergel, Mendy, Bombito and Laarej, whereas Lens's absences (Nawrocki, Sima, Édouard, Chávez, Aguilar) are lighter in aggregate. If Lens's away attack converts early, they can take the points at the Allianz Riviera.",
+  "summary": "T-24 market-blind assessment of Nice (home) vs Lens (away), Ligue 1, 12 Dec 2026 19:45 UTC. Evidence is mixed: Nice's home platform (4W/1D/1L, 2.67 goals/game, 30 wins vs Lens in 52 at the Allianz Riviera, mid-table edge) supports the home side, while Lens's superior Elo and ever-scoring attack offset the home advantage. Lens's poor away record (2W/1D/3L, 10 conceded, 9 straight away games conceding) and possible Sima absence cap their away probability. Both sides draw very rarely (1 draw in last 12 for Nice, 1 in 14 for Lens). Forecast: home 0.40, draw 0.27, away 0.33; confidence medium due to missing decision-time injury/lineup observations and reliance on public previews."
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "7578706",
+  "researched_at": "2026-12-11T13:19:07.788079Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.3,
+    "away": 0.43
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Official lineups not released at research time; predicted XIs from third-party sources",
+    "Conflicting injury reports across sources (e.g., Wilson doubtful vs out; Bassey suspension start date varies by source)",
+    "No direct access to club official injury updates; availability statuses are third-party aggregations",
+    "Fixture-ambiguous feature snapshot noted in envelope (feature_snapshot_status build_failed); forecast derived from manual evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League 2026/27 standings: Brentford 6th with 22 points from 14 matches (26-13, +13 GD); Fulham 16th with 13 points (15-18, -3 GD), a 9-point gap.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Aggregated standings, cross-consistent with multiple sources; official table takes precedence",
+      "source_name": "Dongqiudi H2H / standings",
+      "source_url": "https://m.dongqiudi.com/en/h2h/50000520-50000575",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form (last 5, all competitions): Fulham W0 D4 L1 (5-6, 0.8 pts/g), Brentford W2 D2 L1 (10-4, 1.6 pts/g, 2 clean sheets), including 4-0 wins at Man Utd and vs Everton.",
+      "published_at": "2026-12-07T00:00:00Z",
+      "reliability_note": "Cross-confirmed by bettingstats.org and footballedgeuk.co.uk",
+      "source_name": "Dongqiudi match preview",
+      "source_url": "https://m.dongqiudi.com/en/preview/54483727",
+      "supports": "away"
+    },
+    {
+      "claim": "Venue splits: Fulham home 2026/27 W1 D2 L3 (1.3 GF / 1.7 GA, 1 clean sheet); Brentford away W1 D4 L1 (1.7 GF / 1.3 GA, 1 clean sheet, only 8 goals conceded in 6 away games).",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Consistent with betbrain.com venue data",
+      "source_name": "Football Edge UK",
+      "source_url": "https://footballedgeuk.co.uk/board/2026-12-12/fulham-v-brentford",
+      "supports": "away"
+    },
+    {
+      "claim": "Fulham absentee crisis: Bassey suspended (yellow-card ban), Bobb out until Feb 2027 (groin), Lecomte, Andersen, Smith Rowe, King out; Sessegnon, Larsson, King doubtful/forced off vs Everton.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Injury statuses vary slightly across sources; direction (Fulham heavily depleted) is consistent everywhere",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football-match-previews/32959-discipline-meets-determination-fulham-seek-redemption-as-brentford-visit-craven-cottage",
+      "supports": "away"
+    },
+    {
+      "claim": "Brentford also have absences (Collins, Hickey, Henry, Furo, Wilson, Milambo), but Igor Thiago returns from suspension and scored vs Man City; Kelleher expected in goal.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "Defensive depth concerns cap Brentford edge, but attack is restored",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football-match-previews/32959-discipline-meets-determination-fulham-seek-redemption-as-brentford-visit-craven-cottage",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: last meeting 18 Apr 2026 finished 0-0; Fulham have won 3 of the last 4-5 meetings with no Brentford win in that span; Brentford winless in their last two visits to Craven Cottage.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "reliability_note": "H2H records vary by window (all-time near-even at 26-25-19); the recent-meeting slice favors Fulham and is the relevant one",
+      "source_name": "Football Prediction AI",
+      "source_url": "https://www.footballprediction.ai/previews/premier-league/2026/fulham-vs-brentford-premier-league-preview-2026-12-12",
+      "supports": "home"
+    },
+    {
+      "claim": "Draw tendency: Fulham have drawn 7 of 14 league matches (6 draws in the last 6 per some counts, W0 D4 L1 last 5); Brentford 7 draws in 14, including 1-1 with Man City and Arsenal in their last two.",
+      "published_at": "2026-12-07T00:00:00Z",
+      "reliability_note": "Both sides draw heavily; west London derbies are historically tight",
+      "source_name": "Bettingstats.org",
+      "source_url": "https://bettingstats.org/match-details/fulham-brentford-12-12-2026",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Fulham are unbeaten in 4 of their last 5 and are hard to beat (only 1 loss in that span), with the recent H2H strongly favoring them (3 wins in the last 4-5 meetings, no Brentford win, 0-0 last time out) and Brentford winless in their last two trips to Craven Cottage. Brentford's away record is draw-heavy (D4 of 6) and they just lost key defensive starters Collins, Hickey, Henry and forward depth (Wilson, Furo), while Fulham's depleted squad may still field a full-strength front line (Muniz, Iwobi, Palacios). A tight low-scoring draw or a scrappy home win is a fully plausible outcome; the away edge could easily be erased by derby variance.",
+  "summary": "West London derby, MW15, Craven Cottage. Brentford (6th, 22 pts, +13 GD) are clearly superior on season-long performance and momentum (W2 D2 L1 last 5 incl. 4-0 wins over Man Utd and Everton; 1-1 vs City and Arsenal), while Fulham (16th, 13 pts) are in a results rut (W0 D4 L1) and hit by a heavy absentee list (Bassey suspended; Bobb, Lecomte, Andersen, Smith Rowe, King out; Sessegnon/Larsson doubtful). Offsetting factors: Fulham's home form is poor but Brentford away form is draw-heavy (W1 D4 L1), both sides draw extremely often (7 draws each in 14), recent H2H favors Fulham with no Brentford win in the recent sequence, and Brentford's own back line is missing Collins, Hickey and Henry. Evidence-weighted market-blind estimate: home 0.27 / draw 0.30 / away 0.43 — Brentford modest favorites with a large draw mass, medium confidence."
+}

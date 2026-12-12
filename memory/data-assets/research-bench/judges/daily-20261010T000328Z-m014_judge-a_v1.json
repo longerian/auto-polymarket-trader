@@ -3,7 +3,7 @@
   "judge_id": "judge-a",
   "packet_digest": "sha256:83fc8425e84d6c4674bbbf15282eccff1ebb4e1f60e5be0411cd1e94e9455bab",
   "label": "CLEAR",
-  "confidence": 0.82,
+  "confidence": 0.8,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
@@ -11,11 +11,11 @@
     "evidence-3",
     "evidence-4"
   ],
-  "rationale": "The research rests on five internally consistent evidence items from official (La Liga standings) and mainstream (Sky Sports) sources, all published just before the cutoff and all directly supporting the ranking (home > draw > away) and the stated market alignment. The evidence chain — Betis 3rd with 16 pts and GD +2, Osasuna 14th with 8 pts and GD -7, and home venue — is coherent and traceable. Reasoning is adequate: the summary correctly derives an 8-point quality gap, tempering bullishness with Betis' modest 9-goal attacking output, and the contrary case articulates a genuine low-block/counter-attack risk for the underdog. Limitations (no injury news, no recent form beyond standings, incomplete H2H) are honestly disclosed, which supports the medium-confidence self-assessment. No schema violations, market_id binding is consistent, no hindsight contamination is apparent, and veto_reasons is empty with justification. No evidence of fabrication or market-blind violations. Nothing in the packet rises to a VETO or even WATCH concern; the evidence base is official-source, on-time, and sufficient for a medium-confidence lean, so the case is CLEAR.",
+  "rationale": "The research is internally consistent and adequately sourced for a medium-confidence conclusion. All five evidence items come from reliable sources (La Liga official standings, Sky Sports for venue), are time-consistent (published just before the 2026-10-10T00:08:55Z cutoff), and directly support the stated ranking (home > draw > away). The core reasoning is sound: an 8-point standings gap, contrasting goal differences (+2 vs -7), Osasuna's poor away defense, and home advantage justify favoring Betis. Weaknesses are minor and disclosed: no injury/suspension data, limited form beyond standings, and no H2H verification — these are appropriately acknowledged in the limitations section, and the summary correctly notes Betis' modest attacking output (9 goals in 7 games) as a tempering factor, reflected in the medium confidence rating. The contrary case (Osasuna low-block draw scenario) is a plausible alternative hypothesis, not evidence of bias. No signs of market-blind violation, circular reasoning, or overconfidence; the label 'aligned' matches the market ranking implied by the evidence. No veto reasons apply. One caveat: the Sky Sports URL looks machine-generated and the claim about Estadio Olimpico de la Cartuja being Betis' home stadium is unusual (normally Benito Villamarín), but within the packet-only contract this is a single minor unverifiable detail, not material enough to downgrade below CLEAR.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:ebb5e251-e09f-41f1-b790-1aac49ad7ce6",
-    "run_id": "ebb5e251-e09f-41f1-b790-1aac49ad7ce6",
+    "session_key": "agent:polymarket-judge-a:subagent:be79d834-9df9-421a-9267-3cc4f0cd6793",
+    "run_id": "be79d834-9df9-421a-9267-3cc4f0cd6793",
     "model": "glm-5.2"
   }
 }

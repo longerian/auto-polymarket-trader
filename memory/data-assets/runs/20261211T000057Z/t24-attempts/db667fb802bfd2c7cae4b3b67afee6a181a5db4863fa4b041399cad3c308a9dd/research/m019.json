@@ -1,0 +1,53 @@
+{
+  "market_id": "7581387",
+  "researched_at": "2026-12-11T00:05:07.036227Z",
+  "forecast_probabilities": {
+    "home": 0.07,
+    "draw": 0.15,
+    "away": 0.78
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injuries/lineups observation visible at decision_at (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); team news unverified.",
+    "No head-to-head (H2H) data provided in the feature snapshot; inference is based on Elo and 10-match form only.",
+    "Per market-blind contract (issue #110) and minimal-sufficient-context rule, no external searches were performed; evidence is limited to the provided FootballFeatureSnapshotV1.",
+    "Málaga last played 2026-12-07 (4-day rest) vs Barcelona 2026-12-05 (7-day rest); fixture congestion effects not modeled."
+  ],
+  "evidence": [
+    {
+      "claim": "FC Barcelona are in dominant form: 9 wins, 0 draws, 1 loss in their last 10 La Liga matches, scoring 34 and conceding 12 (recent wins incl. 4-1 vs Celta, 2-1 vs Atlético Madrid, 5-1 at Deportivo).",
+      "source_url": "fixture://fx-esp-1-2026-27-barcelona-vs-celta-league",
+      "source_name": "FootballFeatureSnapshotV1 away.recent_form (10-match window, decision_at cutoff)",
+      "published_at": "2026-12-05T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time fixture results collected by the trading pipeline; internally consistent (W9 D0 L1, GF 34, GA 12)."
+    },
+    {
+      "claim": "Málaga CF are in severe form: 0 wins, 2 draws, 8 losses in their last 10 La Liga matches, scoring 11 and conceding 26, including a 1-6 home-area collapse at Sevilla on 2026-12-07.",
+      "source_url": "fixture://fx-esp-1-2026-27-sevilla-vs-malaga-league",
+      "source_name": "FootballFeatureSnapshotV1 home.recent_form (10-match window, decision_at cutoff)",
+      "published_at": "2026-12-07T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time fixture results; internally consistent (W0 D2 L8, GF 11, GA 26)."
+    },
+    {
+      "claim": "Elo ratings at 2026-12-10: FC Barcelona 1881.23 vs Málaga CF 1406.39 — a ~475-point gap, one of the largest possible mismatches; with a standard ~65-point home advantage, Elo-implied Málaga win probability is roughly 9%, implying roughly 5-7% for a Málaga win once draw share is separated out.",
+      "source_url": "elo://computed-elo/2026-12-10",
+      "source_name": "FootballFeatureSnapshotV1 elo (provider: computed-elo)",
+      "published_at": "2026-12-10T01:35:17Z",
+      "supports": "away",
+      "reliability_note": "Computed Elo from pipeline; large gap makes small Elo calibration errors immaterial to the ranking."
+    },
+    {
+      "claim": "No injury counts or lineup publications were observable at decision time for either side; squad availability for both teams is unknown.",
+      "source_url": "snapshot://football-feature-v1/fx-esp-1-2026-27-malaga-vs-barcelona-league",
+      "source_name": "FootballFeatureSnapshotV1 injuries/lineups fields",
+      "published_at": "2026-12-11T00:01:39Z",
+      "supports": null,
+      "reliability_note": "Nulls with machine-readable reasons (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at); reported honestly, not inferred."
+    }
+  ],
+  "contrary_case": "Football has high single-match variance: a ~78% away win still leaves a ~22% combined chance of a Málaga result. Barcelona may rotate heavily with a congested December schedule (they played Atlético on Dec 2 and Celta on Dec 5, and Champions League fixtures typically surround these dates), and a rotated XI with reduced intensity is the classic setup for a draw or upset against a deep-block relegation side playing at home with nothing to lose. Málaga drew two of their last ten (vs Alavés and Espanyol) and kept those games tight (1-1), showing they can grind out points at home against superior opposition; their 3-4 home loss to Athletic on Nov 28 also shows competitive home spells. If key Barcelona attackers are rested or unavailable (unverifiable — no injury/lineup data was observed at decision time), the away win probability could drop materially. Elo snapshots also lag one match behind for both teams.",
+  "summary": "T-24 market-blind assessment for Málaga CF vs FC Barcelona (La Liga, 2026-12-12 17:30 UTC, market 7581387, resolves Yes if Málaga wins). The evidence points to an extreme mismatch: Barcelona carry a 9W-0D-1L, +22-goal last-10 form and an 1881 Elo against Málaga's 0W-2D-8L, -15-goal form and 1406 Elo (~475-point gap). Elo with standard home advantage implies ~9% for a Málaga win-or-draw-or-win aggregate for the home side; separating draw share gives roughly 7% home, 15% draw, 78% away. Key unknowns are injuries and lineups (no observations at decision time). Forecast: home 0.07, draw 0.15, away 0.78, confidence medium."
+}

@@ -1,20 +1,20 @@
 {
   "case_id": "daily-20261010T000328Z-m011",
   "judge_id": "judge-a",
-  "packet_digest": "sha256:b6a3b29f590524dc24e9743ceba18871cefd7dde6f0540da598cab87de6cc8b7",
   "label": "CLEAR",
-  "confidence": 0.62,
+  "confidence": 0.72,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
     "evidence-3"
   ],
-  "rationale": "The assessment demonstrates adequate reasoning within a medium-confidence, market-aligned frame. Strengths: (a) the probability allocation (0.55/0.27/0.18) is explicitly tempered from a pure form-based read, with the draw weight lifted above baseline in direct response to Schalke's clean-sheet draws vs Bayern and Elversberg (evidence-2, evidence-3) — a coherent, well-reasoned adjustment; (b) probabilities were trimmed for unobserved injuries/lineups and for the known contamination of Schalke's form window with 2022-23 data, showing appropriate uncertainty handling; (c) limitations are candid and specific, and contrary_case articulates a genuine counter-scenario (defensive resilience, Freiburg's ~3-week layoff, weak strength-of-schedule) rather than a strawman. Weaknesses noted but not disqualifying: Elo snapshot (evidence-0) is ~4 weeks stale and recent form (evidence-1, evidence-2) ~3 weeks stale spanning an international break, injuries data is null, and the H2H evidence (evidence-4, 2023) is so stale as to be directional only — I exclude it from material evidence. No reasoning errors, source confusions, unsupported claims, or market inconsistencies are present; no veto grounds exist. Overall: sound evidence-weighted reasoning with acknowledged staleness and medium confidence, warranting CLEAR at moderate confidence in the judgment.",
+  "rationale": "The assessment is internally consistent and adequately reasoned within its stated limits. The ranking (home > draw > away) is supported by the material evidence: a ~137-point Elo edge (evidence-0), excellent current-season home form of 3W1D with 12:3 goals (evidence-1), and Schalke's modest 1W2D1L start (evidence-2). The draw is correctly elevated above baseline given Schalke's two clean-sheet draws including 0-0 vs Bayern (evidence-3). Evidence-4 (2023 H2H) is stale and rightly given directional-only weight — not material. Key weaknesses are properly acknowledged and handled conservatively: the Elo observation is ~1 month stale, both teams' form windows end 2026-09-19/20 (international-break staleness), injuries and lineups are unobserved, and the Schalke form window is contaminated with 2022-23 data. Medium confidence with trimmed probabilities is an appropriate calibration to these gaps. No market-blind violations, no unsupported claims, no contradictions between evidence and conclusion. Limitations are real but do not rise to a veto or watch-level integrity concern.",
+  "packet_digest": "sha256:b6a3b29f590524dc24e9743ceba18871cefd7dde6f0540da598cab87de6cc8b7",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:e3f119c4-6aea-42af-9fc2-da50104b7fba",
-    "run_id": "e3f119c4-6aea-42af-9fc2-da50104b7fba",
+    "session_key": "agent:polymarket-judge-a:subagent:d0b04893-f894-46da-b8a8-85a68257f3e1",
+    "run_id": "d0b04893-f894-46da-b8a8-85a68257f3e1",
     "model": "glm-5.2"
   }
 }

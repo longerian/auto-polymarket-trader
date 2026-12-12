@@ -3,18 +3,18 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:b6a3b29f590524dc24e9743ceba18871cefd7dde6f0540da598cab87de6cc8b7",
   "label": "CLEAR",
-  "confidence": 0.75,
+  "confidence": 0.72,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
     "evidence-3"
   ],
-  "rationale": "The research demonstrates sound evidential discipline and honest self-limitation. The ranking (home > draw > away) is coherent with the evidence: a ~137-point Elo edge, a strong 3W1D/12:3 Freiburg start, and a modest Schalke record all support the home side; Schalke's clean-sheet draws (Bayern, Elversberg) justify ranking draw second and elevating draw probability to 0.27. Material weaknesses are present but are self-identified and appropriately discounted: Elo is ~1 month stale, form data is ~3 weeks old due to the international break, injuries and lineups are unobserved, and the Schalke form window is contaminated with 2022-23 data. Confidence 'medium' and the trimmed probabilities are proportionate to these gaps, and a well-reasoned contrary case is included. The stale 2023 H2H (evidence-4) is correctly treated as directional only and is not material. No schema, market_id, or market-blind violations are visible. No veto triggers. Verdict: CLEAR, with the noted staleness and injury/lineup opacity being watch-level concerns already reflected in the assessment's own confidence calibration.",
+  "rationale": "The assessment is internally coherent and honest about its own weaknesses. Its home-favorite ranking is grounded in converging material evidence: a ~137-point Elo edge (evidence-0), Freiburg's strong 3W1D/12:3 current-season form (evidence-1), and Schalke's modest 1W2D1L start (evidence-2). Critically, the reasoning does not ignore the contrary signals: it elevates draw probability to 0.27 on the basis of Schalke's clean-sheet draws vs Bayern/Elversberg (evidence-3), trims probabilities for unobserved injuries/lineups, flags the contaminated Schalke form window mixing 2022-23 data, and notes the ~4-week Elo staleness and ~3-week layoff. The stale H2H (evidence-4) is correctly downgraded to directional value only and I do not treat it as material. Limitations are explicitly documented rather than papered over, no veto reasons exist, and market consistency is aligned. The medium-confidence home 0.55 / draw 0.27 / away 0.18 distribution is a defensible, well-hedged read of the evidence quality at cutoff. Nothing in the packet's stated evidence, source reliability, or reasoning adequacy rises to a WATCH or VETO concern.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:a8df2e8a-490f-4f92-ad02-71c5f11aa0f5",
-    "run_id": "a8df2e8a-490f-4f92-ad02-71c5f11aa0f5",
+    "session_key": "agent:polymarket-judge-b:subagent:5033889f-45d3-40a9-8588-193ab823d0a6",
+    "run_id": "5033889f-45d3-40a9-8588-193ab823d0a6",
     "model": "glm-5.2"
   }
 }

@@ -7,17 +7,16 @@
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-3",
     "evidence-4",
     "evidence-5",
     "evidence-6"
   ],
-  "rationale": "The research is internally consistent and honest about its limits. All seven evidence items derive from a single feature-snapshot source (computed Elo plus recent-form tables), so source diversity is low, but the reasoning correctly triangulates them: the ~161-point Elo gap (evidence-0), Rennes' unbeaten 2026-27 home record including a PSG draw (evidence-3), and Auxerre's poor away record against top-half sides with heavy defeats (evidence-4) all support the home-first ranking, while the contrary signals — Rennes' 0-4 loss to Lyon (evidence-5) and Auxerre's two-match winning streak (evidence-6) — are explicitly weighed rather than ignored, justifying downgraded medium confidence (0.52/0.26/0.22) instead of a strong home-win call. Limitations are transparently disclosed: stale Elo (~4 weeks), no injury/lineup data, cross-season form mixing, and reliance on a single internal snapshot with no external corroboration. Probability values sum to 1.0, ranking matches market_consistency 'aligned', and no veto triggers (no fabrication, no hindsight leakage, no contract breach) are present. The main weakness is the lack of independent source corroboration, which keeps this at CLEAR with moderate rather than high confidence — a WATCH threshold is not met because the reasoning adequately and honestly handles the identified gaps. All evidence IDs (evidence-0 through evidence-6) are material to the final ranking.",
+  "rationale": "The research is internally consistent and adequately reasoned within its stated limits. Ranking (home > draw > away) is supported by material evidence: a large Elo gap (~161 points, evidence-0), stronger overall and home form for Rennes (evidence-1, evidence-3), and Auxerre's poor away record against top-half sides (evidence-4). Contrarian signals (Rennes' 0-4 loss to Lyon, evidence-5; Auxerre's two-match winning streak, evidence-6) are explicitly acknowledged and appropriately reflected in tempered probabilities (0.52/0.26/0.22) and a 'medium' confidence rating, not ignored. The contrary case is articulated and limitations are honestly disclosed: stale Elo observation (~4 weeks), no injury/lineup data, cross-season form mixing, and reliance on a single feature-snapshot source. Minor deductions: small home/away sample sizes (3-4 matches), a single-source evidence base with no external corroboration, and the 0.52 home probability sits near coin-flip territory given the named risks — so confidence in CLEAR rather than a higher score. No schema violations, market consistency is 'aligned', market_id is bound, and no veto reasons were raised. Nothing in the evidence quality, source reliability, or reasoning adequacy rises to WATCH or VETO.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:246ee5c1-22ba-40f9-8e07-c38dde0b2709",
-    "run_id": "246ee5c1-22ba-40f9-8e07-c38dde0b2709",
+    "session_key": "agent:polymarket-judge-b:subagent:eda7fe1d-15f6-43b1-a347-5b1d9a22c01e",
+    "run_id": "eda7fe1d-15f6-43b1-a347-5b1d9a22c01e",
     "model": "glm-5.2"
   }
 }

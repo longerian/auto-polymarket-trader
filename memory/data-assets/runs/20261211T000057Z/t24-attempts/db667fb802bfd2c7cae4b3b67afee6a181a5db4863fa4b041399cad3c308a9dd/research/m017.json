@@ -1,0 +1,70 @@
+{
+  "market_id": "7581251",
+  "researched_at": "2026-12-11T13:21:28.442072Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury counts were null in the feature snapshot; injury data was supplemented via external T-24 web research (FotMob, wett-stube, MissesNextMatch) and may be incomplete or change before kickoff.",
+    "No lineup observations were available at decision time (lineups not yet published, typical for ~24h before kickoff).",
+    "Elo values are from a computed-elo provider as of 2026-12-11; no independent H2H dataset beyond the supplied recent-form windows.",
+    "Elo gap (~126 points) plus away form is decisive, but Gladbach's home advantage and Frankfurt's away losses to Leipzig/Dortmund add genuine draw/loss tail risk.",
+    "No positional table data available beyond team leader stats; standings points not directly observed."
+  ],
+  "evidence": [
+    {
+      "claim": "Eintracht Frankfurt unbeaten in 5 of last 6 (W W D W D before the win vs Werder Bremen 2-1 on 2026-12-05); 5W-3D-2L over last 10 with +0 goal difference, including away wins at Mainz (3-1) and Paderborn draw.",
+      "published_at": "2026-12-05T18:30:00+00:00",
+      "source_name": "Feature snapshot recent_form (fx-ger-1-2026-27 matches)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/ (football_feature_snapshot_v1, payload sha256:e3bc12295a289adb463f7fcead72f6aa3675f6be3d1c9f7a650dc79b02f81efe)",
+      "supports": "away",
+      "reliability_note": "Point-in-time curated snapshot; machine-readable, high reliability."
+    },
+    {
+      "claim": "Borussia Mönchengladbach in severe form crisis: 1 win in last 10 (7 losses, 2 draws), 13 goals scored vs 25 conceded, latest result a 3-1 loss at Leverkusen on 2026-12-05.",
+      "published_at": "2026-12-05T15:30:00+00:00",
+      "source_name": "Feature snapshot recent_form (fx-ger-1-2026-27 matches)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/ (football_feature_snapshot_v1, payload sha256:e3bc12295a289adb463f7fcead72f6aa3675f6be3d1c9f7a650dc79b02f81efe)",
+      "supports": "away",
+      "reliability_note": "Point-in-time curated snapshot; high reliability."
+    },
+    {
+      "claim": "Computed Elo at decision time: Eintracht Frankfurt 1562.18 vs Borussia Mönchengladbach 1436.21 — a ~126-point gap strongly favoring the away side even before home advantage.",
+      "published_at": "2026-12-11T01:35:17Z",
+      "source_name": "Feature snapshot computed-elo",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/ (football_feature_snapshot_v1, payload sha256:e3bc12295a289adb463f7fcead72f6aa3675f6be3d1c9f7a650dc79b02f81efe)",
+      "supports": "away",
+      "reliability_note": "Provider 'computed-elo', observed 2026-12-11T01:35:17Z."
+    },
+    {
+      "claim": "Borussia Mönchengladbach have a lengthy injury list: Lukas Ullrich (broken collarbone), Daiki Hashioka (muscular, doubtful), Hugo Bolin (muscle, 1-2 weeks), Jan Leszczyński (knee), Tim Kleindienst (muscle, since late Nov), Enzo Leopold (ACL, out long-term), plus Robin Hack (muscular, ~1 week).",
+      "published_at": "2026-12-11T00:00:00Z",
+      "source_name": "FotMob match page (injured and suspended players)",
+      "source_url": "https://www.fotmob.com/matches/borussia-monchengladbach-vs-eintracht-frankfurt/36cirf",
+      "supports": "away",
+      "reliability_note": "Aggregated injury data from live-score provider; corroborated by wett-stube.de and missesnextmatch.com listings; approximate timestamp of retrieval 2026-12-11."
+    },
+    {
+      "claim": "Eintracht Frankfurt have only one listed unavailable player (Jessic Ngankam, thigh injury), a much cleaner bill of health than the hosts.",
+      "published_at": "2026-12-11T00:00:00Z",
+      "source_name": "FotMob match page (unavailable players)",
+      "source_url": "https://www.fotmob.com/matches/borussia-monchengladbach-vs-eintracht-frankfurt/36cirf",
+      "supports": "away",
+      "reliability_note": "Single-source listing; minor squad depth impact either way."
+    },
+    {
+      "claim": "Frankfurt's 2 away defeats in the window were heavy and against top sides (0-6 at Leipzig, 0-1 at Dortmund); Gladbach's sole win in the window was a 3-2 away victory at Stuttgart on 2026-10-23 — modest counter-evidence against a blowout-level away probability.",
+      "published_at": "2026-11-28T18:30:00+00:00",
+      "source_name": "Feature snapshot recent_form (both teams' match lists)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261211T000057Z/ (football_feature_snapshot_v1, payload sha256:e3bc12295a289adb463f7fcead72f6aa3675f6be3d1c9f7a650dc79b02f81efe)",
+      "supports": "draw",
+      "reliability_note": "Counter-evidence entry; drawn from same curated snapshot."
+    }
+  ],
+  "contrary_case": "Gladbach are at home and this is a classic 'cornered underdog' spot: their only win in the last 10 came away at Stuttgart, they have drawn recent home matches (3-3 vs Werder Bremen, 0-0 vs Paderborn), and Frankfurt's away form is far from bulletproof — heavy 0-6 and 0-1 defeats at Leipzig and Dortmund, and Frankfurt have drawn 3 of their last 10. With a ~26% draw estimate, a resilient home performance grinding out a draw (or even nicking a win behind a hostile Borussia-Park crowd) is a live scenario; the away edge is real but Elo gaps of this size in league football typically convert to ~45-55% win probabilities, not certainties.",
+  "summary": "T-24 market-blind assessment for Gladbach vs Frankfurt (Bundesliga, 2026-12-12 17:30 UTC, fixture fx-ger-1-2026-27-m-gladbach-vs-ein-frankfurt-league). Frankfurt are clear favorites: ~126 Elo points superior, 5W-3D-2L vs Gladbach's 1W-2D-7L, a +0 vs -12 goal difference, and a far cleaner injury report (Gladbach missing ~6-7 players including Kleindienst, Ullrich, Leopold; Frankfurt only Ngankam). Blending Elo-derived expectation with form and home advantage yields home 0.20 / draw 0.26 / away 0.54 with medium confidence. Key risks: Frankfurt's poor away record vs top-half sides (irrelevant here given Gladbach's bottom-half form) and general football draw variance."
+}

@@ -1,0 +1,76 @@
+{
+  "market_id": "7584203",
+  "researched_at": "2026-12-11T13:21:28.441212Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.26,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were available at decision time (feature_snapshot fields null); pre-match team news from web sources is reported as unconfirmed availability only.",
+    "Feature snapshot recent_form and Elo are point-in-time as of 2026-12-11; no post-decision_at information about lineups was used beyond unconfirmed predicted XIs.",
+    "Both teams are in poor form; probability separation relies mostly on table position, Elo gap, and goal difference, which are noisy for mid-table-vs-relegation matchups."
+  ],
+  "evidence": [
+    {
+      "claim": "Angers sit 17th in Ligue 1 with 8 points from 13 matches (12 scored, 30 conceded) and have lost their last 5 matches (0W-0D-5L).",
+      "source_url": "https://statz.ai/h2h/angers-vs-strasbourg/19715520",
+      "source_name": "Statz.ai match preview",
+      "published_at": "2026-12-07T00:00:00Z",
+      "reliability_note": "Updated 7 December 2026 per source; timestamp approximated to that update date.",
+      "supports": "away"
+    },
+    {
+      "claim": "Strasbourg are 14th with 13 points from 13 matches (21 scored, 26 conceded); 2 wins and 3 losses in their last five, including a 3-1 win at Le Havre on 28 Nov and a 0-2 home loss to Lorient on 5 Dec.",
+      "source_url": "https://statz.ai/team/strasbourg",
+      "source_name": "Statz.ai team stats",
+      "published_at": "2026-12-05T00:00:00Z",
+      "reliability_note": "Updated 5 December 2026 after last game; timestamp approximated.",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: computed Elo gives Strasbourg 1539.89 vs Angers 1370.95 (gap ~169 points), a substantial quality edge for the away side.",
+      "source_url": "internal://runs/20261211T000057Z/feature_snapshot/fx-fra-1-2026-27-angers-vs-strasbourg-league",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-11T01:35:17Z",
+      "reliability_note": "Point-in-time snapshot at decision_at; provider computed-elo with no breakpoints.",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: Angers last 10 league matches = 1W-2D-7L, 8 goals for, 25 against; Strasbourg last 10 = 2W-1D-7L, 13 for, 19 against.",
+      "source_url": "internal://runs/20261211T000057Z/feature_snapshot/fx-fra-1-2026-27-angers-vs-strasbourg-league",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window 10)",
+      "published_at": "2026-12-11T01:35:17Z",
+      "reliability_note": "Point-in-time snapshot; both teams in very poor form.",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: last 6 league meetings roughly even (e.g., Angers 2W-2D-1L in last five per one source; 1W-3L-2D in last six per another), and the last visit of Strasbourg to Angers (May 2026) finished 1-1.",
+      "source_url": "https://leaguelane.com/predictions/angers-vs-strasbourg-2026-12-12",
+      "source_name": "LeagueLane prediction preview",
+      "published_at": "2026-12-07T00:00:00Z",
+      "reliability_note": "Secondary stats site; H2H windows differ slightly across sources; timestamp approximated.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Strasbourg have a poor away record this season, losing four of their last six on the road, which tempers the away-win probability.",
+      "source_url": "https://leaguelane.com/predictions/angers-vs-strasbourg-2026-12-12",
+      "source_name": "LeagueLane prediction preview",
+      "published_at": "2026-12-07T00:00:00Z",
+      "reliability_note": "Secondary stats site; timestamp approximated.",
+      "supports": "home"
+    },
+    {
+      "claim": "Reported availability: Strasbourg missing Dário Essugo, Fábio Baldé, Joaquín Panichelli; Angers no absences reported apart from a knock to a regular starter — all unconfirmed pre-match team news.",
+      "source_url": "https://www.footballprediction.ai/previews/ligue-1/2026/angers-sco-vs-strasbourg-ligue-1-preview-2026-12-12",
+      "source_name": "Football Prediction AI preview",
+      "published_at": "2026-12-10T00:00:00Z",
+      "reliability_note": "Unconfirmed availability, not official team sheets; timestamp approximated.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Strasbourg are far from reliable travelers: they have lost four of their last six away matches, just lost 0-2 at home to bottom-half Lorient, and are missing several players (Essugo, Baldé, Panichelli per unconfirmed reports). The H2H is roughly even with the last visit to Angers ending 1-1, and Angers' cautious 5-3-2 under Gilli can frustrate a young, inconsistent side coached by Vitor Matos. If Angers' defensive setup holds early, a draw or narrow home result is a live outcome; the Elo/form edge for Strasbourg also partly reflects fixtures against stronger opposition.",
+  "summary": "T-24 market-blind assessment for Angers SCO vs RC Strasbourg Alsace (Ligue 1, 12 Dec 2026 19:45 UTC, m020/7584203). Strasbourg favored: ~169-point Elo edge, 14th vs 17th in the table, better attacking output (1.6 GF/game vs 0.9), while Angers are on a five-match losing run with the league's worst goal difference (-18) and only 8 points. Forecast: home 0.24 / draw 0.26 / away 0.50. Confidence medium: the away edge is clear on aggregate indicators but Strasbourg's own poor away record, recent 0-2 home loss to Lorient, and evenly split H2H keep draw/home outcomes plausible; no confirmed lineups or injury data were available at decision time."
+}

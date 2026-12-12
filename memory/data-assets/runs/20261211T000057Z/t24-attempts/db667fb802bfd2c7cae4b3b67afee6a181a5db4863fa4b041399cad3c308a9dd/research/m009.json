@@ -1,0 +1,46 @@
+{
+  "market_id": "7577210",
+  "researched_at": "2026-12-11T13:23:44.947196Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "contrary_case": "Elversberg's computed Elo (1511.99) is marginally higher than Paderborn's (1505.31), and their best results this window came in high-scoring away displays (5-2 at Stuttgart, 4-1 vs Mainz), showing they can score against anyone; if their attacking away identity resurfaces against a Paderborn side that has lost to every top-tier opponent (Bayern, Leverkusen, Dortmund, Stuttgart), an away win or high-scoring draw is a live outcome.",
+  "evidence": [
+    {
+      "claim": "Paderborn's last 10 league matches: 3W 3D 4L, 16 GF / 16 GA, including a 1-0 loss at Bayern and an 8-1 win over Schalke; home form includes draws vs Frankfurt and Gladbach and a 1-0 win over Hamburg.",
+      "published_at": "2026-12-11T13:19:07.776010+00:00",
+      "reliability_note": "Point-in-time feature snapshot (decision_at cutoff), window=10; results verified by observation timestamps shortly after kickoff.",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-12-11T13:19:07Z)",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1/sha256:7c9e968bb47ac267936aa1530f636b6b16f311fcfff55c90ac2bc47dd749611c",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg's last 10 league matches: 3W 1D 6L, 15 GF / 21 GA, with 5-2 away win at Stuttgart (Dec 6) but heavy defeats to Leipzig (0-4), Koeln (0-5) and Dortmund; defense is leaky (2.1 GA/match).",
+      "published_at": "2026-12-11T13:19:07.776010+00:00",
+      "reliability_note": "Point-in-time feature snapshot (decision_at cutoff), window=10.",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-12-11T13:19:07Z)",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1/sha256:7c9e968bb47ac267936aa1530f636b6b16f311fcfff55c90ac2bc47dd749611c",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo at decision time: Paderborn 1505.31, Elversberg 1511.99 — essentially even (~7 Elo points apart, well within noise), so outcome leans on home advantage and form, not rating edge.",
+      "published_at": "2026-12-11T01:35:17.561160+00:00",
+      "reliability_note": "Computed-elo provider, observed pre-decision; no source breakpoints recorded.",
+      "source_name": "computed-elo (observed_at 2026-12-11T01:35:17Z)",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1/sha256:7c9e968bb47ac267936aa1530f636b6b16f311fcfff55c90ac2bc47dd749611c",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "No injury/absence observations visible at decision_at (injuries fields null with reason no_injuries_observation_observation_visible_at_decision_at) — lineup rotation or key absences cannot be accounted for.",
+    "No lineups published at decision_at (T-24+); expected lineups unverified.",
+    "Only last-10-match league form and computed Elo available; no H2H history, no xG/shot data, no schedule-fatigue detail in the snapshot.",
+    "Elo gap (~7 points) is inside model noise; probabilities are dominated by assumed home advantage, so away/draw split is soft.",
+    "Research regime B: no external web lookups performed; all evidence derives solely from the delegated feature snapshot."
+  ],
+  "veto_reasons": [],
+  "summary": "Evenly-matched Bundesliga fixture by rating (Elo 1505 vs 1512) with Paderborn holding structural home advantage and a more balanced recent profile (3W3D4L, 0-goal differential, three draws showing resilience), while Elversberg's window is volatile (3W1D6L, 21 conceded) though capable of away upsets (5-2 at Stuttgart). Market-blind estimate: home 0.42, draw 0.29, away 0.29 — modest home lean driven mostly by venue and defensive stability, with low confidence given the tiny rating gap and missing injury/lineup data."
+}

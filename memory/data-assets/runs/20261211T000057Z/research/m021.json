@@ -1,0 +1,85 @@
+{
+  "market_id": "7584209",
+  "researched_at": "2026-12-11T13:26:11.497957Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.3,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup observations were null in the feature snapshot; availability info comes from web previews published near decision time, not the snapshot contract",
+    "No H2H feature in snapshot; H2H from third-party record only (4-2-3 to Le Havre across 9 meetings)",
+    "Le Havre's 1-0 win at Lens (2026-12-05) suggests recent improvement not fully reflected in their 10-match form window",
+    "No Elo dispersion, schedule congestion, or referee/venue micro-data available"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at decision time: Le Mans 1501.68 vs Le Havre 1388.5 (113-point away edge)",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file://feature_snapshot/fx-fra-1-2026-27-le-havre-vs-le-mans-league",
+      "published_at": "2026-12-11T01:35:17.561160+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time provider value, no breakpoints; snapshot authoritative input ref"
+    },
+    {
+      "claim": "Le Mans form: 3W-4D-3L in last 10 (12 GF / 16 GA), unbeaten in 4, including wins over Lille and Marseille and a draw vs Paris FC",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "file://feature_snapshot/fx-fra-1-2026-27-le-havre-vs-le-mans-league",
+      "published_at": "2026-12-05T20:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Snapshot-internal last observation; window 10 league matches"
+    },
+    {
+      "claim": "Le Havre form: 1W-1D-8L in last 10 (10 GF / 24 GA), 18th place with 5 points; home record 0W-1D-5L, 0.67 goals/game at home",
+      "source_name": "football_feature_snapshot_v1 (recent_form) + Football Prediction AI preview",
+      "source_url": "https://www.footballprediction.ai/previews/ligue-1/2026/le-havre-vs-le-mans-ligue-1-preview-2026-12-12",
+      "published_at": "2026-12-11T13:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Form from snapshot; table position and home splits from preview, publication timestamp unavailable, set to retrieval time"
+    },
+    {
+      "claim": "Le Havre suspended/absent: Samatta (red card suspension), Zagadou (ACL, long-term), Mambimbi & Mpasi-Nzau (Achilles), Pembélé (groin), Mosengo, Tincres",
+      "source_name": "WhoScored statistical preview / Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-le-havre-vs-le-185000824.html",
+      "published_at": "2026-12-11T13:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Multiple independent previews agree on the absence list; publication date not shown, timestamp set at retrieval"
+    },
+    {
+      "claim": "Le Mans absentees limited to Bourabaa (ankle surgery) and Sidibé; core XI settled (84% continuity last 6), 13th place with 15 points",
+      "source_name": "Starting11 predicted lineups",
+      "source_url": "https://starting11.com/fixtures/le-havre-vs-le-mans",
+      "published_at": "2026-12-11T13:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Predicted lineups, not confirmed sheets; publication timestamp unavailable, set to retrieval time"
+    },
+    {
+      "claim": "Independent model forecasts: Numbers Game AI 36/27/37 (home/draw/away), Starting11 xGenius 29/26/45",
+      "source_name": "Numbers Game UK / Starting11",
+      "source_url": "https://numbersgame.uk/football/ligue-1/le-havre-vs-le-mans-2026-12-12",
+      "published_at": "2026-12-11T13:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Third-party statistical models; aggregated for triangulation, not market-derived"
+    },
+    {
+      "claim": "Le Havre won 1-0 at Lens on 2026-12-05, their first win in the window, under manager Valérien Ismaël",
+      "source_name": "football_feature_snapshot_v1 (recent_form) / Yahoo preview",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-le-havre-vs-le-185000824.html",
+      "published_at": "2026-12-05T20:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match result from snapshot; manager context from preview"
+    },
+    {
+      "claim": "H2H across 9 meetings: Le Havre 4 wins, 2 draws, Le Mans 3 wins; last meeting won 2-0 by Le Havre",
+      "source_name": "Starting11 H2H record",
+      "source_url": "https://starting11.com/fixtures/le-havre-vs-le-mans",
+      "published_at": "2026-12-11T13:25:00+00:00",
+      "supports": "home",
+      "reliability_note": "All-competitions H2H, older games of limited relevance to current squads"
+    }
+  ],
+  "contrary_case": "Le Havre just broke their slump with a 1-0 away win at Lens and hold a favorable H2H record (4 wins in 9, including the most recent meeting 2-0). Junior Mwanga returns from suspension and the Lens-winning XI is largely retained (Bodart, Sasso, Maja), so momentum and continuity could outweigh the season-long form. Le Mans remain modest travellers (one away win in their last seven on the road, per Yahoo's preview) and are draw-prone (4 draws in 10), so a draw is a live outcome; with home advantage, a Le Havre win is far from implausible.",
+  "summary": "Market-blind T-24 research for Le Havre AC vs Le Mans FC (Ligue 1, 2026-12-12 19:45 UTC). Le Mans are clear favourites on evidence: a 113-point computed-Elo edge (1501.7 vs 1388.5), a 4-match unbeaten run with wins over Lille and Marseille, 13th vs 18th in the table, a settled squad with only two absences, and a home side that has taken 1 point from 6 home matches while missing Samatta, Zagadou, Mambimbi, Mpasi-Nzau and Pembélé. Forecast: home 0.28, draw 0.30, away 0.42. Confidence is medium only: Le Havre's fresh 1-0 win at Lens, their favorable H2H, Le Mans' poor away-win rate and draw-heavy profile (4 draws in 10) keep the draw and home outcomes genuinely live, and no lineups were published at decision time."
+}

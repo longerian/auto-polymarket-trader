@@ -1,0 +1,68 @@
+{
+  "market_id": "7576950",
+  "researched_at": "2026-12-11T13:28:31.921211Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.29,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries/lineups unavailable in feature snapshot at decision time; injury data gathered from public web previews may be incomplete or outdated.",
+    "No market or odds data consulted (market-blind contract).",
+    "Serie A standings from different sources conflict (Venezia reported 17th/10pts or 20th/7pts), reducing confidence in table-based signal."
+  ],
+  "evidence": [
+    {
+      "claim": "Cagliari sit 12th with 16 points from ~14 matches (11 GF, 21 GA), on a three-match losing streak including a 3-1 defeat at Fiorentina on 7 Dec 2026.",
+      "source_name": "statz.ai",
+      "source_url": "https://statz.ai/news/19713476-cagliari-vs-venezia-predictions-betting-tips",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Preview site; stats broadly corroborated by multiple sources."
+    },
+    {
+      "claim": "Venezia arrive off a 2-1 home win over Sassuolo on 7 Dec 2026, their best recent result, but have lost all six recent away matches and conceded in seven consecutive away games.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-cagliari-vs-venezia-team-130000228.html",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated match preview; away-form stat is the key signal."
+    },
+    {
+      "claim": "Cagliari midfield depleted: Paul Mendy and Alessandro Deiola suspended, Yerry Mina doubtful (knee), Raphael Kofler sidelined; Harry Winks listed with back injury.",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1980982/preview/italy-serie-a-2026-2027-cagliari-venezia",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Statistical preview; suspensions/injuries as reported pre-match."
+    },
+    {
+      "claim": "Venezia carry a long injury list: Bartol Franjic (shoulder, out), Marin Sverko, Pasquale Mazzocchi (muscular), Toma Basic (muscle), plus long-term absentees.",
+      "source_name": "Starting11 / FootballExpress",
+      "source_url": "https://starting11.com/venezia/injuries",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Injury tracker; lists 6 out and 1 doubtful before the Cagliari trip."
+    },
+    {
+      "claim": "H2H: all-time Serie A meetings 10 matches — 2 Cagliari wins, 4 draws, 4 Venezia wins; at Sardegna Arena Cagliari lead 10 wins in 19.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-cagliari-vs-venezia-team-130000228.html",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Historical H2H; mild home edge at venue."
+    },
+    {
+      "claim": "Both sides are low-scoring (Cagliari ~0.5 goals/game recent home; neither above 11 league goals from 14 games), consistent with a tight, draw-prone match.",
+      "source_name": "Football Prediction AI",
+      "source_url": "https://www.footballprediction.ai/previews/serie-a/2026/cagliari-vs-venezia-serie-a-preview-2026-12-12",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Stats-based preview; goal-scoring weakness corroborated by table."
+    }
+  ],
+  "contrary_case": "Venezia's case: they enter with the better recent result (2-1 vs Sassuolo) and 2 wins in their last 5, while Cagliari are on three straight defeats, are missing key midfielders through suspension (Mendy, Deiola) with Mina doubtful and Winks carrying a back problem. Their computed Elo gap (~87 points) partly reflects home advantage but Cagliari's home form has been poor (0.5 goals per game at Unipol Domus recently), and Serie A H2H historically favours draws/away side (4 draws, 4 Venezia wins in 10). Public models struggle to split them (e.g., 37/29/34), and a draw — or a Venezia upset on the counter — is firmly plausible.",
+  "summary": "Market-blind T-24 forecast for Cagliari vs Venezia (Serie A, 12 Dec 2026). Cagliari are favored modestly via home advantage and the larger computed Elo edge (1444 vs 1357), but both sides are in poor overall form and low-scoring; Cagliari's three-match losing streak, midfield suspensions, and Venezia's fresh win over Sassuolo temper the home edge, while Venezia's terrible away record (six straight away losses) tempers the away case. Estimated distribution: home 0.40, draw 0.29, away 0.31. Confidence medium: injuries and lineups were not visible in the feature snapshot and standings data conflicted across sources."
+}

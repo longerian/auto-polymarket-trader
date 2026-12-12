@@ -1,0 +1,44 @@
+{
+  "market_id": "7577205",
+  "researched_at": "2026-12-11T00:06:09.044552Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.25,
+    "away": 0.15
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider failed (HTTP 402) and direct fetches to search engines/bundesliga.com were blocked; no external editorial, injury, or lineup data could be gathered",
+    "injury and lineup observations were null at decision_at in the feature snapshot",
+    "probabilities derived solely from Elo differential and recent-form window in the feature snapshot; no H2H or motivational context available"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo differential of +197.7 in favor of VfB Stuttgart (1616.47 vs 1418.74), plus home advantage at Stuttgart, implies a strong home win edge.",
+      "published_at": "2026-12-10T01:35:17.201932+00:00",
+      "reliability_note": "computed-elo from feature snapshot (input_ref fx-ger-1-2026-27-stuttgart-vs-union-berlin-league), observed pre-cutoff",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Union Berlin took 1 win, 3 draws, 6 losses in last 10 league matches, scoring 7 and conceding 23, including a 0-5 loss to RB Leipzig and 1-7 at Bayern; recent away form is poor.",
+      "published_at": "2026-12-05T15:30:00+00:00",
+      "reliability_note": "league-only recent-form window from feature snapshot, observed pre-cutoff",
+      "source_name": "football_feature_snapshot_v1 (recent_form, away)",
+      "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Stuttgart's last 10 league matches show 3 wins, 2 draws, 5 losses with 14 goals for and 16 against, including a 2-5 loss at Elversberg on 2026-12-06, indicating volatile, inconsistent form despite the Elo edge.",
+      "published_at": "2026-12-06T17:30:00+00:00",
+      "reliability_note": "league-only recent-form window from feature snapshot, observed pre-cutoff",
+      "source_name": "football_feature_snapshot_v1 (recent_form, home)",
+      "source_url": "fixture:fx-ger-1-2026-27-stuttgart-vs-union-berlin-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Stuttgart's own recent form is poor (5 losses in 10, 0-5 at Elversberg last weekend, only 1 win in the last 6). Union Berlin, while weak overall, have drawn three of their last ten including against Dortmund and FC Koln, and Stuttgart's home record this window includes losses to Gladbach and Dortmund. If Stuttgart's defensive fragility (16 GA in 10) persists and Union sit deep, a draw or narrow Union result is plausible; the Elo gap may overstate Stuttgart's current true strength given their December collapse.",
+  "summary": "T-24 market-blind forecast for VfB Stuttgart vs 1. FC Union Berlin (Bundesliga, 2026-12-12 14:30 UTC). Based on a +197.7 Elo differential plus home advantage and Union Berlin's very poor recent form (1W/3D/6L, 7 GF / 23 GA), the model favors Stuttgart at home (0.60 home / 0.25 draw / 0.15 away). Confidence is low: external research (injuries, lineups, editorial previews) was unavailable because the search provider failed and direct fetches were blocked, and Stuttgart's own form (5 losses in 10, 2-5 at Elversberg) is a genuine warning sign that caps the home probability below what raw Elo would imply."
+}

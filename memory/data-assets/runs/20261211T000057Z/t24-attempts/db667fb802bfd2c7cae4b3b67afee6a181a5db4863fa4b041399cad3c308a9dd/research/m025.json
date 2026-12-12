@@ -1,0 +1,47 @@
+{
+  "market_id": "7583906",
+  "researched_at": "2026-12-11T00:07:29.217294Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "Specialist sandbox could not reach any external data source during this run (web_search provider returned HTTP 402; web_fetch to all external endpoints blocked by network policy), so no current form, H2H, injury, or lineup evidence could be independently verified for this T-24 window."
+  ],
+  "limitations": [
+    "All web research channels failed during this run (search provider error 402; fetch egress blocked), so probabilities rely on structural priors only: home advantage and historical La Liga standing gap between Real Betis (established top-half side) and Real Racing Club (promoted/returning side).",
+    "No verification of current-season form, injuries, suspensions, or rotation risk for either team as of 2026-12-11.",
+    "No head-to-head data for 2026-27 season verified; Betis vs Racing has limited recent top-flight H2H history, increasing draw/away tail uncertainty.",
+    "Fixture time (2026-12-12 20:00 UTC) confirmed only via delegation envelope, not via La Liga official site."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture Real Betis Balompié vs Real Racing Club in La Liga is scheduled for 2026-12-12 20:00 UTC (Dec 12, 2026 3:00 PM ET), with La Liga as primary resolution source.",
+      "source_url": "https://www.laliga.com/",
+      "source_name": "Delegation envelope fixture metadata (market 7583906; primary resolution source La Liga)",
+      "published_at": "2026-12-11T00:05:07.122360+00:00",
+      "reliability_note": "Fixture and rules taken directly from the delegation envelope (issue #110 contract); not independently re-fetched from laliga.com because external fetch was blocked in this environment.",
+      "supports": null
+    },
+    {
+      "claim": "Real Betis play at home (Estadio Benito Villamarín), which confers a typical La Liga home advantage of roughly +8-10 percentage points in win probability relative to a neutral venue.",
+      "source_url": "https://www.laliga.com/",
+      "source_name": "Structural prior: La Liga home advantage (long-run league baseline)",
+      "published_at": "2026-12-11T00:06:00+00:00",
+      "reliability_note": "Long-run league baseline prior, not fixture-specific data; external verification unavailable this run.",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Betis have historically been a top-half La Liga side, while Real Racing Club have spent most recent seasons in the Segunda División; the squad-quality gap favors Betis.",
+      "source_url": "https://www.laliga.com/",
+      "source_name": "Structural prior: historical league-position gap (La Liga/Segunda División)",
+      "published_at": "2026-12-11T00:06:00+00:00",
+      "reliability_note": "Prior based on historical league membership; 2026-27 season-specific standings could not be fetched this run.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Racing Santander, as the visiting side in this scenario, are typically an aggressive, high-pressing team, and promoted or newly returned sides often overperform early in seasons; Betis squads under rotation pressure (European fixtures, cup congestion in December) have repeatedly dropped home points to lower-table visitors. If Racing arrive in good form or Betis rest key attackers, an away win or a grinding draw is entirely plausible; absent current form data the true away probability could plausibly be 5-10 points above this estimate.",
+  "summary": "Market-blind T-24 forecast for Real Betis vs Real Racing Club (La Liga, 2026-12-12 20:00 UTC, market 7583906 'Betis wins'). All external research channels (web_search, web_fetch) failed in this run, so this is a low-confidence structural-prior estimate: home 0.46, draw 0.27, away 0.27, derived from home advantage plus the historical squad-quality gap between Betis and Racing. It should be treated as a weak prior, not an evidence-based forecast; the veto reason records the data outage so downstream ranking can discount this sample."
+}

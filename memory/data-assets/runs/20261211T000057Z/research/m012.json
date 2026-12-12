@@ -1,0 +1,52 @@
+{
+  "market_id": "7578703",
+  "researched_at": "2026-12-11T13:16:20.437986Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were not available at decision time (null in feature snapshot); probabilities cannot account for squad availability or rotation",
+    "Probabilities derived solely from computed Elo (1367.34 vs 1556.2) and last-10 form; no H2H, motivation, or schedule-congestion signals were provided",
+    "Snapshot data cutoff 2026-12-11T01:35 UTC; late-breaking team news not captured"
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle's computed Elo (1556.2) exceeds Ipswich's (1367.34) by 188.9 points; even with home advantage (~65 Elo), the gap implies an away expected score of roughly 0.67",
+      "source_url": "urn:fixture:fx-eng-1-2026-27-ipswich-vs-newcastle-league",
+      "source_name": "football_feature_snapshot_v1 (computed-elo, observed 2026-12-11T01:35:17Z)",
+      "published_at": "2026-12-11T01:35:17.561160+00:00",
+      "supports": "away",
+      "reliability_note": "Elo values are model-computed aggregates; no direct league table data provided, so absolute calibration is uncertain"
+    },
+    {
+      "claim": "Ipswich have 1 win, 3 draws, 6 losses in their last 10 league matches (11 GF, 18 GA), including a 1-2 loss at Leeds on 2026-12-05 and a 0-2 loss at Coventry on 2026-12-01",
+      "source_url": "urn:fixture:fx-eng-1-2026-27-leeds-vs-ipswich-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, 10-match window)",
+      "published_at": "2026-12-05T17:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Form window covers ~3 months; most recent matches (Leeds L, Coventry L, Villa D) carry the most signal"
+    },
+    {
+      "claim": "Newcastle have 4 wins, 2 draws, 4 losses in their last 10 (11 GF, 12 GA) with strong away results in that window: wins at Brighton (1-0) and Crystal Palace (2-0), draws at Fulham and vs Arsenal",
+      "source_url": "urn:fixture:fx-eng-1-2026-27-brighton-vs-newcastle-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, 10-match window)",
+      "published_at": "2026-11-29T16:05:00+00:00",
+      "supports": "away",
+      "reliability_note": "Home losses to Everton, Aston Villa, Sunderland and at Coventry show inconsistency; the 0-1 loss to Sunderland on 2026-12-06 (likely derby) slightly tempers away confidence"
+    },
+    {
+      "claim": "Ipswich's only recent win came at home vs Fulham (2-1) on 2026-10-10, and they drew home matches vs Aston Villa, Hull, and Nottingham Forest, showing modest home resilience despite poor overall form",
+      "source_url": "urn:fixture:fx-eng-1-2026-27-ipswich-vs-fulham-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, 10-match window)",
+      "published_at": "2026-10-10T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "These draws/wins came against mid-to-upper opponents, but were spread across Oct-Nov; recent form has deteriorated"
+    }
+  ],
+  "contrary_case": "Ipswich have avoided defeat in 3 of their last 5 home league games (draws vs Villa, Hull, Nott'm Forest, plus the Fulham win), while Newcastle have lost 4 of their last 10 including a 0-1 home defeat to Sunderland on 2026-12-06 just before this fixture — possible derby-hangover/fatigue. If Newcastle rotate heavily with injuries (unobserved at decision time), a low-scoring home draw or narrow Ipswich result is plausible; a ~0.20 home + 0.25 draw combined probability is not negligible and the away edge could be overstated by the computed Elo gap given Newcastle's own inconsistency.",
+  "summary": "Ipswich Town host Newcastle United with a large computed-Elo deficit (1367.34 vs 1556.2, ~189 points, still ~124 after home advantage). Newcastle also carry better recent form (4W-2D-4L vs Ipswich's 1W-3D-6L) with solid away results at Brighton and Crystal Palace, while Ipswich have won once in ten and lost their last two. Blending the Elo-implied away expected score (~0.67 including draw share) with form signals yields a market-blind forecast of home 0.20 / draw 0.25 / away 0.55. Confidence is medium: no injury, lineup, or H2H data were visible at decision time, and Newcastle's recent inconsistency (Sunderland loss) plus Ipswich's home draw resilience prevent higher conviction."
+}

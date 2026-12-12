@@ -2,22 +2,21 @@
   "case_id": "daily-20261010T000328Z-m010",
   "judge_id": "judge-a",
   "packet_digest": "sha256:6003b187f76c64f383a4f1031077d2dd98427e66017a15e3e078b855bf01ec3c",
-  "label": "WATCH",
+  "label": "CLEAR",
   "confidence": 0.72,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-3",
     "evidence-4",
     "evidence-5",
     "evidence-6"
   ],
-  "rationale": "The research is internally consistent and adequately reasoned: all seven evidence items are coherent with the derived 0.52/0.26/0.22 distribution and the home>draw>away ranking, market consistency is reported as aligned, and the assessment honestly surfaces its own limitations. However, several weaknesses warrant WATCH rather than CLEAR: (1) all evidence comes from a single internal feature snapshot (no independent corroboration); (2) the Elo baseline (evidence-0) is ~4 weeks stale and the most recent Rennes data point (evidence-5, 0-4 loss to Lyon) directly contradicts the Elo-based strength narrative, creating unresolved tension the probabilities do not clearly quantify; (3) no injury or lineup data existed at decision time, so team-strength inferences are unverifiable; (4) small samples — Rennes home record is 3 matches, Auxerre away record 4 matches with 5:11 goals — and the form windows mix two seasons, limiting comparability; (5) the probabilities sum to 1.00 but appear to be derived without any explicit model or method, making their calibration unauditable. No fabricated evidence, schema violations, market_id inconsistencies, or market-blind breaches were found, so no VETO grounds exist. The reasoning is adequate but the evidence base is thin, single-sourced, and partially stale — the case merits monitoring rather than full clearance.",
+  "rationale": "The research is internally consistent and adequately reasoned within its stated limits. The ranking (home > draw > away) is supported by multiple independent lines of evidence: a large Elo gap (~161 points, evidence-0), Rennes' unbeaten home record in 2026-27 including a PSG draw (evidence-3), and Auxerre's poor away record against top-half teams with a -6 goal differential (evidence-4). Contrarian signals are honestly surfaced rather than suppressed: Rennes' 0-4 loss to Lyon (evidence-5) and Auxerre's two-match winning streak (evidence-6) are explicitly weighed, which is reflected in the tempered medium-confidence probabilities (0.52/0.26/0.22) rather than an overconfident home-win price. Source reliability is candidly noted: all evidence derives from a single feature snapshot with no external corroboration, and the Elo data is ~4 weeks stale; however, limitations are properly disclosed (stale Elo, missing injury/lineup data, cross-season form mixing) and confidence is calibrated downward accordingly. No veto triggers: no market_id mismatch, ranking is consistent with the market ('aligned'), and no evidence contradicts the summary's conclusions. Weaknesses (single-source dependence, small home/away samples, cross-season form window) justify confidence below 0.8 but do not rise to WATCH-level concerns since they are disclosed and do not undermine the directional reasoning. material_evidence_ids lists the items materially driving the ranking; evidence-2 (Auxerre overall form) is corroborative but secondary to the away-specific record in evidence-4.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:e7d94b1b-ff03-4475-a569-499c7ce3832a",
-    "run_id": "e7d94b1b-ff03-4475-a569-499c7ce3832a",
+    "session_key": "agent:polymarket-judge-a:subagent:adcdb9fb-206c-4891-af8d-2d3b27a1ca04",
+    "run_id": "adcdb9fb-206c-4891-af8d-2d3b27a1ca04",
     "model": "glm-5.2"
   }
 }

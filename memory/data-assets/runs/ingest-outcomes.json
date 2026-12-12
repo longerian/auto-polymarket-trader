@@ -1,16 +1,7 @@
 {
-  "fetched_at": "2026-12-11T01:40:29.856747+00:00",
-  "generated_at": "2026-12-11T01:41:03.186692+00:00",
+  "fetched_at": "2026-12-12T01:40:19.534660+00:00",
+  "generated_at": "2026-12-12T01:44:44.307982+00:00",
   "outcomes": [
-    {
-      "error": null,
-      "fixtures_written": 0,
-      "observations_recorded": 0,
-      "provider": "football-data-fixtures",
-      "source": "fixtures.csv/2026-27",
-      "status": "fresh",
-      "teams_written": 0
-    },
     {
       "error": "ProviderFetchError: understat source is DOWN (maintenance placeholder \"We will come back soon\" served for every league URL; confirmed site-wide since 2026-11-02) \u2014 not a parser issue, not a render race; refusing to poll/retry (EPL/2026)",
       "fixtures_written": 0,
@@ -61,15 +52,6 @@
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "epl/2026-12-08",
-      "status": "fresh",
-      "teams_written": 0
-    },
-    {
-      "error": null,
-      "fixtures_written": 0,
-      "observations_recorded": 0,
-      "provider": "bigballs-data",
       "source": "epl/2026-12-09",
       "status": "fresh",
       "teams_written": 0
@@ -93,21 +75,21 @@
       "teams_written": 0
     },
     {
-      "error": null,
-      "fixtures_written": 4,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=epl&date=2026-12-12 failed: The read operation timed out",
+      "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "epl/2026-12-12",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
-      "fixtures_written": 5,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=epl&date=2026-12-13 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "epl/2026-12-13",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -133,8 +115,26 @@
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "laliga/2026-12-08",
+      "source": "epl/2026-12-16",
       "status": "fresh",
+      "teams_written": 0
+    },
+    {
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-09 failed: _ssl.c:993: The handshake operation timed out",
+      "fixtures_written": 0,
+      "observations_recorded": 0,
+      "provider": "bigballs-data",
+      "source": "laliga/2026-12-09",
+      "status": "fetch_failed",
+      "teams_written": 0
+    },
+    {
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-10 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "fixtures_written": 0,
+      "observations_recorded": 0,
+      "provider": "bigballs-data",
+      "source": "laliga/2026-12-10",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -142,44 +142,26 @@
       "fixtures_written": 1,
       "observations_recorded": 3,
       "provider": "bigballs-data",
-      "source": "laliga/2026-12-09",
-      "status": "fresh",
-      "teams_written": 0
-    },
-    {
-      "error": null,
-      "fixtures_written": 0,
-      "observations_recorded": 0,
-      "provider": "bigballs-data",
-      "source": "laliga/2026-12-10",
-      "status": "fresh",
-      "teams_written": 0
-    },
-    {
-      "error": null,
-      "fixtures_written": 1,
-      "observations_recorded": 0,
-      "provider": "bigballs-data",
       "source": "laliga/2026-12-11",
       "status": "fresh",
       "teams_written": 0
     },
     {
-      "error": null,
-      "fixtures_written": 4,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-12 failed: _ssl.c:993: The handshake operation timed out",
+      "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "laliga/2026-12-12",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
-      "fixtures_written": 4,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-13 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "laliga/2026-12-13",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -192,21 +174,21 @@
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-15 failed: _ssl.c:993: The handshake operation timed out",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "laliga/2026-12-15",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=laliga&date=2026-12-16 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "seriea/2026-12-08",
-      "status": "fresh",
+      "source": "laliga/2026-12-16",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -219,21 +201,21 @@
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=seriea&date=2026-12-10 failed: The read operation timed out",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "seriea/2026-12-10",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
-      "fixtures_written": 1,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=seriea&date=2026-12-11 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "seriea/2026-12-11",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -264,21 +246,21 @@
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=seriea&date=2026-12-15 failed: _ssl.c:993: The handshake operation timed out",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "seriea/2026-12-15",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=seriea&date=2026-12-16 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "bundesliga/2026-12-08",
-      "status": "fresh",
+      "source": "seriea/2026-12-16",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -302,7 +284,7 @@
     {
       "error": null,
       "fixtures_written": 1,
-      "observations_recorded": 0,
+      "observations_recorded": 1,
       "provider": "bigballs-data",
       "source": "bundesliga/2026-12-11",
       "status": "fresh",
@@ -336,21 +318,21 @@
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=bundesliga&date=2026-12-15 failed: _ssl.c:993: The handshake operation timed out",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "bundesliga/2026-12-15",
-      "status": "fresh",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=bundesliga&date=2026-12-16 failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
-      "source": "ligue1/2026-12-08",
-      "status": "fresh",
+      "source": "bundesliga/2026-12-16",
+      "status": "fetch_failed",
       "teams_written": 0
     },
     {
@@ -374,7 +356,7 @@
     {
       "error": null,
       "fixtures_written": 1,
-      "observations_recorded": 0,
+      "observations_recorded": 1,
       "provider": "bigballs-data",
       "source": "ligue1/2026-12-11",
       "status": "fresh",
@@ -408,11 +390,20 @@
       "teams_written": 0
     },
     {
-      "error": null,
+      "error": "ProviderFetchError: GET https://api.bigballsdata.com/v1/matches?sport=football&league=ligue1&date=2026-12-15 failed: _ssl.c:993: The handshake operation timed out",
       "fixtures_written": 0,
       "observations_recorded": 0,
       "provider": "bigballs-data",
       "source": "ligue1/2026-12-15",
+      "status": "fetch_failed",
+      "teams_written": 0
+    },
+    {
+      "error": null,
+      "fixtures_written": 0,
+      "observations_recorded": 0,
+      "provider": "bigballs-data",
+      "source": "ligue1/2026-12-16",
       "status": "fresh",
       "teams_written": 0
     }

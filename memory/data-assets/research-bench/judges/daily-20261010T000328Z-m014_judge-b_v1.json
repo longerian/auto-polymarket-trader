@@ -3,7 +3,7 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:83fc8425e84d6c4674bbbf15282eccff1ebb4e1f60e5be0411cd1e94e9455bab",
   "label": "CLEAR",
-  "confidence": 0.75,
+  "confidence": 0.72,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
@@ -11,11 +11,11 @@
     "evidence-3",
     "evidence-4"
   ],
-  "rationale": "The research rests on official La Liga standings data (high source reliability) for both teams' position, points, and goal differences, plus a Sky Sports confirmation of venue/home advantage. The core inference — Betis favored given an 8-point gap and contrasting goal differences (+2 vs -7) — is directly supported by the cited evidence, and the conclusion (home > draw > away, medium confidence) is appropriately calibrated to the data's shallowness. Reasoning adequacy is good: the researcher honestly flags limitations (no recent form, injury, or H2H data) and articulates a contrary case (low-block Osasuna, Betis' modest 9-goal attack), avoiding overconfidence. Minor caveats that keep confidence below high: all evidence draws from a single data dimension (league standings), and the venue claim (Estadio Olimpico de la Cartuja as Betis' home ground) is asserted but not independently corroborated within the packet; the market-consistency field claims 'aligned' without an embedded price quote. These are quality shortfalls, not integrity or evidence-fabrication issues, so no veto is warranted. Label: CLEAR with the noted depth limitations.",
+  "rationale": "The research draws on official La Liga standings and a mainstream sports outlet (Sky Sports) for venue confirmation, all published before the cutoff. Evidence is internally consistent (Betis 3rd/16 pts vs Osasuna 14th/8 pts, GD +2 vs -7, home venue) and each item directly supports the 'home' ranking with verifiable numeric claims. The reasoning transparently weighs both sides — acknowledging Betis' modest 9-goal attack and Osasuna's counter-attack/set-piece threat in the contrary case — and self-corrects confidence to medium due to missing injury, suspension, and H2H data. All five evidence items are material to the home-favorite conclusion. Limitations are disclosed rather than concealed, and no veto triggers exist: no speculation beyond the data, no hindsight leakage, and market ranking is aligned. Residual weaknesses (no recent-form detail beyond aggregate standings, no squad news) keep this CLEAR rather than exemplary, but they are honestly flagged and do not undermine the evidentiary basis.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:6807ce43-3ae8-4e2f-9af9-203ebb6e30a3",
-    "run_id": "6807ce43-3ae8-4e2f-9af9-203ebb6e30a3",
+    "session_key": "agent:polymarket-judge-b:subagent:d9157a25-5b3e-4a9e-b1ff-146600e532de",
+    "run_id": "d9157a25-5b3e-4a9e-b1ff-146600e532de",
     "model": "glm-5.2"
   }
 }

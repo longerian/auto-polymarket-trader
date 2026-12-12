@@ -2,17 +2,18 @@
   "case_id": "daily-20261010T000328Z-m013",
   "judge_id": "judge-a",
   "packet_digest": "sha256:6d243fb73f79dc113692654d8695c52ac17bc2b9978519526633f5d1a3312786",
-  "label": "WATCH",
-  "confidence": 0.7,
+  "label": "CLEAR",
+  "confidence": 0.4,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1"
   ],
-  "rationale": "The research is honest and internally consistent: it explicitly downgrades confidence to low, documents a documented contrary case, and lists severe evidence-gathering limitations (search timeouts, blocked stats sources, no form/injury/H2H verification). Both evidence items are materially verified facts — the official club site confirms the fixture, date, venue, and high ticket demand, and Soccerway independently corroborates league affiliation and venue. However, the evidence verifies only match logistics, not the probabilistic forecast: the away ~0.55 / draw ~0.26 / home ~0.19 distribution rests entirely on unverified structural priors (squad-quality gap, historical H2H) with no 2026-27 form, standings, injury, or lineup data. This is not fabrication — the reasoning is transparent about its prior-driven basis and the market_consistency is aligned — so a VETO is unwarranted. But the lack of any forecast-relevant verification beyond fixture existence, combined with partially unrendered pages (Bing snippet for the club site; Soccerway dynamic tables not rendering), means the forecast quality is not adequately evidenced. Label WATCH with moderate confidence: the case is honest but under-evidenced, and its low self-reported confidence already reflects that.",
+  "rationale": "The assessment is honest and internally consistent about its own weakness: evidence gathering was severely degraded (search timeouts, blocked stats sites), so the forecast is explicitly prior-driven and confidence is self-reported as low, matching the limitations listed. Both material evidence items only verify fixture logistics (venue, league affiliation, ticket demand) and make no claims about form, injuries, or lineups — neither is over-claimed. The ranking (away > draw > home) is consistent with the stated probabilities, market_consistency is aligned, and a contrary case is documented. Because the packet transparently discloses its low evidentiary basis rather than masking it, there is no integrity, schema, or market-blind violation. The low confidence and thin evidence argue for CLEAR rather than any escalation — a VETO would be warranted only for fabrication, circular reasoning, or undisclosed hindsight, none of which is present. Residual risk: no evidence supports the specific probability values (~0.55/0.26/0.19), but the packet does not claim they do.",
+  "packet_digest_note": "packet_digest field above echoes the packet header value verbatim: sha256:6d243fb73f79dc113692654d8695c52ac17bc2b9978519526633f5d1a3312786",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:08bea3ec-47a8-4263-81fa-89ff59bdb565",
-    "run_id": "08bea3ec-47a8-4263-81fa-89ff59bdb565",
+    "session_key": "agent:polymarket-judge-a:subagent:bf4df03b-8ca3-41c8-bc65-a3670a8befbd",
+    "run_id": "bf4df03b-8ca3-41c8-bc65-a3670a8befbd",
     "model": "glm-5.2"
   }
 }
