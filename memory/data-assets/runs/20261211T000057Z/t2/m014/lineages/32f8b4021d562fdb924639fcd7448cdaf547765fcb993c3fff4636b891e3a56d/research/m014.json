@@ -1,0 +1,76 @@
+{
+  "market_id": "7579243",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Villarreal 主场竞技状态强劲：近三场正式比赛全胜（12-8 欧冠 4-2 Sabah、12-5 前后联赛 2-1 客胜 Celta 含 Mikautadze 双响、欧冠 1-0 客胜 Slavia），周中欧冠 Ayoze Pérez 双响、Mikautadze 替补传射状态火热（各项赛事 9 球为队内头号射手）",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401915372",
+      "source_name": "ESPN Deportes（欧冠官方赛果报道）",
+      "published_at": "2026-12-08T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 官方比赛报告，赛果与球员表现直接可核"
+    },
+    {
+      "claim": "Rayo 近三场联赛两负且刚遭主场 0-5 惨败 Athletic（12-9，14 射 0 进球、9 射丢 5 球），近 5 场 L-D-W-L-L；赛季客场仅 1 胜（vs Betis 1-0），近 3 次客场不胜；对前 6 名球队已丢 16 球",
+      "source_url": "https://www.europapress.es/deportes/estadisticas-deportivas/noticia-rayo-athletic-resumen-goles-resultado-partido-hoy-20261209213955.html",
+      "source_name": "Europa Press（J16 官方赛果统计）+ matchcountdown form 数据",
+      "published_at": "2026-12-09T21:39:55Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流通讯社官方赛果 + 独立赛程/近况统计站交叉"
+    },
+    {
+      "claim": "Rayo 阵容伤停：主力门将 Batalla（胫骨骨折）长期缺阵，中卫 Luiz Felipe（ACL 赛季报销），中场核心 Unai López 累积五黄停赛（12-9 vs Athletic 拿到）；Camello 解禁复出但防线与中场结构受损",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-villarreal-vs-rayo-vallecano-dec-12-2026-game-boxscore-909110",
+      "source_name": "FOX Sports（官方伤停/停赛公告聚合，含主帅确认发言）",
+      "published_at": "2026-12-11T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "含 Rayo 主帅官方确认与停赛细节，与 Sports Mole/WhoScored 交叉一致"
+    },
+    {
+      "claim": "Villarreal 缺阵（Saliba 脚踝、Veiga 膝伤、Buchanan 腿筋新伤、Diatta 存疑）均为轮换/替补级别球员，主力框架（Gulácsi; Freeman, Mouriño, Costa, Romero; Moleiro, Macià, Gueye, Oluwaseyi; Pérez, Mikautadze）保持完整；Ayoze Pérez 周中双响后预计继续首发",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-rayo-vallecano-prediction-team-news-lineups_610921.html",
+      "source_name": "Sports Mole（赛前预览，伤停名单+预测首发）",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英媒赛前预览，与 WhoScored/FútbolFantasy 伤停名单交叉一致"
+    },
+    {
+      "claim": "H2H：双方近 21 次交锋 Villarreal 13 胜 3 平 5 负占明显优势；两队积分接近（Villarreal 21 分第 8，Rayo 18 分第 13）但主队净胜球 +4 vs 客队 -10",
+      "source_url": "https://starting11.com/fixtures/villarreal-vs-rayo-vallecano",
+      "source_name": "Starting11（历史交锋统计）+ sportsgambler 联赛积分表",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "历史交锋与当季积分数据，多源一致"
+    },
+    {
+      "claim": "Rayo 头号攻击手 Camello（联赛 14 场 7 球）解禁复出是客队唯一明确利好；场地天气（比利亚雷亚尔 12-12 晴约 15-17°C、微风）无实质影响",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-villarreal-vs-rayo-vallecano-dec-12-2026-game-boxscore-909110",
+      "source_name": "FOX Sports（Camello 复出公告 + 场地天气预报）",
+      "published_at": "2026-12-11T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "官方复出公告；天气取 FOX Sports 场地预报"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单通常开赛前约 60 分钟才公布，T-2 时点仅有高一致度的预测首发（Sports Mole/WhoScored/oddschecker 三源一致）",
+    "Villarreal 周中欧冠与本场间隔仅 4 天，存在轻至中度轮换可能，但预览均预计主力攻击线首发"
+  ],
+  "contrary_case": "Rayo 头号射手 Camello 解禁复出（14 场 7 球）提升客队进攻上限；Villarreal 自身缺阵名单更长（含 Buchanan 新伤、Saliba/Veiga 等多人）且周中双赛体能处于劣势，若轮换幅度大于预期，主场优势可能被压缩；0-1/1-1 类低分差结果并非不可能",
+  "summary": "T-2 复核维持 home 第一：Villarreal 主场近三场全胜且攻击线（Mikautadze 9 球、Ayoze 周中双响）状态火热；Rayo 客场仅 1 胜、刚遭 0-5 惨败、主力门将+中卫+中场核心三人缺阵，且对前 6 名丢 16 球暴露强队对抗结构性劣势。伤病信号已按 missing-signals 必查项刷新：Rayo 的 Batalla/Luiz Felipe/Unai López 缺阵与 Villarreal 的 Saliba/Veiga/Buchanan 缺阵均已确认并纳入排序，无高置信未覆盖缺口。market 定价 0.57/0.58 与本判断 aligned。",
+  "confirmation_conditions": [
+    {
+      "condition_id": "no-new-key-absence",
+      "description": "开赛前官方名单无新增关键缺阵：Villarreal 主力攻击线（Mikautadze/Ayoze/Oluwaseyi/Moleiro）与 Rayo Camello 均按预期可用",
+      "severity": "downgrade",
+      "evidence_key": "injuries"
+    }
+  ],
+  "researched_at": "2026-12-12T13:15:31.985800Z"
+}
