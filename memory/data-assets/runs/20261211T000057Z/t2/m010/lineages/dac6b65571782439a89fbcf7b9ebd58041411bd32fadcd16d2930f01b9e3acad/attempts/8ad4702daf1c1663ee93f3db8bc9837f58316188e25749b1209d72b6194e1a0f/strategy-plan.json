@@ -1,0 +1,135 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T12:32:33.942345Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "7577205",
+      "match": "VfB Stuttgart vs 1. FC Union Berlin",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7577205",
+        "researched_at": "2026-12-12T12:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Union Berlin 处于赛季低谷：德甲 12 轮仅 7 分、排名第 17（倒数第二），近 5 场联赛全败（进 3 失 13），最近一轮 12-05 主场 1-2 负汉堡（Capaldo 绝杀）",
+            "source_url": "https://www.vavel.com/en-us/data/union-berlin/results",
+            "source_name": "VAVEL – 1. FC Union Berlin results 2026/27 data page",
+            "published_at": "2026-12-05T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据型媒体（vavel.com），赛季积分/近5场为结构化事实数据，与 elofoot、dailysports 预览交叉一致"
+          },
+          {
+            "claim": "VfB Stuttgart 赛前伤停集中：中卫 Chabot（大腿伤缺阵至新年）、Spalt（髋伤）缺阵，Jeltsch、Diehl 存疑，Mittelstädt 赛前问号；防线持续拼凑（承接 12-06 客负 Elversberg 2-5 的防守危机）",
+            "source_url": "https://www.wetttippsheute.net/vfb-stuttgart-union-berlin-tipp-quoten-prognose-bundesliga-12-12-2026",
+            "source_name": "WetttippsHeute – Stuttgart-Union Wett-Tipps & Prognose (Personal bei Stuttgart und Union)",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "德语本地预览，与 WhoScored 伤停表（Chabot/Spalt Out、Jeltsch/Diehl Doubtful）及 All Football/dongqiudi 英文报道交叉一致"
+          },
+          {
+            "claim": "Stuttgart 周中欧冠（12-09 主场 0-1 负 Lille，Ueda 第 3 分钟进球）一周双赛，联赛此前 3 轮不胜且 12-06 客场 2-5 惨败 Elversberg；疲劳与状态波动是本场最大变数",
+            "source_url": "https://www.espn.com/football/match/_/gameId/401915365",
+            "source_name": "ESPN – Stuttgart v Lille (UCL, 9 Dec 2026) match report",
+            "published_at": "2026-12-09T22:00:00Z",
+            "supports": "draw",
+            "reliability_note": "ESPN 官方赛报（权威媒体），赛果与赛程负荷为事实数据"
+          },
+          {
+            "claim": "Union Berlin 客场同样缺兵少将：Uduokhai、Khedira、Burcu 均无法出战；主帅 Jess Thorup 阵容至少 3 处被迫轮换；H2H 近 15 次交锋大致均衡（Stuttgart 4 胜、Union 4 胜、7 平，含 2025-08 Union 2-1 胜）",
+            "source_url": "https://starting11.com/1-fc-union-berlin",
+            "source_name": "Starting11 – Union Berlin predicted lineup vs VfB Stuttgart",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "阵容预测站点，伤停名单与 oddspedia/weltfussball H2H 数据交叉一致；单一预测站不作置信来源，仅作交叉印证"
+          },
+          {
+            "claim": "两队状态对比：Stuttgart 世界排名 #46（近5场 1胜2平2负），Union #175（近期连败下滑）；市场（含博彩）一致以主队为明显热门（约 0.67/0.18/0.14）",
+            "source_url": "https://matchdayinsights.com/predictions/vfb-stuttgart-vs-union-berlin-2026-12-12.html",
+            "source_name": "Matchday Insights – VfB Stuttgart vs Union Berlin Prediction & Odds",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合预测（单一预测站不作充分证据），与 dailysportpick 市场汇总交叉印证市场方向"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "bundesliga.com 官方页面与俱乐部官网（vfb.de）经当前网络环境无法直接抓取（解析被拦截），官方伤停口径以德语预览（WetttippsHeute）与 WhoScored 伤停表交叉印证代替",
+          "Mittelstädt 与 Jeltsch 赛前存疑，最终首发未在 cutoff 前官方公布，存在临场阵容方差",
+          "无公开报道显示两队存在 illness/病毒类风险（已按 missing-signals 必查项检索）"
+        ],
+        "contrary_case": "斯图加特自身状态同样糟糕：联赛 3 轮不胜、12-06 客场 2-5 惨败升班马 Elversberg（拼凑防线）、周中欧冠 0-1 负 Lille 一周双赛体能受限，且 H2H 近 15 次交锋均衡（上次对话 Union 2-1 胜）。若拼凑防线再次崩溃，平局乃至客胜并非不可能——这是对 home 排序第一的最强反例。",
+        "summary": "主队斯图加特状态起伏（3 轮不胜+欧冠双赛+后防拼凑）但客队 Union 深陷自由落体（17 名、7 分、5 连败、3 名主力缺阵），双方均缺兵少将削弱了任何一方的确定性。综合当季状态差（中游 vs 垫底）与主客场因素，home > draw > away，与市场（0.67/0.18/0.14）一致；鉴于主队自身状态与防守危机，置信度 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m010-t2-8ad4702daf1c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "915536052563019491590772789490042106442585631279510039805675380825804242944",
+          "limit_price": "0.68",
+          "current_ask": "0.68",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.454400",
+          "risk_budget": "6.08741334400",
+          "target_size": "8.81",
+          "max_loss": "6.086653",
+          "profit_if_hit": "2.723347",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.433265",
+          "cash_reserve": "24.346612"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m010-t2-8ad4702daf1c-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "915536052563019491590772789490042106442585631279510039805675380825804242944",
+          "limit_price": "0.68",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m010-t2-8ad4702daf1c-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

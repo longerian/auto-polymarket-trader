@@ -1,0 +1,78 @@
+{
+  "market_id": "7577210",
+  "researched_at": "2026-12-12T12:32:04Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elversberg 10th (16 pts, 5-1-6) beat Stuttgart 5-2 in MD12 (3-0 HT; Onyeka 13', Futkeu 19'/41', Krattenmacher 72', Günther 79'), ending three straight defeats; Paderborn 13th/14th on 13 pts (3-4-5).",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884710/vfb-stuttgart-sv-elversberg",
+      "source_name": "ESPN match report",
+      "published_at": "2026-12-06T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports outlet official match report; consistent with sportnewsafrica and statz.ai cross-checks."
+    },
+    {
+      "claim": "Paderborn defensive/availability crisis at T-2: Curda (thigh fracture, out long-term), Gayret (ACL), Klaas (groin, doubtful), Vidović (doubtful, undisclosed), Obermair (muscle, possible return), ter Horst open; Elversberg missing only Campbell (ankle) and Mickelson (knee), Gyamerah doubtful after injury/illness, Darvich doubtful.",
+      "source_url": "https://tipsterio.de/sportwetten-tipps/sc-paderborn-07-vs-sv-elversberg-wett-tipp-prognose-12-12-2026",
+      "source_name": "Tipsterio (DE preview)",
+      "published_at": "2026-12-10T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "German-language aggregator preview consistent with kicker/wetten.de/buli-tipphilfe cross-checks; injuries corroborated by at least two other sources."
+    },
+    {
+      "claim": "Elversberg top scorer Krattenmacher on 5 goals/2 assists (team leaders), Petkov 2 goals 2 assists; Paderborn's Marino leads with 5 goals; shots/chances metrics show Elversberg competitive in attack (10.9 shots, 55% possession).",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-sc-paderborn-vs-sv-elversberg-dec-12-2026-game-boxscore-912662",
+      "source_name": "FOX Sports stats preview",
+      "published_at": "2026-12-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major outlet stats-based preview with team leader metrics, neutral source."
+    },
+    {
+      "claim": "Kicker predicted lineups: Paderborn Noll - ter Horst, Scheller, Hansen - Lippmann, Baack, Castañeda, Obermair - Müller, Vidović - Marino (patchwork midfield); Elversberg Kristof - Gyamerah, Pinckert, Rohr, Günther - Keidel, Poręba - Petkov, Onyeka, Zimmerschied - Futkeu (near full-strength).",
+      "source_url": "https://www.kicker.de/paderborn-gegen-elversberg-2026-bundesliga-5226925/aufstellung",
+      "source_name": "kicker Aufstellung",
+      "published_at": "2026-12-10T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "kicker is the authoritative German football publication, primary local source."
+    },
+    {
+      "claim": "H2H (since 2023, 6 meetings, both promoted together): both teams scored in all 6; last meeting Elversberg 5-1 Paderborn (3 May 2026); Paderborn 2 wins, Elversberg 2 wins in recent cycle — draws rare in this fixture.",
+      "source_url": "https://m.dongqiudi.com/en/h2h/50000848-50000851",
+      "source_name": "All Football H2H",
+      "published_at": "2026-12-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Stats aggregator with detailed H2H; consistent with scoreshark and whoscored."
+    },
+    {
+      "claim": "Paderborn home form is mixed (2W 0D 2L, 4:4 goals home record; 0-1 loss in Munich last week 1:0 vs Bayern); missing the 8-1 vs Schalke outlier, attack is inconsistent; weather in Paderborn Dec 12 Saturday ~8°C low rain probability — no material weather effect.",
+      "source_url": "https://www.wetten.de/bundesliga-tipps/paderborn-elversberg-12-12-2026",
+      "source_name": "wetten.de Tipp",
+      "published_at": "2026-12-10T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "German-language betting preview with form/weather; home form and mixed attack favors home, but 8-1 Schalke result is the outlier."
+    },
+    {
+      "claim": "No midweek European/festival travel for either side (both had a full week; Elversberg hosted Stuttgart 6 Dec, Paderborn played Bayern away 6 Dec) — no rest advantage; both sides evenly rested.",
+      "source_url": "https://www.fairfarefinder.com/weather/football/bundesliga",
+      "source_name": "FairFareFinder Bundesliga weather/travel context",
+      "published_at": "2026-12-12T10:00:00Z",
+      "supports": "draw",
+      "rest_context_note": "Both teams last played Dec 6, no European commitments — neither has travel/rest edge."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Kickoff 2026-12-12T22:30+08:00; lineups not yet confirmed (official XIs appear ~1h before kickoff); predicted lineups from kicker and previews used as best available.",
+    "Weather forecast from general Paderborn forecast data, not a dedicated stadium report; no material effect identified.",
+    "No direct access to German league/club press conference quotes; relied on local-language previews (tipsterio, wetten.de, kicker) for late injury refresh."
+  ],
+  "contrary_case": "Paderborn 8-1 Schalke (home 5 goals) shows home attack can explode at Home Deluxe Arena; several models give Paderborn 42-48% win probability (formcurve 42%, moneyball 48%, numbersgame 42%), and Paderborn sit only 3 points behind; Elversberg's 5-2 Stuttgart win came at home and their away form is weaker (0 away draws this season, 2 home losses).",
+  "summary": "Home win at 0.40-0.41 with market giving home 40%, draw 25%, away 34-35%. T-2 refresh: Paderborn's injury situation (Curda, Gayret, Klaas, Vidović doubtful) is materially worse than Elversberg's (only Campbell/Mickelson out, Gyamerah/Darvich doubtful); Elversberg arrive on a 5-2 demolition of Stuttgart with near full-strength XI, while Paderborn must patch midfield. H2H: both score in all 6 meetings, draws rare (0 draws in 6), last meeting 5-1 Elversberg. Both teams had equal rest (Dec 6). We rank home first given venue and the market's home lean, but Elversberg's form + Paderborn's patchwork squad makes this a low/medium-confidence home pick; draw at 0.25 is historically underpriced in this fixture (0 draws in 6 H2H).",
+  "confirmation_conditions": []
+}

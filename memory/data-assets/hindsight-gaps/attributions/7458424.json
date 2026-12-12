@@ -1,0 +1,74 @@
+{
+  "market_id": "7458424",
+  "attribution_class": "execution_of_known_risk",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Lille won 1-0 at Stuttgart, Ayase Ueda scoring after three minutes; Stuttgart registered 12 shots with none on target (0-5 on target in Lille's favour).",
+      "post_match_source_url": "https://www.uefa.com/uefachampionsleague/match/2049658/",
+      "post_match_source_name": "UEFA.com official match page",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-09T23:00:00+01:00",
+      "reliability_note": "Official competition organizer; final score and stats authoritative. Published timestamp approximate (page updated after full time).",
+      "observed_match_fact": "Stuttgart 0-1 Lille; Ueda goal 3' (assist Diaoune); Stuttgart 0 shots on target from 12 attempts."
+    },
+    {
+      "post_match_claim": "The decisive goal came from Ameen Al-Dakhil's misplaced pass near his own penalty area in the 3rd minute, blocked by Soriba Diaoune, with Ayase Ueda finishing; Stuttgart never seriously threatened an equaliser and had an xG of 0.75-0.83 against Lille's 0.96-1.02.",
+      "post_match_source_url": "https://africa.espn.com/football/match/_/gameId/401915365",
+      "post_match_source_name": "ESPN match report / commentary",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-09T23:30:00+01:00",
+      "reliability_note": "Major international outlet; commentary corroborated by Sky Sport DE, Sportschau and ZDFheute. Timestamp approximate (post full-time).",
+      "observed_match_fact": "Al-Dakhil individual defensive error directly produced the only goal; Stuttgart 12 shots, 0 on target, xG ~0.75."
+    },
+    {
+      "post_match_claim": "Stuttgart's crisis deepened with a 0-1 home defeat in which the back-four error by Al-Dakhil decided the game; Stuttgart were once more too harmless offensively to endanger Lille, their third consecutive Champions League defeat.",
+      "post_match_source_url": "https://www.sportschau.de/fussball/championsleague/vfb-verliert-auch-gegen-lille-krise-spitzt-sich-zu,spielbericht-vfb-stuttgart-osc-lille-100.html",
+      "post_match_source_name": "Sportschau (ARD)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-10T07:00:00+01:00",
+      "reliability_note": "German public broadcaster match report; corroborated by ZDFheute and Deutschlandfunk. Timestamp approximate (day-after publication)."
+    },
+    {
+      "post_match_claim": "Sky Sport DE: Stuttgart missed a liberation win and lost the Champions League home game 0-1; they were the more active side for long stretches without ever becoming dangerous, and found no answer to Ueda's early goal.",
+      "post_match_source_url": "https://sport.sky.de/fussball/stuttgart-vs-lille/spielbericht/577704",
+      "post_match_source_name": "Sky Sport Deutschland",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-09T22:56:00+01:00",
+      "reliability_note": "German premium sports channel match report; published 22:56 local, ~1h after full time."
+    },
+    {
+      "post_match_claim": "Get German Football News: Hoeneß retained both Dennis Seimen and Ameen Al-Dakhil in the starting XI despite their disastrous performances at Elversberg, and Al-Dakhil's early error again proved decisive; Stuttgart were shut out for a third straight Champions League match.",
+      "post_match_source_url": "https://www.getfootballnewsgermany.com/2026/stuttgart-lille-champions-league-26-ratings",
+      "post_match_source_name": "Get German Football News",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-12-10T08:00:00+01:00",
+      "reliability_note": "Specialist German football outlet player ratings/analysis; corroborated by Sport1/Kicker-sourced line-up reports. Timestamp approximate."
+    },
+    {
+      "post_match_claim": "Captain Deniz Undav (DAZN/Sportschau/SWR): 'Die Ausgangslage, die wir hatten, haben wir verbockt' — Stuttgart threw away their Champions League starting position; Undav described feeling of taking blow after blow and needing results to escape the negative spiral.",
+      "post_match_source_url": "https://www.swr.de/sport/fussball/champions-league-vfb-stuttgart-osc-lille-reaktionen-100.html",
+      "post_match_source_name": "SWR Sport (post-match reactions)",
+      "post_match_source_type": "player_interview",
+      "post_match_published_at": "2026-12-10T06:00:00+01:00",
+      "reliability_note": "German regional public broadcaster quoting captain's DAZN mixed-zone quotes; corroborated by Sportschau and Goal.com. Timestamp approximate."
+    },
+    {
+      "post_match_claim": "Lille captain Benjamin André (Canal+): Lille's solid 1-0 win at Stuttgart keeps Champions League qualification hopes alive, back-to-back European wins over German clubs after the Bayern result.",
+      "post_match_source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-la-reaction-a-chaud-de-benjamin-andre-apres-la-solide-victoire-lilloise-face-au-vfb-stuttgart-548596.html",
+      "post_match_source_name": "MadeInDogues (Ouest-France)",
+      "post_match_source_type": "player_interview",
+      "post_match_published_at": "2026-12-10T00:30:00+01:00",
+      "reliability_note": "Ouest-France's dedicated Lille outlet quoting André's Canal+ hot reaction. Timestamp approximate (published shortly after the match)."
+    },
+    {
+      "post_match_claim": "Match data: possession 56%-44% Stuttgart, shots 12-13 (0-5 on target), corners 9-3, xG Stuttgart 0.83 vs Lille 1.02, referee Donatas Rumsas, five yellow cards; half-time 0-1.",
+      "post_match_source_url": "https://www.tufutbolero.com/en/match/vfb-stuttgart-lille-champions-league-2026-27-matchday-6",
+      "post_match_source_name": "TuFutbolero match data page",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-10T04:00:00+01:00",
+      "reliability_note": "Structured stats aggregator; shot and xG figures consistent with ESPN commentary and All Football match page."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "reasoning": "Pre-match research (researched_at 2026-12-08T12:08:41Z) already flagged, in evidence and the contrary_case, exactly the mechanism that decided this match: Stuttgart's makeshift defence was depleted (Chabot, Spalt out; Jeltsch doubtful), individual errors by Al-Dakhil and Seimen had just caused a 5-2 collapse at Elversberg three days earlier, Stuttgart were winless in three, and Lille carried a higher Elo, better last-10 form and a 2-1 win over Bayern. The research itself computed draw+away (~0.59) as more probable than a Stuttgart win, yet the final forecast still leaned home (0.41/0.27/0.32) — a decision that knowingly underweighted its own contrary case. The settled outcome (0-1 away) materialised through the precise known-risk channel: a 3rd-minute Al-Dakhil misplaced pass gifted Ueda the only goal, Hoeneß retained the error-prone Seimen/Al-Dakhil axis, and Stuttgart failed to register a single shot on target despite 56% possession — the 'too harmless in attack + individual defensive error' pattern documented pre-match. Nothing material that was knowable at decision cutoff was missed (missing_signal_candidates is empty; post-match facts about the 3rd-minute error, 0 shots on target, xG 0.75 and Undav's reaction all postdate the cutoff and serve only as observation/confirmation). Attribution therefore: execution_of_known_risk — the risk was identified, quantified, and then underweighted in the final probability allocation, and the match resolved it without any genuinely unforeseen signal."
+}

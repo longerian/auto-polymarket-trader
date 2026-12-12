@@ -1,0 +1,78 @@
+{
+  "market_id": "7431441",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Roma 0-0 Sporting CP: an even match (13 shots each) with Sporting generating the better chances (xG 1.54 vs 0.96, 11 shots inside the box to Roma's 6), making the draw a fair outcome rather than a Roma collapse.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401915288/fixture",
+      "post_match_source_name": "ESPN match report (AS Roma v Sporting, Dec 8 2026)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Aggregator match report with full team stats; xG figures differ slightly between providers (ESPN 1.52-1.54 vs ajel 1.07 for Sporting) but the away-side-chances edge is consistent across sources.",
+      "observed_match_fact": "Final score 0-0; possession Roma 57%-43%; shots 13-13; both sides had a goal disallowed for offside (Malen, Suarez)."
+    },
+    {
+      "post_match_claim": "Paulo Fonseca's Sporting neutralised Gasperini's all-pitch man-to-man marking — the first man-marking side Sporting faced this season — and Fonseca said Sporting 'dropped two points' and were the better side for stretches.",
+      "post_match_source_url": "https://ca.sports.yahoo.com/news/fonseca-sporting-cp-dropped-two-225200478.html",
+      "post_match_source_name": "Yahoo Sports Canada — Fonseca post-match presser quotes",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Direct quotes from the official post-match press conference at the Stadio Olimpico; corroborated by the Portuguese ScoreHub presser summary video.",
+      "observed_match_fact": "Sporting out-shot Roma in the first half 6-2 and won the xG battle overall; Catamo missed an open-goal chance at 90'."
+    },
+    {
+      "post_match_claim": "Roma's attack failed to break down an organised Sporting block: the front three created little, Roma's display was described as 'opaca'/'sottotono' by Italian match reporters, and the key moments (a VAR-overturned Suarez penalty on 38', a Malen offside goal, a Catamo miss at 90') all failed to produce a goal.",
+      "post_match_source_url": "https://www.romatoday.it/sport/calcio/roma-sporting-lisbona-diretta-8-dicembre-2026.html",
+      "post_match_source_name": "RomaToday — Roma-Sporting Lisbona live report",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-12-08T23:00:00Z",
+      "reliability_note": "Local Roman outlet live blog; tactical observations corroborated by Forzaroma.info cronaca and Sky Sport Italia match page.",
+      "observed_match_fact": "Sporting, coached by ex-Roma coach Paulo Fonseca in a three-centre-back setup, held Roma to 0-0 at the Olimpico."
+    },
+    {
+      "post_match_claim": "Sporting CP's three-centre-back organisation gave the side 'personality and competence' away in Europe, with Portuguese match coverage judging the Lions at least equal to one of Europe's in-form teams and feeling the draw 'soube a pouco' (felt like too little for Sporting).",
+      "post_match_source_url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/sporting-podia-ter-saido-com-3-pontos-de-roma-com-tatica-a-amorim",
+      "post_match_source_name": "Jornal Record (PT) — Sporting post-match reaction",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-09T00:00:00Z",
+      "reliability_note": "Portuguese national sports daily; fan-opinion quotes but grounded in the on-field record; consistent with Fonseca's own 'deserved more' assessment.",
+      "observed_match_fact": "Sporting left Rome with a point, moving to 11 points and 8th; Roma stayed 25th on 6, outside the play-off spots."
+    },
+    {
+      "post_match_claim": "The 0-0 was goalless across both halves with neither side creating a clear-cut chance until late: Sky Sport Italia's report framed it as 'La Roma non sfonda' — Roma could not break through a solid, organised Sporting side.",
+      "post_match_source_url": "https://sport.sky.it/calcio/champions-league/partite/2026/giornata-6/roma-sporting-cp/risultato-gol",
+      "post_match_source_name": "Sky Sport Italia — Roma-Sporting CP match page",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-08T22:30:00Z",
+      "reliability_note": "Mainstream broadcaster match report with official lineups and timeline; used here for the headline framing and final outcome.",
+      "observed_match_fact": "Sky lists official lineups: Roma 3-4-2-1 under Gasperini vs Sporting 3-4-2-1/4-2-3-1 hybrid under Fonseca; referee Kovács (ROU)."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Roma 0-0 Sporting CP: an even match (13 shots each) with Sporting generating the better chances (xG 1.54 vs 0.96, 11 shots inside the box to Roma's 6), making the draw a fair outcome rather than a Roma collapse.",
+      "pre_match_source_url": "https://www.sportsnile.com/champions-league-table-after-matchday-5-real-madrid-perfect-bayern-stumble-and-como-crash-the-top-eight",
+      "pre_match_published_at": "2026-11-26T00:00:00Z",
+      "decision_cutoff_at": "2026-12-07T00:13:37.297487Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m004 evidence[3] + limitations[1]: 'no UCL 2026-27 league-phase results are visible for either side at the decision cutoff' — the research never queried publicly available MD1-5 results (Roma 5 pts / 25th incl. 2-2 at PSG; Sporting 10 pts / 9th), which already showed the sides far closer in this competition than the 0.50/0.26/0.24 split implied."
+    },
+    {
+      "post_match_claim": "Roma's attack failed to break down an organised Sporting block: the front three created little, Roma's display was described as 'opaca'/'sottotono' by Italian match reporters, and the key moments (a VAR-overturned Suarez penalty on 38', a Malen offside goal, a Catamo miss at 90') all failed to produce a goal.",
+      "pre_match_source_url": "https://www.okgbest.com/2026/11/champions-league-results-standings-2026-27-matchday-5.html?m=1",
+      "pre_match_published_at": "2026-11-26T00:00:00Z",
+      "decision_cutoff_at": "2026-12-07T00:13:37.297487Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m004 evidence[1]: Roma form window is 'entirely domestic Serie A' — the artifact never pulled Roma's UCL results (draws vs PSG and vs Man Utd after leading 2-0; most points dropped from winning positions in the competition), a strong pre-cutoff signal that Roma does not convert superiority vs quality European opposition into wins."
+    },
+    {
+      "post_match_claim": "Paulo Fonseca's Sporting neutralised Gasperini's all-pitch man-to-man marking — the first man-marking side Sporting faced this season — and Fonseca said Sporting 'dropped two points' and were the better side for stretches.",
+      "pre_match_source_url": "https://wisevoter.com/world/2026/11/18/sporting-cp-manchester-united-champions-league-2026",
+      "pre_match_published_at": "2026-11-18T13:51:00Z",
+      "decision_cutoff_at": "2026-12-07T00:13:37.297487Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "m004 evidence[2]: 'Sporting CP has no Elo observation ... no completed-match form observation; the away side is effectively unmodeled' — Sporting's actual UCL away record (2-0 at Lens, 1-0 at Shakhtar, both clean sheets; unbeaten run to 10 pts) was publicly reported well before the cutoff and pointed to an organised away side capable of at least a draw."
+    }
+  ],
+  "reasoning": "Settled draw 0-0; forecast gave draw only 0.26 while favouring Roma home 0.50. The research artifact itself flagged the core problem: the away side was 'effectively unmodeled' and both sides' UCL 2026-27 league-phase results were treated as invisible. That data was publicly available pre-cutoff (MD5 concluded 25 Nov 2026): Roma sat 25th on 5 points with 2-2 draws at PSG and vs Man Utd, while Sporting sat 9th on 10 points having won both away UCL fixtures without conceding, and arrived with ex-Roma coach Paulo Fonseca. Post-match reporting (ESPN/Sky/RomaToday/Record/Yahoo presser) consistently shows an even or even away-leaning game — xG 1.54 to 0.96 in Sporting's favour, Roma's attack blunted, VAR moments going both ways — i.e. a draw the pre-cutoff public data would have made considerably more likely than 0.26. This is a research_gap, not match variance: the signal existed, was cheap to obtain, and was simply not queried. No post-decision-only information is used as a candidate; Fonseca's presser content is used only as post-match confirmation of the pre-cutoff away-strength signal."
+}

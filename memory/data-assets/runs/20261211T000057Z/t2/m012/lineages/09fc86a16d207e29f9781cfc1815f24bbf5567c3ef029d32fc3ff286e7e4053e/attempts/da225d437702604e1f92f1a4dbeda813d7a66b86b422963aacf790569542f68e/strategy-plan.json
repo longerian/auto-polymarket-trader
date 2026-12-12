@@ -1,0 +1,151 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T13:02:44.075135Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "7578703",
+      "match": "Ipswich Town FC vs Newcastle United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7578703",
+        "researched_at": "2026-12-12T13:02:40Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Newcastle will be without both right-backs: Tino Livramento is out with a hamstring injury suffered in the 1-0 derby defeat to Sunderland, and Amar Dedic serves a one-match suspension for his red card in the same game; Joelinton is back in the squad but short of full fitness.",
+            "source_url": "https://www.ipswichstar.co.uk/sport/26799457.ipswich-town-v-newcastle-united---tino-livramento-injury-latest",
+            "source_name": "Ipswich Star (local paper, PA imagery)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local newspaper covering the fixture with PA imagery; corroborated by Chronicle Live report relayed via All Football"
+          },
+          {
+            "claim": "Ipswich manager Gary O'Neil reported no new injury issues: Abdoul Ouattara (calf) trained well and will be involved; the squad is about as healthy as can be hoped, with only long-term absentees Palacios (hamstring, out until Boxing Day) and doubt over Furlong (knee tendon pain).",
+            "source_url": "https://www.bbc.com/sport/football/articles/cvlyjxjdl0j7o",
+            "source_name": "BBC Sport (O'Neil press conference)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport direct coverage of the manager's pre-match press conference; primary local-language source"
+          },
+          {
+            "claim": "Ipswich have not won any of their last 8 Premier League games (3 points from 24), sit 17th on 12 points (3W3D8L, GD -10), and lost back-to-back away games at Coventry and Leeds; their home record is 2-2-2 with 8 scored / 9 conceded.",
+            "source_url": "https://www.goonersguide.com/football-pick-60452-Ipswich-Town-vs-Newcastle-United.htm",
+            "source_name": "Gooners Guide (form table data)",
+            "published_at": "2026-12-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregated league table and form data consistent with wheniskickoff.com and bigballsdata.com snapshots"
+          },
+          {
+            "claim": "Newcastle's last six PL results (before Sunderland loss): wins over Man Utd (2-1) and Brighton (1-0 away), draws with Arsenal (2-2) and Fulham (1-1); 11 points from the previous six with 8 scored / 5 conceded, climbing to 6th in the form table before the derby defeat (1-0 vs Sunderland with Dedic's red card and a penalty).",
+            "source_url": "https://www.themag.co.uk/2026/12/premier-league-form-table-newcastle-united",
+            "source_name": "The Mag (Newcastle fan site, form table)",
+            "published_at": "2026-12-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Fan site but reproduces official PL form table; corroborated by Yahoo Sports form table update on 10 Dec"
+          },
+          {
+            "claim": "Market consensus: Newcastle are clear favourites at decimal odds ~2.08-2.15 (implied ~44-47% after margin), draw ~3.6-3.8 (~26%), Ipswich ~3.2-3.8 (~27-31%); Polymarket prices Newcastle ~44.5-47%, Ipswich ~26.5-28.5%, draw ~26.5%.",
+            "source_url": "https://forecastspot.com/sports/ipswich-town-vs-newcastle-dec-12-2026",
+            "source_name": "ForecastSpot (odds aggregation)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Multi-bookmaker odds aggregation (24 books, margin-removed fair odds) cross-checked with Lines.com Polymarket snapshot"
+          },
+          {
+            "claim": "H2H strongly favours Newcastle: they won 4-0 at Ipswich in December 2024 and 3-0 at home in April 2025 in the pair's most recent Premier League meetings.",
+            "source_url": "https://oddscore.io/match/ipswich-town-vs-newcastle-united-2026-12-12",
+            "source_name": "OddScore (match data)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Historical results data consistent across sources"
+          },
+          {
+            "claim": "Weather at Portman Road: Saturday forecast around 9-10°C with light drizzle/rain likely; mild, not a material factor favouring either side.",
+            "source_url": "https://weathercall.co.uk/stadiums/portman-road-stadium",
+            "source_name": "WeatherCall (Met Office model via Open-Meteo)",
+            "published_at": "2026-12-11T18:25:00Z",
+            "supports": "draw",
+            "reliability_note": "Stadium-specific forecast from UK Met Office model data; non-material"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Newcastle field a patched right-back solution (both Livramento and Dedic unavailable), reducing confidence in an away win rather than supporting a specific alternative outcome",
+          "Official confirmed XIs are published ~1h before kickoff; predicted lineups used",
+          "Ipswich's home form (2-2-2) is materially better than their overall form, adding draw/home upside uncertainty"
+        ],
+        "contrary_case": "Ipswich's home-only record (2-2-2, 8:9) is respectable, they won their opening-day home game 2-1 against Sunderland, and Newcastle travel without either first-choice right-back (Livramento hamstring out, Dedic suspended) and with Joelinton short of fitness — a patched defence away from home against a desperate winless-in-8 side could yield an upset or a draw, consistent with several previews tipping Ipswich +0.5 Asian handicap.",
+        "summary": "Newcastle (12th, 19pts, in-form before the derby defeat) are clear market favourites (~47%) away at struggling Ipswich (17th, winless in 8). Form, H2H and squad quality favour the away side, but Newcastle's defensive absences (no recognised right-back) temper confidence, so a medium-confidence away-first ranking with draw second is appropriate and consistent with the market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m012-t2-da225d437702-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1352646494887536540494527210816048935720708913459446832613585884614649446912",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.04370667200",
+          "target_size": "6.05",
+          "max_loss": "3.040095",
+          "profit_if_hit": "3.009905",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.200475",
+          "cash_reserve": "12.160380"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m012-t2-da225d437702-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1352646494887536540494527210816048935720708913459446832613585884614649446912",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m012-t2-da225d437702-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

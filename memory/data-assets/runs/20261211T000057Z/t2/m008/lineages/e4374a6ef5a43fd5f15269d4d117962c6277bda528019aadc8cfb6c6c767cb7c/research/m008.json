@@ -1,0 +1,70 @@
+{
+  "market_id": "7577198",
+  "researched_at": "2026-12-12T12:34:55Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Dortmund 位列德甲榜首（12轮27分，领先拜仁1分），联赛最佳防守纪录（7场零封，仅失9球），主场Signal Iduna Park收官战有巩固榜首动机",
+      "source_url": "https://www.fussballdaten.de/bundesliga/2027/",
+      "source_name": "fussballdaten.de（德甲官方数据聚合）",
+      "published_at": "2026-12-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期稳定的德国足球数据站，表格数据可交叉验证（bundesliga.com/kicker 均确认多特榜首）"
+    },
+    {
+      "claim": "多特主帅科瓦奇12月10日赛前发布会确认：主力门将科贝尔膝关节镜手术后年内报销，由替补门将亚历山大·迈尔（Alexander Meyer）顶替；多特伤员名单11人（联赛最长）",
+      "source_url": "https://www.ruhr24.de/bvb/bvb-fc-augsburg-alexander-meyer-gregor-kobel-torwart-ausfall-niko-kovac-news-borussia-dortmund-94635117.html",
+      "source_name": "RUHR24（Funke旗下鲁尔区地方媒体，Kevin Mattes）",
+      "published_at": "2026-12-11T17:04:00Z",
+      "supports": "away",
+      "reliability_note": "本地主流媒体对BVB发布会的一手转述，与WAZ PK-Ticker及BVB官网新闻互相印证"
+    },
+    {
+      "claim": "奥格斯堡排名德甲第8（12轮18分），近5轮2胜1平2负但近期回暖（3:1美因茨、4:0霍芬海姆、2:0科隆），客场场均高进球（近5个客场全≥4球），距欧战区仅1分；主帅Manuel Baum 3-4-2-1，Dahmen门将",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/dortmund-vs-augsburg-tipp-ki-prognose-quoten-12-12-2026",
+      "source_name": "Wettbasis（德国博彩数据/统计站）",
+      "published_at": "2026-12-11T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "统计数据（表格、近5轮、xG模型BETSiE）与ligainsider/fussballdaten交叉一致；预测观点仅作参考，不作决定性证据"
+    },
+    {
+      "claim": "伤停明细（2026-12-12 06:00 数据）：多特缺席11人——科贝尔（膝手术，缺）、Svensson、Can、Konstantelias、Lerma、Reggiani、Inacio（缺），dos Santos/Sabitzer/Anton（生病存疑），Karetsas（踝伤存疑）；奥格斯堡仅缺4人：Matsima（腹股沟）、Banks（膝）、Mounie，Brackelmann存疑",
+      "source_url": "https://www.buli-tipphilfe.de/1-bundesliga-verletzte",
+      "source_name": "BuLi-Tipphilfe（德甲伤停聚合站，数据2026-12-12 06:00更新）",
+      "published_at": "2026-12-12T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合站非官方一手，但伤病名单与WAZ/官方发布会交叉（Kobel一致、Augsburg 4缺与buli-tipphilfe/wettbasis一致）；发布时间T-2日内"
+    },
+    {
+      "claim": "预计首发（多特3-5-2）：Meyer; Gadou, Schlotterbeck, Bensebaini; Ryerson, Bellingham, Veerman, Nmecha, Beier; Silva, Guirassy——Guirassy近两场连续进球（沙尔克、国米），xGOT 5.0",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/dortmund-vs-augsburg-tipp-ki-prognose-quoten-12-12-2026",
+      "source_name": "Wettbasis（预计阵容）",
+      "published_at": "2026-12-11T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "预计首发与bundesliga.com官方预计lineups（Meyer in goal）一致；与官方发布会（Meyer顶替Kobel）一致"
+    },
+    {
+      "claim": "天气预报：多特蒙德周六约6°C/4°C，局部小雨（0.1mm），风速约14km/h——天气因素不构成实质性影响；多特无周中欧战（上轮欧冠后正常备战，12月11日完成最后一练）",
+      "source_url": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/12/11/Countdown-for-Augsburg-Final-Training-Session-Broadcast-Referee.html",
+      "source_name": "BVB官方 + wttr.in（多特蒙德）",
+      "published_at": "2026-12-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方新闻（最后训练课+天气预告）交叉wttr.in实时预报，非实质性差异"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "bundesliga.com官方中文/英文直接抓取被CDN拦截（Forbidden for non top level usage），改用Wettbasis/buli-tipphilfe/媒体转述交叉，lineup数据非官方一手",
+    "kicker.de阵容页JS渲染不可直接抓取，首发以多来源聚合为准（T-2时刻尚未公布官方首发）",
+    "多特伤员11人包含多名轮换边缘球员，对首发实际影响小于名单数字；Kobel缺阵影响以替补门将Meyer经验差距评估"
+  ],
+  "contrary_case": "多特联赛最长伤员名单（11人）+主力门将Kobel年内报销由33岁替补Meyer顶替，且模型xG显示多特防守实为联赛第三（17.8 xGA）而非表面最佳；奥格斯堡近3轮2胜1负状态回暖（进9球），客场进攻爆发力强（近5客全≥4球比赛），距离欧战区仅1分有明确抢分动机，历史上曾2次在Signal Iduna Park客场取胜",
+  "summary": "市场与所有预览方向一致：多特主胜中高概率（Polymarket 0.605/0.61 vs 1X2均价1.5-1.7隐含约60-63%，KI模型63.3%）。多特榜首+主场+进攻端Guirassy状态佳；但Kobel缺阵（年内报销）+伤员名单联赛最长，奥格斯堡近3轮回勇（3胜转为强2:0/4:0/3:1）且有欧战动机，使主胜概率合理压在约60%而不足以支撑high confidence。市场定价与证据一致（aligned），0.605无显著定价错误，按有限损失策略不构成价值下注，倾向no_trade（证据强度：medium）。",
+  "confirmation_conditions": []
+}

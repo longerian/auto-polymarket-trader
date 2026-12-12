@@ -1581,7 +1581,7 @@
       }
     ],
     "eval_failures_is_new": true,
-    "hindsight_pattern_fingerprint": "ce55f754a17094b1be1a74f81e82c0e5c9d69df0b1f5c2849862bd172da08359",
+    "hindsight_pattern_fingerprint": "7c587369a7ff2b6d099a6370f0a9ffc2353ae54c554e318491305951d8db4690",
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
@@ -1600,17 +1600,17 @@
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 82,
+    "attribution_count": 83,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
       "\u672a\u67e5": {
-        "count": 37,
-        "distinct_markets": 19,
+        "count": 40,
+        "distinct_markets": 20,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
         "last_decision_cutoff_at": "2026-12-07T00:16:31.830093+00:00",
         "leagues": {
-          "unknown": 37
+          "unknown": 40
         },
         "market_ids": [
           "3989310",
@@ -1631,7 +1631,8 @@
           "7390951",
           "7424899",
           "7424956",
-          "7431438"
+          "7431438",
+          "7431441"
         ]
       },
       "\u6e90\u8d28\u91cf": {
@@ -1664,7 +1665,7 @@
     "win_loss_correlation": {
       "\u672a\u67e5": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 19,
+        "unknown_outcome_markets": 20,
         "win_markets": 0
       },
       "\u6e90\u8d28\u91cf": {
@@ -5684,7 +5685,7 @@
     "pending_content_hash": "e7e1cd7e9ee92ab0",
     "pending_judge_cases": 20,
     "pending_provenance": "data/research-bench/pending-judge-cases.json",
-    "review_count": 149,
+    "review_count": 150,
     "review_items": [
       {
         "content_hash": "0818eba01bf9ccac",
@@ -6179,19 +6180,23 @@
         "id": "daily-20261010T000328Z-m006_v1"
       },
       {
-        "content_hash": "bb3e64590e7c78fb",
+        "content_hash": "d9f517e815e2ae8a",
         "id": "daily-20261010T000328Z-m010_v1"
       },
       {
-        "content_hash": "908fdb6d050f6ec5",
+        "content_hash": "5e2ac568b7960bbd",
         "id": "daily-20261010T000328Z-m011_v1"
       },
       {
-        "content_hash": "e8d4254e1d2068ab",
+        "content_hash": "345ff4bbe57866be",
         "id": "daily-20261010T000328Z-m013_v1"
       },
       {
-        "content_hash": "3e96539206a04186",
+        "content_hash": "a317601e528d6aa5",
+        "id": "daily-20261010T000328Z-m014_v1"
+      },
+      {
+        "content_hash": "a98dc1807c865ddb",
         "id": "daily-20261010T000328Z-m016_v1"
       },
       {
@@ -6271,7 +6276,7 @@
         "id": "edge-sized-v2:20261009T000502Z:5015038_v1"
       },
       {
-        "content_hash": "61a8ed916c5397ff",
+        "content_hash": "7e61bc23a4f3a5cb",
         "id": "edge-sized-v2:20261010T000328Z:5057134_v1"
       },
       {

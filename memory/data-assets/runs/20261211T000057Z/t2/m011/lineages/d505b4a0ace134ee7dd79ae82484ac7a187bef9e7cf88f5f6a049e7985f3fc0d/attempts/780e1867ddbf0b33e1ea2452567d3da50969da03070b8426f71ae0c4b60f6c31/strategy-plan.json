@@ -1,0 +1,117 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T13:02:33.570237Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "7578706",
+      "match": "Fulham FC vs Brentford FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7578706",
+        "researched_at": "2026-12-12T13:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fulham boss Arbeloa confirmed major availability crisis: King (~6 weeks, ankle) and Sessegnon (~8 weeks, thigh) out injured from the Everton draw; Larsson (muscle) doubtful; Bassey suspended (5th yellow); Smith Rowe (hip), Bobb (groin), Lecomte (Achilles) already out; academy players may be drafted into the squad. Fulham are 16th, one point above the drop, winless in seven in all competitions.",
+            "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-dealt-major-setback-as-arbeloa-confirms-double-injury-blow-ahead-of-brentford-meeting_611046.html",
+            "source_name": "Sports Mole (Arbeloa press conference report, 11 Dec 2026 20:31 UTC, updated 20:38)",
+            "published_at": "2026-12-11T20:31:00Z",
+            "supports": "away",
+            "reliability_note": "Direct quotes from the Fulham head coach's pre-match press conference; reliable beat reporting with specific return timelines"
+          },
+          {
+            "claim": "Brentford head coach Keith Andrews' official injury update: everyone from the Man City game is fine; Schuster picked up a minor knock in a midweek trophy tie; Furo (metatarsal) trained with the team this week and may return to the matchday squad; only Henry (hip/quad) still a little bit off. Squad otherwise intact with Igor Thiago back from suspension and in scoring form.",
+            "source_url": "https://www.brentfordfc.com/en/news/first-team-keith-andrews-injury-update-jannik-schuster-kaye-furo-rico-henry-fulham",
+            "source_name": "Brentford FC official club website (11 Dec 2026)",
+            "published_at": "2026-12-11T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Primary source: club official pre-match injury update with direct coach quotes"
+          },
+          {
+            "claim": "Form and standings context: Brentford sit 6th in the Champions League picture having taken 8 points from 12 vs Man Utd, Everton, Arsenal and Man City; only two league defeats all season; Fulham's winless run stands at seven games with five draws from six, and both teams share a joint-high seven draws. Fulham have scored in 10 straight league games but conceded in seven straight. H2H: Brentford winless in their last five vs Fulham (L3 D2) since Aug 2023.",
+            "source_url": "https://www.sportsmole.co.uk/football/fulham/west-london-derby/preview/fulham-vs-brentford-prediction-team-news-lineups_610875.html",
+            "source_name": "Sports Mole match preview (10 Dec 2026, last updated 12 Dec 2026 12:31 UTC)",
+            "published_at": "2026-12-12T12:31:00Z",
+            "supports": "away",
+            "reliability_note": "Established preview outlet with specific form, standings and H2H data; prediction section is a single prediction site (not sole basis for confidence)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No fully confirmed starting XIs at research time (approx. T-10h to kickoff); predicted lineups from preview used",
+          "League standings/H2H drawn from preview reporting rather than re-verified against the official PL table page directly",
+          "Weather at Craven Cottage checked via forecast (4C, overcast, no rain, light wind) — no material effect"
+        ],
+        "contrary_case": "Fulham are unbeaten in their last five against Brentford (W3 D2 since a 3-0 loss in Aug 2023), have scored in 10 consecutive Premier League games, and have never drawn a blank at Craven Cottage this season; a home side with resilience under adversity (fought back twice vs Everton despite first-half injuries) plus both teams' joint-high draw tendency makes a draw/home point plausible.",
+        "summary": "West London derby. Fulham face a confirmed availability crisis (King ~6wks, Sessegnon ~8wks, Bassey suspended, plus Smith Rowe/Bobb/Lecomte long-term; Larsson doubtful), sitting 16th and winless in seven, while Brentford are near full strength from the Man City draw (only long-term absentees plus possible Furo return, Thiago back from ban) and hold 6th with only two league defeats. Market prices away 0.42-0.43 / draw 0.27-0.28 / home 0.29-0.30. Away-first ranking aligns with the market and with the fresh team-news asymmetry; medium confidence because Fulham's derby H2H edge (5 unbeaten vs Brentford) and both sides' high draw rate temper the case, and no fully confirmed lineups exist yet."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m011-t2-780e1867ddbf-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1083430346098712624722388107071449199887691840659077504707863997851054899712",
+          "limit_price": "0.43",
+          "current_ask": "0.42",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.211275",
+          "risk_budget": "3.04370667200",
+          "target_size": "6.88",
+          "max_loss": "3.042715",
+          "profit_if_hit": "3.837285",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.213575",
+          "cash_reserve": "12.170860"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m011-t2-780e1867ddbf-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m011-t2-780e1867ddbf-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}

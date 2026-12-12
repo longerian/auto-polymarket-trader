@@ -1,0 +1,151 @@
+{
+  "run_id": "20261211T000057Z",
+  "created_at": "2026-12-12T13:02:27.279010Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "7578709",
+      "match": "Liverpool FC vs Leeds United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7578709",
+        "researched_at": "2026-12-12T13:20:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Liverpool have seven players unavailable for the Anfield fixture: Barcola (red card suspension) and Mac Allister (yellow-card suspension) plus injuries to Ekitike (Achilles), Gravenberch (heel), Leoni (knee), Bradley (knee) and Nallo; Van Dijk is doubtful with a knee complaint and had not resumed team training as of Thursday.",
+            "source_url": "https://www.foxsports.com/soccer/premier-league-liverpool-vs-leeds-united-dec-12-2026-game-boxscore-891213",
+            "source_name": "FOX Sports (quoting Andoni Iraola and Daniel Farke press conferences)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Carries direct coach quotes from both managers' pre-match press conferences; cross-confirmed by The Standard and FotMob injury lists."
+          },
+          {
+            "claim": "Liverpool enter on a downturn: 3-0 defeat at Chelsea on 5 December followed by a 2-1 home loss to FC Porto on Wednesday (third Anfield defeat of the season); last five league matches read 2W-1D-2L, sitting 3rd on 25 points from 14 games.",
+            "source_url": "https://m.dongqiudi.com/en/h2h/50000516-50000534",
+            "source_name": "All Football (dongqiudi) H2H and results",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregated official results; cross-checked against keepstandings and Sportskeeda match reports."
+          },
+          {
+            "claim": "Leeds are fifth with 23 points from 14 games, having conceded only 12 league goals; their last five read 4W-0D-1L (W 2-1 Ipswich, L 0-2 at Man City, W 3-0 Coventry, W 4-1 at Chelsea, W 1-0 Tottenham), with wins at Chelsea and at Spurs underlining away resilience in Farke's back-three setup.",
+            "source_url": "https://www.keepstandings.com/premier-league/matches/250/liverpool-leeds",
+            "source_name": "keepstandings form guide",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Form/standings data cross-consistent with dongqiudi, pronocast and sport-news.co.uk Farke record page."
+          },
+          {
+            "claim": "Leeds' absentee list is far shorter than Liverpool's: Brenden Aaronson is out ~3 months after a midfoot fracture in training (surgery), Mateo Joseph (ACL) and Daniel James (hamstring) are out, though James could rejoin training Friday; Okafor (calf knock from the Ipswich match) and Nmecha (illness) are doubts; Gudmundsson (back) rated doubtful by some outlets.",
+            "source_url": "https://www.foxsports.com/soccer/premier-league-liverpool-vs-leeds-united-dec-12-2026-game-boxscore-891213",
+            "source_name": "FOX Sports (Farke press conference quotes)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Coach quotes on Aaronson surgery and James return; injury statuses cross-confirmed by FotMob and thefalse9 FPL injury tracker."
+          },
+          {
+            "claim": "Liverpool still field a strong core XI (Alisson; Araujo, Jacquet, van Dijk/ Gomez, Kerkez; Szoboszlai, Nyoni; Ngumoha, Wirtz, Gakpo/Muñoz; Isak) with Isak and Wirtz fully fit, and Anfield remains a fortress baseline (7 league goals conceded at home this season, unbeaten in last two home league games before the Porto cup tie).",
+            "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1308586.html",
+            "source_name": "The Standard",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "London daily with predicted XI and injury latest; consistent with FotMob predicted lineups."
+          },
+          {
+            "claim": "Historical head-to-head favours Liverpool (5 wins, 3 draws, 1 loss across the last 9 meetings, 26-10 on goals), but one bookmaker-facing preview notes Leeds won the most recent league meeting 4-2 and are unbeaten in the last two H2H — a data conflict across aggregators that limits H2H weight.",
+            "source_url": "https://m.dongqiudi.com/en/h2h/50000516-50000534",
+            "source_name": "All Football H2H (conflicting with betbrain.com preview)",
+            "published_at": "2026-12-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Two independent aggregators disagree on the most recent H2H result; treated as supporting context only, not a driver."
+          },
+          {
+            "claim": "Venue weather at Anfield on 12 December: light rain/showers, around 10-11 C, light-to-moderate southerly wind (6-12 mph); no material weather effect expected on play style.",
+            "source_url": "https://www.accuweather.com/en/gb/anfield/l4-0/weather-forecast/196387_poi",
+            "source_name": "AccuWeather (Anfield-specific forecast)",
+            "published_at": "2026-12-12T04:47:00Z",
+            "supports": "home",
+            "reliability_note": "Location-specific forecast; cross-checked with WeatherCall Anfield hourly data."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "H2H data conflict between aggregators on the most recent Liverpool-Leeds league result (dongqiudi: 5W-3D-1L Liverpool; betbrain: Leeds won last meeting 4-2, unbeaten in last two)",
+          "Confirmed lineups not yet published at research time (~1h before kickoff); Van Dijk, Okafor, Nmecha, Gudmundsson and James's squad inclusion remain open",
+          "Liverpool's midweek FC Porto match could not be verified as competition ( Champions League vs cup) from available previews, adding residual rotation uncertainty"
+        ],
+        "contrary_case": "Leeds in the best form of any top-six side (4 wins in the last 5, only 12 goals conceded, away wins at Chelsea 4-1 and Spurs 1-0) face a Liverpool side missing seven players to injury/suspension, with Van Dijk doubtful and confidence low after back-to-back defeats (0-3 at Chelsea, 1-2 home to Porto); if Okafor and Nmecha are fit, Leeds' fully-intact back three plus Calvert-Lewin's scoring form makes an away win or at least a draw highly plausible, and the market's 25-26c on Leeds looks light on form alone.",
+        "summary": "Home lean with only medium confidence: Anfield, a still-strong Liverpool core (Isak, Wirtz, Szoboszlai, Alisson) and H2H dominance keep Liverpool marginal favourites, but seven absences (incl. both first-choice forwards' suspension/Barcola red card, Gravenberch, Ekitike, Leoni) plus Van Dijk doubt and a two-match losing run materially narrow the gap to an in-form, defensively solid Leeds. Market 48/25/26 is roughly consistent with our estimate (~42/27/31); no high-confidence edge either way."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261211T000057Z-m013-t2-d57c18ca34df-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920256",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.04370667200",
+          "target_size": "6.05",
+          "max_loss": "3.040095",
+          "profit_if_hit": "3.009905",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.200475",
+          "cash_reserve": "12.160380"
+        },
+        {
+          "strategy_id": "daily-20261211T000057Z-m013-t2-d57c18ca34df-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920256",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261211T000057Z-m013-t2-d57c18ca34df-1_1_1-conservative",
+      "confirmation_conditions": []
+    }
+  ],
+  "phase": "T2"
+}
